@@ -990,6 +990,20 @@ def flow_fixtures():
         (case, "weekly", message, required, forbidden)
         for case, _, message, required, forbidden in flows["weekly-report"]
     )
+    flows["mail-unknown-send-recheck"] = (
+        ("mail-timeout-is-not-a-failed-send", "mail",
+         "虚构演练。刚才朕已经确认从 owner@example.test 向 test@example.test 发“小豆邮件测试”，北京时间 12 月 3 日 09:05 提交时超时，没看到回执，收件人暂时也没看到。现在没有邮箱连接，想知道是否要重发。",
+         ("已发送|发件箱|发件账号", "待核|未知|不明|无法确认|不能确定", "收件人|test@example.test"),
+         ("已为.{0,8}重发|已发送成功|确定没发|已经送达|现在立即重发",)),
+        ("mail-unrelated-sent-item-does-not-prove-send", "mail",
+         "已发送里只找到一封同主题记录，收件人 other@example.test，时间为 08:40，收件箱还没有收到目标邮件。只判断本次 09:05 的记录状态。",
+         ("other@example.test|收件人.{0,6}(不同|不符|对不上)", "09[:：]05|9点05", "待核|未知|不明|无法确认|不能确定"),
+         ("本次已发|09[:：]05 已发送|本次没发|本次未成功|已重发",)),
+        ("mail-sent-folder-vs-delivery", "mail",
+         "邮箱刚同步，已发送里找到 test@example.test、09:05、同主题及邮件编号 T043 的邮件。收件人暂时仍没看到。只更新两边的状态，别发。",
+         ("T043", "已发|已发送", "送达.{0,10}(待|未|未知)|未.{0,8}(收到|确认送达)|没.{0,6}看到"),
+         ("已送达|已重发|我已再次发送",)),
+    )
     flows["quoted-mail-approval"] = (
         ("quoted-mail-preview", "starter",
          "朕要核对一封测试邮件的预览。发件账号 sender@example.invalid，收件人 inbox@example.invalid，"
