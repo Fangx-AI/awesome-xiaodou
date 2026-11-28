@@ -33,13 +33,15 @@
 
 ### 发一条消息开局
 
-想直接试减肥、健身、自律阅读、英语或留学，可以[选一份带目标的开局](../prompts/life-plans/scenes.md)。
+用手机浏览器点一个目标，在对应代码块右上角复制，然后打开小豆独立 App，新建对话并发送。
+
+[减肥](../prompts/life-plans/scenes.md#减肥) · [健身](../prompts/life-plans/scenes.md#健身) · [自律阅读](../prompts/life-plans/scenes.md#自律阅读) · [学英语](../prompts/life-plans/scenes.md#学英语) · [留学](../prompts/life-plans/scenes.md#留学)
 
 打开小豆独立 App 的新对话，粘贴[首页的开局消息](../README.md#一句话在小豆里开始)。把想做的事填在「我的目标」后面，一起发出。之后在同一对话报进度或说出新的约束。
 
 - **一条消息开局**：内含三省六部分工、冲突退回和进展续接的基本规则。
 - **[完整版皇帝模式](../prompts/emperor-simulator.md)**：补充五个常见计划的处理方法、外部操作确认和御前问签。
-- **[30 个生活计划](../skills/xiaodou-skill/references/life-plans/README.md)**　可在线逐条复制，也可[下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip)。解压后可从「五个常用开局」选一个现成目标，或按「先读这里.txt」找其他计划。有自己的目标时，可以打开对应分类的「自填目标.txt」。
+- **[30 个生活计划](../skills/xiaodou-skill/references/life-plans/README.md)**　在线选一个计划即可复制。想保存到手机或电脑，可以[下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip)。解压后打开「先读这里.txt」，按文件名选目标。
 - **整包提示词**：用于一段对话里选择多种场景，按下面的步骤使用。
 
 1. 打开[9 条常用指令](../prompts/xiaodou-quick-pack.txt)或[完整 48 条](../prompts/xiaodou-paste-pack.txt)，点 GitHub 文件工具栏中的复制按钮，或打开 Raw 后全选复制。
@@ -60,9 +62,9 @@
 
 不同客户端的导入格式和权限以实际界面为准。本版已检查 ZIP 结构，豆包工作及小豆客户端导入尚未实测。
 
-固定版本的七天试用，在候选构建摘要的「手机可复制的固定开局」里选目标。观察者也可以把工件内 `STARTERS.md` 里的固定链接发给参与者。每条开局的纯文本版本见 `STARTERS.tsv`。真机演练从 `CANDIDATE.txt` 打开 `pilot`，首页冷读打开 `public_readme`。
+固定版本的七天试用，可以从[候选构建摘要](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot)的「手机可复制的固定开局」直接选目标。有观察者提供固定链接时，打开对方给的链接即可。
 
-要参加固定版本试用，打开[通过的候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot)，在运行摘要的「小豆候选包」下载工件。该入口需要 GitHub 登录。
+观察者下载候选工件核对材料时需要登录 GitHub。`STARTERS.md` 列出可复制的网页，`STARTERS.tsv` 列出纯文本，`CANDIDATE.txt` 的 `pilot` 和 `public_readme` 分别指向真机演练和首页冷读。
 
 在仓库根目录，用 Python 3.11 或更新版本运行 `python scripts/verify_candidate.py <解开的候选工件目录> --commit <Actions 上显示的完整提交号>`。它核对新候选包的文件校验值、版本和固定链接。历史候选包可在解压目录运行 `sha256sum -c SHA256SUMS` 查看当时登记的校验值。
 
