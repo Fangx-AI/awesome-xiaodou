@@ -10,7 +10,7 @@
 
 | 编号 | 玩法 | 证据状态 | 来源 |
 | --- | --- | --- | --- |
-| 01 | [商品降价提醒](../playbooks/01-price-watch.md) | 媒体任务创建记录 | S2, S7 |
+| 01 | [商品降价提醒](../playbooks/01-price-watch.md) | 媒体任务创建记录，实际送达待测 | S2, S7, S37 |
 | 02 | [团购券到期提醒](../playbooks/02-coupon-reminder.md) | 发布报道 | S2 |
 | 15 | [按需求选品并生成提单](../playbooks/15-shopping-card.md) | 第三方选品与提单体验；另有商品卡未覆盖其他平台的实例 | S6, S26, S30 |
 | 20 | [从历史订单查券价](../playbooks/20-order-price-check.md) | 媒体体验 | S9 |
@@ -43,7 +43,7 @@
 
 | 编号 | 玩法 | 证据状态 | 来源 |
 | --- | --- | --- | --- |
-| 04 | [请小豆打电话问餐厅](../playbooks/04-restaurant-call.md) | 第三方实测报道 | S3, S6, S7, S8 |
+| 04 | [请小豆打电话问餐厅](../playbooks/04-restaurant-call.md) | 第三方分别记录了咨询和订位 | S3, S6, S7, S8, S37 |
 | 05 | [猫粮补货提醒](../playbooks/05-restock.md) | 作者实测：创建余量提醒和独立盯价任务 | S3, S35 |
 | 09 | [从抖音收藏找附近餐厅](../playbooks/09-saved-restaurants.md) | 作者体验分享 | S5 |
 | 14 | [用对话准备打车](../playbooks/14-ride-hailing.md) | 媒体体验 | S6 |
@@ -56,7 +56,7 @@
 
 | 编号 | 玩法 | 证据状态 | 来源 |
 | --- | --- | --- | --- |
-| 06 | [日常健康信息汇总](../playbooks/06-health-summary.md) | 记者实测获授权后读取睡眠记录，Apple 说明健康数据源优先顺序 | S2, S5, S24, S31 |
+| 06 | [日常健康信息汇总](../playbooks/06-health-summary.md) | 第三方记录读取睡眠与创建健康日报，实际订阅送达待测 | S2, S5, S24, S31, S37 |
 | 07 | [行业动态早报](../playbooks/07-daily-brief.md) | 社区文章 | S4 |
 | 13 | [追踪游戏和赛事动态](../playbooks/13-interest-updates.md) | 作者体验分享 | S5, S26 |
 | 16 | [跟进演出开票](../playbooks/16-ticket-alert.md) | 媒体任务创建记录 | S6, S33 |

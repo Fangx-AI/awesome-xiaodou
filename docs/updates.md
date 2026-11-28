@@ -1,5 +1,9 @@
 # 小豆 Skill 更新记录
 
+## 2026-11-29 · 从任务卡继续核对实际结果
+
+- 补录极果的三项体验。盯价和健康日报可先去「帮你跟进」核对任务记录，再查到点消息。打给餐厅只拿到座位信息时，按咨询结果记录，订位以商家的明确答复为准。 [盯价](../playbooks/01-price-watch.md) · [健康日报](../playbooks/06-health-summary.md) · [餐厅电话](../playbooks/04-restaurant-call.md) · [极果实测](https://www.jiguo.com/article/article/121111.html)
+
 ## 2026-11-29 · 飞书会签分开记个人和整项进度
 
 - 新增飞书待办玩法，分清个人处理完成、多人会签归档和接受会议邀请。猫粮补货玩法补录作者实际创建余量提醒和盯价任务的记录。 [飞书会签待办](../playbooks/47-feishu-shared-tasks.md) · [猫粮补货](../playbooks/05-restock.md)

@@ -4,10 +4,11 @@
     "title": "商品降价提醒",
     "path": "playbooks/01-price-watch.md",
     "category": "购物与消费",
-    "evidence": "媒体任务创建记录",
+    "evidence": "媒体任务创建记录，实际送达待测",
     "sources": [
       "S2",
-      "S7"
+      "S7",
+      "S37"
     ],
     "self_tested": false
   },
@@ -38,12 +39,13 @@
     "title": "请小豆打电话问餐厅",
     "path": "playbooks/04-restaurant-call.md",
     "category": "生活与出行",
-    "evidence": "第三方实测报道",
+    "evidence": "第三方分别记录了咨询和订位",
     "sources": [
       "S3",
       "S6",
       "S7",
-      "S8"
+      "S8",
+      "S37"
     ],
     "self_tested": false
   },
@@ -64,12 +66,13 @@
     "title": "日常健康信息汇总",
     "path": "playbooks/06-health-summary.md",
     "category": "长期跟进与兴趣",
-    "evidence": "记者实测获授权后读取睡眠记录，Apple 说明健康数据源优先顺序",
+    "evidence": "第三方记录读取睡眠与创建健康日报，实际订阅送达待测",
     "sources": [
       "S2",
       "S5",
       "S24",
-      "S31"
+      "S31",
+      "S37"
     ],
     "self_tested": false
   },
