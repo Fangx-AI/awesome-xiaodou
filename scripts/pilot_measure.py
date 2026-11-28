@@ -28,6 +28,13 @@ TRIAL_STARTERS = ("xiaodou-start.txt", PLAN_PACK.name,
 SHARED_SCENES = ("weight", "fitness", "reading", "english", "study-abroad")
 ACCESS_STAGES = ("find", "install", "login", "activate", "send", "other")
 ACCESS_SURFACES = ("store_app", "store_web", "xiaodou_app", "unknown")
+FIRST_STEP_BLOCKS = {
+    "no_reply": "已发开局，没收到回复",
+    "no_action": "收到回复，没拿到可做的一步",
+    "missing_material": "缺材料或权限",
+    "no_time": "暂时没有空档",
+    "other": "其他已核对的卡点",
+}
 
 
 def check_keys(value, allowed, label):
@@ -300,12 +307,14 @@ def summarize(data):
     returned = prompted_returns = return_eligible = 0
     channels, starters, shared_scenes = {}, {}, {}
     app_versions = {}
+    first_step_blocks = {}
     first_action_timing = {}
     starts = {}
     for item in trials:
         check_keys(item, ("id", "channel", "starter", "shared_scene", "platform", "app_version",
                           "started_on", "first_action", "first_action_observation", "finished_on",
-                          "completion_reported_on", "no_completion_reported_on", "change", "return"), "trial")
+                          "completion_reported_on", "no_completion_reported_on", "first_step_block",
+                          "change", "return"), "trial")
         channel = item.get("channel", "unspecified")
         if not isinstance(channel, str) or not re.fullmatch(r"[a-z0-9-]{1,32}", channel):
             raise ValueError("trial channel must be an anonymous label")
@@ -363,6 +372,13 @@ def summarize(data):
                 raise ValueError("no_completion_reported_on conflicts with on-time completion")
 
         on_time = end is not None and end <= due
+        if "first_step_block" in item:
+            block = item["first_step_block"]
+            if not isinstance(block, str) or block not in FIRST_STEP_BLOCKS:
+                raise ValueError("unknown first_step_block")
+            counts = first_step_blocks.setdefault(block, {"observed": 0, "later_finished_on_time": 0})
+            counts["observed"] += 1
+            counts["later_finished_on_time"] += on_time
         app_group = (platform, app_version)
         for groups, label in ((channels, channel), (starters, starter), (shared_scenes, shared_scene),
                               (app_versions, app_group)):
@@ -418,6 +434,9 @@ def summarize(data):
         "first_action": ratio(ready, len(trials)),
         "first_action_observed_not_ready": first_action_observed - ready,
         "first_action_unobserved": len(trials) - first_action_observed,
+        "first_step_blocks": {
+            FIRST_STEP_BLOCKS[block]: first_step_blocks[block] for block in FIRST_STEP_BLOCKS if block in first_step_blocks
+        },
         "first_action_timing": summarize_first_action_timing([
             row for group in first_action_timing.values() for row in group
         ]),

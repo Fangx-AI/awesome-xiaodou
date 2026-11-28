@@ -65,12 +65,23 @@ def render(report):
         f"| 改案保留进度且能继续 | {fraction(report['replanning'])} |",
         f"| 第 6–8 天主动回访 | {fraction(report['unprompted_return'])} |",
         "",
+        f"开局后，{report['first_action_observed_not_ready']} 人已观察到未拿到合格首步，"
+        f"{report['first_action_unobserved']} 人的首步情况尚未核对。",
         f"七天窗口还有 {pending} 人未到期。已到期者中，{unreported} 人未回报，"
         f"{incomplete} 人明确到期未完成或到期后才完成。"
         f"未到期者已有 {report['pending_seven_day_finished']} 人确认做完第一步，到期后并入完成率。",
         f"已确认到期后补报、实际按时完成的有 {report.get('seven_day_late_reports', 0)} 人。",
         "",
     ])
+    if report["first_step_blocks"]:
+        lines.extend([
+            "### 首步卡点", "",
+            "| 最先确认的卡点 | 人数 | 后来在七天内做完 |",
+            "| --- | ---: | ---: |",
+        ])
+        for label, counts in report["first_step_blocks"].items():
+            lines.append(f"| {label} | {counts['observed']} | {counts['later_finished_on_time']} |")
+        lines.extend(["", "每位参与者记一个已核对的卡点，暂未回报的情况留空。", ""])
     if report["seven_day_by_app"]:
         lines.extend([
             "### 按开局时的 App 版本查看", "",

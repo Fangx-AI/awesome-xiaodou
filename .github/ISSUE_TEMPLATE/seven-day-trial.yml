@@ -26,7 +26,7 @@ body:
     id: first-update
     attributes:
       label: 第一步做到哪了
-      description: 可以写原定第一步、实际完成日期或卡点。如果完成前换了第一步，也请写什么时候约定的、后来做到了哪里。
+      description: 可以写原定第一步、实际完成日期或卡点。比如发出后没收到回复、收到回复但不知道先做什么、缺资料或没空。如果后来换了第一步，写什么时候约定的、后来做到了哪里。
       placeholder: 第一步是练一遍开场，我在 2026-11-24 练完了。
   - type: markdown
     attributes:

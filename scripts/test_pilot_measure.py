@@ -12,9 +12,11 @@ class PilotMeasurementTests(unittest.TestCase):
                             "trials": [
                                 {"id": "P-0001", "started_on": "2026-12-01", "channel": "private-channel",
                                  "first_action": True, "finished_on": "2026-12-04",
-                                 "change": {"preserved": True, "affected_only": False}},
+                                 "change": {"preserved": True, "affected_only": False},
+                                 "first_step_block": "no_action"},
                                 {"id": "P-0002", "started_on": "2026-12-01",
-                                 "change": {"preserved": True, "affected_only": True, "actionable": True}},
+                                 "change": {"preserved": True, "affected_only": True, "actionable": True},
+                                 "first_action": False, "first_step_block": "no_action"},
                                 {"id": "P-0003", "started_on": "2026-12-11", "finished_on": "2026-12-11",
                                  "change": {}},
                             ],
@@ -27,6 +29,8 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertIn("七天内实际完成第一步（已到期） | 1/2（50%）", output)
         self.assertIn("还有 1 人未到期。已到期者中，1 人未回报", output)
         self.assertIn("未到期者已有 1 人确认做完第一步", output)
+        self.assertIn("1 人已观察到未拿到合格首步，1 人的首步情况尚未核对", output)
+        self.assertIn("| 收到回复，没拿到可做的一步 | 2 | 1 |", output)
         self.assertEqual(report["replanning"]["numerator"], 1)
         self.assertEqual(report["replanning_unscored"], 1)
         self.assertIn("| 保留已完成 | 2 | 0 | 1 |", output)
@@ -44,6 +48,7 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertIn("暂无真实配对结果", output)
         self.assertIn("暂无可评分样本", output)
         self.assertNotIn("100%", output)
+        self.assertNotIn("### 首步卡点", output)
 
     def test_first_action_latency_uses_only_measured_qualified_replies(self):
         common = {"started_on": "2026-12-01", "starter": "xiaodou-start.txt"}
