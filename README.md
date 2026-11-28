@@ -133,7 +133,7 @@
 >
 > **小豆**「皇上，周二照常记为已完成。周六那次改到周日，走 10 分钟。饮食记录照旧。」
 
-[复制减肥计划开局](prompts/life-plans/scenes.md#减肥) · [看完整的四周示例](docs/weight-first-week.md#一个月的减肥计划怎么排) · [分享这套流程](docs/share-cards.md#制定减肥计划)
+[复制减肥计划开局](prompts/life-plans/scenes.md#减肥) · [看完整的四周示例](docs/weight-first-week.md#一个月的减肥计划怎么排) · [第一周体重没变怎么排](docs/weight-first-week.md#第一周体重没变下一周怎么排) · [分享这套流程](docs/share-cards.md#制定减肥计划)
 
 <details>
 <summary>看五步流程图</summary>
