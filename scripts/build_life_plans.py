@@ -24,6 +24,7 @@ SCENES = {
 SCENE_FILES = {scene: PLAN_COPY_DIR / f"scene-{scene}.txt" for scene in SCENES}
 SCENE_TITLES = {"weight": "减肥", "fitness": "健身", "reading": "自律阅读", "english": "学英语", "study-abroad": "留学"}
 SCENE_COPY_PAGE = PLAN_COPY_DIR / "scenes.md"
+SHARE_CARDS = ROOT / "docs/share-cards.md"
 APP_SCENE_DIR = "五个常用开局"
 PLAN_GOALS = {
     "P01": "帮我制定一个减肥计划。",
@@ -167,6 +168,24 @@ def copy_packs():
         ])
     copies[SCENE_COPY_PAGE] = "\n".join(scene_rows)
     return copies
+
+
+def render_share_openers(source, copies):
+    block = re.compile(r"^<!-- scene-opener:([a-z-]+) -->\n.*?^<!-- /scene-opener -->$", re.M | re.S)
+    if block.findall(source) != list(SCENE_FILES):
+        raise ValueError("The share cards need one opener block per scene in display order")
+
+    def opener(match):
+        scene = match[1]
+        title = SCENE_TITLES[scene]
+        instructions = copies[SCENE_FILES[scene]].rstrip()
+        return "\n".join([
+            f"<!-- scene-opener:{scene} -->", "<details>", "<summary>展开并复制开局</summary>", "",
+            "复制全文，发到小豆独立 App 的新对话。", "", "```text", instructions, "```", "",
+            f"[单独打开此开局](../prompts/life-plans/scenes.md#{title})", "", "</details>", "<!-- /scene-opener -->",
+        ])
+
+    return block.sub(opener, source)
 
 
 def plan_starter(intro, plan, goal):

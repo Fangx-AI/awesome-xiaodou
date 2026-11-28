@@ -10,7 +10,7 @@ from zipfile import ZipFile
 from build_life_plans import (
     APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, PLAN_COPY_DIR, PLAN_FILES,
     PLAN_INDEX, PLAN_PACK_PAGE, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
-    app_pack_files, copy_packs, packaged_plan_index,
+    SHARE_CARDS, app_pack_files, copy_packs, packaged_plan_index, render_share_openers,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -29,7 +29,9 @@ def verify(archive, source_commit=None):
     assert intro.startswith("# 小豆皇帝模拟器\n"), "README must identify the Skill at the top"
     assert all(role in intro for role in ("中书省", "门下省", "尚书省", "六部")), "the court workflow belongs in the README intro"
 
-    share_page = text(ROOT / "docs/share-cards.md")
+    copies = copy_packs()
+    share_page = text(SHARE_CARDS)
+    assert share_page == render_share_openers(share_page, copies), "Share-card openers must match the released scene texts"
     gallery_path = SCENE_COPY_PAGE.relative_to(ROOT).as_posix()
     for title in SCENE_TITLES.values():
         target = f"{gallery_path}#{title})"
@@ -81,7 +83,6 @@ def verify(archive, source_commit=None):
 
     skill = ROOT / "skills/xiaodou-skill"
     roles = json.loads(text(ROOT / "docs/studio/roles.json"))
-    copies = copy_packs()
     with ZipFile(archive.with_name(APP_PACK_NAME)) as app:
         assert app.testzip() is None, "damaged App starter ZIP"
         offline_guide = app.read("先读这里.txt").decode("utf-8")
