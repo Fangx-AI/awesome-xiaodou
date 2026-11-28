@@ -52,9 +52,10 @@
     "title": "猫粮补货提醒",
     "path": "playbooks/05-restock.md",
     "category": "生活与出行",
-    "evidence": "演示转述",
+    "evidence": "作者实测：创建余量提醒和独立盯价任务",
     "sources": [
-      "S3"
+      "S3",
+      "S35"
     ],
     "self_tested": false
   },
@@ -606,5 +607,14 @@
     "verification": "用脱敏摘录核对同名不同阶段、已结案和新增事项；停提醒时另验目标、确认和回执。",
     "self_tested": false,
     "path": "playbooks/46-stale-project-reminder.md"
+  },
+  {
+    "id": "47",
+    "title": "飞书会签待办，分清自己办完和整项办完",
+    "path": "playbooks/47-feishu-shared-tasks.md",
+    "category": "办公与个人管理",
+    "sources": ["S35"],
+    "evidence": "作者实测：普通待办和会签待办返回不同状态",
+    "self_tested": false
   }
 ]
