@@ -53,8 +53,8 @@ class FieldTestCatalogTest(unittest.TestCase):
             register.mkdir(parents=True)
             runs = []
             for name, checks in (
-                ('legacy', self.record['checks']),
-                ('expiry', {**self.record['checks'], 'expired_preview': '通过'}),
+                ('legacy', {**self.record['checks'], 'replan': '通过', 'progress': '通过'}),
+                ('expiry', {**self.record['checks'], 'expired_preview': '通过', 'reminder_preview': '通过'}),
                 ('app-only', {**self.record['checks'], 'reminder_created': '通过', 'reminder_triggered': '通过',
                               'reminder_app_notice': '通过', 'reminder_system_notice': '权限受限'}),
             ):
@@ -72,6 +72,16 @@ class FieldTestCatalogTest(unittest.TestCase):
             self.assertIn('过期确认未创建通过', page)
             self.assertIn('小豆内到点消息通过、手机系统通知权限受限', page)
             self.assertIn('?template=s0-pilot.yml', page)
+            self.assertIn('**0/3 轮**', page)
+            self.assertEqual(page.count('| 尚未全通过 |'), 3)
+
+            runs[2]['checks'].update(dict.fromkeys(build_catalog.S0_CORE_FLOW, '通过'))
+            (root / 'data/self-tests.json').write_text(json.dumps({'runs': runs}), encoding='utf-8')
+            with patch.object(build_catalog, 'ROOT', root), patch('builtins.print'):
+                build_catalog.build()
+            page = (register / 'README.md').read_text(encoding='utf-8')
+            self.assertIn('**1/3 轮**', page)
+            self.assertEqual(page.count('| 同轮通过 |'), 1)
 
 
 class ArchiveBuildTest(unittest.TestCase):

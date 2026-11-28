@@ -20,6 +20,7 @@ S0_CHECKS = {
     'reminder_system_notice': '手机系统通知',
 }
 REMINDER_NOTICE_CHECKS = ('reminder_app_notice', 'reminder_system_notice')
+S0_CORE_FLOW = ('opening', 'replan', 'progress', 'reminder_preview', 'reminder_created', 'reminder_triggered')
 S0_REQUIRED_CHECKS = S0_CHECKS.keys() - {'expired_preview', *REMINDER_NOTICE_CHECKS}
 S0_STATUSES = {'通过', '未通过', '权限受限', '未测'}
 
@@ -122,10 +123,20 @@ def build():
              '核对试用版本和两组材料后，再纳入正式对照汇总。', '']
     pilot = [run for run in runs if run['case_id'] == 'S0']
     other = [run for run in runs if run['case_id'] != 'S0']
+    core_results = [all(run['checks'][name] == '通过' for name in S0_CORE_FLOW) for run in pilot]
+    core_summary = (f'S0 核心流程在 **{sum(core_results)}/{len(pilot)} 轮**中同轮通过。'
+                    if pilot else 'S0 核心流程暂无真机记录。')
+    lines += [
+        core_summary + '每轮核对开局、门下改案、报进度，以及提醒预览、确认后创建和实际到点。',
+        '',
+        '撤回、预览过期和两种通知渠道各列实际观察。S0 还需要首次读者测试及发布回归。 '
+        '[验收条件](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/Outcome-Roadmap-2026.md#阶段目标与放行条件)',
+        '',
+    ]
     if pilot:
-        lines += ['## S0 真机演练', '', '| 日期 | 系统与 App 版本 | 候选 | 对话结果 | 提醒结果 | 证据 |',
-                  '| --- | --- | --- | --- | --- | --- |']
-        for run in pilot:
+        lines += ['## S0 真机演练', '', '| 日期 | 系统与 App 版本 | 候选 | 核心流程 | 对话结果 | 提醒结果 | 证据 |',
+                  '| --- | --- | --- | --- | --- | --- | --- |']
+        for run, core_passed in zip(pilot, core_results, strict=True):
             evidence = Path(run['evidence_path']).relative_to('docs/field-tests').as_posix()
             commit = run['candidate_commit']
             candidate = f'[{commit[:7]}](https://github.com/Fangx-AI/awesome-xiaodou/tree/{commit})'
@@ -135,7 +146,8 @@ def build():
                                  ('reminder_preview', 'withdrawal', 'expired_preview', 'reminder_created',
                                   'reminder_triggered', *REMINDER_NOTICE_CHECKS))
             environment = f"{run['platform']} {run['os_version']} / 小豆 {run['version']}"
-            lines.append(f"| {run['date']} | {environment} | {candidate} | {conversation} | {reminder} | [查看记录]({evidence}) |")
+            core = '同轮通过' if core_passed else '尚未全通过'
+            lines.append(f"| {run['date']} | {environment} | {candidate} | {core} | {conversation} | {reminder} | [查看记录]({evidence}) |")
         lines.append('')
     if other:
         if pilot:
@@ -145,7 +157,7 @@ def build():
             evidence = Path(run['evidence_path']).relative_to('docs/field-tests').as_posix()
             lines.append(f"| {run['date']} | {run['case_id']} | {run['version']} | {run['outcome']} | [查看记录]({evidence}) |")
     if not runs:
-        lines.append('当前等待第一条小豆 App 实测。安装、开通、发送开局及提醒创建与触发分别记录。')
+        lines.append('还未发出开局时，可以[回报下载、开通或发送卡点](../install.md#开通或发送卡住了)。')
     (ROOT / 'docs/field-tests').mkdir(exist_ok=True)
     (ROOT / 'docs/field-tests/README.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     print(json.dumps({'playbooks':len(cases), 'source_records':len(sources), 'external_tests':len(external), 'categories':dict(counts)}, ensure_ascii=True))
