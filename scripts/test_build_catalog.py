@@ -40,7 +40,7 @@ class FieldTestCatalogTest(unittest.TestCase):
     def test_confirmed_notice_requires_matching_trigger_result(self):
         self.record['checks'].update(reminder_created='通过', reminder_app_notice='通过',
                                      reminder_system_notice='权限受限')
-        with self.assertRaisesRegex(AssertionError, 'record confirmed delivery'):
+        with self.assertRaisesRegex(AssertionError, 'record confirmed trigger evidence'):
             build_catalog.check_s0(self.record)
         self.record['checks']['reminder_triggered'] = '通过'
         build_catalog.check_s0(self.record)
@@ -50,10 +50,24 @@ class FieldTestCatalogTest(unittest.TestCase):
         for app_status, system_status in (('未通过', '权限受限'), ('未测', '未测'), ('未通过', '未通过')):
             with self.subTest(app_status=app_status, system_status=system_status):
                 self.record['checks'].update(reminder_app_notice=app_status, reminder_system_notice=system_status)
-                with self.assertRaisesRegex(AssertionError, 'confirmed delivery channel'):
+                with self.assertRaisesRegex(AssertionError, 'confirmed execution record or delivery channel'):
                     build_catalog.check_s0(self.record)
         self.record['checks']['reminder_system_notice'] = '通过'
         build_catalog.check_s0(self.record)
+
+    def test_execution_can_confirm_trigger_without_claiming_notification_delivery(self):
+        checks = self.record['checks']
+        checks.update(reminder_execution='通过', reminder_app_notice='未通过', reminder_system_notice='权限受限')
+        with self.assertRaisesRegex(AssertionError, 'record confirmed trigger evidence'):
+            build_catalog.check_s0(self.record)
+        checks['reminder_triggered'] = '通过'
+        with self.assertRaisesRegex(AssertionError, 'confirmed task'):
+            build_catalog.check_s0(self.record)
+        checks['reminder_created'] = '通过'
+        build_catalog.check_s0(self.record)
+        checks['reminder_execution'] = '未测'
+        with self.assertRaisesRegex(AssertionError, 'confirmed execution record'):
+            build_catalog.check_s0(self.record)
 
     def test_public_page_accepts_legacy_and_expiry_reports(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -68,6 +82,9 @@ class FieldTestCatalogTest(unittest.TestCase):
                 ('expiry', {**self.record['checks'], 'expired_preview': '通过', 'reminder_preview': '通过'}),
                 ('app-only', {**self.record['checks'], 'reminder_created': '通过', 'reminder_triggered': '通过',
                               'reminder_app_notice': '通过', 'reminder_system_notice': '权限受限'}),
+                ('execution-only', {**self.record['checks'], 'reminder_created': '通过', 'reminder_triggered': '通过',
+                                    'reminder_execution': '通过', 'reminder_app_notice': '未通过',
+                                    'reminder_system_notice': '权限受限'}),
             ):
                 evidence = register / f'{name}.md'
                 evidence.write_text('Synthetic regression fixture', encoding='utf-8')
@@ -78,20 +95,21 @@ class FieldTestCatalogTest(unittest.TestCase):
             with patch.object(build_catalog, 'ROOT', root), patch('builtins.print'):
                 build_catalog.build()
             page = (register / 'README.md').read_text(encoding='utf-8')
-            self.assertIn('已登记 **3 次**', page)
+            self.assertIn('已登记 **4 次**', page)
             self.assertIn('过期确认未创建未测', page)
             self.assertIn('过期确认未创建通过', page)
             self.assertIn('小豆内到点消息通过、手机系统通知权限受限', page)
+            self.assertIn('任务执行记录通过、小豆内到点消息未通过、手机系统通知权限受限', page)
             self.assertIn('?template=s0-pilot.yml', page)
-            self.assertIn('**0/3 轮**', page)
-            self.assertEqual(page.count('| 尚未全通过 |'), 3)
+            self.assertIn('**0/4 轮**', page)
+            self.assertEqual(page.count('| 尚未全通过 |'), 4)
 
             runs[2]['checks'].update(dict.fromkeys(build_catalog.S0_CORE_FLOW, '通过'))
             (root / 'data/self-tests.json').write_text(json.dumps({'runs': runs}), encoding='utf-8')
             with patch.object(build_catalog, 'ROOT', root), patch('builtins.print'):
                 build_catalog.build()
             page = (register / 'README.md').read_text(encoding='utf-8')
-            self.assertIn('**1/3 轮**', page)
+            self.assertIn('**1/4 轮**', page)
             self.assertEqual(page.count('| 同轮通过 |'), 1)
 
 

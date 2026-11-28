@@ -18,12 +18,13 @@ S0_CHECKS = {
     'reminder_preview': '确认前预览',
     'reminder_created': '确认后创建',
     'reminder_triggered': '到点触发',
+    'reminder_execution': '任务执行记录',
     'reminder_app_notice': '小豆内到点消息',
     'reminder_system_notice': '手机系统通知',
 }
-REMINDER_NOTICE_CHECKS = ('reminder_app_notice', 'reminder_system_notice')
+REMINDER_TRIGGER_EVIDENCE = ('reminder_execution', 'reminder_app_notice', 'reminder_system_notice')
 S0_CORE_FLOW = ('opening', 'replan', 'progress', 'reminder_preview', 'reminder_created', 'reminder_triggered')
-S0_REQUIRED_CHECKS = S0_CHECKS.keys() - {'expired_preview', *REMINDER_NOTICE_CHECKS}
+S0_REQUIRED_CHECKS = S0_CHECKS.keys() - {'expired_preview', *REMINDER_TRIGGER_EVIDENCE}
 S0_STATUSES = {'通过', '未通过', '权限受限', '未测'}
 
 def read(name):
@@ -65,11 +66,11 @@ def check_s0(run):
     assert all(isinstance(status, str) and status in S0_STATUSES for status in checks.values()), 'unknown S0 check status'
     assert any(status != '未测' for status in checks.values()), 'S0 requires at least one observed result'
     assert checks['reminder_triggered'] != '通过' or checks['reminder_created'] == '通过', 'check the trigger against a confirmed task'
-    notice_statuses = [checks[name] for name in REMINDER_NOTICE_CHECKS if name in checks]
-    if '通过' in notice_statuses:
-        assert checks['reminder_triggered'] == '通过', 'record confirmed delivery in the trigger result'
-    elif notice_statuses:
-        assert checks['reminder_triggered'] != '通过', 'a passing trigger needs a confirmed delivery channel'
+    trigger_evidence = [checks[name] for name in REMINDER_TRIGGER_EVIDENCE if name in checks]
+    if '通过' in trigger_evidence:
+        assert checks['reminder_triggered'] == '通过', 'record confirmed trigger evidence in the trigger result'
+    elif trigger_evidence:
+        assert checks['reminder_triggered'] != '通过', 'a passing trigger needs a confirmed execution record or delivery channel'
 
 def build():
     cases = read('playbooks.json')
@@ -138,7 +139,7 @@ def build():
     lines += [
         core_summary + '每轮核对开局、门下改案、报进度，以及提醒预览、确认后创建和实际到点。',
         '',
-        '撤回、预览过期和两种通知渠道各列实际观察。S0 还需要首次读者测试及发布回归。 '
+        '撤回、预览过期、任务执行记录和两种通知渠道各列实际观察。S0 还需要首次读者测试及发布回归。 '
         '[验收条件](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/Outcome-Roadmap-2026.md#阶段目标与放行条件)',
         '',
         f'已有 **{len(tested_plans)}/{len(PLAN_STARTER_FILES)} 个**生活计划登记真机结果。 '
@@ -156,7 +157,7 @@ def build():
             conversation = '、'.join(f'{S0_CHECKS[name]}{checks[name]}' for name in ('opening', 'replan', 'progress'))
             reminder = '、'.join(f"{S0_CHECKS[name]}{checks.get(name, '未测')}" for name in
                                  ('reminder_preview', 'withdrawal', 'expired_preview', 'reminder_created',
-                                  'reminder_triggered', *REMINDER_NOTICE_CHECKS))
+                                  'reminder_triggered', *REMINDER_TRIGGER_EVIDENCE))
             environment = f"{run['platform']} {run['os_version']} / 小豆 {run['version']}"
             core = '同轮通过' if core_passed else '尚未全通过'
             lines.append(f"| {run['date']} | {environment} | {candidate} | {core} | {conversation} | {reminder} | [查看记录]({evidence}) |")
