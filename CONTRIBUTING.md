@@ -40,6 +40,8 @@
 | `expired_preview` | 预览过期后再确认，任务列表没有新建该条提醒（可选） |
 | `reminder_preview` | 先预览内容和时间，再等用户确认 |
 | `reminder_created` | 确认后可在任务列表核对创建结果 |
-| `reminder_triggered` | 到点实际收到该条提醒 |
+| `reminder_triggered` | 到点实际收到该条提醒。小豆内消息或系统通知能对应到同一条测试任务，就记为通过 |
+| `reminder_app_notice` | 小豆内的到点消息是否出现（可选） |
+| `reminder_system_notice` | 手机系统通知是否出现（可选） |
 
 [真机演练](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-s0.md) · [提交脱敏结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=s0-pilot.yml)
