@@ -57,6 +57,34 @@ class GithubMetricsTests(unittest.TestCase):
             snapshots = json.loads(path.read_text(encoding="utf-8"))["snapshots"]
             self.assertEqual(snapshots, {"2026-11-27": old, "2026-11-28": new})
 
+    def test_summary_compares_only_matching_asset_ids(self):
+        app, skill = metrics.DOWNLOAD_ASSETS
+        old = {
+            "observed_at_utc": "2026-11-27T13:30:00+00:00", "stars": 3,
+            "published_releases": {"v1": {"assets": {
+                app: {"id": 4, "download_count": 5}, skill: {"id": 7, "download_count": 2},
+            }}},
+        }
+        new = {
+            "observed_at_utc": "2026-11-28T08:30:00+00:00", "stars": 2,
+            "traffic": {"views": {"count": 68, "uniques": 31}},
+            "published_releases": {
+                "v1": {"published_at_utc": "2026-11-26", "assets": {
+                    app: {"id": 4, "download_count": 8}, skill: {"id": 9, "download_count": 1},
+                }},
+                "v2": {"published_at_utc": "2026-11-28", "assets": {
+                    app: {"id": 11, "download_count": 0},
+                }},
+            },
+        }
+        output = metrics.summarize({"snapshots": {"2026-11-27": old, "2026-11-28": new}})
+        self.assertEqual(output["star_change"], -1)
+        self.assertEqual(output["repository_traffic_window"], {"views": 68, "unique_visitors": 31})
+        self.assertEqual([asset["download_change"] for asset in output["zip_downloads"]], [None, 3, None])
+        output = metrics.summarize({"snapshots": {"2026-11-28": new}})
+        self.assertIsNone(output["star_change"])
+        self.assertTrue(all(asset["download_change"] is None for asset in output["zip_downloads"]))
+
 
 if __name__ == "__main__":
     unittest.main()

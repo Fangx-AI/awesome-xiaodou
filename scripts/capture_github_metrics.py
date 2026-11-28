@@ -8,6 +8,7 @@ from tempfile import NamedTemporaryFile
 
 
 REPOSITORY = "Fangx-AI/awesome-xiaodou"
+DOWNLOAD_ASSETS = ("xiaodou-app-starters.zip", "xiaodou-skill.zip")
 
 
 def github(path="", *, paginate=False):
@@ -57,12 +58,16 @@ def capture():
     }
 
 
+def read_history(path):
+    history = json.loads(path.read_text(encoding="utf-8"))
+    if (not isinstance(history, dict) or history.get("repository") != REPOSITORY
+            or not isinstance(history.get("snapshots"), dict)):
+        raise ValueError("Output does not contain this repository's metrics history")
+    return history
+
+
 def save(path, observation):
-    history = {"repository": REPOSITORY, "snapshots": {}}
-    if path.exists():
-        history = json.loads(path.read_text(encoding="utf-8"))
-        if history["repository"] != REPOSITORY or not isinstance(history["snapshots"], dict):
-            raise ValueError("Output does not contain this repository's metrics history")
+    history = read_history(path) if path.exists() else {"repository": REPOSITORY, "snapshots": {}}
 
     day = observation["observed_at_utc"][:10]
     history["snapshots"][day] = observation
@@ -79,11 +84,49 @@ def save(path, observation):
     return day
 
 
+def summarize(history):
+    dates = sorted(history["snapshots"])
+    if not dates:
+        raise ValueError("No GitHub observations have been saved")
+    latest = history["snapshots"][dates[-1]]
+    prior = history["snapshots"][dates[-2]] if len(dates) > 1 else None
+    view = latest["traffic"]["views"]
+    output = {
+        "observed_at_utc": latest["observed_at_utc"],
+        "previous_observed_at_utc": prior["observed_at_utc"] if prior else None,
+        "stars": latest["stars"],
+        "star_change": latest["stars"] - prior["stars"] if prior else None,
+        "repository_traffic_window": {"views": view["count"], "unique_visitors": view["uniques"]},
+        "zip_downloads": [],
+    }
+    prior_releases = prior.get("published_releases", {}) if prior else {}
+    for tag, release in sorted(latest.get("published_releases", {}).items(),
+                               key=lambda pair: pair[1]["published_at_utc"], reverse=True):
+        previous_assets = prior_releases.get(tag, {}).get("assets", {})
+        for name in DOWNLOAD_ASSETS:
+            asset = release["assets"].get(name)
+            if asset is None:
+                continue
+            previous = previous_assets.get(name, {})
+            change = None
+            if previous.get("id") == asset["id"] and asset["download_count"] >= previous["download_count"]:
+                change = asset["download_count"] - previous["download_count"]
+            output["zip_downloads"].append({
+                "tag": tag, "file": name, "asset_id": asset["id"],
+                "total_downloads": asset["download_count"], "download_change": change,
+            })
+    return output
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("history", type=Path, help="History file, normally kept outside the public checkout")
+    parser.add_argument("--report", action="store_true", help="Print aggregate counts from the saved snapshots")
     args = parser.parse_args()
     try:
+        if args.report:
+            print(json.dumps(summarize(read_history(args.history)), ensure_ascii=False, indent=2))
+            return
         observation = capture()
         day = save(args.history, observation)
     except subprocess.CalledProcessError as exc:
