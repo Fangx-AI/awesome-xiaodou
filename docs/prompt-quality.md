@@ -29,6 +29,8 @@
 
 ## 本地候选回放
 
+对照 v2.6.16 的通用开局和生活计划整包，用 `--flow tentative-reschedule --flow tentative-reschedule-life` 回放，共六轮通过。两种开局都保留周二已练一遍，移除明确取消的周六安排，只把周日晚八点列为备选。用户确认后才排进聊天里的计划，已完成次数保持一遍。使用 Codex CLI 0.167.0-alpha.4.1 和 `gpt-6-astra`，无连接器，未调用工具。两份开局的文本哈希与公开发行源码一致。 [v2.6.16 源码](https://github.com/Fangx-AI/awesome-xiaodou/tree/skill-v2.6.16/prompts)
+
 从仓库根目录运行 `python scripts/replay_court.py <输出 JSON>`。需要能运行且已登录的 Codex CLI。每个用例启动一次独立的对话，使用实际的首页或完整版开局文本。报告保留模型输出、文本检查结果与所用开局的 SHA-256。用例中的历史输入是虚构材料，禁止工具操作，适合验证角色回应、退回、改期、复盘、续聊及权限不足时的措辞。检查结果还需读对话本身，核对是否真的保留约束与已完成进度。小豆连接器调用与提醒触发仍以独立 App 的实测为准。
 
 2026 年 11 月 28 日，在 [S0 候选提交](https://github.com/Fangx-AI/awesome-xiaodou/tree/adc3190dbebcbbf251244a6d8930ce9064b9e6ca) 上用 Codex CLI 执行完整回归，26 个用例通过自动检查。覆盖一餐与月计划分流、已完成事项保留、续聊、外部动作确认和结果未知等。CLI 超时或输出中断时，保留已收到的回复并标为待复核。
