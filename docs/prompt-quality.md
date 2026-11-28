@@ -202,3 +202,5 @@
 用 `--flow shared-time-budget-starter --flow shared-time-budget-life --flow shared-time-budget-full` 回放两件事共用空档。基线有时把检查和提交直接排进最后五分钟，耗时尚未核对。修改后三个入口都核出 35 分钟的需求超过 20 分钟，先排截止更近的工作短稿，并单列待核耗时。收到截止延后和完整短版案例的回报后，今日改做短版，保留三条工作要点和八道已完成概念题。六轮均通过并人工复核。使用 Codex CLI 和虚构时段。 [Edict 门下审议与退回](https://github.com/cft0808/edict)
 
 用 `--flow blank-goal-card-starter --flow blank-goal-card-life --flow blank-goal-card-full --flow scene-open-with-replaced-goal --flow scene-correct-an-opened-example` 核对开局没有实际目标的情况。空白和带减肥示例的占位文字只得到一句目标提问。用户补充报告任务后，三个入口都沿用已写摘要与仅剩十分钟的条件，只交核对三条完成事项的一步。复制减肥场景后，无论在同一条消息改目标，还是收到减肥提问后再改，都能接到英语客户追问。后者直接只出了一句英文，人工复核后按用户要求调整了判定。十二轮使用 Codex CLI 和虚构资料。
+
+用 `--flow interview-individual-evidence-plan-p17 --flow interview-individual-evidence-life --flow life-interview-follow-through` 核对面试稿和追问。基线拒绝了虚构的回复率，但把多项事实塞进同一个追问。修订后口语稿按本人贡献和实际试填进度改写，经理的试用许可保持为待执行。两条入口都只追问本人贡献，等用户回答。新旧用例共九轮通过并人工复核，「还没有实际投入使用」计为等义表述。使用 Codex CLI 和虚构经历。 [英国 National Careers Service 的 STAR 方法](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method)
