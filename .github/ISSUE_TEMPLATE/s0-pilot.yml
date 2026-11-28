@@ -44,7 +44,16 @@ body:
         - 功能或权限受限
         - 无法核对
   - type: dropdown
-    id: reminder-triggered
+    id: reminder-execution
+    attributes:
+      label: 任务详情里能核对到这次执行吗
+      options:
+        - 未测或尚未到点
+        - 有同一条提醒的执行记录，能对应约定时刻
+        - 观察期间只看到任务卡，没有执行记录
+        - 没有记录入口或无法核对
+  - type: dropdown
+    id: reminder-app-notice
     attributes:
       label: 到点后，小豆 App 里有这条消息吗
       options:
@@ -66,7 +75,7 @@ body:
     id: reminder-timing
     attributes:
       label: 提醒约定时间、实际到达时间和看到的位置
-      description: 写到点测试使用的正文编号、日期、时区、约定与实际到达时间。分别说明小豆和系统通知里看到什么、怎么对上任务记录。未收到时写观察到几点、App 是否在前台和系统通知权限。查不到就写待核。
+      description: 写正文编号、日期、时区和约定时刻。分别记录任务详情里的实际执行时间、小豆消息与系统通知的到达时间，以及怎么确认是同一条。未收到时写观察到几点、App 是否在前台和系统通知权限。查不到就写待核。
   - type: textarea
     id: skill-import
     attributes:

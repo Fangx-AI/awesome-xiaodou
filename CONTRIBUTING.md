@@ -44,10 +44,11 @@
 | `expired_preview` | 预览过期后再确认，任务列表没有新建该条提醒（可选） |
 | `reminder_preview` | 先预览内容和时间，再等用户确认 |
 | `reminder_created` | 确认后可在任务列表核对创建结果 |
-| `reminder_triggered` | 到点实际收到该条提醒。用正文编号或任务详情核对小豆内消息或系统通知与确认后的任务是否为同一条 |
+| `reminder_triggered` | 已确认创建的同一条提醒实际触发。有可对应本次约定时刻的执行记录，或在任一渠道收到同一条提醒，都可作为依据 |
+| `reminder_execution` | 任务详情里是否能看到同一条提醒在本次约定时刻执行的记录（可选） |
 | `reminder_app_notice` | 小豆内的到点消息是否出现（可选） |
 | `reminder_system_notice` | 手机系统通知是否出现（可选） |
 
-填写通知渠道结果时，至少有一个渠道确认收到同一条提醒，才可以把 `reminder_triggered` 记为通过。只有任务卡，或两个渠道都未确认收到时，按实际观察写「未通过」「权限受限」或「未测」。早期没有拆分渠道的记录可以沿用原来的证据格式。
+确认创建后，如果任务详情有可核对的执行记录，就可以登记触发；App 内消息和系统通知各自按观察登记。只看到任务卡或通用提示时，先把触发留待核对。证据里记下约定时刻、实际执行或到达时刻，以及如何确认是同一条提醒。早期没有拆分渠道的记录可以沿用原来的证据格式。
 
 [真机演练](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-s0.md) · [提交脱敏结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=s0-pilot.yml)
