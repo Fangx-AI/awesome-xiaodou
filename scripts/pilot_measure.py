@@ -336,8 +336,8 @@ def summarize(data):
     incomplete_progress = dict.fromkeys(INCOMPLETE_PROGRESS, 0)
     unscored_changes = 0
     change_checks = {key: {"passed": 0, "failed": 0, "unobserved": 0} for key in CHANGE_SCORES}
-    returned = prompted_returns = return_eligible = 0
     channels, starters, shared_scenes = {}, {}, {}
+    channel_engagement = {}
     app_versions = {}
     first_step_blocks = {}
     first_action_timing = {}
@@ -449,7 +449,11 @@ def summarize(data):
                 counts["unobserved"] += result is None
 
         return_matured = start + timedelta(days=8) <= as_of
-        return_eligible += return_matured
+        engagement = channel_engagement.setdefault(
+            channel, {"ready": 0, "eligible": 0, "unprompted": 0, "prompted": 0}
+        )
+        engagement["ready"] += item.get("first_action") is True
+        engagement["eligible"] += return_matured
         if "return" in item:
             back = item["return"]
             check_keys(back, ("day", "prompted"), "return")
@@ -458,11 +462,12 @@ def summarize(data):
             if not start <= day <= as_of:
                 raise ValueError("return day is outside the observed interval")
             if return_matured and 6 <= (day - start).days <= 8:
-                if back["prompted"]:
-                    prompted_returns += 1
-                else:
-                    returned += 1
+                engagement["prompted" if back["prompted"] else "unprompted"] += 1
 
+    totals = {
+        field: sum(counts[field] for counts in channel_engagement.values())
+        for field in ("eligible", "unprompted", "prompted")
+    }
     return {
         "as_of": as_of.isoformat(),
         "candidate_commit": candidate_commit,
@@ -494,6 +499,13 @@ def summarize(data):
         "pending_seven_day_window": len(trials) - seven_day_eligible,
         "pending_seven_day_finished": pending_seven_day_finished,
         "seven_day_by_channel": summarize_groups(channels),
+        "channel_engagement": {
+            channel: {
+                "first_action": ratio(counts["ready"], channels[channel]["started"]),
+                "unprompted_return": ratio(counts["unprompted"], counts["eligible"]),
+                "prompted_return": ratio(counts["prompted"], counts["eligible"]),
+            } for channel, counts in sorted(channel_engagement.items())
+        },
         "seven_day_by_starter": summarize_groups(starters),
         "seven_day_by_shared_scene": summarize_groups(shared_scenes),
         "seven_day_by_app": [
@@ -505,8 +517,8 @@ def summarize(data):
         "replanning": ratio(good_changes, changes),
         "replanning_unscored": unscored_changes,
         "replanning_checks": change_checks,
-        "unprompted_return": ratio(returned, return_eligible),
-        "prompted_return": ratio(prompted_returns, return_eligible),
+        "unprompted_return": ratio(totals["unprompted"], totals["eligible"]),
+        "prompted_return": ratio(totals["prompted"], totals["eligible"]),
         "matched_comparison": summarize_comparisons(data.get("comparisons", [])),
         "thresholds": {
             "cold_read": "public_readme_commit" in data and scored_reads >= 12 and 12 * understood >= 10 * scored_reads,

@@ -1,5 +1,12 @@
 """Render publishable aggregate trial evidence, without participant-level material."""
 
+PUBLIC_CHANNEL_LABELS = {
+    "github": "GitHub",
+    "community": "社区",
+    "referral": "朋友推荐",
+    "unspecified": "来源待核",
+}
+
 
 def fraction(metric):
     n, total = metric["numerator"], metric["denominator"]
@@ -97,6 +104,26 @@ def render(report):
             lines.append(f"| {group['platform'] or '待核'} | {group['app_version'] or '待核'} | "
                          f"{fraction(group['first_action'])} | {fraction(group['completion'])} |")
         lines.extend(["", "同版本的不同系统分别列出。人数和目标可能不同，分组用于定位兼容问题。", ""])
+    public_channels = report["channel_engagement"].keys() & PUBLIC_CHANNEL_LABELS.keys()
+    if public_channels:
+        lines.extend([
+            "### 按首次获知渠道查看", "",
+            "| 渠道 | 已开局 | 拿到可做的第一步 | 七天内完成 | 主动回访 | 提醒后回访 |",
+            "| --- | ---: | --- | --- | --- | --- |",
+        ])
+        for channel in sorted(public_channels):
+            engagement = report["channel_engagement"][channel]
+            counts = report["seven_day_by_channel"][channel]
+            label = PUBLIC_CHANNEL_LABELS[channel]
+            lines.append(
+                f"| {label} | {counts['started']} | {fraction(engagement['first_action'])} | "
+                f"{fraction(counts['completion'])} | {fraction(engagement['unprompted_return'])} | "
+                f"{fraction(engagement['prompted_return'])} |"
+            )
+        lines.extend([
+            "", "首步以已开局人数为分母。七天完成和第 6–8 天回访分别用已走完整个观察窗口的人数。",
+            "自定义渠道保留在总体统计中，公开报告只列预设类别。", "",
+        ])
     lines.extend([
         "## 真实计划变动", "",
         f"共确认 {report['replanning']['denominator']} 次变动。"

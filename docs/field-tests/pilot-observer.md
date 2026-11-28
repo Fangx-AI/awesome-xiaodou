@@ -47,7 +47,7 @@ App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把�
 
 每位参与者在 `access_blocks` 填一条发出开局前最后一次已确认的卡点，例如 `{"id":"P-0001","stage":"activate","observed_on":"2026-12-01"}`。按表单顺序，`stage` 可填 `find`、`install`、`login`、`activate`、`send` 或 `other`。知道提示出现在哪里时加 `surface`，手机应用商店填 `store_app`，浏览器里的商店网页填 `store_web`，小豆 App 内填 `xiaodou_app`，不确定可填 `unknown` 或留空。知道恢复日期时加 `recovered_on`。同一人已确认开局时，沿用编号并添加 `trials` 记录，该用户归入已恢复且已开始。`app_access` 按步骤显示受阻人数、恢复人数和启动人数，并按提示出现的位置另列人数。没有收集这项数据时省略 `access_blocks`，收集过但没有记录时填 `[]`。准入人数不进入试用完成率分母。
 
-`channel` 记录用户最早从哪里知道试用，例如 `github`、`community`、`referral`。同一个人只用一个来源；未知留空，汇总归在 `unspecified`。报告逐渠道列出启动和已到期后的完成情况。登记方式另随观察记录保存，GitHub 公开登记不代表用户一定从 GitHub 得知项目。
+`channel` 记录用户最早从哪里知道试用，例如 `github`、`community`、`referral`。同一个人只用一个来源，未知留空。用可公开的渠道类别，省略个人与小群组的名称。报告逐渠道列出开局、拿到可做的首步、七天内完成，以及第 6–8 天主动回访和提醒后回访。后两类结果各按相应的到期窗口统计。公开报告只显示上述三种预设渠道与来源待核，自定义渠道名称留在私有 JSON。登记方式另随观察记录保存，GitHub 公开登记不代表用户一定从 GitHub 得知项目。
 
 用户明确说从一张分享卡得知项目或想开始试用时，可在 `shared_scene` 填写一张卡。制定减肥计划、健身、自律阅读、学英语和留学分别对应 `weight`、`fitness`、`reading`、`english`、`study-abroad`。不知道就留空。分享卡、最早的渠道和实际使用的开局分别询问，例如朋友转发了英语卡，用户后来选了通用开局。 [分享卡](../share-cards.md)
 

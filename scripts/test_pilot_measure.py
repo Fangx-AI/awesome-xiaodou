@@ -630,16 +630,22 @@ class PilotMeasurementTests(unittest.TestCase):
 
     def test_returns_share_the_same_completed_window_denominator(self):
         report = summarize({"as_of": "2026-12-09", "trials": [
-            {"id": "P-0001", "started_on": "2026-12-01",
+            {"id": "P-0001", "started_on": "2026-12-01", "channel": "github", "first_action": True,
+             "finished_on": "2026-12-03",
              "return": {"day": "2026-12-07", "prompted": False}},
-            {"id": "P-0002", "started_on": "2026-12-01",
+            {"id": "P-0002", "started_on": "2026-12-01", "channel": "referral",
              "return": {"day": "2026-12-09", "prompted": True}},
             {"id": "P-0003", "started_on": "2026-12-01"},
-            {"id": "P-0004", "started_on": "2026-12-02",
+            {"id": "P-0004", "started_on": "2026-12-02", "channel": "github",
              "return": {"day": "2026-12-09", "prompted": True}},
         ]})
         for key in ("unprompted_return", "prompted_return"):
             self.assertEqual(report[key], {"numerator": 1, "denominator": 3, "percent": 33.3})
+        github = report["channel_engagement"]["github"]
+        self.assertEqual(github["first_action"]["denominator"], 2)
+        self.assertEqual(github["prompted_return"], {"numerator": 0, "denominator": 1, "percent": 0.0})
+        self.assertEqual(report["channel_engagement"]["referral"]["prompted_return"]["numerator"], 1)
+        self.assertIn("| GitHub | 2 | 1/2（50%） | 1/2（50%） | 1/1（100%） | 0/1（0%） |", render(report))
 
 
 if __name__ == "__main__":
