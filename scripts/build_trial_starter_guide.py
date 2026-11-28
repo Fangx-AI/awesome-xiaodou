@@ -12,7 +12,8 @@ from verify_candidate import REPOSITORY, read_candidate
 def copied_blocks(markdown):
     blocks = {}
     for plan_id, title, text in re.findall(
-        r"^## (P\d{2}) · ([^\n]+)\n\n```text\n(.*?)\n```$",
+        r"^## (P\d{2}) · ([^\n]+)\n\n(?:\[打开纯文本\]\(\./p\d{2}\.txt\)\n\n)?"
+        r"```text\n(.*?)\n```$",
         markdown, re.MULTILINE | re.DOTALL,
     ):
         if plan_id in blocks:

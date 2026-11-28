@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from build_life_plans import PLAN_STARTER_FILES, ROOT
-from build_trial_starter_guide import make_guide
+from build_trial_starter_guide import copied_blocks, make_guide
 from verify_candidate import REPOSITORY
 
 
@@ -41,6 +41,13 @@ class TrialStarterGuideTest(unittest.TestCase):
                    return_value=subprocess.CompletedProcess([], 128, stdout=b"")):
             with self.assertRaisesRegex(ValueError, "checked text: P01"):
                 make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
+
+    def test_copy_block_parser_supports_published_pages_without_the_text_link(self):
+        heading = "## P01 · 测试\n\n"
+        starter = "```text\n开局内容\n```\n"
+        legacy = copied_blocks(heading + starter)
+        self.assertEqual(legacy["P01"][2], "开局内容")
+        self.assertEqual(copied_blocks(heading + "[打开纯文本](./p01.txt)\n\n" + starter), legacy)
 
 
 if __name__ == "__main__":

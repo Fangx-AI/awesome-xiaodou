@@ -137,11 +137,16 @@ def copy_packs():
         heading = chapters[category].splitlines()[0]
         rows = [heading + " · 一句话开局", "", "点代码块右上角的复制按钮，把整段发到小豆 App 的新对话。", ""]
         for plan_id, title in entries:
-            starter = copies[PLAN_STARTER_FILES[plan_id]].rstrip()
-            rows.extend([f"## {plan_id} · {title}", "", "```text", starter, "```", ""])
+            opener = PLAN_STARTER_FILES[plan_id]
+            rows.extend([
+                f"## {plan_id} · {title}", "",
+                f"[打开纯文本](./{opener.name})", "",
+                "```text", copies[opener].rstrip(), "```", "",
+            ])
         rows.extend([
             f"## {CUSTOM_GOAL_HEADING}", "",
             "复制下面整段。把自己的任务填到末尾「我的目标」后面，一起发到小豆 App 的新对话。", "",
+            f"[打开纯文本](./{category}.txt)", "",
             "```text", copies[PLAN_COPY_DIR / f"{category}.txt"].rstrip(), "```", "",
         ])
         copies[PLAN_COPY_DIR / f"{category}.md"] = "\n".join(rows)
@@ -151,8 +156,13 @@ def copy_packs():
         " · ".join(f"[{title}](#{title})" for title in SCENE_TITLES.values()), "",
     ]
     for scene, (plan_id, goal) in SCENES.items():
-        copies[SCENE_FILES[scene]] = plan_starter(intro, plans[plan_id], goal)
-        scene_rows.extend([f"## {SCENE_TITLES[scene]}", "", "```text", copies[SCENE_FILES[scene]].rstrip(), "```", ""])
+        opener = SCENE_FILES[scene]
+        copies[opener] = plan_starter(intro, plans[plan_id], goal)
+        scene_rows.extend([
+            f"## {SCENE_TITLES[scene]}", "",
+            f"[打开纯文本](./{opener.name})", "",
+            "```text", copies[opener].rstrip(), "```", "",
+        ])
     copies[SCENE_COPY_PAGE] = "\n".join(scene_rows)
     return copies
 
