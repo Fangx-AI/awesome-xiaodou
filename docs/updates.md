@@ -1,5 +1,9 @@
 # 小豆 Skill 更新记录
 
+## 2026-11-29 · 预览确认后再执行
+
+- 独立开局可以先看清要打给哪家店、要往哪张表写什么、要建哪些提醒或订单，再确认具体动作。换分店、换表或重新选择提醒时，小豆先核对新的内容。 [餐厅电话](../playbooks/04-restaurant-call.md) · [整理收藏](../playbooks/12-collection-base.md) · [分阶段提醒](../playbooks/30-staged-reminders.md) · [高铁订单预览](../playbooks/42-rail-order-preview.md)
+
 ## 2026-11-29 · 日程接得紧，先查有没有真撞
 
 - 日程冲突开局会分别列出已确认、暂定、取消和不占用时间的条目。时间正好接上时，单独核对换场。有人改期时，只重算受影响的安排。 [日程冲突检查](../playbooks/03-calendar-check.md)
