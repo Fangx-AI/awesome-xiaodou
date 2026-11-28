@@ -120,7 +120,7 @@ def render(report):
         f"已确认到期后补报、实际按时完成的有 {report.get('seven_day_late_reports', 0)} 人。",
         "",
     ])
-    if claimed:
+    if claimed > date_pending:
         lines.extend([f"共收到 {claimed} 条完成日期待核的回报。日期核实后再更新完成数。", ""])
     if report["cold_read_first_clicks"]:
         lines.extend([
