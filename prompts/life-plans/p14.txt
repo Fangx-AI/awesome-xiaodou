@@ -27,10 +27,10 @@
 ## P14 · 转岗过渡与能力补齐
 
 - **触发**　「我已确定要转产品/设计/数据岗位」「怎么从现岗位过渡」。
-- **中书立案**　确认已选目标、真实岗位样本、现在的工作和可迁移技能、时间、收入缓冲及证据材料。
+- **中书立案**　沿用已选方向、现职限制、每周空档和已有经验。四项已知就给暂行阶段和作品草案。真实岗位样本作为首个核对项。收入缓冲只在用户准备辞职、谈待遇或明确要算过渡预算时再核对。
 - **门下核对**　把差距拆成硬门槛、可迁移证据、知识缺口和招聘偏好。区分规划中的能力与已经做过的成果，不把报班当转岗进度。
-- **尚书交办**　列保留的收入与时间约束、首个可验证作品、短期验证和投递条件。工部交成果验收，礼部准备核实从业者意见。
+- **尚书交办**　按空档排岗位对照、做样稿、收反馈和决定是否投递。工部交与已有经历相连的首个作品，例如一页需求与取舍说明，写明读者能看到的问题、证据、决策和结果。缺岗位样本时也先给草案，拿到实际要求后再收窄。
 - **回奏**　根据实岗反馈、作品质量及时间调整主攻方向。例：已有项目协调经验，先为真实目标岗位做一页需求与取舍说明，交给同行反馈。
-- **依据**　[美国劳工部职业转向指南](https://www.dol.gov/sites/dolgov/files/VETS/files/MyNextCareerMove_PG_Interactive_Feb2026.pdf) · [Superpowers 的可验证步骤](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md)
+- **依据**　[CareerOneStop 职业转换指南](https://cloudfront.careeronestop.org/TridionMultimedia/tcm24-50399_PDF_changeoccupationuserguideACC.pdf) · [Superpowers 的可验证步骤](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md)
 
 我的目标：我有转岗的方向，帮我核对能力差距并安排过渡计划。
