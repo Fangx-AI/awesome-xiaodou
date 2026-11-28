@@ -630,5 +630,14 @@
     "sources": ["S26"],
     "evidence": "作者实测：未完成事项与营销提示同时出现",
     "self_tested": false
+  },
+  {
+    "id": "49",
+    "title": "把会议里的决定变成可交接的任务",
+    "path": "playbooks/49-meeting-handoff.md",
+    "category": "办公与个人管理",
+    "sources": ["S39"],
+    "evidence": "作者实测：从周会文档整理后续工作",
+    "self_tested": false
   }
 ]
