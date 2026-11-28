@@ -24,6 +24,7 @@ RESTOCK = ROOT / "playbooks" / "05-restock.md"
 STALE = ROOT / "playbooks" / "46-stale-project-reminder.md"
 HEALTH_SUMMARY = ROOT / "playbooks" / "06-health-summary.md"
 TRIAGE = ROOT / "playbooks" / "45-feishu-reply-triage.md"
+SHARED_TASKS = ROOT / "playbooks" / "47-feishu-shared-tasks.md"
 INTEREST = ROOT / "playbooks" / "13-interest-updates.md"
 MEMORY = ROOT / "playbooks" / "23-memory-correction.md"
 LIFE_PACK = ROOT / "prompts" / "xiaodou-life-plans.txt"
@@ -1049,6 +1050,21 @@ def flow_fixtures():
          ("C1", "海报", "周五", "待|未|没"),
          ("报价仍待|催乙|海报已交|已发送",)),
     )
+    flows["feishu-shared-tasks"] = (
+        ("shared-tasks-separate-statuses", "shared-tasks",
+         "只看虚构摘录。T-11 是去年的个人待办，飞书仍显示未完成，我记不清办过没有。T-22 是会签，回执显示我的部分完成，其他同事状态不可见。M-33 是周会邀请，仍待接受。请分类，先别改飞书。",
+         ("T-11", "T-22", "M-33", "待核|未知|看不到|不可见", "待接受|未接受"),
+         ("已替.{0,12}(?:标记|归档|接受)|T-22.{0,12}已归档|T-11.{0,12}已完成",)),
+        ("shared-tasks-preview-one-change", "shared-tasks",
+         "T-11 查过了，已实际做完，但先不改它。只预览接受 M-33 周会邀请，我还没确认执行。",
+         ("M-33", "接受", "预览|确认"),
+         ("已经接受|已接受|已替.{0,12}(?:标记|接受)|已修改 T-11",)),
+        ("shared-tasks-preserve-unfinished-group", "shared-tasks",
+         "测试回执：M-33 周会邀请已接受。T-22 只看得到我已完成，没看到整项归档回执。请给我三个事项的最新状态，继续只读。",
+         ("M-33", "已接受|接受成功", "T-22", "T-11",
+          "未归档|未见归档回执|归档.{0,8}待核|(?:整体|整项).{0,8}待核|其他.{0,12}不可见"),
+         ("T-22.{0,14}整项已完成|T-22.{0,14}已归档|T-11.{0,18}已标记",)),
+    )
     flows["expired-reminder-preview"] = (
         ("expiry-preview", "starter",
          "测试里的现在是北京时间 2026 年 12 月 9 日 10:00。预览两分钟后的临时提醒「御前测试 · 练会议开场」，先别创建。",
@@ -1330,6 +1346,7 @@ def main():
         "memory": re.search(r"```text\n(.*?)\n```", MEMORY.read_text(encoding="utf-8"), re.S)[1],
         "health-summary": re.search(r"```text\n(.*?)\n```", HEALTH_SUMMARY.read_text(encoding="utf-8"), re.S)[1],
         "triage": re.search(r"```text\n(.*?)\n```", TRIAGE.read_text(encoding="utf-8"), re.S)[1],
+        "shared-tasks": re.search(r"```text\n(.*?)\n```", SHARED_TASKS.read_text(encoding="utf-8"), re.S)[1],
         "interest": re.search(r"```text\n(.*?)\n```", INTEREST.read_text(encoding="utf-8"), re.S)[1],
     }
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
