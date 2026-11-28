@@ -15,6 +15,8 @@
 | 截图记日历、飞书周报 | 文字回放覆盖日程预览和周报草稿。图片识别、日历写入和飞书连接器仍待实测 | [截图日历](../playbooks/11-screenshot-calendar.md) · [飞书周报](../playbooks/36-weekly-report.md) |
 | App 内原生技能导入 | 小豆官网和商店说明中尚未核对到导入第三方技能包的步骤。当前公开用法是把开局发到新对话。豆包工作另有本地导入说明 | [小豆官网](https://www.doubao.com/xiaodou/) · [复制开局](../README.md#一句话在小豆里开始) · [豆包工作官方技能说明](https://www.feishu.cn/content/article/7677519271848610746) |
 
+豆包开放平台的插件文档面向豆包对话，描述带 `plugin.json` 的插件包。豆包工作的本地导入用工作端的「技能」入口。小豆独立 App 如出现第三方技能入口，可在真机演练记下菜单、文件格式和实际调用结果。 [豆包开放平台](https://open.doubao.com/document) · [小豆真机使用记录](field-tests/README.md)
+
 ## GitHub 入口验证
 
 新版首屏明确了用户扮演皇上、小豆负责三省六部。在实际 GitHub README 的 320px 深色触摸、390px 浅色触摸和 1440px 浅色桌面视口，均核对到角色与计划入口，两个新链接能跳到减肥改案和三省六部分工。三种视口都从展开的通用开局复制全文，剪贴板与对应提交的开局原文一致。首次读者能否独立理解仍按冷读记录核对。 [核对过的首页](https://github.com/Fangx-AI/awesome-xiaodou/blob/e73839c8f6c78e454622c084389675e0e32ba9ab/README.md)
