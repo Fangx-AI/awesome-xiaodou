@@ -18,6 +18,11 @@ def pair_line(label, result):
     return f"| {label} | {coverage} | {counts} | {signed(result['emperor_minus_regular_pp'], '个百分点')} |"
 
 
+def second_start_line(counts):
+    return (f"第二轮已开始 {counts['started']} 人，未开始 {counts['not_started']} 人，"
+            f"启动情况未知 {counts['unknown']} 人。")
+
+
 def comparison_lines(result):
     follow_up = result["follow_up_questions"]
     delta = signed(follow_up["emperor_minus_regular_mean"], "个")
@@ -72,7 +77,7 @@ def render(report):
     counts = compared["carryover_counts"]
     scenarios = "、".join(f"{label} {count} 人" for label, count in compared["scenario_counts"].items())
     lines.extend([
-        f"共登记 {compared['enrolled']} 人参加配对。场景分布为 {scenarios}。"
+        f"共登记 {compared['enrolled']} 人开始第一轮。{second_start_line(compared['second_start_counts'])}场景分布为 {scenarios}。",
         f"两段对话核对后，{counts['none']} 人未发现具体内容沿用，"
         f"{counts['first_action']} 人在首步前发现沿用，{counts['replan']} 人在改案时发现沿用，"
         f"{counts['unknown']} 人尚未核对。样本数小或顺序结果不一致时，暂不判断哪个模式更好。", "",
@@ -83,6 +88,7 @@ def render(report):
     ])
     for arm, label in (("regular", "先试普通小豆"), ("emperor", "先试皇帝模式")):
         order = compared["by_order"][arm]
-        lines.extend([f"### {label}（{order['enrolled']} 人）", "", *comparison_lines(order),
+        lines.extend([f"### {label}（{order['enrolled']} 人）", "", second_start_line(order["second_start_counts"]), "",
+                      *comparison_lines(order),
                       "**已核对对话沿用的样本**", "", *comparison_lines(order["carryover_screened"])])
     return "\n".join(lines)

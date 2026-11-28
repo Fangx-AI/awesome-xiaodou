@@ -223,6 +223,33 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertEqual(report["outcomes"]["first_action"]["unscored_pairs"], 1)
         self.assertNotIn("emperor", rows[1])
 
+    def test_blind_review_keeps_second_arm_start_status_without_revealing_it(self):
+        sources = [
+            {"id": "P-0001", "order": "regular", "task": "Practice an introduction",
+             "regular": "Read one sentence aloud.", "second_started": False},
+            {"id": "P-0002", "order": "emperor", "task": "Practice an introduction",
+             "emperor": "Practice the opening aloud.", "second_started": True},
+            {"id": "P-0003", "order": "emperor", "task": "Practice an introduction"},
+        ]
+        review, key = anonymize(sources)
+        for item in review:
+            self.assertNotIn("second_started", item)
+            item["scores"] = {"first_action": True}
+        rows = restore(key, review)
+        report = summarize_comparisons(rows)
+        self.assertEqual(report["second_start_counts"], {"started": 1, "not_started": 1, "unknown": 1})
+        self.assertEqual(report["by_order"]["regular"]["second_start_counts"]["not_started"], 1)
+        self.assertEqual(report["outcomes"]["first_action"]["unscored_pairs"], 3)
+        output = render(summarize({"as_of": "2026-12-12", "comparisons": rows}))
+        self.assertIn("第二轮已开始 1 人，未开始 1 人，启动情况未知 1 人", output)
+
+    def test_unstarted_second_arm_cannot_have_material_or_scores(self):
+        record = {"id": "P-0001", "order": "regular", "second_started": False}
+        with self.assertRaisesRegex(ValueError, "unstarted second arm"):
+            anonymize([{**record, "task": "Practice", "emperor": "Read aloud"}])
+        with self.assertRaisesRegex(ValueError, "unstarted second arm"):
+            summarize_comparisons([{**record, "emperor": {"first_action": False}}])
+
     def test_blind_review_rejects_role_labels_and_unmatched_codes(self):
         for excerpt in ("皇上，请先读一句。", "礼部建议先读一句。", "顾砚安排先读一句。", "回奏：已读一句。"):
             with self.subTest(excerpt=excerpt), self.assertRaisesRegex(ValueError, "role or group"):

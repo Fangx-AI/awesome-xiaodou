@@ -158,10 +158,23 @@ def check_comparison_scenario(item):
             raise ValueError("scenario must name a supported comparison task")
 
 
+def check_second_start(item):
+    if "second_started" not in item:
+        return
+    if type(item["second_started"]) is not bool:
+        raise ValueError("second_started must be a boolean")
+    second = "emperor" if item["order"] == "regular" else "regular"
+    if not item["second_started"] and item.get(second) is not None:
+        raise ValueError("a comparison with an unstarted second arm cannot have second-arm material")
+
+
 def comparison_report(records):
     counts = dict.fromkeys((*CARRYOVER_STAGES, "unknown"), 0)
+    second_starts = {"started": 0, "not_started": 0, "unknown": 0}
     screened = []
     for item in records:
+        start_status = {True: "started", False: "not_started", None: "unknown"}[item.get("second_started")]
+        second_starts[start_status] += 1
         value = item.get("carryover", "unknown")
         counts[value] += 1
         if value == "none":
@@ -174,6 +187,7 @@ def comparison_report(records):
             })
     return {
         **score_comparison_pairs(records),
+        "second_start_counts": second_starts,
         "carryover_counts": counts,
         "carryover_screened": score_comparison_pairs(screened),
     }
@@ -184,11 +198,12 @@ def summarize_comparisons(records):
     by_order = {arm: [] for arm in COMPARISON_ARMS}
     scenario_counts = dict.fromkeys((*COMPARISON_SCENARIOS, "unspecified"), 0)
     for item in records:
-        check_keys(item, ("id", "order", "carryover", "scenario", *COMPARISON_ARMS), "comparison")
+        check_keys(item, ("id", "order", "carryover", "scenario", "second_started", *COMPARISON_ARMS), "comparison")
         if item.get("order") not in COMPARISON_ARMS:
             raise ValueError("comparison order must name the first arm: regular or emperor")
         check_carryover(item)
         check_comparison_scenario(item)
+        check_second_start(item)
         scenario_counts[item.get("scenario", "unspecified")] += 1
         for result in (item.get(arm, {}) for arm in COMPARISON_ARMS):
             check_keys(result, (*COMPARISON_FIELDS, "follow_up_questions"), "comparison arm")
