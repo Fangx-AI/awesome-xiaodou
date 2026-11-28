@@ -18,7 +18,7 @@ body:
     id: find-start
     attributes:
       label: 你当时想点哪里，实际点了哪里
-      description: 写下你点过的文字和接下来看到什么。中途停下的话，告诉我们停在哪。
+      description: 写下第一次点击的文字和接下来看到什么。中途停下的话，说说停在哪。要是你自己试过复制，也可以写是否复制到了全文。
     validations:
       required: true
   - type: input
