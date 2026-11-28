@@ -11,9 +11,12 @@ class PilotMeasurementTests(unittest.TestCase):
                             "public_readme_commit": "b" * 40, "cohort": "internal-id",
                             "trials": [
                                 {"id": "P-0001", "started_on": "2026-12-01", "channel": "private-channel",
-                                 "first_action": True, "finished_on": "2026-12-04"},
-                                {"id": "P-0002", "started_on": "2026-12-01"},
-                                {"id": "P-0003", "started_on": "2026-12-11"},
+                                 "first_action": True, "finished_on": "2026-12-04",
+                                 "change": {"preserved": True, "affected_only": False}},
+                                {"id": "P-0002", "started_on": "2026-12-01",
+                                 "change": {"preserved": True, "affected_only": True, "actionable": True}},
+                                {"id": "P-0003", "started_on": "2026-12-11", "finished_on": "2026-12-11",
+                                 "change": {}},
                             ],
                             "comparisons": [
                                 {"id": "P-0001", "order": "regular", "carryover": "none",
@@ -23,6 +26,12 @@ class PilotMeasurementTests(unittest.TestCase):
         output = render(report)
         self.assertIn("七天内实际完成第一步（已到期） | 1/2（50%）", output)
         self.assertIn("还有 1 人未到期。已到期者中，1 人未回报", output)
+        self.assertIn("未到期者已有 1 人确认做完第一步", output)
+        self.assertEqual(report["replanning"]["numerator"], 1)
+        self.assertEqual(report["replanning_unscored"], 1)
+        self.assertIn("| 保留已完成 | 2 | 0 | 1 |", output)
+        self.assertIn("| 只改受影响的安排 | 1 | 1 | 1 |", output)
+        self.assertIn("| 给出可执行的下一步 | 1 | 0 | 2 |", output)
         self.assertIn("1 可评分，1 无法配对", output)
         self.assertIn("皇帝模式 1，普通小豆 0，都通过 0，都未通过 0 | +100 个百分点", output)
         self.assertIn("先试皇帝模式（1 人）", output)

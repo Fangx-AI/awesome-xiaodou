@@ -67,8 +67,21 @@ def render(report):
         "",
         f"七天窗口还有 {pending} 人未到期。已到期者中，{unreported} 人未回报，"
         f"{incomplete} 人明确到期未完成或到期后才完成。"
-        f"计划变动中有 {report['replanning_unscored']} 次材料不足，保留在分母。",
+        f"未到期者已有 {report['pending_seven_day_finished']} 人确认做完第一步，到期后并入完成率。",
         f"已确认到期后补报、实际按时完成的有 {report.get('seven_day_late_reports', 0)} 人。",
+        "",
+        "## 真实计划变动", "",
+        f"共确认 {report['replanning']['denominator']} 次变动。"
+        f"三项都通过的有 {report['replanning']['numerator']} 次，另有 "
+        f"{report['replanning_unscored']} 次因材料不足尚无法判定，保留在分母。", "",
+        "| 改案核对项 | 通过 | 失败 | 未观察 |",
+        "| --- | ---: | ---: | ---: |",
+    ])
+    for key, label in (("preserved", "保留已完成"), ("affected_only", "只改受影响的安排"),
+                       ("actionable", "给出可执行的下一步")):
+        counts = report["replanning_checks"][key]
+        lines.append(f"| {label} | {counts['passed']} | {counts['failed']} | {counts['unobserved']} |")
+    lines.extend([
         "",
         "## 普通小豆与皇帝模式", "",
     ])

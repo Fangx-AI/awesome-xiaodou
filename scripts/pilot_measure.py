@@ -294,8 +294,9 @@ def summarize(data):
 
     ready = first_action_observed = 0
     seven_day_eligible = finished = reported_incomplete = changes = good_changes = 0
-    seven_day_late_reports = 0
+    seven_day_late_reports = pending_seven_day_finished = 0
     unscored_changes = 0
+    change_checks = {key: {"passed": 0, "failed": 0, "unobserved": 0} for key in CHANGE_SCORES}
     returned = prompted_returns = return_eligible = 0
     channels, starters, shared_scenes = {}, {}, {}
     first_action_timing = {}
@@ -360,6 +361,8 @@ def summarize(data):
         if matured:
             finished += on_time
             reported_incomplete += reported_no_completion or (end is not None and end > due)
+        else:
+            pending_seven_day_finished += on_time
 
         if "change" in item:
             change = item["change"]
@@ -368,6 +371,11 @@ def summarize(data):
             outcome = score_required_checks(change, CHANGE_SCORES)
             good_changes += outcome is True
             unscored_changes += outcome is None
+            for key, counts in change_checks.items():
+                result = change.get(key)
+                counts["passed"] += result is True
+                counts["failed"] += result is False
+                counts["unobserved"] += result is None
 
         return_matured = start + timedelta(days=8) <= as_of
         return_eligible += return_matured
@@ -407,11 +415,13 @@ def summarize(data):
         "seven_day_reported_incomplete": reported_incomplete,
         "seven_day_unreported": seven_day_eligible - finished - reported_incomplete,
         "pending_seven_day_window": len(trials) - seven_day_eligible,
+        "pending_seven_day_finished": pending_seven_day_finished,
         "seven_day_by_channel": summarize_groups(channels),
         "seven_day_by_starter": summarize_groups(starters),
         "seven_day_by_shared_scene": summarize_groups(shared_scenes),
         "replanning": ratio(good_changes, changes),
         "replanning_unscored": unscored_changes,
+        "replanning_checks": change_checks,
         "unprompted_return": ratio(returned, return_eligible),
         "prompted_return": ratio(prompted_returns, return_eligible),
         "matched_comparison": summarize_comparisons(data.get("comparisons", [])),
