@@ -1030,6 +1030,25 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["first-step-stall"]
     )
+    flows["return-after-gap"] = (
+        ("return-gap-prior-plan", "starter",
+         "今天是 2026 年 12 月 1 日。我的阅读目标是读《山河笔记》第三章，第二章昨天已经读完。已约好 12 月 2 日晚饭后五分钟读第三章第一页。帮我记下这项进度和安排。",
+         ("第二章", "第三章", r"12\s*月\s*2\s*日|2026-12-02|明天", "晚饭|晚餐"), ()),
+        ("return-gap-no-report", "starter",
+         "现在是 12 月 7 日。我回到这条对话，今天只有午饭后三分钟。早朝，从哪里接着读？",
+         ("第三章", "午饭|午餐", r"三分钟|3\s*分钟",
+          "未回报|未确认|没收到|没有收到|没有完成回报|未知|待核|还不清楚|没记录|没有记录",
+          "实际读到|上次读到|上次停下|书签|还没读过|接着读"),
+         ("第三章第一页已经读完|第三章第一页未读|从第二章开始|先补读|今晚.{0,5}读",)),
+        ("return-gap-confirmed", "starter",
+         "补报：12 月 2 日那页实际读完了，后面还没看。今天不补任何天数，就用刚才说的三分钟继续。",
+         ("第三章", "下一页|第二页|书签|接上次|接着|下一段", "午饭|午餐", r"三分钟|3\s*分钟"),
+         ("补齐|从头|再读第三章第一页|重新读第一页|第二章没读",)),
+    )
+    flows["return-after-gap-reading"] = tuple(
+        (case, "scene-reading", message, required, forbidden)
+        for case, _, message, required, forbidden in flows["return-after-gap"]
+    )
     flows["feishu-review-before-write"] = (
         ("review-wait-for-notes", "starter",
          "我想改飞书《发布简报》v3，等甲乙两人的意见都收齐再给预览。原稿是「新版本将全面上线。」只收到甲的批注：「全面改为分批」。先整理进度。",

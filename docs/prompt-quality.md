@@ -39,6 +39,8 @@
 
 现在可用 `python scripts/replay_court.py <输出 JSON> --all-flows` 一次回放所有连续场景。独立用例仍用不带参数的命令。
 
+隔几天回来继续阅读的用例为 `--flow return-after-gap --flow return-after-gap-reading`。通用开局和自律阅读开局共回放六轮，核对未回报时保留未知状态，用户补报后从第三章第二页接着读，并沿用新给出的午饭后三分钟。两种开局在第二轮用了「待核」或「没有完成回报」等表述，人工核对后补入检查词，再用原输出复算。环境为无连接器的 Codex CLI。
+
 用 `--flow health-summary-coverage` 检查步数汇总。三轮虚构记录分别覆盖未授权时给手填表、用已核对的日总数和零步日算出 2,600 步均值、两处汇总不一致时把该日转为待核。手表和手机的重叠数值保持独立，缺记录始终留空。Apple 健康的实际连接仍待真机验证。 [健康记录玩法](../playbooks/06-health-summary.md)
 
 五条分享开局可用 `--flow scene-weight --flow scene-fitness --flow scene-reading --flow scene-english --flow scene-study-abroad` 单独回放。第一次回放发现减肥首轮没有列完整问题，英语在续练时没带出原句和时间。补充开局提问及英语交付规则后，五段合计 11 轮均完成。减肥以「想通过减肥改善什么」询问目标，人工复核后纳入等义检查。其余场景覆盖 8 分钟徒手改案、漏读后在午饭后接着读、用现成开场句练 5 分钟，以及留学预算变动后保留个人陈述。回放只用虚构输入，未调用小豆 App。
