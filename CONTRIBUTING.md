@@ -31,6 +31,8 @@
 
 在 `docs/field-tests/` 中添加脱敏 Markdown，写下实际输入、输出、回执或观察结果。然后在 `data/self-tests.json` 添加 `case_id`、`date`（YYYY-MM-DD）、`client`（小豆 App）、`version`、`outcome`（通过、部分通过、未通过、权限受限之一）和 `evidence_path`（相对仓库路径）。目录内的玩法同步将 `self_tested` 设为 true，再运行目录生成器。G01 和 H01 直接登记，不用改目录数据。
 
+[30 个生活计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)按 P01–P30 登记，无须改社区玩法目录。能定位试用开局的提交时，填完整的 `candidate_commit`，登记页会附上该版本的纯文本开局。没有完整提交号时，仍可在证据里保留当时的链接或发行版本。
+
 跑完「今晚只剩五分钟」后，用 `case_id: S0` 登记，沿用日期、客户端、App 版本和脱敏证据路径。再填写 `platform`、`os_version`、候选工件的完整 `candidate_commit` 和下表的 `checks`，逐项填「通过」「未通过」「权限受限」或「未测」。过期确认一项可选。S0 以逐项结果展示，省略汇总 `outcome`。每次演练单独留一份证据，实际触发需与已确认创建的同一条提醒对应。
 
 | 字段 | 核对的结果 |

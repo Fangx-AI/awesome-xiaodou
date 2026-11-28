@@ -10,7 +10,7 @@ body:
     id: prompt
     attributes:
       label: 试了哪个玩法或开局
-      placeholder: 例如减肥计划、通用开局，或你复制的 GitHub 链接
+      placeholder: 例如 P01 减肥计划、通用开局，或你复制的固定版本链接
     validations:
       required: true
   - type: dropdown

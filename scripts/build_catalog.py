@@ -6,6 +6,8 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+from build_life_plans import PLAN_STARTER_FILES
+
 ROOT = Path(__file__).resolve().parents[1]
 S0_CHECKS = {
     'opening': '开局',
@@ -45,6 +47,9 @@ def self_tested_ids(runs, known_ids):
             check_s0(run)
         else:
             assert run['outcome'] in {'通过', '部分通过', '未通过', '权限受限'}, 'record an observed outcome'
+            if case_id in PLAN_STARTER_FILES and 'candidate_commit' in run:
+                commit = run['candidate_commit']
+                assert isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit), 'plan evidence needs a full commit SHA'
             tested.add(case_id)
     return tested
 
@@ -73,7 +78,7 @@ def build():
     source_ids = {s['id'] for s in sources}
     case_ids = {c['id'] for c in cases}
     runs = read('self-tests.json')['runs']
-    tested = self_tested_ids(runs, case_ids | {'G01', 'H01'})
+    tested = self_tested_ids(runs, case_ids | {'G01', 'H01'} | PLAN_STARTER_FILES.keys())
     assert len(source_ids) == len(sources), 'duplicate source ID'
     assert len({c['id'] for c in cases}) == len(cases), 'duplicate case ID'
     assert len({c['path'] for c in cases}) == len(cases), 'duplicate case file'
@@ -126,6 +131,7 @@ def build():
              '核对试用版本和两组材料后，再纳入正式对照汇总。', '']
     pilot = [run for run in runs if run['case_id'] == 'S0']
     other = [run for run in runs if run['case_id'] != 'S0']
+    tested_plans = tested & PLAN_STARTER_FILES.keys()
     core_results = [all(run['checks'][name] == '通过' for name in S0_CORE_FLOW) for run in pilot]
     core_summary = (f'S0 核心流程在 **{sum(core_results)}/{len(pilot)} 轮**中同轮通过。'
                     if pilot else 'S0 核心流程暂无真机记录。')
@@ -134,6 +140,9 @@ def build():
         '',
         '撤回、预览过期和两种通知渠道各列实际观察。S0 还需要首次读者测试及发布回归。 '
         '[验收条件](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/Outcome-Roadmap-2026.md#阶段目标与放行条件)',
+        '',
+        f'已有 **{len(tested_plans)}/{len(PLAN_STARTER_FILES)} 个**生活计划登记真机结果。 '
+        '[查看计划目录](../../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)',
         '',
     ]
     if pilot:
@@ -158,7 +167,11 @@ def build():
         lines += ['| 日期 | 场景 | App 版本 | 结果 | 脱敏证据 |', '| --- | --- | --- | --- | --- |']
         for run in other:
             evidence = Path(run['evidence_path']).relative_to('docs/field-tests').as_posix()
-            lines.append(f"| {run['date']} | {run['case_id']} | {run['version']} | {run['outcome']} | [查看记录]({evidence}) |")
+            case = run['case_id']
+            if case in PLAN_STARTER_FILES and run.get('candidate_commit'):
+                path = PLAN_STARTER_FILES[case].name
+                case = f"[{case} 开局](https://github.com/Fangx-AI/awesome-xiaodou/blob/{run['candidate_commit']}/prompts/life-plans/{path})"
+            lines.append(f"| {run['date']} | {case} | {run['version']} | {run['outcome']} | [查看记录]({evidence}) |")
     if not runs:
         lines.append('还未发出开局时，可以[回报下载、开通或发送卡点](../install.md#开通或发送卡住了)。')
     (ROOT / 'docs/field-tests').mkdir(exist_ok=True)
