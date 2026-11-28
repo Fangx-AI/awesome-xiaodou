@@ -3,7 +3,7 @@
 02,团购券到期提醒,购物与消费,发布报道,S2,False,playbooks/02-coupon-reminder.md
 03,日程冲突检查,办公与个人管理,发布报道,S2,False,playbooks/03-calendar-check.md
 04,请小豆打电话问餐厅,生活与出行,第三方实测报道,S3;S6;S7;S8,False,playbooks/04-restaurant-call.md
-05,猫粮补货提醒,生活与出行,演示转述,S3,False,playbooks/05-restock.md
+05,猫粮补货提醒,生活与出行,作者实测：创建余量提醒和独立盯价任务,S3;S35,False,playbooks/05-restock.md
 06,日常健康信息汇总,长期跟进与兴趣,记者实测获授权后读取睡眠记录，Apple 说明健康数据源优先顺序,S2;S5;S24;S31,False,playbooks/06-health-summary.md
 07,行业动态早报,长期跟进与兴趣,社区文章,S4,False,playbooks/07-daily-brief.md
 08,短视频作品复盘,创作与内容整理,作者体验与描述,S4;S5,False,playbooks/08-video-review.md
@@ -45,3 +45,4 @@
 44,收齐飞书改稿意见，再审预览与写回,办公与个人管理,第三方实测：提前改稿，后续按当次确认执行,S28,False,playbooks/44-feishu-review-before-write.md
 45,把飞书消息整理成待回复与待办,办公与个人管理,第三方实测：筛出待回复消息；表情回复口径有分歧,S28,False,playbooks/45-feishu-reply-triage.md
 46,旧待办又提醒，先核对项目状态,办公与个人管理,第三方实测：读取旧记录后催办已完成项目,S29,False,playbooks/46-stale-project-reminder.md
+47,飞书会签待办，分清自己办完和整项办完,办公与个人管理,作者实测：普通待办和会签待办返回不同状态,S35,False,playbooks/47-feishu-shared-tasks.md
