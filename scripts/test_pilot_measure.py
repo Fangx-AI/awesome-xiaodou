@@ -2,7 +2,7 @@ import unittest
 
 from pilot_blind import anonymize, restore
 from pilot_measure import summarize, summarize_comparisons, summarize_cumulative
-from render_pilot_report import render
+from render_pilot_report import render, render_cumulative
 
 
 class PilotMeasurementTests(unittest.TestCase):
@@ -262,6 +262,37 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertEqual(linked["unique_completed"], 1)
         self.assertEqual(linked["duplicate_trial_rows"], 1)
         self.assertEqual(linked["pending_cross_cohort_trial_rows"], 0)
+
+    def test_cumulative_public_report_preserves_attribution_and_hides_private_labels(self):
+        december = {"as_of": "2027-01-08", "cohort": "private-december", "candidate_commit": "a" * 40, "trials": [
+            {"id": "P-0001", "channel": "github", "started_on": "2026-12-20", "finished_on": "2026-12-26",
+             "completion_reported_on": "2027-01-05"},
+            {"id": "P-0002", "channel": "private-channel", "started_on": "2026-12-28", "finished_on": "2027-01-07"},
+            {"id": "P-0003", "channel": "referral", "started_on": "2026-12-20"},
+        ]}
+        january = {"as_of": "2027-01-14", "cohort": "private-january", "candidate_commit": "b" * 40, "trials": [
+            {"id": "P-0001", "channel": "community", "started_on": "2027-01-10", "finished_on": "2027-01-11"},
+            {"id": "P-0004", "started_on": "2027-01-10", "finished_on": "2027-01-11", "cross_cohort_id_pending": True},
+        ]}
+        output = render_cumulative(summarize_cumulative([january, december]))
+        self.assertEqual(output, render_cumulative(summarize_cumulative([december, january])))
+        for expected in ("已核验发出开局 **3 人**", "已核验实际完成第一步 **2 人**", "去重扣除 1 条",
+                         "| 2026-12 | 1 |", "| 2027-01 | 1 |", "| 来源待核 | 1 | 1 |", "| 其他渠道 | 1 | 1 |",
+                         "| 朋友推荐 | 1 | 0 |", "1 条试用记录的跨批编号待核，其中 1 条已有完成记录",
+                         "/tree/" + "a" * 40, "/tree/" + "b" * 40):
+            self.assertIn(expected, output)
+        for private in ("P-0001", "P-0004", "private-december", "private-january", "private-channel",
+                        "2026-12-26", "2027-01-05", "2027-01-11", "100%"):
+            self.assertNotIn(private, output)
+
+    def test_cumulative_public_report_can_render_with_no_verified_completions(self):
+        output = render_cumulative(summarize_cumulative([
+            {"as_of": "2027-01-14", "cohort": "version-only", "candidate_commit": "a" * 40},
+        ]))
+        self.assertIn("已核验实际完成第一步 **0 人**", output)
+        self.assertIn("暂无已核验的首步完成", output)
+        self.assertNotIn("| 完成月份 |", output)
+        self.assertNotIn("## 按渠道", output)
 
     def test_blind_packet_round_trip_preserves_missing_arms(self):
         reviewer, key = anonymize([

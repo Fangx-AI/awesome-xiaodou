@@ -6,6 +6,7 @@ PUBLIC_CHANNEL_LABELS = {
     "referral": "朋友推荐",
     "unspecified": "来源待核",
 }
+REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 
 
 def fraction(metric):
@@ -50,11 +51,10 @@ def comparison_lines(result):
 
 def render(report):
     lines = ["# 小豆七天试用汇总", "", f"统计截至 {report['as_of']}。", ""]
-    base = "https://github.com/Fangx-AI/awesome-xiaodou"
     for key, label, path in (("candidate_commit", "试用候选版本", ""),
                              ("public_readme_commit", "首页冷读固定版本", "#readme")):
         if commit := report[key]:
-            lines.append(f"- [{label} {commit[:7]}]({base}/tree/{commit}{path})")
+            lines.append(f"- [{label} {commit[:7]}]({REPOSITORY}/tree/{commit}{path})")
     if lines[-1]:
         lines.append("")
     started = report["first_action"]["denominator"]
@@ -188,4 +188,52 @@ def render(report):
                       f"两轮 App 版本一致的有 {order['app_version_counts']['matched']} 人。", "",
                       *comparison_lines(order),
                       "**已核对对话沿用的样本**", "", *comparison_lines(order["carryover_screened"])])
+    return "\n".join(lines)
+
+
+def render_cumulative(report):
+    snapshots = list(report["cohorts"].values())
+    days = sorted({snapshot["as_of"] for snapshot in snapshots})
+    commits = sorted({snapshot["candidate_commit"] for snapshot in snapshots})
+    coverage = f"各批统计截止日期从 {days[0]} 到 {days[-1]}。" if days else "暂无快照。"
+    lines = [
+        "# 小豆累计首步完成", "",
+        f"汇总 {len(snapshots)} 批有效快照。{coverage}", "",
+        f"- 已核验发出开局 **{report['unique_started']:,} 人**",
+        f"- 已核验实际完成第一步 **{report['unique_completed']:,} 人**",
+        f"- 跨批去重扣除 {report['duplicate_trial_rows']:,} 条重复试用记录", "",
+        "每人最多计一次。超过七天后完成的也计入这里。各批七天完成率以该批报告为准。", "",
+        "## 按实际完成月份", "",
+    ]
+    if report["first_completions_by_month"]:
+        lines.extend(["| 完成月份 | 首次完成人数 |", "| --- | ---: |"])
+        for month, count in report["first_completions_by_month"].items():
+            lines.append(f"| {month} | {count:,} |")
+        lines.extend(["", "补报和更正按核验后的实际完成日期归入对应月份。", ""])
+    else:
+        lines.extend(["暂无已核验的首步完成。", ""])
+
+    if report["by_channel"]:
+        lines.extend(["## 按渠道", "", "| 渠道 | 已开局 | 已完成首步 |", "| --- | ---: | ---: |"])
+        other_started = other_completed = 0
+        for channel, counts in report["by_channel"].items():
+            started, completed = counts["unique_started"], counts["unique_completed"]
+            if channel in PUBLIC_CHANNEL_LABELS:
+                lines.append(f"| {PUBLIC_CHANNEL_LABELS[channel]} | {started:,} | {completed:,} |")
+            else:
+                other_started += started
+                other_completed += completed
+        if other_started:
+            lines.append(f"| 其他渠道 | {other_started:,} | {other_completed:,} |")
+        lines.extend(["", f"{report['attribution_conflicts']:,} 人的渠道记录互相冲突，暂计在「来源待核」。", ""])
+
+    lines.extend([
+        "## 核验范围", "",
+        f"另有 {report['pending_cross_cohort_trial_rows']:,} 条试用记录的跨批编号待核，"
+        f"其中 {report['pending_cross_cohort_completed_rows']:,} 条已有完成记录。这些记录暂未计入累计。", "",
+    ])
+    if commits:
+        lines.extend(["本次汇总采用的候选版本", ""])
+        lines.extend(f"- [{commit[:7]}]({REPOSITORY}/tree/{commit})" for commit in commits)
+        lines.append("")
     return "\n".join(lines)
