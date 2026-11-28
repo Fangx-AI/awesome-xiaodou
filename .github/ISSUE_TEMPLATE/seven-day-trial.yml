@@ -31,7 +31,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        下面都可选。发帖后可以收藏链接，做好第一步或想补充时回同一帖。第七天还没做完，也可以说说卡在哪里。
+        下面都可选。发帖后可以收藏链接，做好第一步或想补充时回同一帖。第七天还没做完，可以说当时是没定第一步、定了还没动手，还是做到一半。
   - type: textarea
     id: plan-change
     attributes:
