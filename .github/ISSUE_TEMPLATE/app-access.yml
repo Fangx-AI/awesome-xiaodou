@@ -40,3 +40,12 @@ body:
     attributes:
       label: 页面显示了什么
       description: 可以概括页面提示。已有小豆对话但开局发不出去时，也可以填普通消息能否发送、用的是哪份开局。后来解决了，欢迎回原帖说是哪一步恢复了。
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 在哪里遇到这个提示
+      options:
+        - 手机应用商店
+        - 浏览器里的商店网页
+        - 小豆独立 App
+        - 不确定
