@@ -147,11 +147,11 @@
 
 点你想办的事，复制对应代码块的全文，到小豆的新对话发送。
 
-- **健康与运动**　[从零开始跑步](prompts/life-plans/health.md#p03--从走跑交替开始) · [调整睡眠作息](prompts/life-plans/health.md#p04--睡眠作息整理) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#健康与运动)
-- **学习与成长**　[排考试复习](prompts/life-plans/learning.md#p08--考试倒排与错题复习) · [把读过的书讲清楚](prompts/life-plans/learning.md#p09--阅读理解与输出) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#学习与成长)
-- **职业与工作**　[准备面试](prompts/life-plans/career.md#p17--面试备战和模拟) · [排项目里程碑](prompts/life-plans/career.md#p18--工作项目里程碑) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#职业与工作)
-- **财务与生活**　[做月度预算](prompts/life-plans/household.md#p19--个人月度预算) · [准备旅行](prompts/life-plans/household.md#p22--旅行筹备与日程) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#财务与生活)
-- **习惯与关系**　[安排家庭分工](prompts/life-plans/habits.md#p29--家庭分工和交接) · [回顾这周、安排下周](prompts/life-plans/habits.md#p30--每周回顾与下周安排) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#习惯与关系)
+- **健康与运动**　[从零开始跑步](prompts/life-plans/health.md#p03--从走跑交替开始) · [调整睡眠作息](prompts/life-plans/health.md#p04--睡眠作息整理) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#健康与运动) · [自填目标](prompts/life-plans/health.md#自填目标)
+- **学习与成长**　[排考试复习](prompts/life-plans/learning.md#p08--考试倒排与错题复习) · [把读过的书讲清楚](prompts/life-plans/learning.md#p09--阅读理解与输出) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#学习与成长) · [自填目标](prompts/life-plans/learning.md#自填目标)
+- **职业与工作**　[准备面试](prompts/life-plans/career.md#p17--面试备战和模拟) · [排项目里程碑](prompts/life-plans/career.md#p18--工作项目里程碑) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#职业与工作) · [自填目标](prompts/life-plans/career.md#自填目标)
+- **财务与生活**　[做月度预算](prompts/life-plans/household.md#p19--个人月度预算) · [准备旅行](prompts/life-plans/household.md#p22--旅行筹备与日程) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#财务与生活) · [自填目标](prompts/life-plans/household.md#自填目标)
+- **习惯与关系**　[安排家庭分工](prompts/life-plans/habits.md#p29--家庭分工和交接) · [回顾这周、安排下周](prompts/life-plans/habits.md#p30--每周回顾与下周安排) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#习惯与关系) · [自填目标](prompts/life-plans/habits.md#自填目标)
 
 [复制计划整包](prompts/xiaodou-life-plans.md) · [下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip)
 
