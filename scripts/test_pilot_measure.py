@@ -161,7 +161,7 @@ class PilotMeasurementTests(unittest.TestCase):
         ], "trials": [{"id": "P-0002", "started_on": "2026-12-03", "finished_on": "2026-12-04"}]})
         self.assertEqual(report["app_access"]["people"], 3)
         self.assertEqual(report["app_access"]["by_surface"], {
-            "store_app": 0, "store_web": 1, "xiaodou_app": 1, "unknown": 1,
+            "store_app": 0, "store_web": 1, "product_web": 0, "xiaodou_app": 1, "unknown": 1,
         })
         self.assertEqual(report["app_access"]["by_stage"]["activate"], {
             "reported": 2, "recovered": 1, "started_trial": 1, "recovery_unconfirmed": 1,
@@ -172,6 +172,24 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertEqual(report["seven_day_completion"], {"denominator": 1, "numerator": 1, "percent": 100.0})
         self.assertIsNone(summarize({"as_of": "2026-12-12"})["app_access"])
         self.assertEqual(summarize({"as_of": "2026-12-12", "access_blocks": []})["app_access"]["people"], 0)
+
+    def test_public_access_summary_distinguishes_website_launch_and_login(self):
+        snapshot = {"as_of": "2026-12-12", "access_blocks": [
+            {"id": "P-0001", "stage": "find", "surface": "product_web", "observed_on": "2026-12-02"},
+            {"id": "P-0002", "stage": "launch", "surface": "xiaodou_app", "observed_on": "2026-12-02",
+             "recovered_on": "2026-12-03"},
+            {"id": "P-0003", "stage": "login", "surface": "xiaodou_app", "observed_on": "2026-12-03"},
+        ], "trials": [{"id": "P-0003", "started_on": "2026-12-04", "finished_on": "2026-12-05"}]}
+        report = summarize(snapshot)
+        output = render(report)
+        self.assertIn("| 搜不到独立 App | 1 | 0 | 0 |", output)
+        self.assertIn("| 已安装但打不开 | 1 | 1 | 0 |", output)
+        self.assertIn("| 已打开但无法登录 | 1 | 1 | 1 |", output)
+        self.assertIn("小豆官网 1 人，小豆独立 App 2 人", output)
+        self.assertIn("七天内实际完成第一步（已到期） | 1/1", output)
+        self.assertNotIn("P-0003", output)
+        self.assertNotIn("发出开局前卡在哪里", render(summarize({"as_of": "2026-12-12"})))
+        self.assertIn("本批已登记的此类卡点为 0", render(summarize({"as_of": "2026-12-12", "access_blocks": []})))
 
     def test_access_rejects_invalid_stage_duplicate_person_and_date_order(self):
         block = {"id": "P-0001", "stage": "send", "observed_on": "2026-12-02"}

@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 
 from build_life_plans import PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
-from render_pilot_report import render, render_cumulative
+from render_pilot_report import ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, render, render_cumulative
 
 READ_ANSWERS = ("identity", "where", "how", "confirmation")
 READ_PATHS = {
@@ -36,8 +36,6 @@ TRIAL_STARTERS = ("xiaodou-start.txt", PLAN_PACK.name,
                   *(f"life-plans/{path.name}" for path in SCENE_FILES.values()),
                   *(f"life-plans/{path.name}" for path in PLAN_STARTER_FILES.values()))
 SHARED_SCENES = ("weight", "fitness", "reading", "english", "study-abroad")
-ACCESS_STAGES = ("find", "install", "login", "activate", "send", "other")
-ACCESS_SURFACES = ("store_app", "store_web", "xiaodou_app", "unknown")
 FIRST_STEP_BLOCKS = {
     "no_reply": "已发开局，没收到回复",
     "no_action": "收到回复，没拿到可做的一步",
@@ -306,15 +304,15 @@ def summarize_comparisons(records):
 
 def summarize_access(records, starts, as_of):
     check_ids(records, "access_blocks")
-    by_stage = {stage: {"reported": 0, "recovered": 0, "started_trial": 0} for stage in ACCESS_STAGES}
-    by_surface = dict.fromkeys(ACCESS_SURFACES, 0)
+    by_stage = {stage: {"reported": 0, "recovered": 0, "started_trial": 0} for stage in ACCESS_STAGE_LABELS}
+    by_surface = dict.fromkeys(ACCESS_SURFACE_LABELS, 0)
     for item in records:
         check_keys(item, ("id", "stage", "surface", "observed_on", "recovered_on"), "access block")
         stage = item.get("stage")
-        if stage not in ACCESS_STAGES:
+        if not isinstance(stage, str) or stage not in ACCESS_STAGE_LABELS:
             raise ValueError("access block stage must name a supported pre-start step")
         surface = item.get("surface", "unknown")
-        if surface not in ACCESS_SURFACES:
+        if not isinstance(surface, str) or surface not in ACCESS_SURFACE_LABELS:
             raise ValueError("access block surface must name where the participant saw the problem")
         observed = read_day(item.get("observed_on"), "observed_on")
         start = starts.get(item["id"])

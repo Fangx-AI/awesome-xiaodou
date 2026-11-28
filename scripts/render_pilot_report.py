@@ -7,6 +7,22 @@ PUBLIC_CHANNEL_LABELS = {
     "unspecified": "来源待核",
 }
 REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
+ACCESS_STAGE_LABELS = {
+    "find": "搜不到独立 App",
+    "install": "无法下载或安装",
+    "launch": "已安装但打不开",
+    "login": "已打开但无法登录",
+    "activate": "已登录但无法开通",
+    "send": "已开通但发不出第一条消息",
+    "other": "其他或不确定",
+}
+ACCESS_SURFACE_LABELS = {
+    "store_app": "手机应用商店",
+    "store_web": "商店网页",
+    "product_web": "小豆官网",
+    "xiaodou_app": "小豆独立 App",
+    "unknown": "位置待核",
+}
 
 
 def fraction(metric):
@@ -49,6 +65,24 @@ def comparison_lines(result):
     ]
 
 
+def access_lines(result):
+    lines = ["## 发出开局前卡在哪里", ""]
+    if not result["people"]:
+        return [*lines, "本批已登记的此类卡点为 0。", ""]
+    lines.extend([
+        "| 步骤 | 报告人数 | 已确认恢复 | 后来发出开局 |",
+        "| --- | ---: | ---: | ---: |",
+    ])
+    for stage, counts in result["by_stage"].items():
+        if counts["reported"]:
+            lines.append(f"| {ACCESS_STAGE_LABELS[stage]} | {counts['reported']} | "
+                         f"{counts['recovered']} | {counts['started_trial']} |")
+    surfaces = "，".join(f"{ACCESS_SURFACE_LABELS[key]} {count} 人"
+                        for key, count in result["by_surface"].items() if count)
+    return [*lines, "", f"提示位置包括 {surfaces}。每人记录开局前最后一个已确认的卡点。",
+            "七天完成率从已发出开局并走完观察窗口的人数计算。", ""]
+
+
 def render(report):
     lines = ["# 小豆七天试用汇总", "", f"统计截至 {report['as_of']}。", ""]
     for key, label, path in (("candidate_commit", "试用候选版本", ""),
@@ -57,6 +91,8 @@ def render(report):
             lines.append(f"- [{label} {commit[:7]}]({REPOSITORY}/tree/{commit}{path})")
     if lines[-1]:
         lines.append("")
+    if (access := report.get("app_access")) is not None:
+        lines.extend(access_lines(access))
     started = report["first_action"]["denominator"]
     unreported = report["seven_day_unreported"]
     incomplete = report["seven_day_reported_incomplete"]
