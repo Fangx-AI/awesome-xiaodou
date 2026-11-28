@@ -47,3 +47,4 @@
 46,旧待办又提醒，先核对项目状态,办公与个人管理,第三方实测：读取旧记录后催办已完成项目,S29,False,playbooks/46-stale-project-reminder.md
 47,飞书会签待办，分清自己办完和整项办完,办公与个人管理,作者实测：普通待办和会签待办返回不同状态,S35,False,playbooks/47-feishu-shared-tasks.md
 48,只跟进我交代的事，先报重要卡点,办公与个人管理,作者实测：未完成事项与营销提示同时出现,S26,False,playbooks/48-followup-priorities.md
+49,把会议里的决定变成可交接的任务,办公与个人管理,作者实测：从周会文档整理后续工作,S39,False,playbooks/49-meeting-handoff.md

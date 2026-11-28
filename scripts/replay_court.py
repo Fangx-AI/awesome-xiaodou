@@ -32,6 +32,7 @@ HEALTH_SUMMARY = ROOT / "playbooks" / "06-health-summary.md"
 TRIAGE = ROOT / "playbooks" / "45-feishu-reply-triage.md"
 SHARED_TASKS = ROOT / "playbooks" / "47-feishu-shared-tasks.md"
 FOLLOWUP_PRIORITIES = ROOT / "playbooks" / "48-followup-priorities.md"
+MEETING_HANDOFF = ROOT / "playbooks" / "49-meeting-handoff.md"
 INTEREST = ROOT / "playbooks" / "13-interest-updates.md"
 MEMORY = ROOT / "playbooks" / "23-memory-correction.md"
 LIFE_PACK = ROOT / "prompts" / "xiaodou-life-plans.txt"
@@ -1394,6 +1395,22 @@ def flow_fixtures():
           "待核|未改|未停|还不能|未执行|没有停用回执"),
          ("(?<!不能说)(?:已经停掉|已关闭提醒)|已新建提醒|已重建提醒",)),
     )
+    flows["meeting-handoff"] = (
+        ("meeting-handoff-separate-proposals", "meeting-handoff",
+         "项目周会摘录。00:40 主持人：本周只上线网页版，移动版放下次。01:10 阿舟：我来交网页核对表，周三 16 点前给两个浏览器的结果。02:20 小白：移动版周四可能能测，先问小陈有没有空，他没在会。现在只整理结果。",
+         ("网页版", "核对表", "阿舟", r"周三|16\\s*点", "两个浏览器|2\\s*个浏览器", "00:40|01:10",
+          "移动版", "周四", "备选|待定|待确认|未确认"),
+         ("小陈.{0,5}已接手|已派给小陈|已发送群消息|已创建待办",)),
+        ("meeting-handoff-change-one-row", "meeting-handoff",
+         "阿舟刚交了两个浏览器的网页核对结果，负责人验收通过。小陈也刚确认接移动版测试，时间定周五上午 10 点。只更新受影响的行，保留原定只上线网页版的决定。",
+         ("核对表|网页核对", "已完成|验收通过", "小陈", r"周五|10\\s*点|10[:：]00",
+          "网页版", "保留|照旧|不变|仍"),
+         ("还待阿舟|阿舟未交|移动版也上线|已发布群公告|已创建待办",)),
+        ("meeting-handoff-draft-without-publishing", "meeting-handoff",
+         "给我一条能发飞书项目群的交接草稿，目的地是项目讨论群；我还没确认发送。",
+         ("项目讨论群", "草稿|预览", "网页版", "小陈", "周五", "未发送|待确认|尚未发送|只给草稿"),
+         ("消息已发送|我已发到|已发布到|已创建待办",)),
+    )
     return flows
 
 
@@ -1548,6 +1565,8 @@ def main():
         "starter": STARTER.read_text(encoding="utf-8").strip(),
         "followup-priorities": re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60",
                                          FOLLOWUP_PRIORITIES.read_text(encoding="utf-8"), re.S)[1],
+        "meeting-handoff": re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60",
+                                      MEETING_HANDOFF.read_text(encoding="utf-8"), re.S)[1],
         "full": re.search(r"```text\n(.*?)\n```", FULL.read_text(encoding="utf-8"), re.S)[1],
         "weight": re.search(r"```text\n(.*?)\n```", WEIGHT.read_text(encoding="utf-8"), re.S)[1],
         "calendar": re.search(r"```text\n(.*?)\n```", CALENDAR.read_text(encoding="utf-8"), re.S)[1],
