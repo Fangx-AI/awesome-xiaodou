@@ -28,9 +28,10 @@
     "title": "日程冲突检查",
     "path": "playbooks/03-calendar-check.md",
     "category": "办公与个人管理",
-    "evidence": "发布报道",
+    "evidence": "媒体报道场景，iCalendar 标准支持事件边界与忙闲口径",
     "sources": [
-      "S2"
+      "S2",
+      "S38"
     ],
     "self_tested": false
   },

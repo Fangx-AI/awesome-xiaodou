@@ -39,6 +39,8 @@
 
 现在可用 `python scripts/replay_court.py <输出 JSON> --all-flows` 一次回放所有连续场景。独立用例仍用不带参数的命令。
 
+日程冲突用 `--flow calendar-conflict-only-confirmed-overlaps`。首轮虽然正确找到 15 分钟重叠，但改期建议没有算进活动的 30 分钟时长。补充保留时长、核对换场后，复跑三轮均通过。首次只问哪场可改，收到确认后取消原冲突，再从新时段核对换场。原先暂定的活动确认后，只报它新增的 10 分钟重叠。回放使用虚构日历，无连接器。
+
 读书笔记用 `--flow reading-check-claim-evidence-and-edition` 回放四轮。只凭记忆时回到电子版核对最相关的句子，拿到节选后区分作者观察与读者推断，纸版页码尚未核对时留在私有笔记的待核项。最后的读书会草稿只带核实过的电子版出处，并把留一点缓冲写成自己的尝试。首轮用「抄下最相关的一两句」表达核对原文，人工确认后纳入自动检查。全程使用虚构材料。
 
 求职跟进用 `--flow job-tracking-distinguishes-reposted-roles --flow job-tracking-separates-posting-and-application`。新版 P15 的六轮本地回放通过。覆盖同公司同名岗位的不同官方编号、不同公司复用同一个编号、来源待核的招聘平台条目，以及已上传简历但没有提交回执。新版把原本靠上下文推断的新旧岗位区分写进了开局。

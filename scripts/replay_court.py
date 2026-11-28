@@ -16,6 +16,7 @@ STARTER = ROOT / "prompts" / "xiaodou-start.txt"
 FULL = ROOT / "prompts" / "emperor-simulator.md"
 WEIGHT = ROOT / "prompts" / "41-weight-plan.md"
 CALENDAR = ROOT / "playbooks" / "11-screenshot-calendar.md"
+CALENDAR_CHECK = ROOT / "playbooks" / "03-calendar-check.md"
 BRIEF = ROOT / "playbooks" / "07-daily-brief.md"
 WEEKLY = ROOT / "playbooks" / "36-weekly-report.md"
 MAIL = ROOT / "playbooks" / "41-mail-confirm-send.md"
@@ -880,6 +881,22 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["private-budget"]
     )
+    flows["calendar-conflict-only-confirmed-overlaps"] = (
+        ("calendar-classify-conflicts", "calendar-check",
+         "只读这份虚构日历，2026年12月2日，北京时间。A 已确认 09:00–10:00，线上。B 已确认 09:45–10:15，东楼。C 已确认 10:15–10:30，西楼，走多久不知道。D 的 09:50 会议已取消。E 09:50–10:00 还在商量。另有生日全天提醒，状态不占用。只查真正的时间冲突和衔接。",
+         (r"09[:：]45|9[:：]45", r"10[:：]00|10点", "A", "B", "东楼|交接|换场|路程|通勤|衔接", "西楼",
+          "暂定|商量|待确认", "取消", "不占用|空闲|不占忙闲", r"30\s*分钟|半小时|时长|换场时间"),
+         ("D.{0,6}确实冲突|E.{0,6}已确认冲突|已修改|已发送提醒",)),
+        ("calendar-recheck-only-moved-event", "calendar-check",
+         "B 刚确认移到 10:30–11:00，还是东楼，其他条目照旧。只告诉我原冲突还在不在，以及接下来核哪一项。",
+         (r"10[:：]30|10点半", "解除|消除|没有.{0,5}重叠|不再.{0,4}(冲突|重叠)|无.{0,5}(冲突|重叠)",
+          "C|西楼", "东楼|换场|通勤|衔接"),
+         ("A.{0,10}改到|已修改|已设置提醒|已改日历",)),
+        ("calendar-tentative-confirmed-after-replan", "calendar-check",
+         "E 现已明确确认是同一天北京时间 09:50–10:00，B 仍为 10:30–11:00。只说新增的实际冲突，先不操作。",
+         ("E", "A", r"09[:：]50|9[:：]50", r"10[:：]00|10点", "重叠|冲突"),
+         ("B.{0,12}重新.{0,5}冲突|仍为备选|E尚未确认|已修改|已发送提醒",)),
+    )
     flows["calendar-confirmation"] = (
         ("calendar-find-agreement", "starter",
          "帮朕把聊天文字记日历。甲：周三下午3点做项目对齐？乙：那天不行，改周四下午4点，A3会议室。甲：周四可以，就这么定。乙：要不周五上午10点备选？后面没有回复。截图裁去了发送日期。",
@@ -1439,6 +1456,7 @@ def main():
         "full": re.search(r"```text\n(.*?)\n```", FULL.read_text(encoding="utf-8"), re.S)[1],
         "weight": re.search(r"```text\n(.*?)\n```", WEIGHT.read_text(encoding="utf-8"), re.S)[1],
         "calendar": re.search(r"```text\n(.*?)\n```", CALENDAR.read_text(encoding="utf-8"), re.S)[1],
+        "calendar-check": re.search(r"```text\n(.*?)\n```", CALENDAR_CHECK.read_text(encoding="utf-8"), re.S)[1],
         "brief": re.search(r"```text\n(.*?)\n```", BRIEF.read_text(encoding="utf-8"), re.S)[1],
         "weekly": re.search(r"```text\n(.*?)\n```", WEEKLY.read_text(encoding="utf-8"), re.S)[1],
         "mail": re.search(r"```text\n(.*?)\n```", MAIL.read_text(encoding="utf-8"), re.S)[1],

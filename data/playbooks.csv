@@ -1,7 +1,7 @@
 ﻿id,title,category,evidence,sources,self_tested,path
 01,商品降价提醒,购物与消费,媒体任务创建记录，实际送达待测,S2;S7;S37,False,playbooks/01-price-watch.md
 02,团购券到期提醒,购物与消费,发布报道,S2,False,playbooks/02-coupon-reminder.md
-03,日程冲突检查,办公与个人管理,发布报道,S2,False,playbooks/03-calendar-check.md
+03,日程冲突检查,办公与个人管理,媒体报道场景，iCalendar 标准支持事件边界与忙闲口径,S2;S38,False,playbooks/03-calendar-check.md
 04,请小豆打电话问餐厅,生活与出行,第三方分别记录了咨询和订位,S3;S6;S7;S8;S37,False,playbooks/04-restaurant-call.md
 05,猫粮补货提醒,生活与出行,作者实测：创建余量提醒和独立盯价任务,S3;S35,False,playbooks/05-restock.md
 06,日常健康信息汇总,长期跟进与兴趣,第三方记录读取睡眠与创建健康日报，实际订阅送达待测,S2;S5;S24;S31;S37,False,playbooks/06-health-summary.md

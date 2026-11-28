@@ -1,5 +1,9 @@
 # 小豆 Skill 更新记录
 
+## 2026-11-29 · 日程接得紧，先查有没有真撞
+
+- 日程冲突开局会分别列出已确认、暂定、取消和不占用时间的条目。时间正好接上时，单独核对换场。有人改期时，只重算受影响的安排。 [日程冲突检查](../playbooks/03-calendar-check.md)
+
 ## 2026-11-29 · 从任务卡继续核对实际结果
 
 - 补录极果的三项体验。盯价和健康日报可先去「帮你跟进」核对任务记录，再查到点消息。打给餐厅只拿到座位信息时，按咨询结果记录，订位以商家的明确答复为准。 [盯价](../playbooks/01-price-watch.md) · [健康日报](../playbooks/06-health-summary.md) · [餐厅电话](../playbooks/04-restaurant-call.md) · [极果实测](https://www.jiguo.com/article/article/121111.html)

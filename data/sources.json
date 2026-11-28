@@ -332,5 +332,14 @@
     "access": "作者原文与实测配图",
     "note": "作者记录健康日报和盯价任务创建，说明可在「帮你跟进」里查看任务。其餐厅电话询问了座位与等候情况，没有代订座。文中没有核实健康日报或盯价任务的实际送达。",
     "checked": "2026-11-29"
+  },
+  {
+    "id": "S38",
+    "author": "IETF",
+    "title": "RFC 5545: Internet Calendaring and Scheduling Core Object Specification",
+    "url": "https://datatracker.ietf.org/doc/html/rfc5545#section-3.6.1",
+    "access": "公开标准全文",
+    "note": "第 3.6.1 节定义事件结束边界，第 3.8.2.7 节定义事件是否占用忙闲。用于日程冲突模板的核对口径，小豆日历读取与修改需另行实测。",
+    "checked": "2026-11-29"
   }
 ]
