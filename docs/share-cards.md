@@ -10,7 +10,7 @@
 
 分享整个 Skill 时，可以附上[项目封面](../assets/xiaodou-github-preview.jpg)和[仓库链接](https://github.com/Fangx-AI/awesome-xiaodou#readme)。
 
-[想请朋友一起试？复制两种试用邀请](#转发试用邀请)
+[想请朋友一起试？复制一条邀请](#转发试用邀请)
 
 页面中的图片用虚构场景演示。 [查看小豆真机记录](field-tests/README.md)
 
@@ -18,14 +18,21 @@
 
 ## 转发试用邀请
 
-**给已经开通小豆的朋友**
+**朋友已经开通小豆，想拿自己的事试一次**
 
 ```text
-你最近有没有一件想做、却不知道从哪开始的事？可以用小豆皇帝模拟器试一下：说一个自己的目标，等小豆问清情况，和它定下你能做的第一步。做完或卡住了都可以回来告诉我。
-https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/field-tests/seven-day.md
+最近有哪件事一直想开始？我想和你一起试试小豆的三省六部。打开下面的链接，展开「自填目标」，复制到小豆的新对话，把你的事写在最后一行再发。等它问清情况，就挑一个今天能做的动作。做完或卡住了，回我一句实际发生了什么就行。
+https://github.com/Fangx-AI/awesome-xiaodou#%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%9C%A8%E5%B0%8F%E8%B1%86%E9%87%8C%E5%BC%80%E5%A7%8B
 ```
 
-**请第一次看到项目的朋友看首页**
+**朋友想试一件小事，先从读一段开始**
+
+```text
+总是读两天就停？用小豆找一个今天本来就会发生的时机，比如饭后，读一小段。打开链接，复制「自律阅读」那段到小豆新对话。做完回来告诉我，你选了什么时机、读到哪儿。
+https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/life-plans/scenes.md#%E8%87%AA%E5%BE%8B%E9%98%85%E8%AF%BB
+```
+
+**朋友还没开通小豆，帮忙看一眼首页**
 
 ```text
 想请你帮我看一下这个 GitHub 首页。按你平时的习惯读，用自己的话告诉我，你觉得它能做什么、会先点哪里。看不明白的地方也想听听。不用装 App。
