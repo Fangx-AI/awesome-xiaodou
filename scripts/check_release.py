@@ -4,6 +4,7 @@ import posixpath
 import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
 from zipfile import ZipFile
 
 from build_life_plans import (
@@ -33,6 +34,21 @@ def verify(archive, source_commit=None):
     for title in SCENE_TITLES.values():
         target = f"{gallery_path}#{title})"
         assert target in readme and target in share_page, f"Missing mobile copy route for {title}"
+    share_drafts = re.findall(
+        r"<summary>复制转发文案</summary>\s+`{3}text\n([^\n]+)\n(https://[^\n]+)\n`{3}\s+"
+        r"\[在 X 打开同一份转发草稿\]\((https://[^)]+)\)",
+        share_page,
+    )
+    headings = set(re.findall(r"^## (.+)$", share_page, re.M))
+    share_anchors = set()
+    for message, link, intent in share_drafts:
+        target = urlsplit(link)
+        anchor = unquote(target.fragment)
+        assert target.netloc == "github.com" and target.path == "/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md"
+        assert anchor in headings, f"Missing share card heading: {anchor}"
+        assert parse_qs(urlsplit(intent).query) == {"text": [message], "url": [link]}, f"Share drafts differ: {anchor}"
+        share_anchors.add(anchor)
+    assert len(share_drafts) == len(share_anchors) == len(SCENE_TITLES), "Each scene needs a matching share draft"
 
     plan_index = text(PLAN_INDEX)
     for chapter in PLAN_FILES:
