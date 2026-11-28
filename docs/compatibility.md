@@ -17,6 +17,8 @@
 
 ## GitHub 入口验证
 
+新版首屏明确了用户扮演皇上、小豆负责三省六部。在实际 GitHub README 的 320px 深色触摸、390px 浅色触摸和 1440px 浅色桌面视口，均核对到角色与计划入口，两个新链接能跳到减肥改案和三省六部分工。三种视口都从展开的通用开局复制全文，剪贴板与对应提交的开局原文一致。首次读者能否独立理解仍按冷读记录核对。 [核对过的首页](https://github.com/Fangx-AI/awesome-xiaodou/blob/e73839c8f6c78e454622c084389675e0e32ba9ab/README.md)
+
 本轮在实际 GitHub 仓库首页验证了新版计划导航。320px 深色触摸视口从首页直接打开跑步计划，390px 浅色触摸视口从「查看全部 30 个计划」进入财务与生活，再打开旅行计划，1440px 浅色视口复制职业与工作的自填目标开局。三条都通过代码块复制按钮，剪贴板包含末行「我的目标」。与对应提交的源文件对照时统一了换行和全角空格。 [核对过的首页版本](https://github.com/Fangx-AI/awesome-xiaodou/blob/8abc8dfa0551eb43acca9741a00fa789e50a68e8/README.md)
 
 在 Chrome 打开 GitHub 仓库的公开首页，检查了 1440px 浅色、390px 浅色和 320px 深色三个视口。都能点到开局、展开并复制，剪贴板内容与对应提交的文本一致，下载入口也能跳到公开指南。320px 下长行在代码框内横向滚动。 [核对过的 README 版本](https://github.com/Fangx-AI/awesome-xiaodou/blob/43bf9023069a46222df6e133fab1da20f5a9b8de/README.md)
