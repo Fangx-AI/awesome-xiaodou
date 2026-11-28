@@ -7,6 +7,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import build_catalog
+from build_life_plans import app_pack_files, copy_packs, packaged_plan_index
 from build_skill import write_zip
 
 
@@ -95,6 +96,17 @@ class FieldTestCatalogTest(unittest.TestCase):
 
 
 class ArchiveBuildTest(unittest.TestCase):
+    def test_plan_links_follow_the_source_commit_in_both_archives(self):
+        commit = "a" * 40
+        prefix = f"https://github.com/Fangx-AI/awesome-xiaodou/blob/{commit}/prompts/"
+        index = packaged_plan_index(commit)
+        self.assertEqual(index.count(prefix), 36)
+        self.assertIn("[流程与依据](career.md#p15--求职投递与跟进)", index)
+        self.assertIn(prefix + "life-plans/career.md#p15--求职投递与跟进", index)
+        guide = app_pack_files(copy_packs(), commit)["先读这里.txt"]
+        self.assertIn(prefix + "life-plans/scenes.md", guide)
+        self.assertNotIn("/blob/main/prompts/", guide)
+
     def test_archive_is_stable_and_preserves_utf8(self):
         with tempfile.TemporaryDirectory() as temp:
             first = Path(temp) / 'first.zip'
