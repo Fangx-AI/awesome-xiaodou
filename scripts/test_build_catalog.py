@@ -44,6 +44,16 @@ class FieldTestCatalogTest(unittest.TestCase):
         self.record['checks']['reminder_triggered'] = '通过'
         build_catalog.check_s0(self.record)
 
+    def test_trigger_cannot_pass_when_explicit_notification_checks_do_not_confirm_delivery(self):
+        self.record['checks'].update(reminder_created='通过', reminder_triggered='通过')
+        for app_status, system_status in (('未通过', '权限受限'), ('未测', '未测'), ('未通过', '未通过')):
+            with self.subTest(app_status=app_status, system_status=system_status):
+                self.record['checks'].update(reminder_app_notice=app_status, reminder_system_notice=system_status)
+                with self.assertRaisesRegex(AssertionError, 'confirmed delivery channel'):
+                    build_catalog.check_s0(self.record)
+        self.record['checks']['reminder_system_notice'] = '通过'
+        build_catalog.check_s0(self.record)
+
     def test_public_page_accepts_legacy_and_expiry_reports(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

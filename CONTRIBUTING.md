@@ -46,4 +46,6 @@
 | `reminder_app_notice` | 小豆内的到点消息是否出现（可选） |
 | `reminder_system_notice` | 手机系统通知是否出现（可选） |
 
+填写通知渠道结果时，至少有一个渠道确认收到同一条提醒，才可以把 `reminder_triggered` 记为通过。只有任务卡，或两个渠道都未确认收到时，按实际观察写「未通过」「权限受限」或「未测」。早期没有拆分渠道的记录可以沿用原来的证据格式。
+
 [真机演练](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-s0.md) · [提交脱敏结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=s0-pilot.yml)

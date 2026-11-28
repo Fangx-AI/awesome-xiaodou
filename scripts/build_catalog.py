@@ -60,8 +60,11 @@ def check_s0(run):
     assert all(isinstance(status, str) and status in S0_STATUSES for status in checks.values()), 'unknown S0 check status'
     assert any(status != '未测' for status in checks.values()), 'S0 requires at least one observed result'
     assert checks['reminder_triggered'] != '通过' or checks['reminder_created'] == '通过', 'check the trigger against a confirmed task'
-    if any(checks.get(name) == '通过' for name in REMINDER_NOTICE_CHECKS):
+    notice_statuses = [checks[name] for name in REMINDER_NOTICE_CHECKS if name in checks]
+    if '通过' in notice_statuses:
         assert checks['reminder_triggered'] == '通过', 'record confirmed delivery in the trigger result'
+    elif notice_statuses:
+        assert checks['reminder_triggered'] != '通过', 'a passing trigger needs a confirmed delivery channel'
 
 def build():
     cases = read('playbooks.json')
