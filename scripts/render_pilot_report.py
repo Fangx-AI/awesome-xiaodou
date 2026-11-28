@@ -73,6 +73,11 @@ def render(report):
         f"已确认到期后补报、实际按时完成的有 {report.get('seven_day_late_reports', 0)} 人。",
         "",
     ])
+    if incomplete:
+        progress = "，".join(
+            f"{label} {count} 人" for label, count in report["seven_day_incomplete_progress"].items()
+        )
+        lines.extend([f"截至七天窗口结束的进展：{progress}。", ""])
     if report["first_step_blocks"]:
         lines.extend([
             "### 首步卡点", "",

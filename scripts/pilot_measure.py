@@ -36,6 +36,12 @@ FIRST_STEP_BLOCKS = {
     "no_time": "暂时没有空档",
     "other": "其他已核对的卡点",
 }
+INCOMPLETE_PROGRESS = {
+    "not_agreed": "还没定出可做的第一步",
+    "not_started": "已定第一步，还没开始",
+    "partial": "做了一部分",
+    "unknown": "进展程度待核",
+}
 
 
 def check_keys(value, allowed, label):
@@ -327,6 +333,7 @@ def summarize(data):
     ready = first_action_observed = 0
     seven_day_eligible = finished = reported_incomplete = changes = good_changes = 0
     seven_day_late_reports = pending_seven_day_finished = 0
+    incomplete_progress = dict.fromkeys(INCOMPLETE_PROGRESS, 0)
     unscored_changes = 0
     change_checks = {key: {"passed": 0, "failed": 0, "unobserved": 0} for key in CHANGE_SCORES}
     returned = prompted_returns = return_eligible = 0
@@ -338,7 +345,8 @@ def summarize(data):
     for item in trials:
         check_keys(item, ("id", "channel", "starter", "shared_scene", "platform", "app_version",
                           "started_on", "first_action", "first_action_observation", "finished_on",
-                          "completion_reported_on", "no_completion_reported_on", "first_step_block",
+                          "completion_reported_on", "no_completion_reported_on", "incomplete_progress",
+                          "first_step_block",
                           "change", "return"), "trial")
         channel = item.get("channel", "unspecified")
         if not isinstance(channel, str) or not re.fullmatch(r"[a-z0-9-]{1,32}", channel):
@@ -389,6 +397,11 @@ def summarize(data):
             seven_day_late_reports += end <= due < completed_report
 
         reported_no_completion = "no_completion_reported_on" in item
+        progress = item.get("incomplete_progress", "unknown")
+        if "incomplete_progress" in item and (
+            not reported_no_completion or not isinstance(progress, str) or progress not in INCOMPLETE_PROGRESS
+        ):
+            raise ValueError("incomplete_progress requires a dated non-completion report and a recognized status")
         if reported_no_completion:
             report_day = read_day(item["no_completion_reported_on"], "no_completion_reported_on")
             if not due <= report_day <= as_of:
@@ -415,7 +428,9 @@ def summarize(data):
         version_counts["ready"] = version_counts.get("ready", 0) + (item.get("first_action") is True)
         if matured:
             finished += on_time
-            reported_incomplete += reported_no_completion or (end is not None and end > due)
+            if reported_no_completion or (end is not None and end > due):
+                reported_incomplete += 1
+                incomplete_progress[progress] += 1
         else:
             pending_seven_day_finished += on_time
 
@@ -471,6 +486,9 @@ def summarize(data):
         "seven_day_completion": ratio(finished, seven_day_eligible),
         "seven_day_late_reports": seven_day_late_reports,
         "seven_day_reported_incomplete": reported_incomplete,
+        "seven_day_incomplete_progress": {
+            label: incomplete_progress[key] for key, label in INCOMPLETE_PROGRESS.items()
+        },
         "seven_day_unreported": seven_day_eligible - finished - reported_incomplete,
         "pending_seven_day_window": len(trials) - seven_day_eligible,
         "pending_seven_day_finished": pending_seven_day_finished,

@@ -437,13 +437,18 @@ class PilotMeasurementTests(unittest.TestCase):
     def test_explicit_incompletion_and_missing_reports_keep_the_same_denominator(self):
         report = summarize({"as_of": "2026-12-10", "trials": [
             {"id": "P-0001", "channel": "github", "started_on": "2026-12-01", "finished_on": "2026-12-08"},
-            {"id": "P-0002", "channel": "github", "started_on": "2026-12-01", "no_completion_reported_on": "2026-12-08"},
+            {"id": "P-0002", "channel": "github", "started_on": "2026-12-01",
+             "no_completion_reported_on": "2026-12-10", "incomplete_progress": "partial", "finished_on": "2026-12-09"},
             {"id": "P-0003", "started_on": "2026-12-01", "finished_on": "2026-12-09"},
             {"id": "P-0004", "started_on": "2026-12-01"},
             {"id": "P-0005", "started_on": "2026-12-05"},
         ]})
         self.assertEqual(report["seven_day_completion"], {"numerator": 1, "denominator": 4, "percent": 25.0})
         self.assertEqual(report["seven_day_reported_incomplete"], 2)
+        self.assertEqual(report["seven_day_incomplete_progress"], {
+            "还没定出可做的第一步": 0, "已定第一步，还没开始": 0, "做了一部分": 1, "进展程度待核": 1,
+        })
+        self.assertIn("做了一部分 1 人，进展程度待核 1 人", render(report))
         self.assertEqual(report["seven_day_unreported"], 1)
         self.assertEqual(report["pending_seven_day_window"], 1)
         self.assertEqual(report["seven_day_by_channel"], {
@@ -474,7 +479,9 @@ class PilotMeasurementTests(unittest.TestCase):
 
     def test_explicit_incompletion_requires_the_completed_window_and_consistent_result(self):
         for evidence in ({"no_completion_reported_on": "2026-12-07"},
-                         {"no_completion_reported_on": "2026-12-08", "finished_on": "2026-12-08"}):
+                         {"no_completion_reported_on": "2026-12-08", "finished_on": "2026-12-08"},
+                         {"incomplete_progress": "partial"},
+                         {"no_completion_reported_on": "2026-12-08", "incomplete_progress": "finished"}):
             with self.subTest(evidence=evidence), self.assertRaises(ValueError):
                 summarize({"as_of": "2026-12-10", "trials": [
                     {"id": "P-0001", "started_on": "2026-12-01", **evidence},
