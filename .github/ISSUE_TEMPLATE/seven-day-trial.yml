@@ -27,13 +27,20 @@ body:
     attributes:
       label: 第一步做到哪了
       description: 可以写原定第一步、实际完成日期或卡点。如果完成前换了第一步，也请写什么时候约定的、后来做到了哪里。
-      placeholder: |
-        第一步是练一遍开场。我在 2026-11-24 练完了。
-        周四没空，小豆保留了这一遍，把下次练习挪到周六。
+      placeholder: 第一步是练一遍开场，我在 2026-11-24 练完了。
   - type: markdown
     attributes:
       value: |
         下面都可选。发帖后可以收藏链接，做好第一步或想补充时回同一帖。第七天还没做完，也可以说说卡在哪里。
+  - type: textarea
+    id: plan-change
+    attributes:
+      label: 计划变了，小豆怎么接的
+      description: 有实际变动再填。写下原安排、当时已做的部分、变了什么，以及小豆怎么回。没有收到回复也可以照实写。
+      placeholder: |
+        原定周二和周四各练一遍，周二已经练完。
+        周四没空，我告诉小豆周六可以练。
+        小豆仍记为已练一遍，把周四那遍挪到周六。
   - type: input
     id: environment
     attributes:
