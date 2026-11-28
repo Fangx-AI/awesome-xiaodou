@@ -196,7 +196,7 @@
 
 小豆还用着旧称呼或旧偏好？可以[只纠正那一条记忆](playbooks/23-memory-correction.md)，并核对是否真的保存。
 
-已在小豆发出开局？可以[回报第一步做到哪了](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=seven-day-trial.yml)。做完当天就能回报，做到一半或遇到卡点也可以。 [七天试用方法](docs/field-tests/seven-day.md)
+已在小豆发出开局？可以回报第一步做到哪了。做完当天、做到一半或卡住时，写一句就行。 [一句话回报示例](docs/field-tests/seven-day.md#做完就回报) · [填回报表](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=seven-day-trial.yml)
 
 [用同一件事对比普通小豆和皇帝模式](docs/field-tests/replan-comparison.md)，看看改计划时各自保留了哪些进度。
 

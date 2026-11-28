@@ -97,6 +97,9 @@ def render(report):
     unreported = report["seven_day_unreported"]
     incomplete = report["seven_day_reported_incomplete"]
     pending = report["pending_seven_day_window"]
+    date_pending = report.get("seven_day_completion_date_pending", 0)
+    claimed = report.get("completion_claims_pending", 0)
+    pending_text = f"另有 {date_pending} 人称已做完，实际日期待核。" if date_pending else ""
     lines.extend([
         "## 从开局到完成", "",
         "| 观察项 | 汇总 |",
@@ -112,10 +115,13 @@ def render(report):
         f"{report['first_action_unobserved']} 人的首步情况尚未核对。",
         f"七天窗口还有 {pending} 人未到期。已到期者中，{unreported} 人未回报，"
         f"{incomplete} 人明确到期未完成或到期后才完成。"
+        f"{pending_text}"
         f"未到期者已有 {report['pending_seven_day_finished']} 人确认做完第一步，到期后并入完成率。",
         f"已确认到期后补报、实际按时完成的有 {report.get('seven_day_late_reports', 0)} 人。",
         "",
     ])
+    if claimed:
+        lines.extend([f"共收到 {claimed} 条完成日期待核的回报。日期核实后再更新完成数。", ""])
     if report["cold_read_first_clicks"]:
         lines.extend([
             "### 首次读者点哪里", "",

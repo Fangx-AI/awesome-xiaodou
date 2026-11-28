@@ -564,6 +564,43 @@ class PilotMeasurementTests(unittest.TestCase):
                 {**with_completion, "completion_reported_on": "2026-12-07"},
             ]})
 
+    def test_claimed_completions_wait_for_a_verified_date_without_disappearing(self):
+        claimed = {"id": "P-0001", "started_on": "2026-12-01", "completion_claimed_on": "2026-12-09"}
+        missed_window = {**claimed, "id": "P-0002", "no_completion_reported_on": "2026-12-08"}
+        within_window = {**claimed, "id": "P-0003", "started_on": "2026-12-05"}
+        missing = {"id": "P-0004", "started_on": "2026-12-01"}
+        snapshot = {"as_of": "2026-12-10", "cohort": "fixture", "candidate_commit": "a" * 40,
+                    "trials": [claimed, missed_window, within_window, missing]}
+        report = summarize(snapshot)
+        self.assertEqual(report["completion_claims_pending"], 3)
+        self.assertEqual(report["seven_day_completion_date_pending"], 1)
+        self.assertEqual(report["seven_day_completion"], {"numerator": 0, "denominator": 3, "percent": 0.0})
+        self.assertEqual(report["seven_day_reported_incomplete"], 1)
+        self.assertEqual(report["seven_day_unreported"], 1)
+        self.assertEqual(summarize_cumulative([snapshot])["unique_completed"], 0)
+        output = render(report)
+        self.assertIn("另有 1 人称已做完，实际日期待核", output)
+        self.assertIn("共收到 3 条完成日期待核的回报", output)
+        self.assertNotIn("P-0001", output)
+
+        verified = {"id": "P-0001", "started_on": "2026-12-01", "finished_on": "2026-12-08",
+                    "completion_reported_on": "2026-12-09"}
+        revised = {**snapshot, "trials": [verified, missed_window, within_window, missing]}
+        updated = summarize(revised)
+        self.assertEqual(updated["completion_claims_pending"], 2)
+        self.assertEqual(updated["seven_day_completion_date_pending"], 0)
+        self.assertEqual(updated["seven_day_completion"]["numerator"], 1)
+        self.assertEqual(updated["seven_day_completion"]["denominator"], 3)
+        self.assertEqual(updated["seven_day_late_reports"], 1)
+        self.assertEqual(summarize_cumulative([revised])["unique_completed"], 1)
+
+    def test_completion_claim_requires_an_observed_report_and_no_verified_date(self):
+        trial = {"id": "P-0001", "started_on": "2026-12-01", "completion_claimed_on": "2026-12-08"}
+        for invalid in ({"completion_claimed_on": "2026-11-30"}, {"completion_claimed_on": "2026-12-11"},
+                        {"finished_on": "2026-12-07"}):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "completion_claimed_on"):
+                summarize({"as_of": "2026-12-10", "trials": [{**trial, **invalid}]})
+
     def test_explicit_incompletion_requires_the_completed_window_and_consistent_result(self):
         for evidence in ({"no_completion_reported_on": "2026-12-07"},
                          {"no_completion_reported_on": "2026-12-08", "finished_on": "2026-12-08"},

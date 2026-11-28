@@ -390,6 +390,7 @@ def summarize(data):
     ready = first_action_observed = 0
     seven_day_eligible = finished = reported_incomplete = changes = good_changes = 0
     seven_day_late_reports = pending_seven_day_finished = 0
+    completion_claims_pending = seven_day_completion_date_pending = 0
     incomplete_progress = dict.fromkeys(INCOMPLETE_PROGRESS, 0)
     unscored_changes = change_participants = 0
     change_checks = {key: {"passed": 0, "failed": 0, "unobserved": 0} for key in CHANGE_SCORES}
@@ -402,7 +403,7 @@ def summarize(data):
     for item in trials:
         check_keys(item, ("id", "channel", "starter", "shared_scene", "platform", "app_version",
                           "started_on", "first_action", "first_action_observation", "finished_on",
-                          "completion_reported_on", "no_completion_reported_on", "incomplete_progress",
+                          "completion_reported_on", "completion_claimed_on", "no_completion_reported_on", "incomplete_progress",
                           "first_step_block", "cross_cohort_id_pending",
                           "change", "changes", "return"), "trial")
         channel = item.get("channel", "unspecified")
@@ -453,6 +454,12 @@ def summarize(data):
             if end is None or not end <= completed_report <= as_of:
                 raise ValueError("completion_reported_on requires a finish date and must fall between finished_on and as_of")
             seven_day_late_reports += end <= due < completed_report
+        date_pending = "completion_claimed_on" in item
+        if date_pending:
+            claimed = read_day(item["completion_claimed_on"], "completion_claimed_on")
+            if end is not None or not start <= claimed <= as_of:
+                raise ValueError("completion_claimed_on requires an unverified finish date and must fall between started_on and as_of")
+            completion_claims_pending += 1
 
         reported_no_completion = "no_completion_reported_on" in item
         progress = item.get("incomplete_progress", "unknown")
@@ -489,6 +496,8 @@ def summarize(data):
             if reported_no_completion or (end is not None and end > due):
                 reported_incomplete += 1
                 incomplete_progress[progress] += 1
+            elif date_pending:
+                seven_day_completion_date_pending += 1
         else:
             pending_seven_day_finished += on_time
 
@@ -550,11 +559,13 @@ def summarize(data):
         },
         "seven_day_completion": ratio(finished, seven_day_eligible),
         "seven_day_late_reports": seven_day_late_reports,
+        "completion_claims_pending": completion_claims_pending,
+        "seven_day_completion_date_pending": seven_day_completion_date_pending,
         "seven_day_reported_incomplete": reported_incomplete,
         "seven_day_incomplete_progress": {
             label: incomplete_progress[key] for key, label in INCOMPLETE_PROGRESS.items()
         },
-        "seven_day_unreported": seven_day_eligible - finished - reported_incomplete,
+        "seven_day_unreported": seven_day_eligible - finished - reported_incomplete - seven_day_completion_date_pending,
         "pending_seven_day_window": len(trials) - seven_day_eligible,
         "pending_seven_day_finished": pending_seven_day_finished,
         "seven_day_by_channel": summarize_groups(channels),
