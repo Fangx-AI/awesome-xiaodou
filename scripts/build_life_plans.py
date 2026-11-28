@@ -10,7 +10,8 @@ PLAN_PACK = ROOT / "prompts/xiaodou-life-plans.txt"
 PLAN_PACK_PAGE = PLAN_PACK.with_suffix(".md")
 PLAN_COPY_DIR = ROOT / "prompts/life-plans"
 CUSTOM_GOAL_HEADING = "自填目标"
-PUBLIC_PLAN_URL = "https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/life-plans"
+ONLINE_PROMPTS = "../../../../prompts/"
+PUBLIC_REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 APP_PACK_NAME = "xiaodou-app-starters.zip"
 PLAN_FIELDS = ("触发", "中书立案", "门下核对", "尚书交办", "回奏", "依据")
 SCENES = {
@@ -110,7 +111,7 @@ def copy_packs():
     if list(plans) != [f"P{number:02}" for number in range(1, 31)] or plans.keys() != PLAN_GOALS.keys():
         raise ValueError("Expected one workflow and opening goal for each plan P01–P30 in order")
     actual_links = re.findall(
-        rf"^- \[[^\]]+\]\({re.escape(PUBLIC_PLAN_URL)}/([\w-]+\.md)#([^\)]+)\) · "
+        rf"^- \[[^\]]+\]\({re.escape(ONLINE_PROMPTS)}life-plans/([\w-]+\.md)#([^\)]+)\) · "
         r"\[流程与依据\]\(([\w-]+\.md)#([^\)]+)\)$",
         PLAN_INDEX.read_text(encoding="utf-8"),
         re.MULTILINE,
@@ -174,6 +175,14 @@ def plan_starter(intro, plan, goal):
     )
 
 
+def public_prompts_url(source_commit):
+    return f"{PUBLIC_REPOSITORY}/blob/{source_commit or 'main'}/prompts/"
+
+
+def packaged_plan_index(source_commit):
+    return PLAN_INDEX.read_text(encoding="utf-8").replace(ONLINE_PROMPTS, public_prompts_url(source_commit))
+
+
 def app_pack_files(copies, source_commit=None):
     """Return the indexed offline files people can paste into the standalone App."""
     readme = [
@@ -189,12 +198,12 @@ def app_pack_files(copies, source_commit=None):
         "还没选分类，可以用「通用开局.txt」。要一起安排几件事，可以用「30个生活计划整包.txt」。",
         "下载与开通小豆 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md#下载和开通",
         "文本文件不方便复制时，可打开网页，从对应代码块右上角复制。",
-        f"{PUBLIC_PLAN_URL}/scenes.md", "",
+        f"{public_prompts_url(source_commit)}life-plans/scenes.md", "",
     ]
     if source_commit is not None:
         if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
             raise ValueError("App starter pack source must be a full commit SHA")
-        source = f"https://github.com/Fangx-AI/awesome-xiaodou/tree/{source_commit}"
+        source = f"{PUBLIC_REPOSITORY}/tree/{source_commit}"
         readme[1:1] = [f"开局包来源 {source}", "回报试用时，可以把上面的链接和开局文件名一起填上。", ""]
     files = {
         f"{APP_SCENE_DIR}/{title}.txt": copies[SCENE_FILES[scene]]

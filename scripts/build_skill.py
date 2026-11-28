@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from build_life_plans import APP_PACK_NAME, PLAN_FILES, PLAN_INDEX, app_pack_files, copy_packs
+from build_life_plans import APP_PACK_NAME, PLAN_FILES, PLAN_INDEX, app_pack_files, copy_packs, packaged_plan_index
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "xiaodou-skill"
@@ -134,8 +134,9 @@ def main(output_folder, source_commit=None):
     skill_files = {
         path.relative_to(SKILL.parent).as_posix(): path.read_bytes()
         for path in (SKILL / "SKILL.md", LIBRARY, LIBRARY.parent / "prompt-sources.md", COURT_REFERENCE, PLANNING_REFERENCE,
-                     PLAN_INDEX, *PLAN_FILES, *DIVINATION_FILES, *upstream_files)
+                     *PLAN_FILES, *DIVINATION_FILES, *upstream_files)
     }
+    skill_files[PLAN_INDEX.relative_to(SKILL.parent).as_posix()] = packaged_plan_index(source_commit)
     for portrait in portraits:
         skill_files[f"xiaodou-skill/assets/roles/{portrait.name}"] = portrait.read_bytes()
     skill_files["xiaodou-skill/LICENSE"] = (ROOT / "LICENSE").read_bytes()

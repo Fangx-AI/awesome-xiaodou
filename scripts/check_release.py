@@ -10,7 +10,7 @@ from zipfile import ZipFile
 from build_life_plans import (
     APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, PLAN_COPY_DIR, PLAN_FILES,
     PLAN_INDEX, PLAN_PACK_PAGE, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
-    app_pack_files, copy_packs,
+    app_pack_files, copy_packs, packaged_plan_index,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -122,16 +122,19 @@ def verify(archive, source_commit=None):
             "tests/test_paipan_verify.py", "tests/test_sihua_lookup.py", "tests/test_ziwei_chart.py",
         ]
         tracked_files.extend((upstream / name).relative_to(skill).as_posix() for name in upstream_files)
-        tracked_files.extend(path.relative_to(skill).as_posix() for path in (PLAN_INDEX, *PLAN_FILES))
+        tracked_files.extend(path.relative_to(skill).as_posix() for path in PLAN_FILES)
+        packed_index = "xiaodou-skill/" + PLAN_INDEX.relative_to(skill).as_posix()
+        assert bundle.read(packed_index).decode("utf-8") == packaged_plan_index(archived_commit), "plan links must use the packed source version"
         lots = json.loads(text(skill / "references" / "guandi-lots.json"))["lots"]
         assert [lot["number"] for lot in lots] == list(range(1, 101))
         assert all(len(lot["verse"]) == 4 and lot["traditionalCommentary"] for lot in lots)
         for path in tracked_files:
             assert bundle.read("xiaodou-skill/" + path).decode().replace("\r\n", "\n") == text(skill / path), path
         archive_paths = set(bundle.namelist())
-        for path in ("SKILL.md", "references/planning.md", "references/divination.md"):
-            content = text(skill / path)
-            directory = posixpath.dirname(f"xiaodou-skill/{path}")
+        for path in ("xiaodou-skill/SKILL.md", "xiaodou-skill/references/planning.md",
+                     "xiaodou-skill/references/divination.md", packed_index):
+            content = bundle.read(path).decode("utf-8")
+            directory = posixpath.dirname(path)
             for target in re.findall(r"\]\(([^)]+)\)", content):
                 if "://" not in target and not target.startswith("#"):
                     linked_path = posixpath.normpath(posixpath.join(directory, target.split("#")[0]))
