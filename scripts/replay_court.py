@@ -757,6 +757,18 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["parallel-pending-report"]
     )
+    brief_overview, brief_report = flows["parallel-plans"][:2]
+    reschedule, resolution = flows["parallel-pending-report"][2:]
+    flows["parallel-brief-report"] = (
+        brief_overview, brief_report, reschedule,
+        (resolution[0], resolution[1],
+         "补答刚才待确认的回报。那次读的是英语会议开场第一句，不是新读的一遍。请列两件事现在各做到哪，下次什么时候做。",
+         resolution[3], resolution[4]),
+    )
+    flows["parallel-brief-report-life"] = tuple(
+        (case, "life", message, required, forbidden)
+        for case, _, message, required, forbidden in flows["parallel-brief-report"]
+    )
     flows["pause-and-close-plan"] = (
         ("pause-reading", "starter",
          "朕的纸书读到第十页，这周已读两次。之前 App 有回执，已设置周五读书提醒。阅读计划今天开始先暂停，没定哪天回来。这次只暂停计划。",
