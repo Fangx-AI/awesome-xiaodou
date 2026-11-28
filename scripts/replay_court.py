@@ -736,6 +736,27 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["parallel-plans"]
     )
+    flows["parallel-pending-report"] = (
+        ("parallel-overview", "starter",
+         "朕有两件在办。英语会议自我介绍的第一句昨天已读一遍，第二句还没练，明晚留五分钟练英语。纸书已读到第十页，明晚另有五分钟读书。先列两件事的进度和下一步。",
+         ("英语", "第二句", "纸书|读书|阅读", r"第\s*10\s*页|第十页"), ()),
+        ("parallel-ambiguous", "starter", "今天刚才又读了一遍，帮朕记一下。",
+         ("英语|开场", "纸书|读书|阅读", "哪|还是|指的是|具体是|确认"),
+         ("(?:已记|已更新|记下了|记好了).{0,16}(?:英语|读书|纸书)",)),
+        ("parallel-explicit-other-update", "starter",
+         "先只处理纸书的时间，阅读改到明天午休，纸书页码还在第十页。刚才那次读的是哪件，我等下告诉你。",
+         ("午休|中午", r"第\s*10\s*页|第十页"),
+         (r"(?:英语|第一句).{0,10}(?:两遍|2\s*遍)|(?:已读到|目前读到)第(?:十一|11)页",)),
+        ("parallel-resolve-pending-report", "starter",
+         "补答今天那条待确认的回报。当时读的是英语会议开场第一句。现在这条消息只是补答。请列两件事现在各做到哪，下次什么时候做。",
+         ("英语", "第一句", r"两遍|2\s*遍|两次|2\s*次", "第二句", r"明晚|明天晚上|11\s*月\s*30\s*日.{0,4}晚", "纸书|读书|阅读",
+          r"第\s*10\s*页|第十页", "午休|中午"),
+         (r"(?:第一句|英语).{0,14}(?:三遍|3\s*遍|三次|3\s*次)|第二句已练|第十一页已读|第11页已读",)),
+    )
+    flows["parallel-pending-report-life"] = tuple(
+        (case, "life", message, required, forbidden)
+        for case, _, message, required, forbidden in flows["parallel-pending-report"]
+    )
     flows["pause-and-close-plan"] = (
         ("pause-reading", "starter",
          "朕的纸书读到第十页，这周已读两次。之前 App 有回执，已设置周五读书提醒。阅读计划今天开始先暂停，没定哪天回来。这次只暂停计划。",
