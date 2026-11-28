@@ -6,21 +6,23 @@
 
 社区讨论：[观猹 · 小豆产品页](https://watcha.cn/products/xiao-dou) · [已整理的玩法更新](updates.md) · [来源登记](source-ledger.md)
 
-本次读到 8/8 个检索入口。
+本次读到 7/8 个检索入口。
 
-快照扫描时间：2026-11-29 02:56（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46178490232)
+快照扫描时间：2026-11-29 03:08（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46179610276)
+
+本次未读到：Google 新闻 · 工作流。
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　7 条
-- Google 新闻 · 工作流　3 条
-- Google 新闻 · 社区　4 条
+- Google 新闻 · 实测　8 条
+- Google 新闻 · 工作流　未读到
+- Google 新闻 · 社区　5 条
 - Google 新闻 · 知乎与视频社区　13 条
 - Google 新闻 · 抖音与公众号　0 条
-- Bing 新闻　3 条
+- Bing 新闻　1 条
 - 华尔街见闻　0 条
 - IT之家　0 条
 
@@ -34,7 +36,6 @@
 - 2026-11-26 18:01 · [体验小豆App：支持主动AI，豆包迎来进化？](<https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yVHRFZVBJdlNYNnFTNDlqV2NCQzJ1RmFDaWY3M1V2TG1PemthUC1VT1h0RTVGTHZ5dHVVX2FFQ2U1czhqM182aUVzdzZDMVBQUEN5eTRZUURzX2VKSGU1VA>) · Jiemian.com
 - 2026-11-26 01:10 · [小豆上手体验：AI 个人助理能帮我们做什么？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBjbDlTMzV5ZmRzUXNsR09mVE9mYVRORWV6eTl1N2laTXYzVnpOWlg1c3Iya1RhcEx6ZnVZdTZXa0VSaldiaU93ZGZfdTNPcEhJY0dFNksxS3dCVEg3>) · 知乎专栏
 - 2026-11-25 19:31 · [小豆不认生：实测字节Personal Agent，先有记忆后有助理](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFAwRDZENDFKS2pnUUlGWUFhdGcyNkR3ZDdMNTBDdUg2RW80bkgydUNTa0V4R21FT1dGUXdUNEV1OUNTT1Fqa2pCazlMYk5oaHdzODM3QkNIODRTS0x2>) · 知乎专栏
-- 2026-11-25 16:03 · [豆包新App「小豆」实测：不用换手机，都能用上“豆包手机”了？](<https://news.qq.com/rain/a/20261125A0AW7J00>) · Bing 新闻
 - 2026-11-25 11:31 · [实测小豆手机 我用豆包旗下的 AI 助理「小豆」连接 Apple 健康，核对步数，再建好 12 周跟进任务、称重提醒和每日汇总。 这篇不晒减重成果，只讲我怎么设置、核对时发现了什么，以及你照着做要注意哪些事👇 https://t.co/Z3R9AI5bwB](<https://news.google.com/rss/articles/CBMiZ0FVX3lxTE15T0Qxd2lLUW5faVRYOWFEaXBLWDREV0t4YWlVbVY2M3ZZckRfUVFzUHpaclVkLXRVUFl2M01wOEdPN25DMzU4b19KcU0yeWg1V0NqNWtBS3NESDFWMkhQT1pTdTlDcE0>) · X
 - 2026-11-25 10:54 · [实测“小豆”：打通飞书是大杀器；Personal Agent的考验还是在模型智能](<https://news.google.com/rss/articles/CBMijAFBVV95cUxOMmVlTWx1RXVMaGcwWWNxNnEtR2ppdWg0cFg3Qzh6MGNQY2FOUVZLdFgwTlFnSklyeUJzVzRZVWF3V0tJTk1NdlVFN0hzaG55UnhOc0s4ejhvbm96VE9MazdNRHVCUV8xamtnT2FDWThYeUNkU3BaOGl6RGNUaXVual81aUZyQVVzSjZoNA>) · Sohu
 - 2026-11-25 08:18 · [国产Muse来了？豆包小豆首日实测](<https://news.google.com/rss/articles/CBMicEFVX3lxTFBZV2M0SjVUcTJYQWNiNnFTRnhFbGJZM0xNemNhN2N6eDRlc05UekpMWGNxTC1pRVhVbng5MC1pU3FVOG9UNzl2dWIxWncyUjBmdUlmbmJrbkRnQV9QLUZJX1pDc1JhNHJKUlZHM2xOR3A>) · 53AI
