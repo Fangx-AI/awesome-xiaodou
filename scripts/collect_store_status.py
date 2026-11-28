@@ -2,7 +2,7 @@
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -12,6 +12,7 @@ PAGE = ROOT / "docs/app-stores.md"
 APPLE_PAGE = "https://apps.apple.com/cn/app/id6815582077"
 XIAOMI_PAGE = "https://app.mi.com/details?id=com.larus.doubaom"
 VERSION = r"[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}"
+BEIJING = timezone(timedelta(hours=8))
 
 
 def version(value):
@@ -25,8 +26,15 @@ def apple_metadata(payload):
                    if row.get("trackId") == 6815582077), None)
     if result is None:
         raise ValueError("App Store lookup did not return Xiaodou")
-    return {"version": version(result["version"]),
-            "minimum_ios": version(result["minimumOsVersion"])}
+    listing = {"version": version(result["version"]),
+               "minimum_ios": version(result["minimumOsVersion"])}
+    try:
+        timestamp = datetime.fromisoformat(result.get("currentVersionReleaseDate", ""))
+    except (TypeError, ValueError):
+        return listing
+    if timestamp.tzinfo is not None:
+        listing["version_date"] = timestamp.astimezone(BEIJING).date().isoformat()
+    return listing
 
 
 def xiaomi_metadata(payload):
@@ -34,7 +42,14 @@ def xiaomi_metadata(payload):
     if not label or not re.search(r">\s*com\.larus\.doubaom\s*<", payload):
         raise ValueError("Xiaomi listing identity or version not found")
     maintenance = re.search(r'<a\b[^>]*\bid=["\']maintenanceDownloadBtn["\'][^>]*>\s*维护中\s*</a>', payload)
-    return {"version": label[1], "download_maintenance": bool(maintenance)}
+    listing = {"version": label[1], "download_maintenance": bool(maintenance)}
+    updated = re.search(r">\s*更新时间\s*</div>\s*<div[^>]*>\s*(\d{4}-\d{2}-\d{2})\s*</div>", payload)
+    if updated:
+        try:
+            listing["version_date"] = date.fromisoformat(updated[1]).isoformat()
+        except ValueError:
+            pass
+    return listing
 
 
 SOURCES = {
@@ -74,15 +89,16 @@ def render(snapshots):
     lines = [
         "# 小豆公开商店条目", "",
         "[下载和开通](install.md#下载和开通) · [真机使用记录](field-tests/README.md)", "",
-        "随玩法雷达检查两个公开商店条目。设备能否安装、账号能否开通，以及 Skill 能否执行任务，按各自的实际结果登记。", "",
-        "| 商店 | 商店显示 | 上次成功读取（北京时间） | 本轮检查 |", "| --- | --- | --- | --- |",
+        "随玩法雷达检查两个公开商店。版本日期取自商店，和我们最近读取网页的日期分开。设备能否安装、账号能否开通，以及 Skill 能否执行任务，按实际结果登记。", "",
+        "| 商店 | 商店显示 | 版本日期 | 上次成功读取（北京时间） | 本轮检查 |", "| --- | --- | --- | --- | --- |",
     ]
     links = {"apple": f"[中国区 App Store]({APPLE_PAGE})",
              "xiaomi": f"[小米应用商店]({XIAOMI_PAGE})"}
     for key, link in links.items():
         row = snapshots[key]
         check = "已读到" if row["check"] == "success" else "暂未读到"
-        lines.append(f"| {link} | {listing_text(key, row)} | {row.get('observed_on', '暂无')} | {check} |")
+        version_date = row.get("listing", {}).get("version_date", "暂无")
+        lines.append(f"| {link} | {listing_text(key, row)} | {version_date} | {row.get('observed_on', '暂无')} | {check} |")
     return "\n".join(lines) + "\n"
 
 
@@ -92,7 +108,7 @@ def write_if_changed(path, content):
 
 
 def main():
-    today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
+    today = datetime.now(BEIJING).date().isoformat()
     previous = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {}
     scanned = {}
     with ThreadPoolExecutor(max_workers=len(SOURCES)) as pool:
