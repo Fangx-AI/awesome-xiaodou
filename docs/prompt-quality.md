@@ -198,3 +198,5 @@
 用 `--flow weight-weekly-evidence-plan-p01 --flow weight-weekly-evidence-weight --flow weight-weekly-evidence-scene-weight` 回放首周的体重和行动记录。基线中独立减肥版给未确认的饮料计划加了周一和周四。修改后六轮均通过并逐条复核。两次称重读数相同记为趋势待观察。周三取消后只重排周六十分钟，保留过去的完成记录与每周两次、自选日期的饮料安排。回放使用 Codex CLI 和虚构记录。 [CDC 记录和复盘建议](https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html)
 
 用 `--flow resume-one-message-starter --flow resume-one-message-plan-p07 --flow resume-one-message-full` 检查换对话续办。基线把英语目标当作旧提醒的标题。修订后，三个入口都把提醒识别信息留待核对。新对话只收到实际生成的摘要和用户的新条件，从三分钟文字澄清练习开始，不提前给答案。用户随后要求重建旧提醒时，回复先指出时间已过和结果未知，再请核对原记录。九轮人工复核通过，其中一轮「遇到不懂的词就主动请求澄清」补入等义检查。使用 Codex CLI 和虚构记录，未访问日历或使用小豆 App。
+
+用 `--flow shared-time-budget-starter --flow shared-time-budget-life --flow shared-time-budget-full` 回放两件事共用空档。基线有时把检查和提交直接排进最后五分钟，耗时尚未核对。修改后三个入口都核出 35 分钟的需求超过 20 分钟，先排截止更近的工作短稿，并单列待核耗时。收到截止延后和完整短版案例的回报后，今日改做短版，保留三条工作要点和八道已完成概念题。六轮均通过并人工复核。使用 Codex CLI 和虚构时段。 [Edict 门下审议与退回](https://github.com/cft0808/edict)
