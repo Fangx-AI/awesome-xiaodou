@@ -200,32 +200,39 @@ def comparison_report(records):
     version_counts = {"matched": 0, "different": 0, "unknown": 0}
     same_version = []
     screened = []
+    same_version_screened = []
     for item in records:
         start_status = {True: "started", False: "not_started", None: "unknown"}[item.get("second_started")]
         second_starts[start_status] += 1
         versions = item.get("app_versions", {})
+        versions_match = len(versions) == len(COMPARISON_ARMS) and versions["regular"] == versions["emperor"]
         if len(versions) < len(COMPARISON_ARMS):
             version_counts["unknown"] += 1
-        elif versions["regular"] == versions["emperor"]:
+        elif versions_match:
             version_counts["matched"] += 1
             same_version.append(item)
         else:
             version_counts["different"] += 1
         value = item.get("carryover", "unknown")
         counts[value] += 1
-        if value == "none":
-            screened.append(item)
-        elif value == "replan":
+        if value not in ("none", "replan"):
+            continue
+        checked = item
+        if value == "replan":
             # The first action and its follow-ups preceded the conflicting information.
-            screened.append({
+            checked = {
                 arm: {key: score for key, score in item.get(arm, {}).items() if key not in COMPARISON_REPLAN_FIELDS}
                 for arm in COMPARISON_ARMS
-            })
+            }
+        screened.append(checked)
+        if versions_match:
+            same_version_screened.append(checked)
     return {
         **score_comparison_pairs(records),
         "second_start_counts": second_starts,
         "app_version_counts": version_counts,
         "same_app_version": score_comparison_pairs(same_version),
+        "same_app_version_screened": score_comparison_pairs(same_version_screened),
         "carryover_counts": counts,
         "carryover_screened": score_comparison_pairs(screened),
     }

@@ -153,8 +153,13 @@ def render(report):
         f"两段对话核对后，{counts['none']} 人未发现具体内容沿用，"
         f"{counts['first_action']} 人在首步前发现沿用，{counts['replan']} 人在改案时发现沿用，"
         f"{counts['unknown']} 人尚未核对。样本数小或顺序结果不一致时，暂不判断哪个模式更好。", "",
-        "### 同一 App 版本的对照", "",
+        "### 同一 App 版本且已筛查对话沿用", "",
     ])
+    if compared["same_app_version_screened"]["enrolled"]:
+        lines.extend(comparison_lines(compared["same_app_version_screened"]))
+    else:
+        lines.extend(["暂无同时核对过两轮 App 版本与对话沿用的配对。", ""])
+    lines.extend(["### 同一 App 版本的对照", ""])
     if versions["matched"]:
         lines.extend(comparison_lines(compared["same_app_version"]))
     else:

@@ -331,6 +331,27 @@ class PilotMeasurementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "numeric App versions"):
             anonymize([{**materials[0], "app_versions": {"regular": "unknown"}}])
 
+    def test_primary_comparison_needs_matching_versions_and_a_carryover_check(self):
+        scores = {"first_action": True, "preserved": True, "affected_only": True, "replan_actionable": True}
+        matched = {"regular": "15.9.0", "emperor": "15.9.0"}
+        common = {"order": "emperor", "regular": scores, "emperor": scores}
+        trials = [
+            {**common, "id": "P-0001", "app_versions": matched, "carryover": "none"},
+            {**common, "id": "P-0002", "app_versions": matched, "carryover": "replan"},
+            {**common, "id": "P-0003", "app_versions": matched, "carryover": "first_action"},
+            {**common, "id": "P-0004", "app_versions": matched},
+            {**common, "id": "P-0005", "app_versions": {**matched, "emperor": "16.0.0"}, "carryover": "none"},
+        ]
+        report = summarize({"as_of": "2026-12-12", "comparisons": trials})
+        compared = report["matched_comparison"]
+        primary = compared["same_app_version_screened"]
+        self.assertEqual(primary["outcomes"]["first_action"]["pairs"], 2)
+        self.assertEqual(primary["outcomes"]["replan"]["pairs"], 1)
+        self.assertEqual(compared["by_order"]["emperor"]["same_app_version_screened"], primary)
+        self.assertEqual(compared["same_app_version"]["outcomes"]["replan"]["pairs"], 4)
+        self.assertEqual(compared["carryover_screened"]["outcomes"]["replan"]["pairs"], 2)
+        self.assertIn("同一 App 版本且已筛查对话沿用", render(report))
+
     def test_blind_review_rejects_role_labels_and_unmatched_codes(self):
         for excerpt in ("皇上，请先读一句。", "礼部建议先读一句。", "顾砚安排先读一句。", "回奏：已读一句。",
                         "早朝：今天先读一句。", "晚朝只复盘今天。", "臣建议先读一句。"):
