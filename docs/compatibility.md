@@ -20,6 +20,8 @@
 
 新版首页在 Chrome 的 1440px 浅色、390px 浅色和 320px 深色视口下，均能从首屏跳到开局、复制完整指令，并从开局区跳到 30 个生活计划。窄屏以触摸模式核对复制。 [本轮验证的首页版本](https://github.com/Fangx-AI/awesome-xiaodou/blob/837421e8135fcb96501a1cf8cf99821e32dc787e/README.md)
 
+2026 年 11 月 29 日，用 Chromium 模拟窄屏复查 v2.6.3。320px 深色视口能从首页跳到开局，展开后可复制到最后一行「我的目标」。390px 浅色视口能从场景页复制减肥开局。两份剪贴板内容与对应文本对照一致，浏览器会转换换行，GitHub 场景页还会把段首标记后的全角空格转成半角。点击首页下载取得的 ZIP 与 v2.6.3 发布包校验值一致。未登录时，「回报第一步做到哪了」会先跳转到 GitHub 登录页。 [本次核对的首页版本](https://github.com/Fangx-AI/awesome-xiaodou/blob/7d7bc937d70afad77a5c8e26a66244cbb13a49dd/README.md)
+
 ## 下载技能文件
 
 最新版 App 开局 ZIP 收录 30 个单独开局、五个分类的自填目标、通用开局和整包。技能 ZIP 随附五类重点计划手册、30 个生活计划、48 条提示词、九张人物图、百签和排盘工具。发布检查从解压包核对签文和历法输出。客户端原生导入与权限仍待真机验证。 [下载最新版](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [候选包构建记录](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot) · [导入步骤](install.md#豆包工作--支持-agent-skills-的客户端)
