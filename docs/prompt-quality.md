@@ -39,6 +39,8 @@
 
 现在可用 `python scripts/replay_court.py <输出 JSON> --all-flows` 一次回放所有连续场景。独立用例仍用不带参数的命令。
 
+读书笔记用 `--flow reading-check-claim-evidence-and-edition` 回放四轮。只凭记忆时回到电子版核对最相关的句子，拿到节选后区分作者观察与读者推断，纸版页码尚未核对时留在私有笔记的待核项。最后的读书会草稿只带核实过的电子版出处，并把留一点缓冲写成自己的尝试。首轮用「抄下最相关的一两句」表达核对原文，人工确认后纳入自动检查。全程使用虚构材料。
+
 求职跟进用 `--flow job-tracking-distinguishes-reposted-roles --flow job-tracking-separates-posting-and-application`。新版 P15 的六轮本地回放通过。覆盖同公司同名岗位的不同官方编号、不同公司复用同一个编号、来源待核的招聘平台条目，以及已上传简历但没有提交回执。新版把原本靠上下文推断的新旧岗位区分写进了开局。
 
 隔几天回来继续阅读的用例为 `--flow return-after-gap --flow return-after-gap-reading`。通用开局和自律阅读开局共回放六轮，核对未回报时保留未知状态，用户补报后从第三章第二页接着读，并沿用新给出的午饭后三分钟。两种开局在第二轮用了「待核」或「没有完成回报」等表述，人工核对后补入检查词，再用原输出复算。环境为无连接器的 Codex CLI。
