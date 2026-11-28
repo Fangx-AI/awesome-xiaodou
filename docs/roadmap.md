@@ -4,15 +4,17 @@
 
 ## 当前进展
 
-观测时间为 2026 年 11 月 29 日 01:39（北京时间）。GitHub 流量接口返回的最新访问与克隆记录为 11 月 27 日（UTC）。
+想试用，先从[首页选一个开局](../README.md#一句话在小豆里开始)。想对照版本，可直接查看[最新发布](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest)、[核对过的兼容范围](compatibility.md)或[换回旧版开局](install.md#换回旧版开局)。
+
+下表的 GitHub 快照采集于 2026 年 11 月 29 日 05:01（北京时间）。访问与克隆记录更新至 11 月 27 日（UTC）。
 
 | 观测项 | 已有结果 |
 | --- | --- |
 | GitHub | 2 Star、0 Fork。最近 14 天记录 68 次浏览、31 个独立访客，以及 271 次克隆、115 个独立克隆者。 [仓库与实时 Star](https://github.com/Fangx-AI/awesome-xiaodou/stargazers) |
 | 最常打开的页面 | 仓库首页记录 44 次浏览、26 个独立访客，是接口返回中访问最多的页面。 [仓库首页](https://github.com/Fangx-AI/awesome-xiaodou#readme) |
-| 公开发布 | 观测时最新版为 v2.6.2，GitHub 接口返回 App 开局 ZIP 和完整技能 ZIP 的下载数均为 0。附件计数可包含维护者的校验下载。 [发布包与校验值](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.2) |
-| 已校验的入口 | GitHub 页面已检查 320px、390px 和桌面宽度的复制路径。五份场景开局可直接从示例进入。 [使用状态](compatibility.md) · [场景入口](share-cards.md) |
-| 用户证据 | 已登记的小豆独立 App 真机测试为 0。公开入口尚未收到冷读、七天试用或两种模式对照的回报，尚无经核对的首步完成人数。 [真机登记](field-tests/README.md) · [七天试用回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Aseven-day-trial) · [两种模式对照回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Amode-comparison) |
+| 公开发布 | 观测时最新版为 v2.6.12，两份 ZIP 当时下载计数均为 0。该版把在线开局固定到下载包对应的提交。 [本次记录的发行版](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.12) |
+| 已校验的入口 | GitHub 复制路径已检查 320px、390px 和桌面视口。30 个计划均提供同版本的纯文本开局。 [使用状态](compatibility.md) · [计划目录](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划) |
+| 用户证据 | 当前登记为 0 次 App 真机测试，尚无经核对的首步完成记录。冷读、七天试用和两种模式对照暂未收到公开回报。 [真机登记](field-tests/README.md) · [冷读回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Acold-read) · [七天试用回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Aseven-day-trial) · [两种模式对照回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Amode-comparison) |
 
 访问和克隆用 GitHub 的滚动窗口，附件下载量按版本累计。第一个真实任务的完成人数按核对过的用户回报去重。浏览、克隆和下载可以观察传播，只有实际发出开局消息才进入试用统计。 [GitHub 流量口径](https://docs.github.com/en/rest/metrics/traffic) · [试用观察与统计](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-observer.md)
 
