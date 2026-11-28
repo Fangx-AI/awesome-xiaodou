@@ -382,6 +382,27 @@ class PilotMeasurementTests(unittest.TestCase):
             "unspecified": {"started": 3, "completion": {"numerator": 0, "denominator": 2, "percent": 0.0}},
         })
 
+    def test_late_report_uses_the_actual_completion_date(self):
+        trial = {"id": "P-0001", "started_on": "2026-12-01"}
+        earlier = summarize({"as_of": "2026-12-08", "trials": [trial]})
+        self.assertEqual(earlier["seven_day_unreported"], 1)
+        with_completion = {**trial, "finished_on": "2026-12-08", "completion_reported_on": "2026-12-09"}
+        after = summarize({"as_of": "2026-12-09", "trials": [with_completion]})
+        self.assertEqual(after["seven_day_completion"]["numerator"], 1)
+        self.assertEqual(after["seven_day_unreported"], 0)
+        self.assertEqual(after["seven_day_late_reports"], 1)
+        self.assertIn("已确认到期后补报、实际按时完成的有 1 人", render(after))
+
+        late_completion = summarize({"as_of": "2026-12-09", "trials": [
+            {**with_completion, "finished_on": "2026-12-09"},
+        ]})
+        self.assertEqual(late_completion["seven_day_completion"]["numerator"], 0)
+        self.assertEqual(late_completion["seven_day_late_reports"], 0)
+        with self.assertRaisesRegex(ValueError, "completion_reported_on"):
+            summarize({"as_of": "2026-12-09", "trials": [
+                {**with_completion, "completion_reported_on": "2026-12-07"},
+            ]})
+
     def test_explicit_incompletion_requires_the_completed_window_and_consistent_result(self):
         for evidence in ({"no_completion_reported_on": "2026-12-07"},
                          {"no_completion_reported_on": "2026-12-08", "finished_on": "2026-12-08"}):

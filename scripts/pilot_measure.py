@@ -294,6 +294,7 @@ def summarize(data):
 
     ready = first_action_observed = 0
     seven_day_eligible = finished = reported_incomplete = changes = good_changes = 0
+    seven_day_late_reports = 0
     unscored_changes = 0
     returned = prompted_returns = return_eligible = 0
     channels, starters, shared_scenes = {}, {}, {}
@@ -301,7 +302,7 @@ def summarize(data):
     starts = {}
     for item in trials:
         check_keys(item, ("id", "channel", "starter", "shared_scene", "started_on", "first_action", "first_action_observation", "finished_on",
-                          "no_completion_reported_on", "change", "return"), "trial")
+                          "completion_reported_on", "no_completion_reported_on", "change", "return"), "trial")
         channel = item.get("channel", "unspecified")
         if not isinstance(channel, str) or not re.fullmatch(r"[a-z0-9-]{1,32}", channel):
             raise ValueError("trial channel must be an anonymous label")
@@ -336,6 +337,11 @@ def summarize(data):
             end = read_day(item["finished_on"], "finished_on")
             if not start <= end <= as_of:
                 raise ValueError("finished_on is outside the observed interval")
+        if "completion_reported_on" in item:
+            completed_report = read_day(item["completion_reported_on"], "completion_reported_on")
+            if end is None or not end <= completed_report <= as_of:
+                raise ValueError("completion_reported_on requires a finish date and must fall between finished_on and as_of")
+            seven_day_late_reports += end <= due < completed_report
 
         reported_no_completion = "no_completion_reported_on" in item
         if reported_no_completion:
@@ -397,6 +403,7 @@ def summarize(data):
             starter: summarize_first_action_timing(group) for starter, group in sorted(first_action_timing.items())
         },
         "seven_day_completion": ratio(finished, seven_day_eligible),
+        "seven_day_late_reports": seven_day_late_reports,
         "seven_day_reported_incomplete": reported_incomplete,
         "seven_day_unreported": seven_day_eligible - finished - reported_incomplete,
         "pending_seven_day_window": len(trials) - seven_day_eligible,

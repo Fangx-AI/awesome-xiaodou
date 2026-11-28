@@ -68,6 +68,7 @@ def render(report):
         f"七天窗口还有 {pending} 人未到期。已到期者中，{unreported} 人未回报，"
         f"{incomplete} 人明确到期未完成或到期后才完成。"
         f"计划变动中有 {report['replanning_unscored']} 次材料不足，保留在分母。",
+        f"已确认到期后补报、实际按时完成的有 {report.get('seven_day_late_reports', 0)} 人。",
         "",
         "## 普通小豆与皇帝模式", "",
     ])
