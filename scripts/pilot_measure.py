@@ -27,6 +27,7 @@ TRIAL_STARTERS = ("xiaodou-start.txt", PLAN_PACK.name,
                   *(f"life-plans/{path.name}" for path in PLAN_STARTER_FILES.values()))
 SHARED_SCENES = ("weight", "fitness", "reading", "english", "study-abroad")
 ACCESS_STAGES = ("find", "install", "login", "activate", "send", "other")
+ACCESS_SURFACES = ("store_app", "store_web", "xiaodou_app", "unknown")
 
 
 def check_keys(value, allowed, label):
@@ -227,11 +228,15 @@ def summarize_comparisons(records):
 def summarize_access(records, starts, as_of):
     check_ids(records, "access_blocks")
     by_stage = {stage: {"reported": 0, "recovered": 0, "started_trial": 0} for stage in ACCESS_STAGES}
+    by_surface = dict.fromkeys(ACCESS_SURFACES, 0)
     for item in records:
-        check_keys(item, ("id", "stage", "observed_on", "recovered_on"), "access block")
+        check_keys(item, ("id", "stage", "surface", "observed_on", "recovered_on"), "access block")
         stage = item.get("stage")
         if stage not in ACCESS_STAGES:
             raise ValueError("access block stage must name a supported pre-start step")
+        surface = item.get("surface", "unknown")
+        if surface not in ACCESS_SURFACES:
+            raise ValueError("access block surface must name where the participant saw the problem")
         observed = read_day(item.get("observed_on"), "observed_on")
         start = starts.get(item["id"])
         if observed > as_of or (start is not None and observed > start):
@@ -241,13 +246,14 @@ def summarize_access(records, starts, as_of):
             if not observed <= recovered <= (start or as_of):
                 raise ValueError("recovered_on is outside the observed pre-start interval")
         counts = by_stage[stage]
+        by_surface[surface] += 1
         counts["reported"] += 1
         counts["recovered"] += "recovered_on" in item or start is not None
         counts["started_trial"] += start is not None
 
     for counts in by_stage.values():
         counts["recovery_unconfirmed"] = counts["reported"] - counts["recovered"]
-    return {"by_stage": by_stage, "people": len(records)}
+    return {"by_stage": by_stage, "by_surface": by_surface, "people": len(records)}
 
 
 def summarize(data):

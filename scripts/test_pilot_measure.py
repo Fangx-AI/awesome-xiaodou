@@ -121,10 +121,13 @@ class PilotMeasurementTests(unittest.TestCase):
     def test_access_recovery_stays_separate_from_trial_counts(self):
         report = summarize({"as_of": "2026-12-12", "access_blocks": [
             {"id": "P-0001", "stage": "activate", "observed_on": "2026-12-01"},
-            {"id": "P-0002", "stage": "activate", "observed_on": "2026-12-01"},
-            {"id": "P-0003", "stage": "install", "observed_on": "2026-12-02", "recovered_on": "2026-12-03"},
+            {"id": "P-0002", "stage": "activate", "surface": "xiaodou_app", "observed_on": "2026-12-01"},
+            {"id": "P-0003", "stage": "install", "surface": "store_web", "observed_on": "2026-12-02", "recovered_on": "2026-12-03"},
         ], "trials": [{"id": "P-0002", "started_on": "2026-12-03", "finished_on": "2026-12-04"}]})
         self.assertEqual(report["app_access"]["people"], 3)
+        self.assertEqual(report["app_access"]["by_surface"], {
+            "store_app": 0, "store_web": 1, "xiaodou_app": 1, "unknown": 1,
+        })
         self.assertEqual(report["app_access"]["by_stage"]["activate"], {
             "reported": 2, "recovered": 1, "started_trial": 1, "recovery_unconfirmed": 1,
         })
@@ -141,6 +144,7 @@ class PilotMeasurementTests(unittest.TestCase):
         for records, reason in (
             ([block, block], "duplicate participant"),
             ([{**block, "stage": "finished"}], "supported pre-start step"),
+            ([{**block, "surface": "finished"}], "surface must name where"),
             ([{**block, "observed_on": "2026-12-05"}], "no later than trial start"),
             ([{**block, "recovered_on": "2026-12-01"}], "outside the observed"),
             ([{**block, "recovered_on": "2026-12-05"}], "outside the observed"),
