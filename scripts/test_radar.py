@@ -72,6 +72,23 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(radar.article_key("https://m.weibo.cn/detail/5368835221753457"),
                          radar.article_key(reviewed[0]["url"]))
 
+    def test_later_feed_can_join_existing_headline_and_url_groups(self):
+        now = datetime(2026, 11, 29, 3, 20, tzinfo=radar.CHINA)
+        earlier = (now - timedelta(hours=2)).isoformat()
+        indirect = {"title": "实测小豆安排补货", "url": "https://news.google.com/rss/articles/test",
+                    "published": earlier, "first_seen": earlier, "publisher": "测试媒体", "feed": "Google"}
+        direct = {**indirect, "title": "小豆能提醒买猫粮吗", "url": "https://example.com/restock",
+                  "first_seen": now.isoformat(), "feed": "Bing"}
+        bridge = {**direct, "title": indirect["title"]}
+        unrelated = {**direct, "title": "实测小豆安排会议", "url": "https://example.com/meeting"}
+        queue = radar.merge_queue([indirect, direct], [bridge, unrelated], [], now)
+        self.assertEqual(len(queue), 2)
+        self.assertIn({**direct, "first_seen": earlier}, queue)
+        self.assertIn(unrelated, queue)
+
+        reviewed = [{"url": direct["url"]}]
+        self.assertEqual(radar.merge_queue([indirect, direct], [bridge, unrelated], reviewed, now), [unrelated])
+
     def test_empty_results_distinguish_failed_sources(self):
         now = datetime.now(radar.CHINA)
         clean = radar.output_page([], now, [])
