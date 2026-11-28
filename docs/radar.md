@@ -8,7 +8,7 @@
 
 本次读到 7/8 个检索入口。
 
-快照扫描时间：2026-11-29 06:38（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46197643043)
+快照扫描时间：2026-11-29 06:54（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46198946956)
 
 本次未读到：Bing 新闻。
 
@@ -20,7 +20,7 @@
 - Google 新闻 · 实测　8 条
 - Google 新闻 · 工作流　2 条
 - Google 新闻 · 社区　4 条
-- Google 新闻 · 知乎与视频社区　12 条
+- Google 新闻 · 知乎与视频社区　13 条
 - Google 新闻 · 抖音与公众号　0 条
 - Bing 新闻　未读到
 - 华尔街见闻　0 条
