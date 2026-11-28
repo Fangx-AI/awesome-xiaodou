@@ -17,6 +17,8 @@
 
 ## GitHub 入口验证
 
+本轮在实际 GitHub 仓库首页验证了新版计划导航。320px 深色触摸视口从首页直接打开跑步计划，390px 浅色触摸视口从「查看全部 30 个计划」进入财务与生活，再打开旅行计划，1440px 浅色视口复制职业与工作的自填目标开局。三条都通过代码块复制按钮，剪贴板包含末行「我的目标」。与对应提交的源文件对照时统一了换行和全角空格。 [核对过的首页版本](https://github.com/Fangx-AI/awesome-xiaodou/blob/8abc8dfa0551eb43acca9741a00fa789e50a68e8/README.md)
+
 在 Chrome 打开 GitHub 仓库的公开首页，检查了 1440px 浅色、390px 浅色和 320px 深色三个视口。都能点到开局、展开并复制，剪贴板内容与对应提交的文本一致，下载入口也能跳到公开指南。320px 下长行在代码框内横向滚动。 [核对过的 README 版本](https://github.com/Fangx-AI/awesome-xiaodou/blob/4dbb830a235f73f625f0b0b36c100fd224dafd3d/README.md)
 
 2026 年 11 月 29 日，在 Chromium 以 320px 深色视口从 GitHub 首页展开并复制通用开局，以 390px 浅色视口从首页跳到减肥场景并复制。两份文本与 v2.6.9 对应文件一致，比较时统一了换行和全角空格。从 GitHub 首页下载的 App 开局 ZIP，SHA-256 与 v2.6.9 发布包一致。 [对应的开局源码](https://github.com/Fangx-AI/awesome-xiaodou/tree/skill-v2.6.9/prompts)
