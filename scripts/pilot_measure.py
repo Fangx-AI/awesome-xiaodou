@@ -346,7 +346,7 @@ def summarize(data):
         check_keys(item, ("id", "channel", "starter", "shared_scene", "platform", "app_version",
                           "started_on", "first_action", "first_action_observation", "finished_on",
                           "completion_reported_on", "no_completion_reported_on", "incomplete_progress",
-                          "first_step_block",
+                          "first_step_block", "cross_cohort_id_pending",
                           "change", "return"), "trial")
         channel = item.get("channel", "unspecified")
         if not isinstance(channel, str) or not re.fullmatch(r"[a-z0-9-]{1,32}", channel):
@@ -365,7 +365,8 @@ def summarize(data):
             not isinstance(app_version, str) or not APP_VERSION.fullmatch(app_version)
         ):
             raise ValueError("trial app_version must be a numeric App version")
-        check_flags({key: item[key] for key in ("first_action",) if key in item}, ("first_action",), "trial")
+        flags = ("first_action", "cross_cohort_id_pending")
+        check_flags({key: item[key] for key in flags if key in item}, flags, "trial")
         start = read_day(item.get("started_on"), "started_on")
         if start > as_of:
             raise ValueError("started_on is after as_of")
@@ -522,6 +523,7 @@ def summarize_cumulative(sources):
     participant_channels = {}
     first_completions = {}
     trial_rows = 0
+    pending_rows = pending_completed_rows = 0
     for source in sources:
         report = summarize(source)
         cohort = source.get("cohort")
@@ -531,6 +533,10 @@ def summarize_cumulative(sources):
             raise ValueError("supply only one authoritative snapshot for each cohort")
         cohorts[cohort] = {"as_of": report["as_of"], "candidate_commit": report["candidate_commit"]}
         for trial in source.get("trials", []):
+            if trial.get("cross_cohort_id_pending"):
+                pending_rows += 1
+                pending_completed_rows += "finished_on" in trial
+                continue
             trial_rows += 1
             participant = trial["id"]
             channels = participant_channels.setdefault(participant, set())
@@ -560,6 +566,8 @@ def summarize_cumulative(sources):
         "unique_started": len(participant_channels),
         "unique_completed": len(first_completions),
         "first_completions_by_month": dict(sorted(by_month.items())),
+        "pending_cross_cohort_trial_rows": pending_rows,
+        "pending_cross_cohort_completed_rows": pending_completed_rows,
         "duplicate_trial_rows": trial_rows - len(participant_channels),
         "attribution_conflicts": attribution_conflicts,
         "by_channel": dict(sorted(by_channel.items())),

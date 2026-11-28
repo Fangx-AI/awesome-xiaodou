@@ -116,6 +116,8 @@ App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把�
 
 每批快照填写稳定的 `cohort` 标识和 `candidate_commit`，例如 `may-pilot-a` 和完整提交号。跨批统计只传每批的最新有效快照。若收回旧的完成记录，就修正那一批快照再运行。
 
+已确认在本批独立参与、但只有本批临时编号时，填 `cross_cohort_id_pending: true`。批内统计照常，累计报告用 `pending_cross_cohort_trial_rows` 和 `pending_cross_cohort_completed_rows` 列出待核记录条数。核对到全项目编号后，在该批快照替换为全项目编号，去掉待核标记再重算。同一批若已经有该编号，先合并并核对两条记录。无法核对时保留待核标记。
+
 ```bash
 python scripts/pilot_measure.py --cumulative <首批快照.json> <下一批快照.json>
 ```

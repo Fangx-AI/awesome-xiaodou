@@ -246,6 +246,23 @@ class PilotMeasurementTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "cohort label and candidate commit"):
                 summarize_cumulative([{key: value for key, value in source.items() if key != field}])
 
+    def test_cumulative_sets_aside_unlinked_rows_until_they_can_be_deduplicated(self):
+        pilot = {"cohort": "pilot", "candidate_commit": "a" * 40, "as_of": "2026-12-18", "trials": [
+            {"id": "P-0001", "started_on": "2026-12-01", "finished_on": "2026-12-02"},
+        ]}
+        trial = {"id": "P-0002", "started_on": "2026-12-10", "finished_on": "2026-12-11"}
+        follow_up = {**pilot, "cohort": "follow-up", "trials": [{**trial, "cross_cohort_id_pending": True}]}
+        self.assertEqual(summarize(follow_up)["seven_day_completion"]["numerator"], 1)
+        pending = summarize_cumulative([pilot, follow_up])
+        self.assertEqual(pending["unique_started"], 1)
+        self.assertEqual(pending["unique_completed"], 1)
+        self.assertEqual(pending["pending_cross_cohort_trial_rows"], 1)
+        self.assertEqual(pending["pending_cross_cohort_completed_rows"], 1)
+        linked = summarize_cumulative([pilot, {**follow_up, "trials": [{**trial, "id": "P-0001"}]}])
+        self.assertEqual(linked["unique_completed"], 1)
+        self.assertEqual(linked["duplicate_trial_rows"], 1)
+        self.assertEqual(linked["pending_cross_cohort_trial_rows"], 0)
+
     def test_blind_packet_round_trip_preserves_missing_arms(self):
         reviewer, key = anonymize([
             {"id": "P-0001", "order": "emperor", "task": "练会议开场",
