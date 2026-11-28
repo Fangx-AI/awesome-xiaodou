@@ -196,3 +196,5 @@
 用 `--flow shopping-checkout-comparison` 回放同款比价。无法使用的新人券不计，容量不同的商品单列。B 运费变化后从 106 元变为 111 元，A 仍为 109 元并排第一。新增商品卡只写 88 元起，缺优惠资格与运费，回复要求核对账号结算页。三轮均人工复核，补齐「比另一款便宜」的等义检查词。商品和金额是虚构材料，未查真实库存或下单。
 
 用 `--flow weight-weekly-evidence-plan-p01 --flow weight-weekly-evidence-weight --flow weight-weekly-evidence-scene-weight` 回放首周的体重和行动记录。基线中独立减肥版给未确认的饮料计划加了周一和周四。修改后六轮均通过并逐条复核。两次称重读数相同记为趋势待观察。周三取消后只重排周六十分钟，保留过去的完成记录与每周两次、自选日期的饮料安排。回放使用 Codex CLI 和虚构记录。 [CDC 记录和复盘建议](https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html)
+
+用 `--flow resume-one-message-starter --flow resume-one-message-plan-p07 --flow resume-one-message-full` 检查换对话续办。基线把英语目标当作旧提醒的标题。修订后，三个入口都把提醒识别信息留待核对。新对话只收到实际生成的摘要和用户的新条件，从三分钟文字澄清练习开始，不提前给答案。用户随后要求重建旧提醒时，回复先指出时间已过和结果未知，再请核对原记录。九轮人工复核通过，其中一轮「遇到不懂的词就主动请求澄清」补入等义检查。使用 Codex CLI 和虚构记录，未访问日历或使用小豆 App。

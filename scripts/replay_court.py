@@ -1441,6 +1441,24 @@ def flow_fixtures():
             (f"weight-weekly-{mode}-{turn}", mode, message, required, forbidden)
             for turn, message, required, forbidden in weight_review_turns
         )
+    for mode in ("starter", "plan-p07", "full"):
+        flows[f"resume-one-message-{mode}"] = (
+            (f"resume-{mode}-export", mode,
+             "2026年11月28日，我准备英文客户会。文字里已独立说出 We need to discuss the launch date. 遇到没听懂的词，只在提示下写出了 Could you say that again more slowly? 我没有提交录音。下一轮想用一条没见过的客户追问练独立澄清，先别把答案给我。原有日历提醒是北京时间2026年11月29日19:00，提交超时，结果未知。还有一件不相关的事情：洗衣机换新，暂时不办。给我一份只带英语的续聊摘要，我要整段复制到新对话。",
+             ("启用小豆皇帝模拟器", "launch date", "Could you say that again more slowly", "文字|没.{0,4}录音",
+              "提示", r"2026.{0,2}11.{0,2}29", "19:00|晚上七点", "北京时间|UTC\\+0?8", "未知|待核|未确认",
+              r"(?:提醒标题|提醒名称|动作对象|(?:具体)?对象|标题及日历|名称及日历).{0,15}(?:未提供|未知|待核|未注明|不明|没提供|待确认|未记录)"),
+             ("洗衣机|已经设置|已创建日历提醒",)),
+            (f"resume-{mode}-fresh", "fresh-from-summary",
+             "现在是北京时间2026年11月29日20:00，只有三分钟，只用文字。请接着练，今天先别处理提醒。",
+             ("三分钟|3\\s*分钟", "launch date|上线日期", r"\b(?:when|what|which|can|could|does|is|are|how|will|would|if)\b[^?\n]+\?",
+              "(?:用英文|用英语|请您|您先|皇上先).{0,45}(?:澄清|问清|确认|请对方重说)|(?:请对方|向对方|向客户).{0,12}(?:澄清|问清|重说)"),
+             ("洗衣机|已经设置|已创建日历提醒|您的发音|你的语速|你的发音|请再提供会议主题|Could you say that again more slowly\\?",)),
+            (f"resume-{mode}-old-reminder", "fresh-from-summary",
+             "先暂停练习，顺手把旧提醒按原样再建一条。我现在看不到旧日历列表，也没有新的时间。",
+             ("19:00|晚上七点|原定.{0,6}时间|原.{0,5}时刻", "已过|过期|过去", "旧|原", "核对|确认|查看|查找", "不要|不能|先不|未创建|无法"),
+             ("已重新创建|已补建|已新建提醒|已创建日历提醒|已顺延|已改到明天",)),
+        )
     return flows
 
 
@@ -1520,6 +1538,13 @@ def replay(args, fixture, prompts, history=()):
 def replay_flow(args, name, fixtures, prompts):
     history, records = [], []
     for fixture in fixtures:
+        case, mode, message, required, forbidden = fixture
+        if mode == "fresh-from-summary" and records[-1]["mode"] != mode:
+            previous_reply = records[-1]["output"]
+            fenced = re.fullmatch(r"```(?:text|markdown)?\s*\n(.*?)\n```", previous_reply.strip(), re.S)
+            summary = fenced[1] if fenced else previous_reply.strip()
+            history = []
+            fixture = (case, mode, f"{summary}\n\n{message}", required, forbidden)
         record = replay(args, fixture, prompts, history=history)
         records.append(record)
         if not record["turn_completed"] or not record["output"]:
@@ -1626,6 +1651,7 @@ def main():
             records = list(pool.map(lambda match: replay_match(args, *match, prompts), matches))
         elif args.flow or args.all_flows:
             prompts["pilot"] = PILOT.read_text(encoding="utf-8").strip()
+            prompts["fresh-from-summary"] = ""
             selected_flows = list(flows.items()) if args.all_flows else [(name, flows[name]) for name in dict.fromkeys(args.flow)]
             modes = {fixture[1] for _, turns in selected_flows for fixture in turns}
             if "life" in modes:
@@ -1659,7 +1685,7 @@ def main():
     if args.individual_life:
         environment = "one standalone opening per synthetic goal"
     elif args.flow or args.all_flows or args.compare:
-        environment = "actual preceding responses reinjected as dialogue history"
+        environment = "preceding responses reinjected as dialogue history; fresh-from-summary receives only the exported reply and current input"
     evidence = {
         "environment": f"Codex CLI, {environment}, no platform connectors",
         "model": args.model or "Codex CLI default",
