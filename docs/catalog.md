@@ -52,7 +52,7 @@
 | 25 | [搜索并播放音乐](../playbooks/25-music.md) | 作者体验（聚合页） | S10 |
 | 26 | [查车次并发现目的地活动](../playbooks/26-train-events.md) | 作者体验（聚合页） | S10 |
 | 37 | [拍照识别物品](../playbooks/37-photo-object.md) | 第三方体验 | S7 |
-| 42 | [筛选高铁并准备待支付订单](../playbooks/42-rail-order-preview.md) | 第三方实测：建单并停在待支付 | S25 |
+| 42 | [筛选高铁并准备待支付订单](../playbooks/42-rail-order-preview.md) | 第三方实测：建单并停在待支付 | S25, S39, S40 |
 
 ## 长期跟进与兴趣
 
