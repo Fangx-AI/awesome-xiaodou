@@ -6,15 +6,13 @@
 
 **中书省问清目标 → 门下省核对时间和条件 → 尚书省派六部交付。** 时间或预算变了，已完成的照算，只改受影响的安排。设提醒、发消息等操作，等你确认后再办。
 
-[已开通？复制开局](#一句话在小豆里开始) · [下载小豆 App](docs/install.md#下载和开通) · [开通或发送卡住了](docs/install.md#开通或发送卡住了)
-
-<img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
-
 ## 一句话在小豆里开始
 
-选一个目标，点代码块右上角复制全文。到**小豆独立 App** 新建对话，一次发出。
+选一件想办的事，点代码块右上角复制全文，到**小豆独立 App** 的新对话一次发出。
 
-**复制场景开局**　[减肥](prompts/life-plans/scenes.md#减肥) · [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个生活计划](#30-个生活计划)
+**选目标**　[减肥](prompts/life-plans/scenes.md#减肥) · [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个生活计划](#30-个生活计划)
+
+**还没开通小豆？** [下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办) · [发送卡住了](docs/install.md#开通或发送卡住了)
 
 <details>
 <summary><strong>自填目标 · 展开并复制开局</strong></summary>
@@ -102,7 +100,7 @@
 
 </details>
 
-[第一次看这页？告诉我们你点了哪里](docs/field-tests/cold-read.md)，用浏览器就能参加。
+<img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
 
 ## 朕要减肥
 
@@ -220,6 +218,7 @@
 <details>
 <summary>下载、试用记录与建设计划</summary>
 
+- [反馈首页第一印象](docs/field-tests/cold-read.md)，用浏览器就能参加。
 - [下载 · App 开局包与完整技能包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [S0 候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot)
 - [小豆真机首测](docs/field-tests/pilot-s0.md) · [试用案例](docs/prompt-quality.md) · [提示词出处](skills/xiaodou-skill/references/prompt-sources.md) · [建设计划](docs/roadmap.md)
 - [玩法雷达](docs/radar.md) · [作者分享](docs/community.md) · [失败记录](docs/failures.md) · [来源登记](docs/source-ledger.md)
