@@ -224,22 +224,35 @@ def merge_queue(previous, scanned, existing, now):
     }
     reviewed_titles = {normalize_title("豆包推出小豆，大厂争夺个人AI入口")}
     reviewed_titles.update(normalize_title(source["title"]) for source in existing if source.get("title"))
-    by_title, by_url, queue = {}, {}, []
+    reviewed = {("url", url) for url in reviewed_urls} | {("title", title) for title in reviewed_titles}
+    aliases, candidates = {}, []
     for row in previous + scanned:
         if datetime.fromisoformat(row["published"]) < now - timedelta(days=7):
             continue
         title = normalize_title(row["title"])
         url = article_key(row["url"])
         publisher = "X" if url.startswith("x:") else row["publisher"]
-        if title in reviewed_titles or url in reviewed_urls or classify_headline(row["title"], publisher) is None:
+        if classify_headline(row["title"], publisher) is None:
             continue
-        position = by_url.get(url, by_title.get(title))
-        if position is None:
-            position = len(queue)
-            queue.append({**row, "publisher": publisher})
-        elif google_article(queue[position]["url"]) and not google_article(row["url"]):
-            queue[position] = {**row, "publisher": publisher, "first_seen": queue[position]["first_seen"]}
-        by_title[title] = by_url[url] = position
+        title_key, url_key = ("title", title), ("url", url)
+        group = {title_key, url_key} | aliases.get(title_key, set()) | aliases.get(url_key, set())
+        for key in group:
+            aliases[key] = group
+        candidates.append((url_key, {**row, "publisher": publisher}))
+
+    by_group = {}
+    for key, row in candidates:
+        group = aliases[key]
+        if not group.isdisjoint(reviewed):
+            continue
+        identifier = min(group)
+        current = by_group.get(identifier)
+        if current is None:
+            by_group[identifier] = row
+        else:
+            best = row if google_article(current["url"]) and not google_article(row["url"]) else current
+            by_group[identifier] = {**best, "first_seen": min(current["first_seen"], row["first_seen"])}
+    queue = list(by_group.values())
     queue.sort(key=lambda row: (row["published"], row["url"]), reverse=True)
     return queue[:80]
 
