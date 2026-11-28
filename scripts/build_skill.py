@@ -58,7 +58,7 @@ def read_prompt(path):
     return blocks[0].strip()
 
 
-def main(output_folder):
+def main(output_folder, source_commit=None):
     copies = copy_packs()
     for path, content in copies.items():
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -128,12 +128,12 @@ def main(output_folder):
         bundle.write(ROOT / "LICENSE", "xiaodou-skill/LICENSE")
     app_archive = output_folder / APP_PACK_NAME
     with ZipFile(app_archive, "w", compression=ZIP_DEFLATED) as bundle:
-        for name, content in app_pack_files(copies).items():
+        for name, content in app_pack_files(copies, source_commit).items():
             bundle.writestr(name, content)
     print(f"{len(cases)} prompts; archives: {archive}, {app_archive}")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python scripts/build_skill.py OUTPUT_DIRECTORY")
-    main(Path(sys.argv[1]))
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("Usage: python scripts/build_skill.py OUTPUT_DIRECTORY [SOURCE_COMMIT]")
+    main(Path(sys.argv[1]), *sys.argv[2:])

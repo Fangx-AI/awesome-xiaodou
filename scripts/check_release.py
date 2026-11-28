@@ -19,7 +19,7 @@ def text(path):
     return path.read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
-def verify(archive):
+def verify(archive, source_commit=None):
     readme = text(ROOT / "README.md")
     starter = text(ROOT / "prompts/xiaodou-start.txt").strip()
     block = re.search(r"^`{3}text\n(.*?)\n`{3}$", readme, re.MULTILINE | re.DOTALL)
@@ -71,13 +71,17 @@ def verify(archive):
     skill = ROOT / "skills/xiaodou-skill"
     roles = json.loads(text(ROOT / "docs/studio/roles.json"))
     copies = copy_packs()
-    expected_app = app_pack_files(copies)
     with ZipFile(archive.with_name(APP_PACK_NAME)) as app:
         assert app.testzip() is None, "damaged App starter ZIP"
+        offline_guide = app.read("先读这里.txt").decode("utf-8")
+        source_line = re.search(r"^开局包来源 https://github.com/Fangx-AI/awesome-xiaodou/tree/([0-9a-f]{40})$", offline_guide, re.M)
+        archived_commit = source_line[1] if source_line else None
+        if source_commit is not None:
+            assert archived_commit == source_commit, "App starter pack source commit mismatch"
+        expected_app = app_pack_files(copies, archived_commit)
         assert sorted(app.namelist()) == sorted(expected_app), "App starter ZIP entries do not match the index"
         for name, expected in expected_app.items():
             assert app.read(name).decode("utf-8") == expected, f"App starter ZIP content differs: {name}"
-        offline_guide = app.read("先读这里.txt").decode("utf-8")
         assert f"「{APP_SCENE_DIR}」" in offline_guide, "Offline guide must surface the starter folder"
         for scene, title in SCENE_TITLES.items():
             packaged_scene = app.read(f"{APP_SCENE_DIR}/{title}.txt").decode("utf-8")
@@ -127,6 +131,6 @@ def verify(archive):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python scripts/check_release.py PATH_TO_SKILL_ZIP")
-    verify(Path(sys.argv[1]))
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("Usage: python scripts/check_release.py PATH_TO_SKILL_ZIP [SOURCE_COMMIT]")
+    verify(Path(sys.argv[1]), *sys.argv[2:])

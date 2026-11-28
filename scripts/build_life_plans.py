@@ -164,7 +164,7 @@ def plan_starter(intro, plan, goal):
     )
 
 
-def app_pack_files(copies):
+def app_pack_files(copies, source_commit=None):
     """Return the indexed offline files people can paste into the standalone App."""
     readme = [
         "把日常交给小豆", "",
@@ -181,6 +181,11 @@ def app_pack_files(copies):
         "文本文件不方便复制时，可打开网页，从对应代码块右上角复制。",
         f"{PUBLIC_PLAN_URL}/scenes.md", "",
     ]
+    if source_commit is not None:
+        if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+            raise ValueError("App starter pack source must be a full commit SHA")
+        source = f"https://github.com/Fangx-AI/awesome-xiaodou/tree/{source_commit}"
+        readme[1:1] = [f"开局包来源 {source}", "回报试用时，可以把上面的链接和开局文件名一起填上。", ""]
     files = {
         f"{APP_SCENE_DIR}/{title}.txt": copies[SCENE_FILES[scene]]
         for scene, title in SCENE_TITLES.items()

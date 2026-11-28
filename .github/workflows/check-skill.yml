@@ -24,8 +24,8 @@ jobs:
           python -B scripts/test_build_trial_starter_guide.py
           python -B scripts/test_build_catalog.py
           python scripts/build_catalog.py
-          python scripts/build_skill.py "$RUNNER_TEMP/xiaodou"
-          python scripts/check_release.py "$RUNNER_TEMP/xiaodou/xiaodou-skill.zip"
+          python scripts/build_skill.py "$RUNNER_TEMP/xiaodou" "$GITHUB_SHA"
+          python scripts/check_release.py "$RUNNER_TEMP/xiaodou/xiaodou-skill.zip" "$GITHUB_SHA"
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Test the packed divination tools
