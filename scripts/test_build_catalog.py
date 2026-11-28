@@ -95,6 +95,35 @@ class FieldTestCatalogTest(unittest.TestCase):
             self.assertEqual(page.count('| 同轮通过 |'), 1)
 
 
+    def test_plan_evidence_uses_pinned_links_and_keeps_community_counts_separate(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name in ('data', 'playbooks'):
+                shutil.copytree(build_catalog.ROOT / name, root / name)
+            register = root / 'docs/field-tests'
+            register.mkdir(parents=True)
+            evidence = register / 'example-plan.md'
+            evidence.write_text('Synthetic regression fixture', encoding='utf-8')
+            record = {
+                'case_id': 'P01', 'client': '小豆 App', 'version': 'test-app', 'date': '2000-01-01',
+                'outcome': '部分通过', 'candidate_commit': 'a' * 40,
+                'evidence_path': evidence.relative_to(root).as_posix(),
+            }
+            (root / 'data/self-tests.json').write_text(json.dumps({'runs': [record]}), encoding='utf-8')
+            with patch.object(build_catalog, 'ROOT', root), patch('builtins.print'):
+                build_catalog.build()
+                with self.assertRaisesRegex(AssertionError, 'full commit SHA'):
+                    build_catalog.self_tested_ids([{**record, 'candidate_commit': 'main'}], {'P01'})
+                with self.assertRaisesRegex(AssertionError, 'unknown case ID'):
+                    build_catalog.self_tested_ids([{**record, 'case_id': 'P31'}], {'P01'})
+            page = (register / 'README.md').read_text(encoding='utf-8')
+            self.assertIn('**1/30 个**', page)
+            self.assertIn(f"[P01 开局](https://github.com/Fangx-AI/awesome-xiaodou/blob/{'a' * 40}/prompts/life-plans/p01.txt)", page)
+            self.assertIn('部分通过', page)
+            catalog = (root / 'docs/catalog.md').read_text(encoding='utf-8')
+            self.assertIn('已登记真机试用：0 个目录场景', catalog)
+
+
 class ArchiveBuildTest(unittest.TestCase):
     def test_plan_links_follow_the_source_commit_in_both_archives(self):
         commit = "a" * 40

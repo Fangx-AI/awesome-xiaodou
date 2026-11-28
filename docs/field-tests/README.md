@@ -10,4 +10,6 @@ S0 核心流程暂无真机记录。每轮核对开局、门下改案、报进�
 
 撤回、预览过期和两种通知渠道各列实际观察。S0 还需要首次读者测试及发布回归。 [验收条件](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/Outcome-Roadmap-2026.md#阶段目标与放行条件)
 
+已有 **0/30 个**生活计划登记真机结果。 [查看计划目录](../../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
+
 还未发出开局时，可以[回报下载、开通或发送卡点](../install.md#开通或发送卡住了)。
