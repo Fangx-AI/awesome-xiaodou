@@ -10,7 +10,9 @@
 
 选一件想办的事，点代码块右上角复制全文，到**小豆独立 App** 的新对话一次发出。
 
-**选目标**　[减肥](prompts/life-plans/scenes.md#减肥) · [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个生活计划](#30-个生活计划)
+**选目标**　[减肥](prompts/life-plans/scenes.md#减肥) · [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [查看全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
+
+发出后，情况没说清，小豆先问会影响安排的问题。情况够了，就给你一份计划和今天可以开始的一步。
 
 **还没开通小豆？** [下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办) · [发送卡住了](docs/install.md#开通或发送卡住了)
 
@@ -143,15 +145,15 @@
 
 ## 30 个生活计划
 
-每个计划都有一条写好的开局。选你想做的事，复制全文到小豆新对话。也可以用下面的分类包，在末尾填自己的目标。
+点你想办的事，复制对应代码块的全文，到小豆的新对话发送。
 
-- **健康与运动**　改善睡眠、安排一周备餐、从零开始跑步。 [复制健康开局](prompts/life-plans/health.md#自填目标)
-- **学习与成长**　考试提前就重排复习。想[把读过的书讲清楚](prompts/life-plans/learning.md#p09--阅读理解与输出)，从读到的位置开始，把有原文依据的概括和自己的想法写清楚。 [复制考试复习开局](prompts/life-plans/learning.md#p08--考试倒排与错题复习) · [复制学习开局](prompts/life-plans/learning.md#自填目标)
-- **职业与工作**　准备转岗和面试、改简历。交付提前时，先找出哪道工序卡住，再算最早能交的时间。 [复制项目计划开局](prompts/life-plans/career.md#p18--工作项目里程碑) · [复制职业开局](prompts/life-plans/career.md#自填目标)
-- **财务与生活**　算清发薪前够不够付账单，或按房数、日期和退改条件对比多人住宿的总价。 [复制月度预算开局](prompts/life-plans/household.md#p19--个人月度预算) · [复制旅行计划开局](prompts/life-plans/household.md#p22--旅行筹备与日程) · [复制生活开局](prompts/life-plans/household.md#自填目标)
-- **习惯与关系**　让拖着的事先动一步、[安排家庭分工](prompts/life-plans/habits.md#p29--家庭分工和交接)，或回顾这一周，选出下一周先做的事。 [复制周复盘开局](prompts/life-plans/habits.md#p30--每周回顾与下周安排) · [复制习惯开局](prompts/life-plans/habits.md#自填目标)
+- **健康与运动**　[从零开始跑步](prompts/life-plans/health.md#p03--从走跑交替开始) · [调整睡眠作息](prompts/life-plans/health.md#p04--睡眠作息整理) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#健康与运动)
+- **学习与成长**　[排考试复习](prompts/life-plans/learning.md#p08--考试倒排与错题复习) · [把读过的书讲清楚](prompts/life-plans/learning.md#p09--阅读理解与输出) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#学习与成长)
+- **职业与工作**　[准备面试](prompts/life-plans/career.md#p17--面试备战和模拟) · [排项目里程碑](prompts/life-plans/career.md#p18--工作项目里程碑) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#职业与工作)
+- **财务与生活**　[做月度预算](prompts/life-plans/household.md#p19--个人月度预算) · [准备旅行](prompts/life-plans/household.md#p22--旅行筹备与日程) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#财务与生活)
+- **习惯与关系**　[安排家庭分工](prompts/life-plans/habits.md#p29--家庭分工和交接) · [回顾这周、安排下周](prompts/life-plans/habits.md#p30--每周回顾与下周安排) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#习惯与关系)
 
-[逐个复制 30 个计划开局](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划) · [复制计划整包](prompts/xiaodou-life-plans.md) · [下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip)
+[复制计划整包](prompts/xiaodou-life-plans.md) · [下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip)
 
 | 你想做什么 | 可以这样开口 |
 | --- | --- |
