@@ -162,6 +162,7 @@
 - **自律**　晚饭后读书碰上出差？保留已经读的次数，把下一次放到真正有空的时段。 [看漏做后怎么继续](skills/xiaodou-skill/references/planning.md#habit-restart)
 - **学英语**　礼部扮演会议同事、面试官或问路对象，你先答一句，小豆只挑一处改，再用同一句重试。 [看英语陪练怎么走](skills/xiaodou-skill/references/planning.md#english-practice)
 - **留学**　先核这一届的官网截止日和全程费用。预算变了，重筛学校，已经写好的材料照样留用。 [看怎么核一所学校](skills/xiaodou-skill/references/planning.md#study-application)
+- **家庭分工**　答应代取一次包裹，取回就记你的这一步做完。对方确认拿走后再记交接，验货和退换仍按原分工办。 [看家庭分工流程](skills/xiaodou-skill/references/life-plans/habits.md#p29--家庭分工和交接)
 
 [查看五种计划怎么跑完](skills/xiaodou-skill/references/planning.md) · [五个场景怎么开局](docs/share-cards.md) · [截图记日历](playbooks/11-screenshot-calendar.md) · [飞书周报](playbooks/36-weekly-report.md)
 
