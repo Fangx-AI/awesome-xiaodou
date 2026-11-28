@@ -59,7 +59,11 @@ def verify(directory, expected_commit=None, repository=REPOSITORY):
     if guide is not None and (guide != "STARTERS.md" or fields.get("plan_starters") != "true"):
         raise ValueError("invalid starter guide metadata")
     guide_files = {guide} if guide else set()
-    verify_hashes(directory, EXPECTED | starters | guide_files)
+    app_pack = fields.get("app_pack")
+    if app_pack not in (None, "xiaodou-app-starters.zip"):
+        raise ValueError("invalid app pack metadata")
+    app_files = {app_pack} if app_pack else set()
+    verify_hashes(directory, EXPECTED | starters | guide_files | app_files)
     candidate_commit = fields["candidate_commit"]
     if expected_commit is not None and candidate_commit != expected_commit:
         raise ValueError("candidate commit does not match the expected commit")

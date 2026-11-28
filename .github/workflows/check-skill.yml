@@ -82,11 +82,12 @@ jobs:
             printf 'scene_starters=true\n'
             printf 'plan_starters=true\n'
             printf 'starter_guide=STARTERS.md\n'
+            printf 'app_pack=xiaodou-app-starters.zip\n'
             printf 'pilot=%s/%s/blob/%s/docs/field-tests/pilot-s0.md\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
             printf 'seven_day=%s/%s/blob/%s/docs/field-tests/seven-day.md\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
           } > CANDIDATE.txt
           python -B "$GITHUB_WORKSPACE/scripts/build_trial_starter_guide.py" . --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          sha256sum xiaodou-skill.zip xiaodou-start.txt xiaodou-pilot-start.txt xiaodou-life-plans.txt life-plans/*.txt STARTERS.tsv STARTERS.md CANDIDATE.txt > SHA256SUMS
+          sha256sum xiaodou-skill.zip xiaodou-app-starters.zip xiaodou-start.txt xiaodou-pilot-start.txt xiaodou-life-plans.txt life-plans/*.txt STARTERS.tsv STARTERS.md CANDIDATE.txt > SHA256SUMS
           python -B "$GITHUB_WORKSPACE/scripts/verify_candidate.py" . --commit "$GITHUB_SHA" --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
       - name: Upload checked S0 candidate
         id: candidate_artifact
@@ -96,6 +97,7 @@ jobs:
           name: xiaodou-s0-${{ github.sha }}
           path: |
             ${{ runner.temp }}/xiaodou/xiaodou-skill.zip
+            ${{ runner.temp }}/xiaodou/xiaodou-app-starters.zip
             ${{ runner.temp }}/xiaodou/xiaodou-start.txt
             ${{ runner.temp }}/xiaodou/xiaodou-pilot-start.txt
             ${{ runner.temp }}/xiaodou/xiaodou-life-plans.txt

@@ -60,6 +60,21 @@ class CandidateVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "candidate starter link does not match"):
             verify(self.directory)
 
+    def test_advertised_app_pack_must_match_its_checksum(self):
+        name = "xiaodou-app-starters.zip"
+        with (self.directory / "CANDIDATE.txt").open("a", encoding="utf-8") as file:
+            file.write(f"app_pack={name}\n")
+        self.write_hashes(EXPECTED)
+        with self.assertRaisesRegex(ValueError, "missing checksum entries: xiaodou-app-starters"):
+            verify(self.directory)
+        app_pack = self.directory / name
+        app_pack.write_bytes(b"candidate app pack")
+        self.write_hashes(EXPECTED | {name})
+        verify(self.directory)
+        app_pack.write_bytes(b"different app pack")
+        with self.assertRaisesRegex(ValueError, "checksum mismatch: xiaodou-app-starters"):
+            verify(self.directory)
+
     def test_advertised_scene_starters_require_every_checksum_and_pinned_link(self):
         metadata = self.directory / "CANDIDATE.txt"
         with metadata.open("a", encoding="utf-8") as file:
