@@ -94,13 +94,21 @@ def summarize(history, compare_from=None):
         cutoff = compare_from.isoformat()
         baseline_days = [day for day in baseline_days if day <= cutoff]
     prior = history["snapshots"][baseline_days[-1]] if baseline_days else None
-    view = latest["traffic"]["views"]
+    traffic = latest["traffic"]
+    view = traffic["views"]
+    clone = traffic.get("clones")
+    bucket_dates = {}
+    for kind in ("views", "clones"):
+        days = [row["timestamp"][:10] for row in traffic.get(kind, {}).get(kind, ())]
+        bucket_dates[kind] = {"first_utc": min(days), "last_utc": max(days)} if days else None
     output = {
         "observed_at_utc": latest["observed_at_utc"],
         "previous_observed_at_utc": prior["observed_at_utc"] if prior else None,
         "stars": latest["stars"],
         "star_change": latest["stars"] - prior["stars"] if prior else None,
         "repository_traffic_window": {"views": view["count"], "unique_visitors": view["uniques"]},
+        "repository_clone_window": {"clones": clone["count"], "unique_cloners": clone["uniques"]} if clone else None,
+        "traffic_bucket_dates": bucket_dates,
         "zip_downloads": [],
     }
     prior_releases = prior.get("published_releases", {}) if prior else {}
@@ -113,11 +121,19 @@ def summarize(history, compare_from=None):
                 continue
             previous = previous_assets.get(name, {})
             change = None
-            if previous.get("id") == asset["id"] and asset["download_count"] >= previous["download_count"]:
+            if previous.get("id") is None:
+                change_status = "no_baseline"
+            elif previous["id"] != asset["id"]:
+                change_status = "asset_replaced"
+            elif asset["download_count"] < previous["download_count"]:
+                change_status = "counter_decreased"
+            else:
                 change = asset["download_count"] - previous["download_count"]
+                change_status = "comparable"
             output["zip_downloads"].append({
                 "tag": tag, "file": name, "asset_id": asset["id"],
                 "total_downloads": asset["download_count"], "download_change": change,
+                "download_change_status": change_status,
             })
     return output
 

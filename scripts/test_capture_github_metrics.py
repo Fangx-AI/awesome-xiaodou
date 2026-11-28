@@ -82,9 +82,35 @@ class GithubMetricsTests(unittest.TestCase):
         self.assertEqual(output["star_change"], -1)
         self.assertEqual(output["repository_traffic_window"], {"views": 68, "unique_visitors": 31})
         self.assertEqual([asset["download_change"] for asset in output["zip_downloads"]], [None, 3, None])
+        self.assertEqual([asset["download_change_status"] for asset in output["zip_downloads"]],
+                         ["no_baseline", "comparable", "asset_replaced"])
         output = metrics.summarize({"snapshots": {"2026-11-28": new}})
         self.assertIsNone(output["star_change"])
         self.assertTrue(all(asset["download_change"] is None for asset in output["zip_downloads"]))
+
+    def test_reports_bucket_bounds_and_counter_decrease_separately(self):
+        app, _ = metrics.DOWNLOAD_ASSETS
+        old = {"observed_at_utc": "2026-11-27T13:30:00+00:00", "stars": 2,
+               "published_releases": {"v1": {"assets": {app: {"id": 4, "download_count": 5}}}}}
+        new = {
+            "observed_at_utc": "2026-11-28T08:30:00+00:00", "stars": 2,
+            "traffic": {
+                "views": {"count": 4, "uniques": 2, "views": [
+                    {"timestamp": "2026-11-26T00:00:00Z"}, {"timestamp": "2026-11-24T00:00:00Z"},
+                ]},
+                "clones": {"count": 0, "uniques": 0, "clones": []},
+            },
+            "published_releases": {"v1": {"published_at_utc": "2026-11-26", "assets": {
+                app: {"id": 4, "download_count": 3},
+            }}},
+        }
+        summary = metrics.summarize({"snapshots": {"2026-11-27": old, "2026-11-28": new}})
+        self.assertEqual(summary["traffic_bucket_dates"], {
+            "views": {"first_utc": "2026-11-24", "last_utc": "2026-11-26"}, "clones": None,
+        })
+        self.assertEqual(summary["repository_clone_window"], {"clones": 0, "unique_cloners": 0})
+        self.assertIsNone(summary["zip_downloads"][0]["download_change"])
+        self.assertEqual(summary["zip_downloads"][0]["download_change_status"], "counter_decreased")
 
     def test_summary_selects_the_actual_snapshot_at_or_before_the_requested_date(self):
         app, _ = metrics.DOWNLOAD_ASSETS
