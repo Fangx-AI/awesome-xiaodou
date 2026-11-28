@@ -112,7 +112,7 @@ def copy_packs():
     if list(plans) != [f"P{number:02}" for number in range(1, 31)] or plans.keys() != PLAN_GOALS.keys():
         raise ValueError("Expected one workflow and opening goal for each plan P01–P30 in order")
     actual_links = re.findall(
-        rf"^- \[[^\]]+\]\({re.escape(ONLINE_PROMPTS)}life-plans/([\w-]+\.md)#([^\)]+)\) · "
+        rf"^- \*\*[^*]+\*\*　[^\n]+ \[复制开局\]\({re.escape(ONLINE_PROMPTS)}life-plans/([\w-]+\.md)#([^\)]+)\) · "
         r"\[流程与依据\]\(([\w-]+\.md)#([^\)]+)\)$",
         PLAN_INDEX.read_text(encoding="utf-8"),
         re.MULTILINE,
