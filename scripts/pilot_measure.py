@@ -108,6 +108,31 @@ def score_required_checks(scores, checks):
     return None if None in grades else True
 
 
+def trial_changes(item, start, as_of):
+    if "change" in item:
+        if "changes" in item:
+            raise ValueError("use either change or changes for a trial")
+        check_flags(item["change"], CHANGE_SCORES, "change")
+        return [item["change"]]
+    events = item.get("changes", [])
+    if not isinstance(events, list):
+        raise ValueError("changes must be a list of distinct events")
+    seen, scores = set(), []
+    for event in events:
+        check_keys(event, ("event", "observed_on", "scores"), "change event")
+        number = event.get("event")
+        if type(number) is not int or number < 1 or number in seen:
+            raise ValueError("change event number must be a positive integer unique within the trial")
+        seen.add(number)
+        observed = read_day(event.get("observed_on"), "change observed_on")
+        if not start <= observed <= as_of:
+            raise ValueError("change observed_on is outside the observed interval")
+        grades = event.get("scores", {})
+        check_flags(grades, CHANGE_SCORES, "change scores")
+        scores.append(grades)
+    return scores
+
+
 def score_comparison_pairs(records):
     outcomes = {(True, True): "both", (True, False): "regular_only",
                 (False, True): "emperor_only", (False, False): "neither"}
@@ -341,7 +366,7 @@ def summarize(data):
     seven_day_eligible = finished = reported_incomplete = changes = good_changes = 0
     seven_day_late_reports = pending_seven_day_finished = 0
     incomplete_progress = dict.fromkeys(INCOMPLETE_PROGRESS, 0)
-    unscored_changes = 0
+    unscored_changes = change_participants = 0
     change_checks = {key: {"passed": 0, "failed": 0, "unobserved": 0} for key in CHANGE_SCORES}
     channels, starters, shared_scenes = {}, {}, {}
     channel_engagement = {}
@@ -354,7 +379,7 @@ def summarize(data):
                           "started_on", "first_action", "first_action_observation", "finished_on",
                           "completion_reported_on", "no_completion_reported_on", "incomplete_progress",
                           "first_step_block", "cross_cohort_id_pending",
-                          "change", "return"), "trial")
+                          "change", "changes", "return"), "trial")
         channel = item.get("channel", "unspecified")
         if not isinstance(channel, str) or not re.fullmatch(r"[a-z0-9-]{1,32}", channel):
             raise ValueError("trial channel must be an anonymous label")
@@ -442,9 +467,9 @@ def summarize(data):
         else:
             pending_seven_day_finished += on_time
 
-        if "change" in item:
-            change = item["change"]
-            check_flags(change, CHANGE_SCORES, "change")
+        observed_changes = trial_changes(item, start, as_of)
+        change_participants += bool(observed_changes)
+        for change in observed_changes:
             changes += 1
             outcome = score_required_checks(change, CHANGE_SCORES)
             good_changes += outcome is True
@@ -522,6 +547,7 @@ def summarize(data):
             for (platform, version), counts in sorted(app_versions.items())
         ],
         "replanning": ratio(good_changes, changes),
+        "replanning_participants": change_participants,
         "replanning_unscored": unscored_changes,
         "replanning_checks": change_checks,
         "unprompted_return": ratio(totals["unprompted"], totals["eligible"]),

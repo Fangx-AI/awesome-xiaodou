@@ -643,6 +643,31 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertEqual(report["replanning"], {"numerator": 27, "denominator": 32, "percent": 84.4})
         self.assertFalse(report["thresholds"]["replanning"])
 
+    def test_distinct_plan_changes_keep_repeat_participants_and_missing_scores_visible(self):
+        first = {"event": 1, "observed_on": "2026-12-03",
+                 "scores": {"preserved": True, "affected_only": True, "actionable": True}}
+        second = {"event": 2, "observed_on": "2026-12-03"}
+        trial = {"id": "P-0001", "started_on": "2026-12-01", "changes": [first, second]}
+        batch = {"as_of": "2026-12-12", "trials": [
+            trial,
+            {"id": "P-0002", "started_on": "2026-12-01", "change": {"preserved": False}},
+        ]}
+        report = summarize(batch)
+        self.assertEqual(report["replanning"], {"numerator": 1, "denominator": 3, "percent": 33.3})
+        self.assertEqual(report["replanning_participants"], 2)
+        self.assertEqual(report["replanning_unscored"], 1)
+        self.assertIn("共确认 2 人的 3 次变动", render(report))
+        updated = {**trial, "changes": [first, {**second, "scores": first["scores"]}]}
+        updated_report = summarize({**batch, "trials": [updated, batch["trials"][1]]})
+        self.assertEqual(updated_report["replanning"]["numerator"], 2)
+        self.assertEqual(updated_report["replanning"]["denominator"], 3)
+        for changes, reason in (([first, first], "unique within the trial"),
+                                ([{**second, "observed_on": "2026-11-30"}], "outside the observed interval")):
+            with self.subTest(reason=reason), self.assertRaisesRegex(ValueError, reason):
+                summarize({**batch, "trials": [{**trial, "changes": changes}]})
+        with self.assertRaisesRegex(ValueError, "either change or changes"):
+            summarize({**batch, "trials": [{**trial, "change": {}}]})
+
     def test_counts_are_nonnegative_integers(self):
         for invalid in (-1, True, 1.5, None):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):

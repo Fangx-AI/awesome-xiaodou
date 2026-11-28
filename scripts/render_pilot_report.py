@@ -126,7 +126,7 @@ def render(report):
         ])
     lines.extend([
         "## 真实计划变动", "",
-        f"共确认 {report['replanning']['denominator']} 次变动。"
+        f"共确认 {report['replanning_participants']} 人的 {report['replanning']['denominator']} 次变动。"
         f"三项都通过的有 {report['replanning']['numerator']} 次，另有 "
         f"{report['replanning_unscored']} 次因材料不足尚无法判定，保留在分母。", "",
         "| 改案核对项 | 通过 | 失败 | 未观察 |",
