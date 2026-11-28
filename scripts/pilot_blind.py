@@ -13,14 +13,17 @@ from pilot_measure import (
 
 ROLE_FILE = Path(__file__).resolve().parents[1] / "docs/studio/roles.json"
 PRIVATE_FIELDS = ("carryover", "scenario", "second_started")
+PARTICIPANT_LABEL = re.compile(r"\bP-[0-9]{4,12}\b", re.ASCII)
 
 
 def group_labels():
     roles = json.loads(ROLE_FILE.read_text(encoding="utf-8"))
     words = ["普通小豆", "皇帝模式", "皇帝模拟器", "陛下", "皇上", "朕", "三省六部",
-             "中书拟案", "门下核对", "尚书交付", "展开朝议", "准奏", "回奏"]
+             "中书拟案", "门下核对", "尚书交付", "展开朝议", "准奏", "回奏",
+             "早朝", "晚朝", "御前问签", "下旨", "微臣"]
     words.extend(role[field] for role in roles for field in ("department", "name"))
-    return re.compile("|".join(map(re.escape, words)))
+    court_self_reference = r"(?<![\u3400-\u9fff])臣(?:请|建议|以为|已|先|来|给|会|为|替|记)"
+    return re.compile("|".join([*map(re.escape, words), court_self_reference]))
 
 
 def redacted(text, label, labels):
@@ -28,6 +31,8 @@ def redacted(text, label, labels):
         raise ValueError(f"{label} needs a redacted text excerpt")
     if labels.search(text):
         raise ValueError(f"{label} still contains an identifiable role or group label")
+    if PARTICIPANT_LABEL.search(text):
+        raise ValueError(f"{label} still contains a participant label")
 
 
 def material_digest(task, excerpt):

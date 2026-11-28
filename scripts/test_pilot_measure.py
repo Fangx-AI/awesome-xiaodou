@@ -264,7 +264,8 @@ class PilotMeasurementTests(unittest.TestCase):
             summarize_comparisons([{**record, "emperor": {"first_action": False}}])
 
     def test_blind_review_rejects_role_labels_and_unmatched_codes(self):
-        for excerpt in ("皇上，请先读一句。", "礼部建议先读一句。", "顾砚安排先读一句。", "回奏：已读一句。"):
+        for excerpt in ("皇上，请先读一句。", "礼部建议先读一句。", "顾砚安排先读一句。", "回奏：已读一句。",
+                        "早朝：今天先读一句。", "晚朝只复盘今天。", "臣建议先读一句。"):
             with self.subTest(excerpt=excerpt), self.assertRaisesRegex(ValueError, "role or group"):
                 anonymize([{"id": "P-0001", "order": "regular", "task": "练英语", "emperor": excerpt}])
         reviewer, key = anonymize([{"id": "P-0001", "order": "regular", "task": "练英语", "regular": "请先读一句。"}])
@@ -274,6 +275,14 @@ class PilotMeasurementTests(unittest.TestCase):
         reviewer[0]["scores"] = {"first_action": "yes"}
         with self.assertRaisesRegex(ValueError, "scores must be true or false"):
             restore(key, reviewer)
+
+    def test_blind_review_rejects_participant_labels_in_both_text_fields(self):
+        record = {"id": "P-0001", "order": "regular", "task": "练英语", "regular": "请先读一句。"}
+        for field in ("task", "regular"):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "participant label"):
+                anonymize([{**record, field: "参与者P-0001已练习。"}])
+        review, _ = anonymize([{**record, "task": "计划 P01。", "regular": "请读《忠臣传》第一页。"}])
+        self.assertEqual(review[0]["excerpt"], "请读《忠臣传》第一页。")
 
     def test_blind_restore_checks_material_without_requiring_every_score(self):
         review, key = anonymize([{"id": "P-0001", "order": "regular", "task": "练英语",

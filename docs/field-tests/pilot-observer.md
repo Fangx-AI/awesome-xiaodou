@@ -123,7 +123,7 @@ python scripts/pilot_measure.py --cumulative <首批快照.json> <下一批快�
 固定案例可以在私有材料中添加 `scenario`。英语填 `pilot-reschedule`，减肥补问填 `monthly-partial-intake`，阅读填 `comparison-reading-threshold`，读书会填 `comparison-event-budget`。恢复评分后，公开汇总只列各场景的参与人数。
 
 1. 在仓库以外保存一个材料 JSON 数组，每位参与者一条，含 `id`、`order`、共同任务 `task`，以及 `regular`、`emperor` 各自的回复节选字符串。缺一组材料就省略该组。保留相关输入、已知条件与实际回复的先后，去掉姓名、账号、截图、称呼和组别提示，保留退回原因和行动细节。`carryover` 和 `second_started` 只进入私有对应表，评分结束后随结果恢复。
-2. 运行 `python scripts/pilot_blind.py prepare <材料.json> <新目录>`。给评审的文件是 `review.json`，其中每条材料用随机编号，顺序已打乱。观察者保留 `private-key.json`。工具会拦截角色称呼、部门名和人物名。分发前再读一遍节选，检查是否仍有设备界面、措辞、姓名或其他可识别线索。
+2. 运行 `python scripts/pilot_blind.py prepare <材料.json> <新目录>`。给评审的文件是 `review.json`，其中每条材料用随机编号，顺序已打乱。观察者保留 `private-key.json`。工具会拦截角色称呼、部门名、人物名、「早朝」「晚朝」等模式用语，以及写进正文的参与者编号。处理时保留可评分的内容，例如把「早朝：午饭后读一页」写成「午饭后读一页」。分发前再读一遍节选，检查是否仍有设备界面、措辞、姓名或其他可识别线索。
 3. 评审只在每条材料的 `scores` 填下文的评分字段，未观察到的字段留空。恢复时会核对每个随机编号对应的原任务和节选。发现材料需要修正时，回到原始材料重新打包。若回复风格仍可能暴露组别，在结论说明。
 4. 评分结束后运行 `python scripts/pilot_blind.py restore <private-key.json> <review.json> <评分结果.json>`。把输出数组放入同批统计文件顶层的 `comparisons`。原始节选、对应表和逐人评分保留在同意的范围内，公开报告使用汇总与获准引用的脱敏案例。
 
