@@ -1,5 +1,6 @@
 import json
 import unittest
+from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -84,6 +85,26 @@ class GithubMetricsTests(unittest.TestCase):
         output = metrics.summarize({"snapshots": {"2026-11-28": new}})
         self.assertIsNone(output["star_change"])
         self.assertTrue(all(asset["download_change"] is None for asset in output["zip_downloads"]))
+
+    def test_summary_selects_the_actual_snapshot_at_or_before_the_requested_date(self):
+        app, _ = metrics.DOWNLOAD_ASSETS
+        snapshots = {}
+        for day, stars, downloads in (("2026-11-20", 1, 3), ("2026-11-24", 2, 5), ("2026-11-29", 2, 9)):
+            snapshots[day] = {
+                "observed_at_utc": f"{day}T01:30:00+00:00",
+                "stars": stars,
+                "traffic": {"views": {"count": 40, "uniques": 20}},
+                "published_releases": {"v1": {"published_at_utc": "2026-11-19", "assets": {
+                    app: {"id": 1, "download_count": downloads},
+                }}},
+            }
+        history = {"snapshots": snapshots}
+        weekly = metrics.summarize(history, date(2026, 11, 22))
+        self.assertEqual(weekly["previous_observed_at_utc"], "2026-11-20T01:30:00+00:00")
+        self.assertEqual(weekly["star_change"], 1)
+        self.assertEqual(weekly["zip_downloads"][0]["download_change"], 6)
+        self.assertEqual(metrics.summarize(history)["star_change"], 0)
+        self.assertIsNone(metrics.summarize(history, date(2026, 11, 19))["star_change"])
 
 
 if __name__ == "__main__":

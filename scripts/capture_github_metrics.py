@@ -2,7 +2,7 @@
 import argparse
 import json
 import subprocess
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -84,12 +84,16 @@ def save(path, observation):
     return day
 
 
-def summarize(history):
+def summarize(history, compare_from=None):
     dates = sorted(history["snapshots"])
     if not dates:
         raise ValueError("No GitHub observations have been saved")
     latest = history["snapshots"][dates[-1]]
-    prior = history["snapshots"][dates[-2]] if len(dates) > 1 else None
+    baseline_days = dates[:-1]
+    if compare_from is not None:
+        cutoff = compare_from.isoformat()
+        baseline_days = [day for day in baseline_days if day <= cutoff]
+    prior = history["snapshots"][baseline_days[-1]] if baseline_days else None
     view = latest["traffic"]["views"]
     output = {
         "observed_at_utc": latest["observed_at_utc"],
@@ -122,10 +126,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("history", type=Path, help="History file, normally kept outside the public checkout")
     parser.add_argument("--report", action="store_true", help="Print aggregate counts from the saved snapshots")
+    parser.add_argument("--compare-from", type=date.fromisoformat, metavar="YYYY-MM-DD",
+                        help="Compare to the most recent earlier UTC snapshot on or before this date")
     args = parser.parse_args()
+    if args.compare_from is not None and not args.report:
+        parser.error("--compare-from requires --report")
     try:
         if args.report:
-            print(json.dumps(summarize(read_history(args.history)), ensure_ascii=False, indent=2))
+            print(json.dumps(summarize(read_history(args.history), args.compare_from), ensure_ascii=False, indent=2))
             return
         observation = capture()
         day = save(args.history, observation)
