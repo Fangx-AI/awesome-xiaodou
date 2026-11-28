@@ -4,8 +4,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import build_catalog
+from build_skill import write_zip
 
 
 class FieldTestCatalogTest(unittest.TestCase):
@@ -70,6 +72,25 @@ class FieldTestCatalogTest(unittest.TestCase):
             self.assertIn('过期确认未创建通过', page)
             self.assertIn('小豆内到点消息通过、手机系统通知权限受限', page)
             self.assertIn('?template=s0-pilot.yml', page)
+
+
+class ArchiveBuildTest(unittest.TestCase):
+    def test_archive_is_stable_and_preserves_utf8(self):
+        with tempfile.TemporaryDirectory() as temp:
+            first = Path(temp) / 'first.zip'
+            second = Path(temp) / 'second.zip'
+            files = {'先读这里.txt': '小豆\n', 'SKILL.md': b'# Skill\n'}
+
+            write_zip(first, files)
+            write_zip(second, dict(reversed(list(files.items()))))
+
+            self.assertEqual(first.read_bytes(), second.read_bytes())
+            with ZipFile(first) as bundle:
+                self.assertEqual(bundle.namelist(), sorted(files))
+                self.assertEqual(bundle.read('先读这里.txt'), '小豆\n'.encode('utf-8'))
+                for entry in bundle.infolist():
+                    self.assertEqual(entry.date_time, (1980, 1, 1, 0, 0, 0))
+                    self.assertEqual(entry.external_attr >> 16, 0o100644)
 
 
 if __name__ == '__main__':

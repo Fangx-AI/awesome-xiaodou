@@ -3,7 +3,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from build_life_plans import APP_PACK_NAME, PLAN_FILES, PLAN_INDEX, app_pack_files, copy_packs
 
@@ -53,6 +53,16 @@ def read_prompt(path):
     if len(blocks) != 1 or not blocks[0].strip():
         raise ValueError(f"Expected one non-empty text prompt: {path}")
     return blocks[0].strip()
+
+
+def write_zip(path, files):
+    with ZipFile(path, "w") as bundle:
+        for name, content in sorted(files.items()):
+            # Use stable metadata independent of the checkout's timestamps and permissions.
+            entry = ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            bundle.writestr(entry, content, compress_type=ZIP_DEFLATED, compresslevel=6)
 
 
 def main(output_folder, source_commit=None):
@@ -105,21 +115,23 @@ def main(output_folder, source_commit=None):
     output_folder.mkdir(parents=True, exist_ok=True)
     portraits = build_court()
     archive = output_folder / "xiaodou-skill.zip"
-    with ZipFile(archive, "w", compression=ZIP_DEFLATED) as bundle:
-        upstream_files = sorted(path for path in DIVINATION_UPSTREAM.rglob("*")
-                                if path.is_file() and (path.suffix in {".md", ".py"} or path.name == "LICENSE"))
-        if not (DIVINATION_UPSTREAM / "SKILL.md").is_file():
-            raise ValueError("Missing vendored ziwei-bazi Skill")
+    if not (DIVINATION_UPSTREAM / "SKILL.md").is_file():
+        raise ValueError("Missing vendored ziwei-bazi Skill")
+    upstream_files = [
+        path for path in DIVINATION_UPSTREAM.rglob("*")
+        if path.is_file() and (path.suffix in {".md", ".py"} or path.name == "LICENSE")
+    ]
+    skill_files = {
+        path.relative_to(SKILL.parent).as_posix(): path.read_bytes()
         for path in (SKILL / "SKILL.md", LIBRARY, LIBRARY.parent / "prompt-sources.md", COURT_REFERENCE, PLANNING_REFERENCE,
-                     PLAN_INDEX, *PLAN_FILES, *DIVINATION_FILES, *upstream_files):
-            bundle.write(path, path.relative_to(SKILL.parent).as_posix())
-        for portrait in portraits:
-            bundle.write(portrait, f"xiaodou-skill/assets/roles/{portrait.name}")
-        bundle.write(ROOT / "LICENSE", "xiaodou-skill/LICENSE")
+                     PLAN_INDEX, *PLAN_FILES, *DIVINATION_FILES, *upstream_files)
+    }
+    for portrait in portraits:
+        skill_files[f"xiaodou-skill/assets/roles/{portrait.name}"] = portrait.read_bytes()
+    skill_files["xiaodou-skill/LICENSE"] = (ROOT / "LICENSE").read_bytes()
+    write_zip(archive, skill_files)
     app_archive = output_folder / APP_PACK_NAME
-    with ZipFile(app_archive, "w", compression=ZIP_DEFLATED) as bundle:
-        for name, content in app_pack_files(copies, source_commit).items():
-            bundle.writestr(name, content)
+    write_zip(app_archive, app_pack_files(copies, source_commit))
     print(f"{len(cases)} prompts; archives: {archive}, {app_archive}")
 
 
