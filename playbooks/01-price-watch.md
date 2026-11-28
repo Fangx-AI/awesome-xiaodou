@@ -18,4 +18,4 @@
 - **任务显示检查失败。** 用具体的失败时间和提示查权限、商品是否下架，或优惠是否已失效。
 - **查询不到检查记录。** 记录为待核，从小豆的「帮你跟进」核对原任务。现在查到的价格只能说明现在。想调整阈值时，先确认改的是原任务，再按新条件预览。
 
-[爱范儿](https://www.ifanr.com/1691355)记录过创建盯价任务。[AI 新榜](https://www.newrank.cn/article/detail/34872)记录过另一类价格监测里的通知和阈值解释，文中没有展示对漏报时段的独立检查。小豆的实际检查、触发和送达分别待真机核对。 [每日经济新闻 · 场景报道](https://www.nbd.com.cn/articles/2026-11-24/4656943.html) · [来源登记](../docs/source-ledger.md) · [回报通知结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml)
+极果作者选定一台显示器后，让小豆创建了盯价任务，并在「帮你跟进」里查看任务。要核对是否真的到价通知，按上面的方法找同一商品、规格和所用阈值的检查记录。AI 新榜另有价格监测通知案例，漏报时段缺少独立的检查记录。 [极果实测](https://www.jiguo.com/article/article/121111.html) · [爱范儿实测](https://www.ifanr.com/1691355) · [AI 新榜实测](https://www.newrank.cn/article/detail/34872) · [回报通知结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml)
