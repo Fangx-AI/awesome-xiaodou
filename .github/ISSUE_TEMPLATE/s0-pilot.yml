@@ -46,11 +46,21 @@ body:
   - type: dropdown
     id: reminder-triggered
     attributes:
-      label: 到点收到这条提醒了吗
+      label: 到点后，小豆 App 里有这条消息吗
       options:
         - 未测或尚未到点
-        - 实际收到该条提醒
-        - 已到约定时间，观察期间未收到
+        - 在小豆 App 里看到了同一条提醒的到点消息
+        - 已到约定时间，观察期间小豆里没有这条消息
+        - 无法核对
+  - type: dropdown
+    id: reminder-system-notice
+    attributes:
+      label: 到点后，手机系统有这条通知吗
+      options:
+        - 未测或尚未到点
+        - 在手机系统里看到了同一条提醒的通知
+        - 已到约定时间，观察期间手机系统没有这条通知
+        - 系统通知权限受限
         - 无法核对
   - type: textarea
     id: reminder-timing

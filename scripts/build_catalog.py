@@ -16,8 +16,11 @@ S0_CHECKS = {
     'reminder_preview': '确认前预览',
     'reminder_created': '确认后创建',
     'reminder_triggered': '到点触发',
+    'reminder_app_notice': '小豆内到点消息',
+    'reminder_system_notice': '手机系统通知',
 }
-S0_REQUIRED_CHECKS = S0_CHECKS.keys() - {'expired_preview'}
+REMINDER_NOTICE_CHECKS = ('reminder_app_notice', 'reminder_system_notice')
+S0_REQUIRED_CHECKS = S0_CHECKS.keys() - {'expired_preview', *REMINDER_NOTICE_CHECKS}
 S0_STATUSES = {'通过', '未通过', '权限受限', '未测'}
 
 def read(name):
@@ -56,6 +59,8 @@ def check_s0(run):
     assert all(isinstance(status, str) and status in S0_STATUSES for status in checks.values()), 'unknown S0 check status'
     assert any(status != '未测' for status in checks.values()), 'S0 requires at least one observed result'
     assert checks['reminder_triggered'] != '通过' or checks['reminder_created'] == '通过', 'check the trigger against a confirmed task'
+    if any(checks.get(name) == '通过' for name in REMINDER_NOTICE_CHECKS):
+        assert checks['reminder_triggered'] == '通过', 'record confirmed delivery in the trigger result'
 
 def build():
     cases = read('playbooks.json')
@@ -127,7 +132,8 @@ def build():
             checks = run['checks']
             conversation = '、'.join(f'{S0_CHECKS[name]}{checks[name]}' for name in ('opening', 'replan', 'progress'))
             reminder = '、'.join(f"{S0_CHECKS[name]}{checks.get(name, '未测')}" for name in
-                                 ('reminder_preview', 'withdrawal', 'expired_preview', 'reminder_created', 'reminder_triggered'))
+                                 ('reminder_preview', 'withdrawal', 'expired_preview', 'reminder_created',
+                                  'reminder_triggered', *REMINDER_NOTICE_CHECKS))
             environment = f"{run['platform']} {run['os_version']} / 小豆 {run['version']}"
             lines.append(f"| {run['date']} | {environment} | {candidate} | {conversation} | {reminder} | [查看记录]({evidence}) |")
         lines.append('')

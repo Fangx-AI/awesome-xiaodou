@@ -139,7 +139,7 @@ Hi, I’m Lin.
 
 维护者收到结果后，按贡献指南逐项登记。 [S0 登记字段](../../CONTRIBUTING.md#登记小豆-app-真机结果)
 
-也可以用 GitHub 表单提交脱敏结果。创建回执和到点触发请分别填写，支持只回报已检查的步骤。 [提交真机结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=s0-pilot.yml)
+也可以用 GitHub 表单提交脱敏结果。分别填任务列表是否有该条提醒、小豆内是否出现到点消息、手机系统是否收到通知。任选已实际检查的项目回报。 [提交真机结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=s0-pilot.yml)
 
 如果发现了小豆独立 App 的外部技能导入入口，可以另外记下菜单路径、页面支持的文件格式、上传回执和实际调用结果。只看到菜单时先记菜单，其他结果留待核。
 
