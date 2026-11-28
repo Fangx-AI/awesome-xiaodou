@@ -7,12 +7,12 @@ import secrets
 from pathlib import Path
 
 from pilot_measure import (
-    COMPARISON_ARMS, check_carryover, check_comparison_scenario, check_ids, check_keys, check_second_start,
+    COMPARISON_ARMS, check_carryover, check_comparison_app_versions, check_comparison_scenario, check_ids, check_keys, check_second_start,
     summarize_comparisons,
 )
 
 ROLE_FILE = Path(__file__).resolve().parents[1] / "docs/studio/roles.json"
-PRIVATE_FIELDS = ("carryover", "scenario", "second_started")
+PRIVATE_FIELDS = ("carryover", "scenario", "second_started", "app_versions")
 PARTICIPANT_LABEL = re.compile(r"\bP-[0-9]{4,12}\b", re.ASCII)
 
 
@@ -53,6 +53,7 @@ def anonymize(records):
         check_carryover(record)
         check_comparison_scenario(record)
         check_second_start(record)
+        check_comparison_app_versions(record)
         task = record.get("task")
         redacted(task, "common task", labels)
         links = {"id": record["id"], "order": record["order"], "digests": {}}

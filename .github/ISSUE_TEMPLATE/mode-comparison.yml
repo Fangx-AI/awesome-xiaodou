@@ -30,7 +30,7 @@ body:
     id: environment
     attributes:
       label: 试用日期、手机系统和小豆版本
-      description: 可以同时填写皇帝模式开局的链接或发布版本。手边没有的数据写待核。
+      description: 两轮 App 版本相同填一次，中途更新就分别写普通小豆和皇帝模式的版本。也可以附上皇帝模式开局链接。手边没有的数据写待核。
     validations:
       required: true
   - type: textarea

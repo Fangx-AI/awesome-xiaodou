@@ -11,6 +11,7 @@ from render_pilot_report import render
 
 READ_ANSWERS = ("identity", "where", "how", "confirmation")
 CHANGE_SCORES = ("preserved", "affected_only", "actionable")
+APP_VERSION = re.compile(r"[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}")
 COMPARISON_ARMS = ("regular", "emperor")
 COMPARISON_REPLAN_FIELDS = ("preserved", "affected_only", "replan_actionable")
 COMPARISON_FIELDS = ("first_action", *COMPARISON_REPLAN_FIELDS)
@@ -176,13 +177,34 @@ def check_second_start(item):
         raise ValueError("a comparison with an unstarted second arm cannot have second-arm material")
 
 
+def check_comparison_app_versions(item):
+    versions = item.get("app_versions", {})
+    check_keys(versions, COMPARISON_ARMS, "comparison app_versions")
+    if any(not isinstance(version, str) or not APP_VERSION.fullmatch(version) for version in versions.values()):
+        raise ValueError("comparison app_versions must contain numeric App versions")
+    if item.get("second_started") is False:
+        second = "emperor" if item["order"] == "regular" else "regular"
+        if second in versions:
+            raise ValueError("an unstarted second arm has no observed App version")
+
+
 def comparison_report(records):
     counts = dict.fromkeys((*CARRYOVER_STAGES, "unknown"), 0)
     second_starts = {"started": 0, "not_started": 0, "unknown": 0}
+    version_counts = {"matched": 0, "different": 0, "unknown": 0}
+    same_version = []
     screened = []
     for item in records:
         start_status = {True: "started", False: "not_started", None: "unknown"}[item.get("second_started")]
         second_starts[start_status] += 1
+        versions = item.get("app_versions", {})
+        if len(versions) < len(COMPARISON_ARMS):
+            version_counts["unknown"] += 1
+        elif versions["regular"] == versions["emperor"]:
+            version_counts["matched"] += 1
+            same_version.append(item)
+        else:
+            version_counts["different"] += 1
         value = item.get("carryover", "unknown")
         counts[value] += 1
         if value == "none":
@@ -196,6 +218,8 @@ def comparison_report(records):
     return {
         **score_comparison_pairs(records),
         "second_start_counts": second_starts,
+        "app_version_counts": version_counts,
+        "same_app_version": score_comparison_pairs(same_version),
         "carryover_counts": counts,
         "carryover_screened": score_comparison_pairs(screened),
     }
@@ -206,12 +230,13 @@ def summarize_comparisons(records):
     by_order = {arm: [] for arm in COMPARISON_ARMS}
     scenario_counts = dict.fromkeys((*COMPARISON_SCENARIOS, "unspecified"), 0)
     for item in records:
-        check_keys(item, ("id", "order", "carryover", "scenario", "second_started", *COMPARISON_ARMS), "comparison")
+        check_keys(item, ("id", "order", "carryover", "scenario", "second_started", "app_versions", *COMPARISON_ARMS), "comparison")
         if item.get("order") not in COMPARISON_ARMS:
             raise ValueError("comparison order must name the first arm: regular or emperor")
         check_carryover(item)
         check_comparison_scenario(item)
         check_second_start(item)
+        check_comparison_app_versions(item)
         scenario_counts[item.get("scenario", "unspecified")] += 1
         for result in (item.get(arm, {}) for arm in COMPARISON_ARMS):
             check_keys(result, (*COMPARISON_FIELDS, "follow_up_questions"), "comparison arm")
@@ -329,7 +354,7 @@ def summarize(data):
             raise ValueError("trial platform must be iOS, iPadOS or Android")
         app_version = item.get("app_version", "")
         if "app_version" in item and (
-            not isinstance(app_version, str) or not re.fullmatch(r"[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}", app_version)
+            not isinstance(app_version, str) or not APP_VERSION.fullmatch(app_version)
         ):
             raise ValueError("trial app_version must be a numeric App version")
         check_flags({key: item[key] for key in ("first_action",) if key in item}, ("first_action",), "trial")

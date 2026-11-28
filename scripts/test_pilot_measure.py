@@ -289,6 +289,31 @@ class PilotMeasurementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unstarted second arm"):
             summarize_comparisons([{**record, "emperor": {"first_action": False}}])
 
+    def test_same_version_comparison_separates_mismatched_and_unrecorded_versions(self):
+        inputs = [
+            {"id": "P-0001", "order": "regular", "app_versions": {"regular": "15.9.0", "emperor": "15.9.0"}},
+            {"id": "P-0002", "order": "emperor", "app_versions": {"regular": "15.9.0", "emperor": "16.0.0"}},
+            {"id": "P-0003", "order": "regular", "app_versions": {"regular": "15.9.0"}},
+        ]
+        materials = [{**item, "task": "练开场", "regular": "写第一句。", "emperor": "读第一句。"} for item in inputs]
+        review, key = anonymize(materials)
+        self.assertTrue(all("app_versions" not in row for row in review))
+        passing = {item["regular"] if i == 0 else item["emperor"] for i, item in enumerate(key)}
+        for row in review:
+            row["scores"] = {"first_action": row["code"] in passing}
+        scored = restore(key, review)
+        self.assertEqual([row["app_versions"] for row in scored], [item["app_versions"] for item in inputs])
+        report = summarize_comparisons(scored)
+        self.assertEqual(report["app_version_counts"], {"matched": 1, "different": 1, "unknown": 1})
+        self.assertEqual(report["outcomes"]["first_action"]["pairs"], 3)
+        self.assertEqual(report["same_app_version"]["outcomes"]["first_action"]["regular_only"], 1)
+        self.assertEqual(report["by_order"]["emperor"]["same_app_version"]["enrolled"], 0)
+        self.assertIn("同一 App 版本的对照", render(summarize({"as_of": "2026-12-12", "comparisons": scored})))
+        with self.assertRaisesRegex(ValueError, 'unstarted second arm has no observed App version'):
+            summarize_comparisons([{**inputs[0], "second_started": False}])
+        with self.assertRaisesRegex(ValueError, "numeric App versions"):
+            anonymize([{**materials[0], "app_versions": {"regular": "unknown"}}])
+
     def test_blind_review_rejects_role_labels_and_unmatched_codes(self):
         for excerpt in ("皇上，请先读一句。", "礼部建议先读一句。", "顾砚安排先读一句。", "回奏：已读一句。",
                         "早朝：今天先读一句。", "晚朝只复盘今天。", "臣建议先读一句。"):

@@ -124,6 +124,8 @@ python scripts/pilot_measure.py --cumulative <首批快照.json> <下一批快�
 
 每人同一任务在两个新对话各做一轮，尽量交替两种顺序。发出第一轮的开局消息即登记，即使第二轮没开始也保留这条记录。发出第二轮的开局后填 `second_started: true`；确认没有发第二轮时填 `false`；只知道材料没收到时留空。由没有参与陪同、看不到组别的人评分。
 
+在观察者的材料中用 `app_versions` 分别记录两轮实际开局时核对过的小豆版本，例如 `{"regular":"15.9.0","emperor":"15.9.0"}`。只能核对一轮就只填该轮。两轮版本均已确认且相同时，才进入同版结果。其他观察仍用于找问题，版本信息只留在观察者的对应表和恢复后的汇总记录里。
+
 除固定的英语演练外，可以按参与者熟悉的场景选择阅读或读书会。首轮开局前确定任务，两组都用同一份。发布汇总时写清用了哪些任务和各自的人数。 [两种改案的固定消息](replan-comparison.md)
 
 固定案例可以在私有材料中添加 `scenario`。英语填 `pilot-reschedule`，减肥补问填 `monthly-partial-intake`，阅读填 `comparison-reading-threshold`，读书会填 `comparison-event-budget`。恢复评分后，公开汇总只列各场景的参与人数。

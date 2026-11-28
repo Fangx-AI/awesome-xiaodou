@@ -112,20 +112,31 @@ def render(report):
     if not compared["enrolled"]:
         return "\n".join([*lines, "暂无真实配对结果。", ""])
     counts = compared["carryover_counts"]
+    versions = compared["app_version_counts"]
     scenarios = "、".join(f"{label} {count} 人" for label, count in compared["scenario_counts"].items())
     lines.extend([
         f"共登记 {compared['enrolled']} 人开始第一轮。{second_start_line(compared['second_start_counts'])}场景分布为 {scenarios}。",
+        f"两轮核对为同一 App 版本 {versions['matched']} 人，版本不同 {versions['different']} 人，"
+        f"版本资料不全 {versions['unknown']} 人。",
         f"两段对话核对后，{counts['none']} 人未发现具体内容沿用，"
         f"{counts['first_action']} 人在首步前发现沿用，{counts['replan']} 人在改案时发现沿用，"
         f"{counts['unknown']} 人尚未核对。样本数小或顺序结果不一致时，暂不判断哪个模式更好。", "",
-        "### 全样本", "", *comparison_lines(compared),
+        "### 同一 App 版本的对照", "",
+    ])
+    if versions["matched"]:
+        lines.extend(comparison_lines(compared["same_app_version"]))
+    else:
+        lines.extend(["暂无两轮都核对过同一 App 版本的记录。", ""])
+    lines.extend([
+        "### 全样本观察", "", *comparison_lines(compared),
         "### 已核对对话沿用的样本", "",
         "把首步前已受影响的配对留在全样本。到改案才发现沿用的配对，在这里保留首步评分。", "",
         *comparison_lines(compared["carryover_screened"]),
     ])
     for arm, label in (("regular", "先试普通小豆"), ("emperor", "先试皇帝模式")):
         order = compared["by_order"][arm]
-        lines.extend([f"### {label}（{order['enrolled']} 人）", "", second_start_line(order["second_start_counts"]), "",
+        lines.extend([f"### {label}（{order['enrolled']} 人）", "", second_start_line(order["second_start_counts"]),
+                      f"两轮 App 版本一致的有 {order['app_version_counts']['matched']} 人。", "",
                       *comparison_lines(order),
                       "**已核对对话沿用的样本**", "", *comparison_lines(order["carryover_screened"])])
     return "\n".join(lines)
