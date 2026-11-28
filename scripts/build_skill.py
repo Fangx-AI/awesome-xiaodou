@@ -5,7 +5,10 @@ import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-from build_life_plans import APP_PACK_NAME, PLAN_FILES, PLAN_INDEX, app_pack_files, copy_packs, packaged_plan_index
+from build_life_plans import (
+    APP_PACK_NAME, PLAN_FILES, PLAN_INDEX, SHARE_CARDS,
+    app_pack_files, copy_packs, packaged_plan_index, render_share_openers,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "xiaodou-skill"
@@ -70,6 +73,10 @@ def write_zip(path, files):
 
 def main(output_folder, source_commit=None):
     copies = copy_packs()
+    share_page = SHARE_CARDS.read_text(encoding="utf-8")
+    rendered_share_page = render_share_openers(share_page, copies)
+    if rendered_share_page != share_page:
+        SHARE_CARDS.write_text(rendered_share_page, encoding="utf-8", newline="\n")
     for path, content in copies.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8", newline="\n")
