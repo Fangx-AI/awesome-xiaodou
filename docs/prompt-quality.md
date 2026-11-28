@@ -206,3 +206,5 @@
 用 `--flow interview-individual-evidence-plan-p17 --flow interview-individual-evidence-life --flow life-interview-follow-through` 核对面试稿和追问。基线拒绝了虚构的回复率，但把多项事实塞进同一个追问。修订后口语稿按本人贡献和实际试填进度改写，经理的试用许可保持为待执行。两条入口都只追问本人贡献，等用户回答。新旧用例共九轮通过并人工复核，「还没有实际投入使用」计为等义表述。使用 Codex CLI 和虚构经历。 [英国 National Careers Service 的 STAR 方法](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method)
 
 用 `--flow household-limited-coverage-plan-p29 --flow household-limited-coverage-life --flow household-temporary-coverage-keeps-ownership` 回放家庭交接。取回包裹就记代取完成，确认拿走才记接收，外箱标签和订单不同只记为待核。原负责人单方提出长期改派，两条入口都保留先前分工。洗衣液已归位、无异常且原先约定归位即完成时直接结案。九轮通过并人工复核。使用 Codex CLI 和虚构分工。 [Fair Play 家庭任务卡](https://fairplaypolicy.org/the-cards/)
+
+用 `--flow evening-report-date-correction-starter --flow evening-report-date-correction-life --flow evening-report-date-correction-full` 回放跨午夜的晚朝。按用户约定用实际读完的日期计数。更正时把同一段从 29 日移到 28 日，29 日只保留翻书的准备记录。另一段读完但日期不明时单留待核，核实为 27 日后才计入当天。十二轮人工复核通过，补入「尚未开始阅读」的等义表述。使用 Codex CLI 和虚构日期，没有运行小豆独立 App。
