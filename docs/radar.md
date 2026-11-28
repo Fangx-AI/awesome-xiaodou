@@ -8,7 +8,7 @@
 
 本次读到 8/8 个检索入口。
 
-快照扫描时间：2026-11-29 04:29（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46186680578)
+快照扫描时间：2026-11-29 04:38（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46187439681)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -16,7 +16,7 @@
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
 - Google 新闻 · 实测　8 条
-- Google 新闻 · 工作流　2 条
+- Google 新闻 · 工作流　3 条
 - Google 新闻 · 社区　5 条
 - Google 新闻 · 知乎与视频社区　12 条
 - Google 新闻 · 抖音与公众号　0 条
@@ -30,7 +30,6 @@
 
 ## 上手体验线索
 
-- 2026-11-27 08:23 · [豆包个人智能助理「小豆」首发实测：一码难求，它到底能干点啥？](<https://news.google.com/rss/articles/CBMihwFBVV95cUxQd0daa1hvaUkzNDZaRk1DUWs1d0laY3FHRVQxTmtmeWQ4NkpGVVR1RmQ3NXNrcXJNR2pTckNZcEdtWFF6SDJBX1dTZVZ4NVRqY2luWlcwYjhNU0E0M1hTZDFPcTRKU0pORmN1ZGNndEZZdEltc3R6V0h0enlydjBmdi13OUc2SVE>) · 微博
 - 2026-11-26 18:01 · [体验小豆App：支持主动AI，豆包迎来进化？](<https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yVHRFZVBJdlNYNnFTNDlqV2NCQzJ1RmFDaWY3M1V2TG1PemthUC1VT1h0RTVGTHZ5dHVVX2FFQ2U1czhqM182aUVzdzZDMVBQUEN5eTRZUURzX2VKSGU1VA>) · Jiemian.com
 - 2026-11-26 01:10 · [小豆上手体验：AI 个人助理能帮我们做什么？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBjbDlTMzV5ZmRzUXNsR09mVE9mYVRORWV6eTl1N2laTXYzVnpOWlg1c3Iya1RhcEx6ZnVZdTZXa0VSaldiaU93ZGZfdTNPcEhJY0dFNksxS3dCVEg3>) · 知乎专栏
 - 2026-11-25 19:31 · [小豆不认生：实测字节Personal Agent，先有记忆后有助理](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFAwRDZENDFKS2pnUUlGWUFhdGcyNkR3ZDdMNTBDdUg2RW80bkgydUNTa0V4R21FT1dGUXdUNEV1OUNTT1Fqa2pCazlMYk5oaHdzODM3QkNIODRTS0x2>) · 知乎专栏
