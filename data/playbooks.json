@@ -263,7 +263,8 @@
     "sources": [
       "S7",
       "S15",
-      "S28"
+      "S28",
+      "S36"
     ],
     "self_tested": false
   },

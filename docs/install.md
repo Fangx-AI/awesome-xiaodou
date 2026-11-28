@@ -39,6 +39,8 @@
 
 打开小豆独立 App 的新对话，粘贴[首页的开局消息](../README.md#一句话在小豆里开始)。把想做的事填在「我的目标」后面，一起发出。之后在同一对话报进度或说出新的约束。
 
+第一次做计划，可以只说这次的目标、可用时间和会影响安排的条件。需要读日历、飞书或健康记录时，再按 App 的提示核对连接权限。想先了解短期称呼和长期偏好怎么分别处理，可以看[小豆记忆设置和核对方法](../playbooks/23-memory-correction.md#想关记忆或只改其中一条)。
+
 - **一条消息开局**：内含三省六部分工、冲突退回和进展续接的基本规则。
 - **[完整版皇帝模式](../prompts/emperor-simulator.md)**：补充五个常见计划的处理方法、外部操作确认和御前问签。
 - **[30 个生活计划](../skills/xiaodou-skill/references/life-plans/README.md)**　在线选一个计划即可复制。想保存到手机或电脑，可以[下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip)。解压后打开「先读这里.txt」，按文件名选目标。
