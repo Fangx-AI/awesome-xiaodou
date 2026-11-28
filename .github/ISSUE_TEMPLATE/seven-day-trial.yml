@@ -53,8 +53,8 @@ body:
   - type: input
     id: candidate
     attributes:
-      label: 使用的开局链接
-      description: 可以填复制开局的页面链接。用离线包时可写版本和文件名，例如 v2.4.0、P23 搬家倒排。只记得计划名称也可以填。
+      label: 使用的开局链接或文件名
+      description: 网页开局可填页面链接，用下载包可以填「先读这里.txt」里的来源链接和开局文件名。旧下载包也可以填发行版本和文件名。只记得计划名称也可以写。
   - type: input
     id: channel
     attributes:

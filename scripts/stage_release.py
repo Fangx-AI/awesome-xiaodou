@@ -10,13 +10,13 @@ from build_skill import PASTE_PACK, QUICK_PACK, ROOT, main as build_skill
 from check_release import verify
 
 
-def stage_release(output):
+def stage_release(output, source_commit=None):
     if output.exists() and any(output.iterdir()):
         raise ValueError("Use an empty directory for the release files")
 
-    build_skill(output)
+    build_skill(output, source_commit)
     skill_zip = output / "xiaodou-skill.zip"
-    verify(skill_zip)
+    verify(skill_zip, source_commit)
 
     text_sources = (ROOT / "prompts/xiaodou-start.txt", PLAN_PACK, QUICK_PACK, PASTE_PACK, *SCENE_FILES.values())
     assets = [skill_zip, output / APP_PACK_NAME]
@@ -34,6 +34,6 @@ def stage_release(output):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python scripts/stage_release.py OUTPUT_DIRECTORY")
-    stage_release(Path(sys.argv[1]))
+    if len(sys.argv) not in (2, 3):
+        raise SystemExit("Usage: python scripts/stage_release.py OUTPUT_DIRECTORY [SOURCE_COMMIT]")
+    stage_release(Path(sys.argv[1]), *sys.argv[2:])

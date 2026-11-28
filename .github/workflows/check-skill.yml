@@ -20,7 +20,7 @@ jobs:
         run: |
           python -B scripts/test_build_catalog.py
           python scripts/build_catalog.py
-          python -B scripts/stage_release.py "$RUNNER_TEMP/xiaodou"
+          python -B scripts/stage_release.py "$RUNNER_TEMP/xiaodou" "$GITHUB_SHA"
           (cd "$RUNNER_TEMP/xiaodou" && sha256sum -c SHA256SUMS)
           git diff --exit-code
           test -z "$(git status --porcelain)"
