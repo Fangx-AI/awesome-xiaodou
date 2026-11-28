@@ -70,6 +70,18 @@ def render(report):
         f"未到期者已有 {report['pending_seven_day_finished']} 人确认做完第一步，到期后并入完成率。",
         f"已确认到期后补报、实际按时完成的有 {report.get('seven_day_late_reports', 0)} 人。",
         "",
+    ])
+    if report["seven_day_by_app"]:
+        lines.extend([
+            "### 按开局时的 App 版本查看", "",
+            "| 系统 | 小豆版本 | 拿到可做的第一步 | 七天内完成（已到期） |",
+            "| --- | --- | --- | --- |",
+        ])
+        for group in report["seven_day_by_app"]:
+            lines.append(f"| {group['platform'] or '待核'} | {group['app_version'] or '待核'} | "
+                         f"{fraction(group['first_action'])} | {fraction(group['completion'])} |")
+        lines.extend(["", "同版本的不同系统分别列出。人数和目标可能不同，分组用于定位兼容问题。", ""])
+    lines.extend([
         "## 真实计划变动", "",
         f"共确认 {report['replanning']['denominator']} 次变动。"
         f"三项都通过的有 {report['replanning']['numerator']} 次，另有 "

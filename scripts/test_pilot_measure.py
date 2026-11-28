@@ -68,6 +68,27 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertEqual(scene["median_elapsed_seconds"], 101)
         self.assertEqual(report["seven_day_completion"]["numerator"], 0)
 
+    def test_app_breakdown_separates_platforms_and_keeps_unknown_versions(self):
+        common = {"started_on": "2026-12-01", "app_version": "16.0.0"}
+        report = summarize({"as_of": "2026-12-10", "trials": [
+            {**common, "id": "P-0001", "platform": "iOS", "first_action": True, "finished_on": "2026-12-02"},
+            {**common, "id": "P-0002", "platform": "Android"},
+            {**common, "id": "P-0003", "platform": "Android", "started_on": "2026-12-08", "first_action": True},
+            {"id": "P-0004", "started_on": "2026-12-01", "platform": "iOS"},
+            {"id": "P-0005", "started_on": "2026-12-01"},
+        ]})
+        rows = {(row["platform"], row["app_version"]): row for row in report["seven_day_by_app"]}
+        self.assertEqual(sum(row["first_action"]["denominator"] for row in rows.values()), 5)
+        self.assertEqual(sum(row["completion"]["denominator"] for row in rows.values()), 4)
+        self.assertEqual(rows[("Android", "16.0.0")]["completion"]["denominator"], 1)
+        self.assertEqual(rows[("iOS", "16.0.0")]["completion"]["numerator"], 1)
+        self.assertIn(("iOS", None), rows)
+        self.assertIn((None, None), rows)
+        self.assertIn("| Android | 16.0.0 | 1/2（50%） | 0/1（0%） |", render(report))
+        for field, value in (("platform", "iPhone 某某"), ("app_version", "16.0.0 多余文字")):
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, f"trial {field}"):
+                summarize({"as_of": "2026-12-10", "trials": [{**common, "id": "P-0001", field: value}]})
+
     def test_first_action_latency_requires_observed_qualification_and_valid_units(self):
         base = {"id": "P-0001", "started_on": "2026-12-01", "first_action": True}
         for fields in ({"first_action": False, "first_action_observation": {"response_round": 2}},

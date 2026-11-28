@@ -299,10 +299,12 @@ def summarize(data):
     change_checks = {key: {"passed": 0, "failed": 0, "unobserved": 0} for key in CHANGE_SCORES}
     returned = prompted_returns = return_eligible = 0
     channels, starters, shared_scenes = {}, {}, {}
+    app_versions = {}
     first_action_timing = {}
     starts = {}
     for item in trials:
-        check_keys(item, ("id", "channel", "starter", "shared_scene", "started_on", "first_action", "first_action_observation", "finished_on",
+        check_keys(item, ("id", "channel", "starter", "shared_scene", "platform", "app_version",
+                          "started_on", "first_action", "first_action_observation", "finished_on",
                           "completion_reported_on", "no_completion_reported_on", "change", "return"), "trial")
         channel = item.get("channel", "unspecified")
         if not isinstance(channel, str) or not re.fullmatch(r"[a-z0-9-]{1,32}", channel):
@@ -313,6 +315,14 @@ def summarize(data):
         shared_scene = item.get("shared_scene", "unspecified")
         if "shared_scene" in item and shared_scene not in SHARED_SCENES:
             raise ValueError("trial shared_scene must name one of the five public share cards")
+        platform = item.get("platform", "")
+        if "platform" in item and platform not in ("iOS", "iPadOS", "Android"):
+            raise ValueError("trial platform must be iOS, iPadOS or Android")
+        app_version = item.get("app_version", "")
+        if "app_version" in item and (
+            not isinstance(app_version, str) or not re.fullmatch(r"[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}", app_version)
+        ):
+            raise ValueError("trial app_version must be a numeric App version")
         check_flags({key: item[key] for key in ("first_action",) if key in item}, ("first_action",), "trial")
         start = read_day(item.get("started_on"), "started_on")
         if start > as_of:
@@ -353,11 +363,15 @@ def summarize(data):
                 raise ValueError("no_completion_reported_on conflicts with on-time completion")
 
         on_time = end is not None and end <= due
-        for groups, label in ((channels, channel), (starters, starter), (shared_scenes, shared_scene)):
+        app_group = (platform, app_version)
+        for groups, label in ((channels, channel), (starters, starter), (shared_scenes, shared_scene),
+                              (app_versions, app_group)):
             counts = groups.setdefault(label, {"started": 0, "eligible": 0, "finished": 0})
             counts["started"] += 1
             counts["eligible"] += matured
             counts["finished"] += matured and on_time
+        version_counts = app_versions[app_group]
+        version_counts["ready"] = version_counts.get("ready", 0) + (item.get("first_action") is True)
         if matured:
             finished += on_time
             reported_incomplete += reported_no_completion or (end is not None and end > due)
@@ -419,6 +433,12 @@ def summarize(data):
         "seven_day_by_channel": summarize_groups(channels),
         "seven_day_by_starter": summarize_groups(starters),
         "seven_day_by_shared_scene": summarize_groups(shared_scenes),
+        "seven_day_by_app": [
+            {"platform": platform or None, "app_version": version or None,
+             "first_action": ratio(counts["ready"], counts["started"]),
+             "completion": ratio(counts["finished"], counts["eligible"])}
+            for (platform, version), counts in sorted(app_versions.items())
+        ],
         "replanning": ratio(good_changes, changes),
         "replanning_unscored": unscored_changes,
         "replanning_checks": change_checks,

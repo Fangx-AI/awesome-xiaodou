@@ -78,6 +78,8 @@ App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把�
     {
       "id": "P-0001",
       "channel": "community",
+      "platform": "iOS",
+      "app_version": "15.9.0",
       "starter": "life-plans/learning.txt",
       "started_on": "2026-12-01",
       "first_action": true,
@@ -101,6 +103,8 @@ App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把�
 `seven_day_by_starter` 分别显示各版本开局的启动人数和到期完成情况。文件无法确定时，省略 `starter`，报告在 `unspecified` 保留该试用。分组描述样本表现，用户自选的开局类型和任务难度都可能不同。
 
 `seven_day_by_shared_scene` 只显示经核对的试用启动和首步完成。GitHub 的页面流量用于观察仓库访问；同一分享页的五个章节链接用于导航，现有流量数据无法分别核对每张卡的访客数或计算各卡的访客转化率。
+
+`platform` 和 `app_version` 可分别填写开局当天核对到的系统（iOS、iPadOS 或 Android）与小豆版本号，例如 15.9.0。只知道一项就只填一项，未知留空。试用中升级的情况可留在私有观察记录。公开版和 JSON 的 `seven_day_by_app` 按开局时的系统与版本汇总首步和到期完成情况。不同分组的目标和样本量可能不同，用这些数字优先排查兼容问题。
 
 ## 跨批次累计人数
 
