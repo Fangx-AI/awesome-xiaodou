@@ -621,5 +621,14 @@
     "sources": ["S35"],
     "evidence": "作者实测：普通待办和会签待办返回不同状态",
     "self_tested": false
+  },
+  {
+    "id": "48",
+    "title": "只跟进我交代的事，先报重要卡点",
+    "path": "playbooks/48-followup-priorities.md",
+    "category": "办公与个人管理",
+    "sources": ["S26"],
+    "evidence": "作者实测：未完成事项与营销提示同时出现",
+    "self_tested": false
   }
 ]

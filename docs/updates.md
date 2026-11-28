@@ -1,5 +1,9 @@
 # 小豆 Skill 更新记录
 
+## 2026-11-29 · 跟进先说真正需要决定的事
+
+- 补录字母榜体验中的订位失败、叫车询价和营销提醒，加入一套筛选办法。只跟进明确交代过的事项，优先回报失败、临近截止和待确认的决定。 [复制待办整理开局](../playbooks/48-followup-priorities.md)
+
 ## 2026-11-29 · 预览确认后再执行
 
 - 独立开局可以先看清要打给哪家店、要往哪张表写什么、要建哪些提醒或订单，再确认具体动作。换分店、换表或重新选择提醒时，小豆先核对新的内容。 [餐厅电话](../playbooks/04-restaurant-call.md) · [整理收藏](../playbooks/12-collection-base.md) · [分阶段提醒](../playbooks/30-staged-reminders.md) · [高铁订单预览](../playbooks/42-rail-order-preview.md)

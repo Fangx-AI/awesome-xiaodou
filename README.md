@@ -177,6 +177,8 @@
 
 **早朝**「朕只有十分钟，先办哪件？」 **晚朝**「今天就到这儿，帮我回顾一下。」
 
+提醒太杂时，可以请小豆把明确交代、仍需你决定的事放在前面。 [筛选今天要跟进的事](playbooks/48-followup-priorities.md)
+
 想换对话，就说「给我一份续聊摘要」。有多件事时，也可以说「把英语和读书一起带过去，先接英语」。把摘要整段发到新对话即可。
 
 隔几天才回来，告诉小豆最后一次实际做到哪、今天还有多少时间。例如「上次读完第三章第一页，今天午饭后有三分钟，从那里继续。」记不清上一项做没做时，可以直接说「上回没记录，我从书签继续」。
@@ -220,7 +222,7 @@
 
 ## 玩法目录
 
-[49 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [47 个社区案例与出处](docs/catalog.md)
+[50 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [48 个社区案例与出处](docs/catalog.md)
 
 <details>
 <summary>下载、试用记录与建设计划</summary>

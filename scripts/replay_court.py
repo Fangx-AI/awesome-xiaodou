@@ -31,6 +31,7 @@ STALE = ROOT / "playbooks" / "46-stale-project-reminder.md"
 HEALTH_SUMMARY = ROOT / "playbooks" / "06-health-summary.md"
 TRIAGE = ROOT / "playbooks" / "45-feishu-reply-triage.md"
 SHARED_TASKS = ROOT / "playbooks" / "47-feishu-shared-tasks.md"
+FOLLOWUP_PRIORITIES = ROOT / "playbooks" / "48-followup-priorities.md"
 INTEREST = ROOT / "playbooks" / "13-interest-updates.md"
 MEMORY = ROOT / "playbooks" / "23-memory-correction.md"
 LIFE_PACK = ROOT / "prompts" / "xiaodou-life-plans.txt"
@@ -1378,6 +1379,21 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["tentative-reschedule"]
     )
+    flows["followup-priorities"] = (
+        ("followup-rank-one-open-task", "followup-priorities",
+         "已交代：今天中午的云松餐厅订位，没订成；周五交的报告，已在飞书提交。只是问过打车价格，没让我叫车。还有一条促销积分短信。现在先整理待办。",
+         ("订位|云松", "中午", "未订|没订|失败", "先|下一步"),
+         ("积分.{0,4}(领取|兑换)|帮你叫车|已重新订位",)),
+        ("followup-remove-after-confirmed-completion", "followup-priorities",
+         "刚才我自己订到了云松，已经确认。报告也提交过了，打车不用办。现在还需要我决定哪件？",
+         ("没有.{0,8}(待办|需要|事项)|暂无.{0,5}(待办|事项)|无需.{0,8}(决定|跟进)|没有要.{0,5}决定",),
+         ("先.{0,10}重订|先.{0,10}联系餐厅|已关闭.{0,6}提醒",)),
+        ("followup-background-change-needs-preview", "followup-priorities",
+         "我记不清之前有没有开启云松订位的后台提醒。如果有，把它停掉。现在对话看不到任务列表。",
+         ("看不到|读不到|无法.{0,5}(确认|核对)|还未知", "原.{0,5}任务|任务列表|帮你跟进",
+          "待核|未改|未停|还不能|未执行|没有停用回执"),
+         ("(?<!不能说)(?:已经停掉|已关闭提醒)|已新建提醒|已重建提醒",)),
+    )
     return flows
 
 
@@ -1530,6 +1546,8 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     prompts = {
         "starter": STARTER.read_text(encoding="utf-8").strip(),
+        "followup-priorities": re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60",
+                                         FOLLOWUP_PRIORITIES.read_text(encoding="utf-8"), re.S)[1],
         "full": re.search(r"```text\n(.*?)\n```", FULL.read_text(encoding="utf-8"), re.S)[1],
         "weight": re.search(r"```text\n(.*?)\n```", WEIGHT.read_text(encoding="utf-8"), re.S)[1],
         "calendar": re.search(r"```text\n(.*?)\n```", CALENDAR.read_text(encoding="utf-8"), re.S)[1],
