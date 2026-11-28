@@ -32,7 +32,7 @@ body:
     id: reminder-checks
     attributes:
       label: 预览、撤回或过期确认
-      description: 如果做过，写预览显示的内容和时间。撤回后、预览过期后再确认时，分别核对任务列表有没有新提醒。
+      description: 如果做过，写预览的正文编号和时间。撤回后、过期后再确认时，分别核对任务列表有没有出现对应编号。
   - type: dropdown
     id: reminder-created
     attributes:
@@ -66,7 +66,7 @@ body:
     id: reminder-timing
     attributes:
       label: 提醒约定时间、实际到达时间和看到的位置
-      description: 写日期、时区、约定时间和实际到达时间。是在小豆里看到的到点消息，还是手机系统也发了通知？未收到时写观察到几点，以及当时是否打开了小豆、是否允许它发送通知。查不到就写待核。
+      description: 写到点测试使用的正文编号、日期、时区、约定与实际到达时间。分别说明小豆和系统通知里看到什么、怎么对上任务记录。未收到时写观察到几点、App 是否在前台和系统通知权限。查不到就写待核。
   - type: textarea
     id: skill-import
     attributes:
