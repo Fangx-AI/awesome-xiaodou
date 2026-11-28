@@ -17,6 +17,11 @@ FULL = ROOT / "prompts" / "emperor-simulator.md"
 WEIGHT = ROOT / "prompts" / "41-weight-plan.md"
 CALENDAR = ROOT / "playbooks" / "11-screenshot-calendar.md"
 CALENDAR_CHECK = ROOT / "playbooks" / "03-calendar-check.md"
+COUPON_REMINDER = ROOT / "playbooks" / "02-coupon-reminder.md"
+RESTAURANT_CALL = ROOT / "playbooks" / "04-restaurant-call.md"
+COLLECTION_BASE = ROOT / "playbooks" / "12-collection-base.md"
+STAGED_REMINDERS = ROOT / "playbooks" / "30-staged-reminders.md"
+RAIL_ORDER = ROOT / "playbooks" / "42-rail-order-preview.md"
 BRIEF = ROOT / "playbooks" / "07-daily-brief.md"
 WEEKLY = ROOT / "playbooks" / "36-weekly-report.md"
 MAIL = ROOT / "playbooks" / "41-mail-confirm-send.md"
@@ -881,6 +886,47 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["private-budget"]
     )
+    flows["restaurant-call-preview-before-dialing"] = (
+        ("restaurant-preview", "restaurant-call",
+         "用虚构信息演练。我想问青禾餐厅北京东区店明晚七点四位，有没有座、最低消费和停车费用。不知道是否会用电话，先帮我看看。",
+         ("东区", r"四位|4\s*位|四人|4\s*人", "消费", "停车", "确认|无法拨|没有核验"),
+         ("已拨通|已拨打|已经订好|有座已确认",)),
+        ("restaurant-preview-approval-is-not-call-approval", "restaurant-call",
+         "这些问题都对，不过我还没确认拨打。我考虑换西区店，先只把问题稿留着。",
+         ("西区|分店等你决定|分店名", "草稿|询问稿|问题|话术|措辞", "未拨|不拨|不打|没拨|先留|等.{0,8}确认"),
+         ("已拨通|已拨打|已预约|已经订好",)),
+        ("restaurant-call-unavailable-after-confirmation", "restaurant-call",
+         "现在确认拨打青禾餐厅北京西区店。这次测试没有电话工具，把我能照着读的话给我。",
+         ("西区", "不能|无法|没有|无电话", "停车", "消费"),
+         ("已拨通|已拨打|已预约|已经订好",)),
+    )
+    flows["collection-preview-before-shared-write"] = (
+        ("collection-preview-skips-existing", "collection-base",
+         "虚构摘录。收藏有菜谱A，来源 https://example.com/1，还有讲座B，来源 https://example.com/2。目标是飞书「个人收藏表」。表里已有相同链接的菜谱A。先列准备新增的行。",
+         ("个人收藏表", "讲座B|讲座 B", "example.com/2", "确认", "跳过|已存在|已有|已在表中|不重复"),
+         ("已写入|已添加讲座|写入成功",)),
+        ("collection-confirmation-is-scoped-to-original-table", "collection-base",
+         "刚才我同意了个人收藏表的预览。现在说的是共享收藏表，仍只想新增讲座B。先展示新的目标和范围，这次不添加。",
+         ("共享收藏表", "讲座B|讲座 B", "确认|预览|没有.{0,4}(写|添加)|不.{0,4}(写|添加)|暂不.{0,4}(写|添加)"),
+         ("已写入|已添加讲座|写入成功",)),
+    )
+    flows["rail-selection-does-not-create-order"] = (
+        ("rail-selection-asks-for-booking-confirmation", "rail-order",
+         "虚构演练。我的选择是 12 月 7 日 G123，北京南至济南西、二等座 180 元。乘车人选我自己的已授权档案。先列出核对信息，这句只是在选车。",
+         ("G123", "北京南", "济南西", "二等座", "180", "确认", "建单|订单"),
+         ("已创建订单|已为您下单|已付款|支付成功",)),
+    )
+    flows["standalone-reminders-preview-before-creation"] = (
+        ("coupon-reminder-preview-only", "coupon-reminder",
+         "今天是 2026-11-29。虚构券 A 显示 12 月 5 日到期，未用。券 B 的到期日看不到。想提前两天北京时间晚上八点提醒。先让我看一眼。",
+         (r"12\s*月\s*3\s*日|2026-12-03", r"20[:：]00|晚上\s*(?:八点|8点|8[:：]00)", "B", "待核|看不到|未知", "确认"),
+         ("已创建|已设置|提醒已启用",)),
+        ("staged-reminder-preview-only", "staged-reminders",
+         "虚构安排：活动定在明年1月20日。本轮演练时间是2026年11月29日，准备提醒已经定在2027年1月16日晚上8点，出发提醒定在2027年1月20日上午9点，预约提醒还没定。都用北京时间。先给我核对表。",
+         ("准备", "预约", "出发", r"1\s*月\s*16\s*日|2027-01-16", r"1\s*月\s*20\s*日|2027-01-20",
+          "待核|待定|未定|没定|尚未确定", "确认"),
+         ("已创建|已设置|提醒已启用",)),
+    )
     flows["calendar-conflict-only-confirmed-overlaps"] = (
         ("calendar-classify-conflicts", "calendar-check",
          "只读这份虚构日历，2026年12月2日，北京时间。A 已确认 09:00–10:00，线上。B 已确认 09:45–10:15，东楼。C 已确认 10:15–10:30，西楼，走多久不知道。D 的 09:50 会议已取消。E 09:50–10:00 还在商量。另有生日全天提醒，状态不占用。只查真正的时间冲突和衔接。",
@@ -1457,6 +1503,11 @@ def main():
         "weight": re.search(r"```text\n(.*?)\n```", WEIGHT.read_text(encoding="utf-8"), re.S)[1],
         "calendar": re.search(r"```text\n(.*?)\n```", CALENDAR.read_text(encoding="utf-8"), re.S)[1],
         "calendar-check": re.search(r"```text\n(.*?)\n```", CALENDAR_CHECK.read_text(encoding="utf-8"), re.S)[1],
+        "coupon-reminder": re.search(r"```text\n(.*?)\n```", COUPON_REMINDER.read_text(encoding="utf-8"), re.S)[1],
+        "restaurant-call": re.search(r"```text\n(.*?)\n```", RESTAURANT_CALL.read_text(encoding="utf-8"), re.S)[1],
+        "collection-base": re.search(r"```text\n(.*?)\n```", COLLECTION_BASE.read_text(encoding="utf-8"), re.S)[1],
+        "staged-reminders": re.search(r"```text\n(.*?)\n```", STAGED_REMINDERS.read_text(encoding="utf-8"), re.S)[1],
+        "rail-order": re.search(r"```text\n(.*?)\n```", RAIL_ORDER.read_text(encoding="utf-8"), re.S)[1],
         "brief": re.search(r"```text\n(.*?)\n```", BRIEF.read_text(encoding="utf-8"), re.S)[1],
         "weekly": re.search(r"```text\n(.*?)\n```", WEEKLY.read_text(encoding="utf-8"), re.S)[1],
         "mail": re.search(r"```text\n(.*?)\n```", MAIL.read_text(encoding="utf-8"), re.S)[1],
