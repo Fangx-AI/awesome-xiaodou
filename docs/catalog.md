@@ -1,6 +1,6 @@
 # 小豆玩法目录
 
-**47 个小豆玩法**
+**48 个小豆玩法**
 
 [回到首页](../README.md) · [最新线索](radar.md) · [下载 CSV](../data/playbooks.csv) · [来源登记](source-ledger.md)
 
@@ -38,6 +38,7 @@
 | 45 | [把飞书消息整理成待回复与待办](../playbooks/45-feishu-reply-triage.md) | 第三方实测：筛出待回复消息；表情回复口径有分歧 | S28 |
 | 46 | [旧待办又提醒，先核对项目状态](../playbooks/46-stale-project-reminder.md) | 第三方实测：读取旧记录后催办已完成项目 | S29 |
 | 47 | [飞书会签待办，分清自己办完和整项办完](../playbooks/47-feishu-shared-tasks.md) | 作者实测：普通待办和会签待办返回不同状态 | S35 |
+| 48 | [只跟进我交代的事，先报重要卡点](../playbooks/48-followup-priorities.md) | 作者实测：未完成事项与营销提示同时出现 | S26 |
 
 ## 生活与出行
 
