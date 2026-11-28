@@ -51,7 +51,7 @@
 
 用 `--flow parallel-pending-report --flow parallel-pending-report-life` 检查更晚补答的情形。昨天英语第一句读过一遍。今天又读了一遍，在确认对象之前先改纸书的阅读时间。等用户补答后，核对英语累计两遍、纸书仍在第十页，且两件事各自保留原来或改定的时间。补答本身不增加次数。
 
-较短的说法用 `--flow parallel-brief-report --flow parallel-brief-report-life`。在 11 月 29 日的离线回放里，「昨天一次、今天又一次」两条路径都通过。「之前一次、刚才又一次」加上「不是新读的一遍」的补答仍可能被合并成一次，细化规则后仅生活计划整包通过本轮短说法。以上为本地模型回放。
+较短的说法用 `--flow parallel-brief-report --flow parallel-brief-report-life`。在 11 月 29 日的离线回放里，「昨天一次、今天又一次」两条路径都通过。「之前一次、刚才又一次」加上「不是新读的一遍」曾被合并成一次。补上这个例子后，两条短说法回放均记为两次，纸书仍在第十页；`--flow progress-correction` 的重复回报也通过。
 
 用 `--flow pause-and-close-plan --flow pause-and-close-life` 测暂停、结案与重开。阅读计划暂停时保留两次阅读和第十页；接着收到英语请求就回答英语。结案后等用户主动重开，午饭后有五分钟时接回原书进度。测试里的周五提醒来自虚构的 App 回执，暂停或结案时仅说明此前的状态，无新增或取消提醒的回执。
 
