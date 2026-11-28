@@ -668,6 +668,30 @@ class PilotMeasurementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "either change or changes"):
             summarize({**batch, "trials": [{**trial, "change": {}}]})
 
+    def test_cold_read_paths_and_copy_attempts_do_not_change_the_scored_cohort(self):
+        answers = dict.fromkeys(("identity", "where", "how", "confirmation"), True)
+        report = summarize({"as_of": "2026-12-12", "cold_reads": [
+            {"id": "P-0001", "first_click": "install", "assisted": False,
+             "found_start": True, "answers": answers, "copy_result": "blocked"},
+            {"id": "P-0002", "first_click": "install", "assisted": False, "found_start": False},
+            {"id": "P-0003", "first_click": "example", "assisted": False},
+            {"id": "P-0004", "first_click": "custom", "assisted": True,
+             "found_start": True, "answers": answers, "copy_result": "copied"},
+            {"id": "P-0005", "first_click": "scene", "found_start": True, "copy_result": "copied"},
+        ]})
+        self.assertEqual(report["cold_read"], {"numerator": 1, "denominator": 1, "percent": 100.0})
+        self.assertEqual(report["cold_read_first_clicks"], {
+            "下载或开通说明": {"found": 1, "not_found": 1, "unobserved": 0},
+            "案例或三省六部分工": {"found": 0, "not_found": 0, "unobserved": 1},
+        })
+        self.assertEqual(report["cold_read_copy_attempts"], {"copied": 0, "blocked": 1})
+        self.assertIn("| 下载或开通说明 | 1 | 1 | 0 |", render(report))
+        for attributes, reason in (({"first_click": "anything-else"}, "first_click"),
+                                   ({"copy_result": "unknown"}, "copy_result"),
+                                   ({"copy_result": "copied", "found_start": False}, "copied starter")):
+            with self.subTest(attributes=attributes), self.assertRaisesRegex(ValueError, reason):
+                summarize({"as_of": "2026-12-12", "cold_reads": [{"id": "P-0001", **attributes}]})
+
     def test_counts_are_nonnegative_integers(self):
         for invalid in (-1, True, 1.5, None):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):

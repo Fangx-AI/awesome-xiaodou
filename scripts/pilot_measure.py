@@ -10,6 +10,15 @@ from build_life_plans import PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FI
 from render_pilot_report import render
 
 READ_ANSWERS = ("identity", "where", "how", "confirmation")
+READ_PATHS = {
+    "scene": "首页推荐场景",
+    "custom": "自填目标",
+    "catalog": "全部计划或分类",
+    "install": "下载或开通说明",
+    "example": "案例或三省六部分工",
+    "other": "其他入口",
+    "none": "没有点击链接或折叠区",
+}
 CHANGE_SCORES = ("preserved", "affected_only", "actionable")
 APP_VERSION = re.compile(r"[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}")
 COMPARISON_ARMS = ("regular", "emperor")
@@ -343,16 +352,34 @@ def summarize(data):
 
     understood = scored_reads = assisted_reads = 0
     read_checks = dict.fromkeys((*READ_ANSWERS, "found_start"), 0)
+    read_paths = {}
+    copy_results = {"copied": 0, "blocked": 0}
     for item in reads:
-        check_keys(item, ("id", "answers", "found_start", "assisted"), "cold read")
+        check_keys(item, ("id", "answers", "found_start", "assisted", "first_click", "copy_result"), "cold read")
         answers = item.get("answers", {})
         check_flags(answers, READ_ANSWERS, "cold read answers")
         flags = ("found_start", "assisted")
         check_flags({key: item[key] for key in flags if key in item}, flags, "cold read")
+        route = item.get("first_click")
+        if "first_click" in item and (not isinstance(route, str) or route not in READ_PATHS):
+            raise ValueError("first_click must name a cold-read route")
+        copy_result = item.get("copy_result")
+        if "copy_result" in item and copy_result not in ("copied", "blocked"):
+            raise ValueError("copy_result must describe an observed copy attempt")
+        if copy_result == "copied" and item.get("found_start") is False:
+            raise ValueError("a copied starter conflicts with a missing start entry")
         if item.get("assisted"):
             assisted_reads += 1
             continue
-        if item.get("assisted") is not False or "found_start" not in item:
+        if item.get("assisted") is not False:
+            continue
+        if route is not None:
+            status = {True: "found", False: "not_found", None: "unobserved"}[item.get("found_start")]
+            counts = read_paths.setdefault(route, dict.fromkeys(("found", "not_found", "unobserved"), 0))
+            counts[status] += 1
+        if copy_result is not None:
+            copy_results[copy_result] += 1
+        if "found_start" not in item:
             continue
         if not all(key in answers for key in READ_ANSWERS):
             continue
@@ -508,6 +535,8 @@ def summarize(data):
         "cold_read_assisted": assisted_reads,
         "cold_read_incomplete": len(reads) - scored_reads - assisted_reads,
         "cold_read_checks": {key: ratio(correct, scored_reads) for key, correct in read_checks.items()},
+        "cold_read_first_clicks": {label: read_paths[key] for key, label in READ_PATHS.items() if key in read_paths},
+        "cold_read_copy_attempts": copy_results,
         "app_access": summarize_access(data["access_blocks"], starts, as_of) if "access_blocks" in data else None,
         "first_action": ratio(ready, len(trials)),
         "first_action_observed_not_ready": first_action_observed - ready,
