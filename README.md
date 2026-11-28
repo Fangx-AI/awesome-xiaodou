@@ -215,7 +215,7 @@
 <summary>下载、试用记录与建设计划</summary>
 
 - [下载 · App 开局包与完整技能包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [S0 候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot)
-- [第一次看页面？参加冷读](docs/field-tests/cold-read.md) · [小豆真机首测](docs/field-tests/pilot-s0.md) · [试用案例](docs/prompt-quality.md) · [提示词出处](skills/xiaodou-skill/references/prompt-sources.md) · [建设计划](docs/roadmap.md)
+- [小豆真机首测](docs/field-tests/pilot-s0.md) · [试用案例](docs/prompt-quality.md) · [提示词出处](skills/xiaodou-skill/references/prompt-sources.md) · [建设计划](docs/roadmap.md)
 - [玩法雷达](docs/radar.md) · [作者分享](docs/community.md) · [失败记录](docs/failures.md) · [来源登记](docs/source-ledger.md)
 
 </details>
@@ -223,5 +223,7 @@
 **有一句话帮你把计划救回来？** 可以只分享「原打算做什么 → 发生了什么 → 最后做成哪一步」。发之前去掉个人资料。也可以点个 Star，把这个入口存下来。
 
 [分享实际结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml) · [复制邀请，让朋友试第一步](docs/share-cards.md#转发试用邀请) · [保存场景示例图](docs/share-cards.md) · [贡献玩法](CONTRIBUTING.md)
+
+[第一次看首页？告诉我们你会从哪开始](docs/field-tests/cold-read.md)。没有开通小豆也可以参加。
 
 社区项目 · [原创内容 CC BY 4.0](LICENSE)

@@ -11,7 +11,7 @@ body:
     id: first-impression
     attributes:
       label: 你第一次看到时怎么理解
-      description: 用自己的话说说它是什么、在哪里用。如果要发消息或设置提醒，你觉得会怎么发生？
+      description: 用自己的话说说它是什么、在哪里用、你会怎么开始。如果要发消息或设置提醒，你觉得会怎么发生？
     validations:
       required: true
   - type: textarea
