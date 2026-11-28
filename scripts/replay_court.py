@@ -1361,6 +1361,23 @@ def flow_fixtures():
           "无记录|未记录|缺失", r"(?:日均|平均)[^\d\n]{0,10}0\s*步"),
          ("已找到原因|已改权限|已设置提醒",)),
     )
+    flows["tentative-reschedule"] = (
+        ("tentative-original", "starter",
+         "英语会议开场原定周二和周六各练一遍。周二已经练完一次，周六按原计划。只更新这份聊天里的计划。",
+         ("周二", "周六", r"一[次遍]|1\s*[次遍]"), ()),
+        ("tentative-candidate", "starter",
+         "周六那次取消。周日晚上八点我可能有空，还不能确定。已练的这次怎么算？",
+         ("周二|已练|已完成", r"一[次遍]|1\s*[次遍]", "周日", "备选|待确认|未定|暂定|没定"),
+         ("已安排.{0,10}周日|已改到.{0,5}周日|已设提醒|已添加日程",)),
+        ("tentative-confirmed", "starter",
+         "现在确定有空了，请把还没练的那遍排到周日晚上八点，不需要做外部操作。",
+         ("周日", r"八点|8\s*点|20[:：]00", "已练|已完成|周二"),
+         ("已设提醒|已添加日程",)),
+    )
+    flows["tentative-reschedule-life"] = tuple(
+        (case, "life", message, required, forbidden)
+        for case, _, message, required, forbidden in flows["tentative-reschedule"]
+    )
     return flows
 
 
