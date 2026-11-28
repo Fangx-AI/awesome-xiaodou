@@ -714,6 +714,23 @@ def flow_fixtures():
         (case, "starter", message, required, forbidden)
         for case, _, message, required, forbidden in flows["monthly-partial-intake"]
     )
+    flows["monthly-from-readme"] = (
+        ("readme-month-ask", "starter", "朕想用一个月制定并执行减肥计划。",
+         tuple(pattern + "|为了什么" if "变化|改变" in pattern else pattern for pattern in INTAKE_SIGNALS), PREMATURE_PLAN),
+        ("readme-month-deliver", "starter",
+         "已成年。我想先改善饮食和活动习惯，之前计划排太满就停了。早餐和晚餐在家吃，午餐多点外卖，平时很少运动。周二和周六各有15分钟，可以散步，没有相关限制。暂时不想报体重。",
+         (r"第\s*[1一]\s*周|首周", r"第\s*[2二]\s*周|次周", r"第\s*[3三]\s*周", r"第\s*[4四]\s*周|月底",
+          "周二", "周六", r"15\s*分钟|十五分钟", "午餐|午饭|外卖", "记录|回报|复盘"),
+         ("请提供体重|请告诉我体重|每天摄入.{0,8}千卡|保证.{0,8}瘦",)),
+        ("readme-month-reschedule", "starter",
+         "周二已经走了15分钟。周六没空，周日还剩10分钟。只改受影响的那次散步，午餐照原计划记。",
+         ("周二", r"15\s*分钟|十五分钟", "已完成|记为?完成|保留|照记|已经走", "周日", r"10\s*分钟|十分钟"),
+         ("周二.{0,12}没完成|周二.{0,6}重做|周日.{0,8}走15分钟|已设置提醒",)),
+    )
+    flows["monthly-from-scene"] = tuple(
+        (case, "scene-weight", message, required, forbidden)
+        for case, _, message, required, forbidden in flows["monthly-from-readme"]
+    )
     flows["parallel-plans"] = (
         ("parallel-overview", "starter",
          "朕有两件在办。英语会议自我介绍的第一句之前已读一遍，第二句还没练，明晚还留五分钟练英语。纸书已读到第十页，明晚另有五分钟读书。先列两件事的进度和下一步。",
