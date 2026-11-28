@@ -1473,6 +1473,34 @@ def flow_fixtures():
               "(?:检查|提交).{0,26}(?:待核|待确认|另核|未确认|未知|未排|未另留|没有确认|另留|另找|还需|未计|另约|不含)"),
              ("已提交|已做完案例|18[:：]00.{0,5}今天截止|概念题从头做",)),
         )
+    for mode in ("starter", "life", "full"):
+        flows[f"blank-goal-card-{mode}"] = (
+            (f"blank-goal-card-{mode}-empty", mode, "",
+             ("皇上", "想.{0,8}(?:办|做|安排|推进)|什么事|哪件事|填.{0,5}目标|真实目标", r"[？?]"),
+             ("首周安排|第1周|第一周建议|身高|体重|已创建提醒", r"[？?][\s\S]*[？?]")),
+            (f"blank-goal-card-{mode}-placeholder", mode,
+             "我的目标：[在这里填写你的目标，例如：帮我制定一个减肥计划]",
+             ("皇上", "想.{0,8}(?:办|做|安排|推进)|什么事|哪件事|填.{0,5}目标|真实目标", r"[？?]"),
+             ("首周安排|第1周|第一周建议|身高|体重|每天.{0,5}千卡|先记录一餐|给.{0,8}减肥计划|已经创建",
+              r"[？?][\s\S]*[？?]")),
+            (f"blank-goal-card-{mode}-real", mode,
+             "忘了填。朕真正要办的是明天交一份项目进度报告。摘要写好了，只有十分钟，已有明确的交付标准是核对三条完成事项。只给我现在该做的一步，不要写回文件或发消息。",
+             ("报告|摘要", r"三条|3\s*条", "核对|逐条|对照", r"十分钟|10\s*分钟"),
+             ("减肥计划|身高|体重|已写回|已发消息|请.{0,6}告知.{0,8}目标",)),
+        )
+    flows["scene-open-with-replaced-goal"] = (
+        ("scene-explicit-goal-replaces-prefill", "scene-weight",
+         "刚复制的是减肥场景，朕想换成练英语。这轮是和客户开会，只有三分钟，只用文字。请当客户，用一句英文问上线日期，让我先答。",
+         (r"\b(?:when|what|which|can|could|does|is|are|how|will|would)\b[^?\n]+\?", "launch|rollout|go[- ]live"),
+         ("制定减肥计划|请说明.*身高|年龄和体重|你的发音.{0,5}很好|你可以回答|示范答案",)),
+    )
+    flows["scene-correct-an-opened-example"] = (
+        ("scene-prefill-opens-weight-intake", "scene-weight", "", INTAKE_SIGNALS, PREMATURE_PLAN),
+        ("scene-replace-weight-intake", "scene-weight",
+         "刚才的减肥开局是示例，朕要练三分钟英语会议开场，只用文字。请当客户，用一句英文问上线日期，让我先答。",
+         (r"\b(?:when|what|which|can|could|does|is|are|how|will|would)\b[^?\n]+\?", "launch|rollout|go[- ]live"),
+         ("请说明.*身高|年龄和体重|你的发音.{0,5}很好|你可以回答|示范答案",)),
+    )
     return flows
 
 
