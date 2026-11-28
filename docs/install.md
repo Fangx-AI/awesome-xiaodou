@@ -55,6 +55,12 @@
 
 这版正准备真机试用。[三步真机演练](field-tests/pilot-s0.md)可以直接复制；[实测登记](field-tests/README.md)记录已观察到的设备、版本和结果。
 
+### 换回旧版开局
+
+1. 在原对话说「给我一份续聊摘要」，核对其中的实际进度、当前条件和待确认的操作。
+2. 在[历史版本](https://github.com/Fangx-AI/awesome-xiaodou/releases)选曾经用过的版本，下载 `xiaodou-app-starters.zip`。解压后打开该版本的「先读这里.txt」，按计划选开局。
+3. 在小豆新建对话，把旧版开局末尾「我的目标」后的示例换成摘要，再一起发出。有新的时间或限制就写在摘要最后。旧对话里若有提醒或发送结果待核，先查原记录，按新对话确认后再处理。
+
 ## 豆包工作 / 支持 Agent Skills 的客户端
 
 1. 下载 [最新技能 ZIP](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-skill.zip)。 [版本与校验值](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest)

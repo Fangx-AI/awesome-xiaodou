@@ -27,4 +27,6 @@
 
 ## 下载技能文件
 
-已从 GitHub 下载 v2.6.10 的两份 ZIP，SHA-256 均与发布页附件的 `SHA256SUMS` 一致。App 开局 ZIP 可解压按目标选择 30 个单独开局。技能 ZIP 内含 49 条指令、生活计划手册、九张人物图、百签和排盘工具。客户端原生导入与权限仍待真机验证。 [核对过的 v2.6.10](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.10) · [下载最新版](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [导入步骤](install.md#豆包工作--支持-agent-skills-的客户端)
+已从 GitHub 下载 v2.6.10、v2.6.11 的四份 ZIP，SHA-256 均与各发布页附件的 `SHA256SUMS` 一致。App 开局 ZIP 可解压按目标选择 30 个单独开局。技能 ZIP 内含 49 条指令、生活计划手册、九张人物图、百签和排盘工具。客户端原生导入与权限仍待真机验证。 [v2.6.10](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.10) · [v2.6.11](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.11) · [导入步骤](install.md#豆包工作--支持-agent-skills-的客户端) · [换回旧版开局](install.md#换回旧版开局)
+
+用两个发布包中的求职开局做了双向续聊回放。把原对话生成的摘要填入另一版本开局的「我的目标」，两边都沿用未提交的草稿和新给出的五分钟空档。回旧版时，第一条回复只说旧申请已结案。随后追问，仍能回报原来已投过、已收到拒绝。六轮均使用虚构岗位以及无连接器的 Codex CLI，小豆 App 内换版本的表现待实测。
