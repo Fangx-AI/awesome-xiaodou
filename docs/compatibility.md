@@ -23,6 +23,8 @@
 
 2026 年 11 月 29 日，复查首屏重排后的首页。在 320px 深色、390px 浅色和 1440px 浅色视口均验证了开局复制、下载指引、邀请码说明和发送排查。390px 视口逐个核对了五个场景的跳转与复制，剪贴板对照时统一了换行和全角空格。 [本轮核对的首页版本](https://github.com/Fangx-AI/awesome-xiaodou/blob/76a670fa6796738b8c943a0094e7822e821cd1dc/README.md)
 
+在 320px 深色与 390px 浅色的 Chromium 触摸视口中，复查了减肥与自律阅读的纯文本入口。两份都打开了与原开局相同提交的文本文件，通过文件工具栏里的 `Edit and raw actions → Raw file content → Copy` 复制。1440px 桌面视口则用文件页的 `Copy raw file` 核对了求职开局。三份剪贴板和对应文件一致，包含末行「我的目标」。 [浏览器核对版本](https://github.com/Fangx-AI/awesome-xiaodou/tree/0cdd01429a6cbee141cafc435233d1191f23da2d/prompts/life-plans)
+
 ## 下载技能文件
 
 已从 GitHub 下载 v2.6.10 的两份 ZIP，SHA-256 均与发布页附件的 `SHA256SUMS` 一致。App 开局 ZIP 可解压按目标选择 30 个单独开局。技能 ZIP 内含 49 条指令、生活计划手册、九张人物图、百签和排盘工具。客户端原生导入与权限仍待真机验证。 [核对过的 v2.6.10](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.10) · [下载最新版](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [导入步骤](install.md#豆包工作--支持-agent-skills-的客户端)
