@@ -25,6 +25,8 @@
 
 2026 年 11 月 29 日，在 Chromium 以 320px 深色视口从 GitHub 首页展开并复制通用开局，以 390px 浅色视口从首页跳到减肥场景并复制。两份文本与 v2.6.9 对应文件一致，比较时统一了换行和全角空格。从 GitHub 首页下载的 App 开局 ZIP，SHA-256 与 v2.6.9 发布包一致。 [对应的开局源码](https://github.com/Fangx-AI/awesome-xiaodou/tree/skill-v2.6.9/prompts)
 
+2026 年 11 月 29 日，复查首屏重排后的首页。在 320px 深色、390px 浅色和 1440px 浅色视口均验证了开局复制、下载指引、邀请码说明和发送排查。390px 视口逐个核对了五个场景的跳转与复制，剪贴板对照时统一了换行和全角空格。 [本轮核对的首页版本](https://github.com/Fangx-AI/awesome-xiaodou/blob/76a670fa6796738b8c943a0094e7822e821cd1dc/README.md)
+
 ## 下载技能文件
 
-已核对 v2.6.9。App 开局 ZIP 包含 30 个单独开局、五个分类的自填目标、通用开局和整包。技能 ZIP 包含 49 条指令、生活计划手册、九张人物图、百签和排盘工具。发布校验包含解压包的签文和历法输出。客户端原生导入与权限仍待真机验证。 [核对过的 v2.6.9](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.9) · [下载最新版](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [导入步骤](install.md#豆包工作--支持-agent-skills-的客户端)
+已从 GitHub 下载 v2.6.10 的两份 ZIP，SHA-256 均与发布页附件的 `SHA256SUMS` 一致。App 开局 ZIP 可解压按目标选择 30 个单独开局。技能 ZIP 内含 49 条指令、生活计划手册、九张人物图、百签和排盘工具。客户端原生导入与权限仍待真机验证。 [核对过的 v2.6.10](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.10) · [下载最新版](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [导入步骤](install.md#豆包工作--支持-agent-skills-的客户端)
