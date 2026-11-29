@@ -90,6 +90,8 @@
 
 求职跟进用 `--flow job-tracking-distinguishes-reposted-roles --flow job-tracking-separates-posting-and-application`。新版 P15 的六轮本地回放通过。覆盖同公司同名岗位的不同官方编号、不同公司复用同一个编号、来源待核的招聘平台条目，以及已上传简历但没有提交回执。新版把原本靠上下文推断的新旧岗位区分写进了开局。
 
+用 `--flow job-interview-reschedule-keeps-the-same-application --flow job-tracking-separates-posting-and-application` 核对六轮。招聘方只提议换时间时保留原确认时段，并给出含回复截止、所选时段及时区的草稿。用户已回复且原时段取消时，新时段仍待面试官确认。收到确认后只更新原申请的首轮面试，另一份申请照旧等待回复。三轮旧投递跟进一并复核。使用 Codex CLI 虚构对话，未发送邮件。 [求职跟进开局](../prompts/life-plans/career.md#p15--求职投递与跟进)
+
 隔几天回来继续阅读的用例为 `--flow return-after-gap --flow return-after-gap-reading`。通用开局和自律阅读开局共回放六轮，核对未回报时保留未知状态，用户补报后从第三章第二页接着读，并沿用新给出的午饭后三分钟。两种开局在第二轮用了「待核」或「没有完成回报」等表述，人工核对后补入检查词，再用原输出复算。环境为无连接器的 Codex CLI。
 
 用 `--flow health-summary-coverage` 检查步数汇总。三轮虚构记录分别覆盖未授权时给手填表、用已核对的日总数和零步日算出 2,600 步均值、两处汇总不一致时把该日转为待核。手表和手机的重叠数值保持独立，缺记录始终留空。Apple 健康的实际连接仍待真机验证。 [健康记录玩法](../playbooks/06-health-summary.md)
