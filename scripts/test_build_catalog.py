@@ -153,6 +153,59 @@ class FieldTestCatalogTest(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, 'distinct reminder markers'):
                     build_catalog.self_tested_ids(records, set())
 
+    def test_early_notice_can_be_reported_without_counting_as_an_on_time_trigger(self):
+        checks = self.record['checks']
+        checks.update(reminder_created='通过', reminder_triggered='未通过', reminder_system_notice='未通过')
+        self.add_reminder_observation(self.record)
+        observation = self.record['reminder_observation']
+        observation['early'] = {
+            'reminder_system_notice': {'marker': 'S0-T03', 'observed_at': '2000-01-01T08:58:30+08:00'},
+        }
+        build_catalog.check_s0(self.record)
+        self.assertEqual(list(build_catalog.reminder_timing(observation)), ['手机系统通知，提前 90 秒（首次核对到）'])
+        checks['reminder_triggered'] = '通过'
+        with self.assertRaisesRegex(AssertionError, 'passing trigger needs'):
+            build_catalog.check_s0(self.record)
+
+    def test_later_notice_needs_distinct_source_time_when_the_same_channel_was_early(self):
+        checks = self.record['checks']
+        checks.update(reminder_created='通过', reminder_triggered='通过', reminder_app_notice='通过')
+        self.add_reminder_observation(self.record)
+        observation = self.record['reminder_observation']
+        early = {'marker': 'S0-T03', 'observed_at': '2000-01-01T01:00:02Z', 'event_at': '2000-01-01T00:59:30Z'}
+        observation['early'] = {'reminder_app_notice': early}
+        with self.assertRaisesRegex(AssertionError, 'same channel needs'):
+            build_catalog.check_s0(self.record)
+        observation['trigger']['reminder_app_notice']['event_at'] = '2000-01-01T01:00:06Z'
+        build_catalog.check_s0(self.record)
+        self.assertEqual(list(build_catalog.reminder_timing(observation)), [
+            '小豆内提醒消息，提前 30 秒（来源显示）',
+            '小豆内提醒消息，来源显示为约定后 6 秒，约定后 10 秒核对到',
+        ])
+        for key, value, error in (
+            ('event_at', '2000-01-01T01:00:00Z', 'early evidence must precede'),
+            ('event_at', '2000-01-01T01:00:03Z', 'follows its observation'),
+            ('marker', 'S0-OTHER', 'channel must match'),
+        ):
+            with self.subTest(key=key, value=value):
+                observation['early']['reminder_app_notice'] = {**early, key: value}
+                with self.assertRaisesRegex(AssertionError, error):
+                    build_catalog.check_s0(self.record)
+
+    def test_later_seen_in_another_channel_does_not_resolve_early_evidence_without_a_source_time(self):
+        checks = self.record['checks']
+        checks.update(reminder_created='通过', reminder_triggered='通过', reminder_app_notice='通过',
+                      reminder_system_notice='未通过')
+        self.add_reminder_observation(self.record)
+        observation = self.record['reminder_observation']
+        observation['early'] = {
+            'reminder_system_notice': {'marker': 'S0-T03', 'observed_at': '2000-01-01T00:59:59Z'},
+        }
+        with self.assertRaisesRegex(AssertionError, 'pass after early evidence needs'):
+            build_catalog.check_s0(self.record)
+        observation['trigger']['reminder_app_notice']['event_at'] = '2000-01-01T01:00:00Z'
+        build_catalog.check_s0(self.record)
+
     def test_public_page_accepts_legacy_and_expiry_reports(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
