@@ -79,7 +79,7 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 
 [打开通用短开局](../prompts/xiaodou-general-short-start.md) · [看三省六部怎么排](../README.md#二十分钟先办哪件) · [保存分享图](../assets/xiaodou-twenty-minutes-share.jpg)
 
-<img src="../assets/xiaodou-twenty-minutes-share.jpg" width="460" alt="两件事至少需要 35 分钟，眼下只有 20 分钟。中书保留三条已写好的要点，门下核对时间，尚书先排 15 分钟写短稿、5 分钟核对提交要求。">
+<img src="../assets/xiaodou-twenty-minutes-share.webp" width="460" alt="两件事至少需要 35 分钟，眼下只有 20 分钟。中书保留三条已写好的要点，门下核对时间，尚书先排 15 分钟写短稿、5 分钟核对提交要求。">
 
 <details>
 <summary>复制转发文案</summary>
@@ -101,7 +101,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%8F
 
 [打开每周回顾开局](../prompts/life-plans/habits.md#p30--每周回顾与下周安排) · [纯文本](../prompts/life-plans/p30.txt) · [下载与开通小豆](install.md#下载和开通) · [保存分享图](../assets/xiaodou-weekly-review-share.png)
 
-<img src="../assets/xiaodou-weekly-review-share.png" width="420" alt="每周回顾情境示例。中书记下填好的报名表和英语开场第一句，门下核对已确认的半小时，尚书安排先用其中 25 分钟核对并自行提交报名表。">
+<img src="../assets/xiaodou-weekly-review-share.webp" width="420" alt="每周回顾情境示例。中书记下填好的报名表和英语开场第一句，门下核对已确认的半小时，尚书安排先用其中 25 分钟核对并自行提交报名表。">
 
 报名提交并拿到回执后，这件事就记为完成。周四后来只确认有 10 分钟，放不下连续 15 分钟的英语练习。小豆保留已有的第一句，下一步先确认另一个时段是否有完整的 15 分钟。
 
@@ -138,7 +138,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E6%AF
 <details>
 <summary>看流程图</summary>
 
-<img src="../assets/xiaodou-weight-court-flow-v2.png" width="480" alt="减肥计划五步图，先问清再排四周。图底有仓库搜索方式和小豆独立 App 开局方法。">
+<img src="../assets/xiaodou-weight-court-flow-v2.webp" width="480" alt="减肥计划五步图，先问清再排四周。图底有仓库搜索方式和小豆独立 App 开局方法。">
 
 </details>
 
@@ -173,7 +173,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88
 <details>
 <summary>看流程图</summary>
 
-<img src="../assets/xiaodou-fitness-share.png" width="480" alt="健身改案示例。保留周二的训练，按八分钟和无弹力带的条件重排周六。">
+<img src="../assets/xiaodou-fitness-share.webp" width="480" alt="健身改案示例。保留周二的训练，按八分钟和无弹力带的条件重排周六。">
 
 [打开原图](../assets/xiaodou-fitness-share.png)
 
@@ -210,7 +210,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%81
 <details>
 <summary>看流程图</summary>
 
-<img src="../assets/xiaodou-reading-share.png" width="480" alt="阅读改案示例。漏了一次后，从午饭后的五分钟接着读。">
+<img src="../assets/xiaodou-reading-share.webp" width="480" alt="阅读改案示例。漏了一次后，从午饭后的五分钟接着读。">
 
 [打开原图](../assets/xiaodou-reading-share.png)
 
@@ -259,7 +259,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 <details>
 <summary>看流程图</summary>
 
-<img src="../assets/xiaodou-five-minutes-share.png" width="480" alt="英语练习示例。保留已经写好的开场，从这一句开始练五分钟。">
+<img src="../assets/xiaodou-five-minutes-share.webp" width="480" alt="英语练习示例。保留已经写好的开场，从这一句开始练五分钟。">
 
 [打开原图](../assets/xiaodou-five-minutes-share.png)
 
@@ -300,7 +300,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD
 <details>
 <summary>看流程图</summary>
 
-<img src="../assets/xiaodou-study-abroad-share.png" width="480" alt="留学改案示例。沿用个人陈述，按新预算核查和重排学校清单。">
+<img src="../assets/xiaodou-study-abroad-share.webp" width="480" alt="留学改案示例。沿用个人陈述，按新预算核查和重排学校清单。">
 
 [打开原图](../assets/xiaodou-study-abroad-share.png)
 

@@ -93,4 +93,4 @@
 
 例如，午餐的蛋白质在「健康」已有记录，聊天里还有一份估算，就保留已确认的那条。能量还没有记录、标签按整包标注，而你只吃了一部分时，先核对吃了多少。需要手填时，在 Apple「健康」里打开对应类别，用「添加数据」填已核实的缺项。 [Apple 操作说明](https://support.apple.com/zh-cn/108779)
 
-<img src="../assets/xiaodou-weight-court-flow-v2.png" width="480" alt="减肥计划的五步。中书问情况和拟方案，门下查条件，尚书交四周路线和首周第一步，回奏保留已做的进度。">
+<img src="../assets/xiaodou-weight-court-flow-v2.webp" width="480" alt="减肥计划的五步。中书问情况和拟方案，门下查条件，尚书交四周路线和首周第一步，回奏保留已做的进度。">
