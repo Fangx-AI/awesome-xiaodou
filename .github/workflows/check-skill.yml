@@ -91,7 +91,7 @@ jobs:
           } > CANDIDATE.txt
           python -B "$GITHUB_WORKSPACE/scripts/build_trial_starter_guide.py" . --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           sha256sum xiaodou-skill.zip xiaodou-app-starters.zip xiaodou-start.txt xiaodou-short-start.txt xiaodou-general-short-start.txt xiaodou-pilot-start.txt xiaodou-life-plans.txt life-plans/*.txt STARTERS.tsv STARTERS.md CANDIDATE.txt > SHA256SUMS
-          python -B "$GITHUB_WORKSPACE/scripts/verify_candidate.py" . --commit "$GITHUB_SHA" --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          python -B "$GITHUB_WORKSPACE/scripts/verify_candidate.py" . --commit "$GITHUB_SHA" --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --checkout "$GITHUB_WORKSPACE"
       - name: Upload checked S0 candidate
         id: candidate_artifact
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/codex/s0-pilot'
@@ -138,7 +138,7 @@ jobs:
             printf '```bash\n'
             printf 'gh run download %s --repo %s --name xiaodou-s0-%s --dir xiaodou-s0-%s\n' \
               "$GITHUB_RUN_ID" "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_ID"
-            printf 'python scripts/verify_candidate.py xiaodou-s0-%s --commit %s\n' "$GITHUB_RUN_ID" "$GITHUB_SHA"
+            printf 'python scripts/verify_candidate.py xiaodou-s0-%s --commit %s --checkout .\n' "$GITHUB_RUN_ID" "$GITHUB_SHA"
             printf '```\n'
             printf '\n'
             cat STARTERS.md

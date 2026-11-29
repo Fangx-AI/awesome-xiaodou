@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import re
+import subprocess
 from pathlib import Path
 
 from build_life_plans import GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
@@ -48,7 +49,34 @@ def read_candidate(directory):
     return fields
 
 
-def verify(directory, expected_commit=None, repository=REPOSITORY, *, expected_public_readme_commit=None):
+def verify_checkout(directory, fields, statuses, checkout):
+    def git(*args):
+        result = subprocess.run(["git", *args], cwd=checkout, capture_output=True, check=False, timeout=20)
+        if result.returncode:
+            raise ValueError(f"cannot read Git source ({' '.join(args)}); check that the pinned commits are present")
+        return result.stdout
+
+    candidate = fields["candidate_commit"]
+    public = fields["public_readme_commit"]
+    public_files = set(git("ls-tree", "--full-tree", "-r", "-z", "--name-only", public,
+                           "--", "README.md", "prompts/").split(b"\0"))
+    if b"README.md" not in public_files:
+        raise ValueError("the pinned public commit has no README.md")
+    for name in (*statuses, "xiaodou-pilot-start.txt"):
+        path = f"prompts/{name}"
+        content = (directory / name).read_bytes()
+        if git("show", f"{candidate}:{path}") != content:
+            raise ValueError(f"candidate file differs from the pinned commit: {name}")
+        if name not in statuses:
+            continue
+        status = "missing"
+        if path.encode("utf-8") in public_files:
+            status = "identical" if git("show", f"{public}:{path}") == content else "different"
+        if statuses[name] != status:
+            raise ValueError(f"public status differs from the pinned commit: {name} (expected {status})")
+
+
+def verify(directory, expected_commit=None, repository=REPOSITORY, *, expected_public_readme_commit=None, checkout=None):
     fields = read_candidate(directory)
     starters = set(STARTERS)
     for field, files in (("short_starter", (SHORT_STARTER,)), ("general_short_starter", (GENERAL_SHORT_STARTER.name,)),
@@ -105,6 +133,8 @@ def verify(directory, expected_commit=None, repository=REPOSITORY, *, expected_p
     opener_matches = "true" if statuses[STARTERS[0]] == "identical" else "false"
     if fields.get("public_starter_matches_candidate") != opener_matches:
         raise ValueError("public starter status conflicts with the candidate metadata")
+    if checkout is not None:
+        verify_checkout(directory, fields, statuses, checkout)
     return candidate_commit, statuses
 
 
@@ -113,13 +143,16 @@ def main():
     parser.add_argument("directory", type=Path)
     parser.add_argument("--commit", help="Expected full commit from the Actions run")
     parser.add_argument("--repository", default=REPOSITORY)
+    parser.add_argument("--checkout", type=Path, help="Also compare starter bytes with the pinned commits in this Git checkout")
     args = parser.parse_args()
     try:
-        commit, statuses = verify(args.directory, args.commit, args.repository)
-    except (ValueError, OSError) as exc:
+        commit, statuses = verify(args.directory, args.commit, args.repository, checkout=args.checkout)
+    except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
         parser.exit(2, f"Candidate verification failed: {exc}\n")
     files = (args.directory / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
     print(f"Verified {len(files)} checksummed files for {commit}.")
+    if args.checkout is not None:
+        print(f"Compared {len(statuses)} starter files and the pilot text with their pinned Git sources.")
     for name, status in statuses.items():
         print(f"{name}: {status}")
 

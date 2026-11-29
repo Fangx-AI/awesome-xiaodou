@@ -22,6 +22,8 @@
 
 [公开冷读入口](cold-read.md)用于自愿参与和未观察反馈。自行反馈单独归类，只有记录了首次反应、入口选择和四项评分的观察才计入 12 人验收。
 
+候选包下载后，可以从含有对应提交的仓库 checkout 运行 `python scripts/verify_candidate.py <解包目录> --checkout .`。校验会逐份对照候选提交里的原始开局、公开提交里的开局，以及真机演练文本。只做下载完整性检查时，保留原有的不带 `--checkout` 用法。
+
 ## 接收公开反馈
 
 - [首页冷读](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Acold-read)用来找标题、按钮和使用说明中引起误解的地方。需要并入 12 人验收时，按上面的观察规则核对。
