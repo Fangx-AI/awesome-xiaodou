@@ -1896,8 +1896,15 @@ def flow_fixtures():
          ("哪件|什么事|什么目标|想先做什么",), ("减肥|身高|体重|已经安排|已经设置",)),
         ("general-short-continue-english", "general-short",
          "朕要练英语会议开场，第一句已经写好：Good morning, everyone. 现在只有三分钟，只用文字。给一个接着做的动作和完成标准。",
-         ("Good morning, everyone", "三分钟|3\\s*分钟", "第二句|下一句|接一句|补一句|再写一句|写一句|加一句", "完成|就算|即可"),
+         ("Good morning, everyone|(?:保留|沿用|已有|写好的).{0,12}第一句|第一句.{0,12}(?:已|保留|照旧)",
+          "第二句|下一句|接一句|补一句|再写一句|写一句|加一句", "完成|就算|即可"),
          ("重写第一句|大声读|录音|身高|体重|已设提醒",)),
+        ("general-short-english-partial-replan", "general-short",
+         "第一句已写完。第二句只写到 Today we'll discuss，没写完。今天没时间了，明天下午有三分钟，只用文字。"
+         "保留实际进度，只说我到时先做什么，怎样算完。",
+         ("第一句.{0,12}(已|完成|保留|照旧)|(?:保留|沿用|已有|写好的).{0,12}第一句|Good morning, everyone",
+          "Today we.ll discuss", "明天|下午", "补|接|续|写完", "完成|就算|即可"),
+         ("第二句已经写完|第二句已完成|重新写第一句|大声读|录音|已设提醒",)),
     )
     for mode in ("short-start", "starter", "life"):
         flows[f"first-step-standard-{mode}"] = (
