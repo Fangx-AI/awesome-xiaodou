@@ -650,5 +650,14 @@
     "sources": ["S28"],
     "evidence": "作者实测：从关联账号的内容记录筛选题素材并整理成表",
     "self_tested": false
+  },
+  {
+    "id": "51",
+    "title": "半天看展，先查对馆和入场时间",
+    "path": "playbooks/51-exhibition-visit.md",
+    "category": "生活与出行",
+    "sources": ["S41", "S42", "S43"],
+    "evidence": "作者体验：小豆曾推荐东馆展览；馆方原文可核展馆、展期与参观规则",
+    "self_tested": false
   }
 ]
