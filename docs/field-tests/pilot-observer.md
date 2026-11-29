@@ -14,7 +14,7 @@
 
 观察到第一次操作后，可以填 `first_click`。直接复制或尝试选中首页短开局用 `quick`，首页完整场景用 `scene`，展开自填目标用 `custom`，全部计划或分类用 `catalog`，下载或开通用 `install`，案例或分工用 `example`，其他路线用 `other`。确认未操作用 `none`，没看到则留空。读者主动尝试复制时，可以用 `copy_result` 记录复制到全文（`copied`）或受阻（`blocked`）。首次入口和复制结果用于定位卡点，评分仍按原有五项观察判断。
 
-从通过的候选构建的「小豆候选包」摘要下载工件，记下运行号和候选提交。早期运行可在 Artifacts 区找到工件。冷读用 `CANDIDATE.txt` 里的 `public_readme`，观察记录填对应的 `public_readme_commit`。如果测的是仓库根页，另外记下打开时的默认分支提交号。同一批按同一个公开首页版本汇总。只看到分支链接的自报先用来找问题，核对提交号后再并入对应批次。 [候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot) · [GitHub 文件永久链接](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
+从通过的候选构建的「小豆候选包」摘要下载工件，记下运行号和候选提交。冷读优先用「固定版仓库首页」，对应 `CANDIDATE.txt` 的 `public_repository_readme`。同一批读者用同一页，统一体验仓库布局。需要看 Markdown 文件页时，用「固定版 README 文件」，对应 `public_readme`。旧候选只有文件页时可以沿用。记录测的是哪种页面、设备与视口，以及对应的 `public_readme_commit`。若另外测试实时仓库根页，记录打开时的默认分支提交号。只知道分支链接的自报先用来找问题，核对提交号后再并入对应批次。 [候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot) · [GitHub 文件永久链接](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
 
 为了看读者能否找到适合自己的计划，阅读前请对方选一件真想做的事。先收集首次反应，再问他停在哪份开局。若两者都能核对，填写 `starter_matches_goal`。读者想练英语、最后停在减肥短开局，填 `false`。若后来独立找到英语开局，或能说清怎样用自填目标推进英语，填 `true`，同时保留原来的 `first_click`。只找到一个通用入口却还没选实际用法，留空。这个字段只在 `found_start: true` 时填写，用来判断场景分流，原有 10/12 门槛沿用。
 

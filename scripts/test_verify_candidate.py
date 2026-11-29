@@ -54,6 +54,18 @@ class CandidateVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing checksum entries: CANDIDATE.txt"):
             verify(self.directory)
 
+    def test_repository_landing_page_uses_the_same_pinned_readme_commit(self):
+        metadata = self.directory / "CANDIDATE.txt"
+        original = metadata.read_text(encoding="utf-8")
+        for version in ("b" * 40, "main"):
+            metadata.write_text(original + f"public_repository_readme={REPOSITORY}/tree/{version}#readme\n", encoding="utf-8")
+            self.write_hashes(EXPECTED)
+            if version == "main":
+                with self.assertRaisesRegex(ValueError, "public_repository_readme"):
+                    verify(self.directory)
+            else:
+                verify(self.directory)
+
     def test_moving_a_starter_to_the_wrong_commit_is_rejected_even_with_new_hashes(self):
         table = self.directory / "STARTERS.tsv"
         contents = table.read_text(encoding="utf-8")

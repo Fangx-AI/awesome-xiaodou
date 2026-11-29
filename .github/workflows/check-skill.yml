@@ -77,6 +77,7 @@ jobs:
             printf 'readme=%s/%s/blob/%s/README.md\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
             printf 'public_readme_commit=%s\n' "$public_readme_commit"
             printf 'public_readme=%s/%s/blob/%s/README.md\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$public_readme_commit"
+            printf 'public_repository_readme=%s/%s/tree/%s#readme\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$public_readme_commit"
             printf 'public_starter_matches_candidate=%s\n' "$public_starter_matches_candidate"
             printf 'starter_versions=STARTERS.tsv\n'
             printf 'short_starter=true\n'
@@ -119,6 +120,7 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/xiaodou"
           public_readme=$(sed -n 's/^public_readme=//p' CANDIDATE.txt)
+          public_repository_readme=$(sed -n 's/^public_repository_readme=//p' CANDIDATE.txt)
           pilot=$(sed -n 's/^pilot=//p' CANDIDATE.txt)
           seven_day=$(sed -n 's/^seven_day=//p' CANDIDATE.txt)
           matching=$(awk -F '\t' '$4 == "identical" { total++ } END { print total + 0 }' STARTERS.tsv)
@@ -127,8 +129,8 @@ jobs:
             printf '## 小豆候选包\n\n'
             printf '[登录 GitHub 后下载本次候选包](%s)\n\n' "$ARTIFACT_URL"
             printf '候选提交 `%s`\n\n' "$GITHUB_SHA"
-            printf '[首页冷读固定页](%s) · [七天自选任务](%s) · [真机演练](%s)\n\n' \
-              "$public_readme" "$seven_day" "$pilot"
+            printf '[固定版仓库首页](%s) · [固定版 README 文件](%s) · [七天自选任务](%s) · [真机演练](%s)\n\n' \
+              "$public_repository_readme" "$public_readme" "$seven_day" "$pilot"
             printf '与公开首页固定版本一致的开局文件为 %s/%s 份。各文件请看包内 `STARTERS.tsv`。\n\n' \
               "$matching" "$total"
             printf 'GitHub 工件 SHA-256 `%s`\n\n' "$ARTIFACT_DIGEST"

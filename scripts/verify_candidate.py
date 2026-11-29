@@ -81,6 +81,9 @@ def verify(directory, expected_commit=None, repository=REPOSITORY, *, expected_p
     for key, expected in links.items():
         if fields.get(key) != expected:
             raise ValueError(f"missing or mismatched candidate metadata: {key}")
+    public_home = f"{repository.rstrip('/')}/tree/{fields['public_readme_commit']}#readme"
+    if "public_repository_readme" in fields and fields["public_repository_readme"] != public_home:
+        raise ValueError("public_repository_readme must point to the pinned public README commit")
 
     statuses = {}
     with (directory / "STARTERS.tsv").open(encoding="utf-8", newline="") as file:
