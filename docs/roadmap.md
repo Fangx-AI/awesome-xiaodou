@@ -4,7 +4,7 @@
 
 ## 当前进展
 
-想试用，先从[首页选一个开局](../README.md#一句话在小豆里开始)。想对照版本，可直接查看[最新发布](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest)、[核对过的兼容范围](compatibility.md)或[换回旧版开局](install.md#换回旧版开局)。
+想试用，先从[首页选一个开局](../README.md#一句话在小豆里开始)。想对照版本，可直接查看[最新发布](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest)、[核对过的兼容范围](compatibility.md)或[更新与换回开局](install.md#change-starter-version)。
 
 下表的 GitHub 快照采集于 2026 年 11 月 29 日 07:17（北京时间）。访问与克隆接口返回的日期桶均为 11 月 14 日至 27 日（UTC）。
 
