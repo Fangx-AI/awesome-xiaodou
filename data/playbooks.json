@@ -641,5 +641,14 @@
     "sources": ["S39"],
     "evidence": "作者实测：从周会文档整理后续工作",
     "self_tested": false
+  },
+  {
+    "id": "50",
+    "title": "从自己的抖音素材找一个能拍的选题",
+    "path": "playbooks/50-douyin-saved-topic.md",
+    "category": "创作与内容整理",
+    "sources": ["S28"],
+    "evidence": "作者实测：从关联账号的内容记录筛选题素材并整理成表",
+    "self_tested": false
   }
 ]

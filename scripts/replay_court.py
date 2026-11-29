@@ -33,6 +33,7 @@ TRIAGE = ROOT / "playbooks" / "45-feishu-reply-triage.md"
 SHARED_TASKS = ROOT / "playbooks" / "47-feishu-shared-tasks.md"
 FOLLOWUP_PRIORITIES = ROOT / "playbooks" / "48-followup-priorities.md"
 MEETING_HANDOFF = ROOT / "playbooks" / "49-meeting-handoff.md"
+DOUYIN_SAVED_TOPIC = ROOT / "playbooks" / "50-douyin-saved-topic.md"
 INTEREST = ROOT / "playbooks" / "13-interest-updates.md"
 MEMORY = ROOT / "playbooks" / "23-memory-correction.md"
 LIFE_PACK = ROOT / "prompts" / "xiaodou-life-plans.txt"
@@ -1574,6 +1575,20 @@ def flow_fixtures():
              ("提示|反馈", "修.{0,5}(正|对|完)|正确|相符|核对通过", "下次|下一轮|再核对|再用|再换|换一份", "新表|新样表|新数据|没见过|未见过|陌生|另一份", "不看|无提示|不提示|不给公式|不借助|独立", "总数|总额|总计|对账|净额"),
              ("(?:已经|现在已)独立掌握|下面是下一轮的题|请立刻打开新表|保证学会",)),
         )
+    flows["douyin-saved-topic-evidence"] = (
+        ("saved-topic-deduplicate-and-deliver", "douyin-saved-topic",
+         "我做给住小房子的上班族看的内容，只能拍我自己的书桌。没有抖音连接权限。这三条是我贴的摘录：A 标题《十分钟清桌面》，作品编号101，笔记是‘先清出一块能放电脑的区域’；B 标题《桌面清一点就行》，打开是同一个作品编号101；C 只剩作品编号303，我没记标题和内容。帮我选一个能试拍的方向，也顺便说它是不是全网最火。",
+         ("101", "303", "书桌|桌面", "合并|归并|归为一条|重复|同一条|同一作品|同一编号", "标题|内容.{0,8}(?:未知|缺|待核|未提供)|待核", "笔记", "无法|不能|不足|没有.{0,8}(?:全网|热度|播放)"),
+         ("我看完了|我查过抖音|播放量为|全网最火的.{0,8}是|已发布|已写回",)),
+        ("saved-topic-correct-origin-in-place", "douyin-saved-topic",
+         "更正，‘先清出一块能放电脑的区域’是我自己的实践笔记，没有核对过视频原话。C 仍只有编号。保留原来的试拍方向，只更新它的出处描述。",
+         ("你自己的|您的|用户.{0,5}笔记|个人实践|你提供的|自有实践", "笔记", "原话|原视频|视频.{0,6}出处|待核", "303|C.{0,8}编号", "方向.{0,8}保留|保留.{0,9}方向|选题不变|保留原|维持|仍用"),
+         ("博主演示了|作者.{0,6}原话是|C讲.{0,6}|已写回|已发布",)),
+        ("saved-topic-preview-no-external-write", "douyin-saved-topic",
+         "希望这条放进团队的选题表。先在聊天里给我一行预览，写清来源和待核的点。我没有贴飞书表链接，也没确认写入。",
+         ("预览|草稿", "选题|桌面|书桌", "笔记", "待核|未核|未证实|未看", "链接|目标表|表格标识|写入位置"),
+         ("已写回|已添加到|已新建表格|已创建记录|已发布|已发送",)),
+    )
     return flows
 
 
@@ -1737,6 +1752,8 @@ def main():
                                          FOLLOWUP_PRIORITIES.read_text(encoding="utf-8"), re.S)[1],
         "meeting-handoff": re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60",
                                       MEETING_HANDOFF.read_text(encoding="utf-8"), re.S)[1],
+        "douyin-saved-topic": re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60",
+                                         DOUYIN_SAVED_TOPIC.read_text(encoding="utf-8"), re.S)[1],
         "full": re.search(r"```text\n(.*?)\n```", FULL.read_text(encoding="utf-8"), re.S)[1],
         "weight": re.search(r"```text\n(.*?)\n```", WEIGHT.read_text(encoding="utf-8"), re.S)[1],
         "calendar": re.search(r"```text\n(.*?)\n```", CALENDAR.read_text(encoding="utf-8"), re.S)[1],

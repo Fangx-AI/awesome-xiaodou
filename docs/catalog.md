@@ -1,6 +1,6 @@
 # 小豆玩法目录
 
-**49 个小豆玩法**
+**50 个小豆玩法**
 
 [回到首页](../README.md) · [最新线索](radar.md) · [下载 CSV](../data/playbooks.csv) · [来源登记](source-ledger.md)
 
@@ -79,3 +79,4 @@
 | 35 | [查抖音热点辅助选题](../playbooks/35-douyin-trends.md) | 功能介绍，未见执行过程 | S11 |
 | 39 | [为抖音评论拟回复](../playbooks/39-comment-replies.md) | 作者帖二次聚合，待原帖 | S16 |
 | 43 | [先列抖音账号基线，再做每周复盘](../playbooks/43-douyin-weekly-review.md) | 第三方体验：读账号概况、建议复盘节奏 | S27 |
+| 50 | [从自己的抖音素材找一个能拍的选题](../playbooks/50-douyin-saved-topic.md) | 作者实测：从关联账号的内容记录筛选题素材并整理成表 | S28 |
