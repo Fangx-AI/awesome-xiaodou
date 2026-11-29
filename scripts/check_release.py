@@ -104,7 +104,12 @@ def verify(archive, source_commit=None):
     gallery_path = SCENE_COPY_PAGE.relative_to(ROOT).as_posix()
     for title in SCENE_TITLES.values():
         target = f"{gallery_path}#{title})"
-        assert target in readme and target in share_page, f"Missing mobile copy route for {title}"
+        assert target in share_page, f"Missing share card route for the full {title} opener"
+    assert f"({gallery_path})" in first_use, "README needs a way to open the full scene gallery"
+    for scene in SCENE_SHORT_FILES:
+        assert f"({gallery_path}#{SCENE_TITLES[scene]}短开局)" in intro, f"Missing short scene route for {scene}"
+    english_target = f"({ENGLISH_SHORT_PAGE.relative_to(ROOT).as_posix()})"
+    assert english_target in intro, "README intro needs the three-minute English opener"
     share_drafts = re.findall(
         r"<summary>复制转发文案</summary>\s+`{3}text\n([^\n]+)\n(https://[^\n]+)\n`{3}\s+"
         r"\[在 X 打开同一份转发草稿\]\((https://[^)]+)\)",
