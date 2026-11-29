@@ -56,6 +56,8 @@
 
 第一次做计划，可以只说这次的目标、可用时间和会影响安排的条件。需要读日历、飞书或健康记录时，再按 App 的提示核对连接权限。想先了解短期称呼和长期偏好怎么分别处理，可以看[小豆记忆设置和核对方法](../playbooks/23-memory-correction.md#想关记忆或只改其中一条)。
 
+**只想先试一次？** 在目标后加一句「先在聊天里给朕一份首周安排，别设提醒、读其他 App 或帮我下单」。想看计划怎么调整时，下一次只回报做了什么和变了什么。小豆公测公告提及受邀用户可获体验额度，具体额度和操作提示看你账号当前页面。 [豆包公测公告](https://sina.cn/news/detail/5368723595591761.html)
+
 - **[开局纯文本](../prompts/xiaodou-start.txt)**　可直接复制到小豆新对话。
 - **[完整指令](../prompts/emperor-simulator.md)**　包含三省六部分工、进展更新和跨对话续聊摘要。
 - **[30 个生活计划](../skills/xiaodou-skill/references/life-plans/README.md)**　在线选一个计划即可复制。想保存到手机或电脑，可以[下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip)。解压后打开「先读这里.txt」，按文件名选目标。
