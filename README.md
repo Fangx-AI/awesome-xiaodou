@@ -4,7 +4,11 @@
 
 在**小豆独立 App**里，你当皇上，小豆扮演**明代朝堂风格的三省六部**。说一句想办的事，小豆给你排计划和第一步。
 
-[制定减肥计划](prompts/xiaodou-short-start.md#一个月减肥计划) · [用自己的目标开始](prompts/xiaodou-general-short-start.md#通用短开局) · [全部 30 个计划](#30-个生活计划)
+**已经能在小豆发消息？** 选一份开局，复制到小豆的新对话。
+
+[用自己的目标开始](prompts/xiaodou-general-short-start.md#通用短开局) · [制定减肥计划](prompts/xiaodou-short-start.md#一个月减肥计划) · [全部 30 个计划](#30-个生活计划)
+
+**还没开通小豆？** [认图标与下载独立 App](docs/install.md#下载和开通) · [没有邀请码怎么办](docs/install.md#没有邀请码怎么办)
 
 **中书省**先问你的情况，**门下省**退回排不进去的安排，**尚书省**交给**六部**排出首周和第一步。
 
@@ -23,8 +27,6 @@
 [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [三分钟练英语](prompts/xiaodou-english-short-start.md) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
 
 有自己的目标？[打开通用短开局](prompts/xiaodou-general-short-start.md)，把第二行换成你要办的事。
-
-手机里还没有小豆？[认图标与下载独立 App](docs/install.md#下载和开通) · [已登录，仍需邀请码](docs/install.md#没有邀请码怎么办)
 
 **想制定减肥计划？** 复制下面这段就能开局。也可以[单独打开这段短开局](prompts/xiaodou-short-start.md#一个月减肥计划)，或[复制含详细流程的版本](prompts/life-plans/scenes.md#减肥)。
 
