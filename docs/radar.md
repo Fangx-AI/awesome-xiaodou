@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-11-29 19:26（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46257262079)
+快照扫描时间：2026-11-29 19:38（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46258256792)
 
 ### 快照时的自动定时扫描
 
@@ -20,8 +20,8 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　8 条
-- Google 新闻 · 工作流　3 条
+- Google 新闻 · 实测　9 条
+- Google 新闻 · 工作流　2 条
 - Google 新闻 · 社区　3 条
 - Google 新闻 · 知乎与视频社区　14 条
 - Google 新闻 · 抖音与公众号　0 条
@@ -32,7 +32,7 @@
 
 </details>
 
-最新入列：2026-11-29 18:41（北京时间）
+最新入列：2026-11-29 19:38（北京时间）
 
 ## 上手体验线索
 
@@ -51,6 +51,7 @@
 
 ## 其他公开线索
 
+- 2026-11-27 18:35 · [小豆单飞出道，为啥不和“豆包姐姐”挤在一个App？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBZzFrQ1lWcnZ2dVpwR2tsc2xNMFlOX0l3bDVURzJRaEdZVTB2OHhRWWFpcXlGZ3ZzeTF3cE1IMkx5S3pQTGZ0UkRFUjBoa2ZwRm8wMDhHVHFrLWt2>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E5%8D%95%E9%A3%9E%E5%87%BA%E9%81%93%EF%BC%8C%E4%B8%BA%E5%95%A5%E4%B8%8D%E5%92%8C%E2%80%9C%E8%B1%86%E5%8C%85%E5%A7%90%E5%A7%90%E2%80%9D%E6%8C%A4%E5%9C%A8%E4%B8%80%E4%B8%AAApp%EF%BC%9F+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-27 17:26 · [继Meta「Muse」后，字节「小豆」也来了！个人智能体竞赛再升温！](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE93NTFTaE90ZWN5NENabUJDSnNIUHNjNHVram80LUNILXR1T2pxd2dRSk42TU90U2RGSmpWTmgwQ2Y5SVd1NnVvZlVZRk5COHp3X1FnZmVYb2ZiTm9D>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%BB%A7Meta%E3%80%8CMuse%E3%80%8D%E5%90%8E%EF%BC%8C%E5%AD%97%E8%8A%82%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E4%B9%9F%E6%9D%A5%E4%BA%86%EF%BC%81%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E7%AB%9E%E8%B5%9B%E5%86%8D%E5%8D%87%E6%B8%A9%EF%BC%81+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-26 12:00 · [带你一键拥有一个生活大管家豆包新推出了个人生活助力APP小豆！以后生活里大大小小的事都有私人秘书帮咱们惦记着了。想做的事儿它不仅能提醒我、还能帮我直接安排，咱普通人也能拥有一个随时在线、事事上心的私人生活助理啦](<https://news.google.com/rss/articles/CBMiZkFVX3lxTFBEQWpiTUZJbDJJV2FwSGZrX25VeUFMUTItUUNqWC0zNmNGYjJIczF0dEZzaXpKVWJZUXRKaDN3dmxaVXpZR0VkcTYycm56QmU3TklwTkRiSVAyMEdnZEJKRDF4aUVUdw>) · 抖音精选 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B8%A6%E4%BD%A0%E4%B8%80%E9%94%AE%E6%8B%A5%E6%9C%89%E4%B8%80%E4%B8%AA%E7%94%9F%E6%B4%BB%E5%A4%A7%E7%AE%A1%E5%AE%B6%E8%B1%86%E5%8C%85%E6%96%B0%E6%8E%A8%E5%87%BA%E4%BA%86%E4%B8%AA%E4%BA%BA%E7%94%9F%E6%B4%BB%E5%8A%A9%E5%8A%9BAPP%E5%B0%8F%E8%B1%86%EF%BC%81%E4%BB%A5%E5%90%8E%E7%94%9F%E6%B4%BB%E9%87%8C%E5%A4%A7%E5%A4%A7%E5%B0%8F%E5%B0%8F%E7%9A%84%E4%BA%8B%E9%83%BD%E6%9C%89%E7%A7%81%E4%BA%BA%E7%A7%98%E4%B9%A6%E5%B8%AE%E5%92%B1%E4%BB%AC%E6%83%A6%E8%AE%B0%E7%9D%80%E4%BA%86%E3%80%82%E6%83%B3%E5%81%9A%E7%9A%84%E4%BA%8B%E5%84%BF%E5%AE%83%E4%B8%8D%E4%BB%85%E8%83%BD%E6%8F%90%E9%86%92%E6%88%91%E3%80%81%E8%BF%98%E8%83%BD%E5%B8%AE%E6%88%91%E7%9B%B4%E6%8E%A5%E5%AE%89%E6%8E%92%EF%BC%8C%E5%92%B1%E6%99%AE%E9%80%9A%E4%BA%BA%E4%B9%9F%E8%83%BD%E6%8B%A5%E6%9C%89%E4%B8%80%E4%B8%AA%E9%9A%8F%E6%97%B6+%E6%8A%96%E9%9F%B3%E7%B2%BE%E9%80%89>)
 - 2026-11-26 10:45 · [豆包的小豆找出了 5 处缺图，可项目早就做完了](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rOHg5TUlUSnQ2NVc0TDhJODA3R0Z6Z1IwV1BmWlFCem9YdTAtQkZPS3pMcXRtOVFyOUFxQk1LZGl0c2dtUG54QTVPcnpDY3M2WThNOTRsSk94cG5r>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E7%9A%84%E5%B0%8F%E8%B1%86%E6%89%BE%E5%87%BA%E4%BA%86+5+%E5%A4%84%E7%BC%BA%E5%9B%BE%EF%BC%8C%E5%8F%AF%E9%A1%B9%E7%9B%AE%E6%97%A9%E5%B0%B1%E5%81%9A%E5%AE%8C%E4%BA%86+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
