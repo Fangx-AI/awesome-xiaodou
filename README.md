@@ -288,7 +288,7 @@
 <summary>下载、试用记录与建设计划</summary>
 
 - [反馈首页第一印象](docs/field-tests/cold-read.md)，用浏览器就能参加。
-- [下载 · App 开局包与完整技能包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [S0 候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot)
+- [下载 · App 开局包与完整技能包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest) · [两个包怎么选](docs/install.md#choose-a-pack) · [S0 候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot)
 - [试用案例](docs/prompt-quality.md) · [提示词出处](skills/xiaodou-skill/references/prompt-sources.md) · [建设计划](docs/roadmap.md)
 - [玩法雷达](docs/radar.md) · [作者分享](docs/community.md) · [失败记录](docs/failures.md) · [来源登记](docs/source-ledger.md)
 

@@ -15,7 +15,7 @@
 | 截图记日历、飞书周报 | 文字回放覆盖日程预览和周报草稿。图片识别、日历写入和飞书连接器仍待实测 | [截图日历](../playbooks/11-screenshot-calendar.md) · [飞书周报](../playbooks/36-weekly-report.md) |
 | App 内原生技能导入 | 小豆官网和商店说明中尚未核对到导入第三方技能包的步骤。当前公开用法是把开局发到新对话。豆包工作另有本地导入说明 | [小豆官网](https://www.doubao.com/xiaodou/) · [复制开局](../README.md#一句话在小豆里开始) · [豆包工作官方技能说明](https://www.feishu.cn/content/article/7677519271848610746) |
 
-豆包开放平台的插件文档面向豆包对话，描述带 `plugin.json` 的插件包。豆包工作的本地导入用工作端的「技能」入口。小豆独立 App 如出现第三方技能入口，可在真机演练记下菜单、文件格式和实际调用结果。 [豆包开放平台](https://open.doubao.com/document) · [小豆真机使用记录](field-tests/README.md)
+2026 年 11 月 29 日核对：豆包开放平台的技能与插件文档面向豆包开放平台的客户端，豆包工作的本地导入用工作端的「技能」入口。小豆独立 App 里的导入步骤仍待核实。遇到「无法安装」时，可以照公开开局复制整段指令和目标，用聊天方式开始。 [豆包技能接入指南](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide) · [小豆开局排查](install.md#小豆回复了怎么继续)
 
 ## GitHub 入口验证
 
