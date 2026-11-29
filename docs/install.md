@@ -62,7 +62,7 @@
 
 [减肥](../prompts/life-plans/scenes.md#减肥) · [健身](../prompts/life-plans/scenes.md#健身) · [自律阅读](../prompts/life-plans/scenes.md#自律阅读) · [学英语](../prompts/life-plans/scenes.md#学英语) · [留学](../prompts/life-plans/scenes.md#留学)
 
-上面五份开局已填好示例目标。想办别的事，可以[选其他计划](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)，或把自己的目标填在[通用开局](../README.md#一句话在小豆里开始)的最后一行。之后在同一对话报进度或说出新的约束。
+上面五份开局已填好示例目标。想办别的事，可以[选其他计划](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)，或展开[完整版通用开局](../README.md#full-start)，把目标填在最后一行。之后在同一对话报进度或说出新的约束。
 
 第一次做计划，可以只说这次的目标、可用时间和会影响安排的条件。需要读日历、飞书或健康记录时，再按 App 的提示核对连接权限。想先了解短期称呼和长期偏好怎么分别处理，可以看[小豆记忆设置和核对方法](../playbooks/23-memory-correction.md#想关记忆或只改其中一条)。
 
