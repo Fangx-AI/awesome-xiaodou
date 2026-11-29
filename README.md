@@ -233,7 +233,7 @@
 
 小豆还用着旧称呼或旧偏好？可以[只纠正那一条记忆](playbooks/23-memory-correction.md)，并核对是否真的保存。
 
-愿意帮项目验证实际使用效果，可以另外登记首步做完、做到一半或卡住的情况。 [七天试用说明](docs/field-tests/seven-day.md#做完就回报) · [自愿登记](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=seven-day-trial.yml)
+发过开局，就可以自愿回报第一步。做完、做到一半或卡住都可以写。以后有进展，回原帖补一句。 [回报第一步](docs/field-tests/seven-day.md#做完就回报)
 
 [用同一件事对比普通小豆和皇帝模式](docs/field-tests/replan-comparison.md)，看看改计划时各自保留了哪些进度。
 
@@ -288,7 +288,7 @@
 
 **哪件事被小豆帮你办成了？** 欢迎分享你说的那句话和实际结果。觉得有用，点个 Star，下次需要时回来找。
 
-[把进展写成分享稿](docs/share-cards.md#share-result) · [回报使用结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml) · [邀请朋友试第一步](docs/share-cards.md#转发试用邀请) · [保存场景示例图](docs/share-cards.md) · [贡献玩法](CONTRIBUTING.md)
+[回报第一步](docs/field-tests/seven-day.md#做完就回报) · [把进展写成分享稿](docs/share-cards.md#share-result) · [邀请朋友试第一步](docs/share-cards.md#转发试用邀请) · [保存场景示例图](docs/share-cards.md) · [贡献玩法](CONTRIBUTING.md)
 
 [第一次看首页？告诉我们你会从哪开始](docs/field-tests/cold-read.md)。没有开通小豆也可以参加。
 

@@ -22,11 +22,21 @@ body:
       placeholder: YYYY-MM-DD
     validations:
       required: true
+  - type: dropdown
+    id: first-step-status
+    attributes:
+      label: 第一步目前的状态
+      description: 可以先登记，等有进展再回原帖补充。
+      options:
+        - 还没定第一步
+        - 已定第一步，还没开始
+        - 做到一部分
+        - 已完成约定的第一步
   - type: textarea
     id: first-update
     attributes:
-      label: 第一步做到哪了
-      description: 一句话就行。说清第一步是什么、哪天做完或做到哪里。做完但记不清日期，可以先写「做完了，日期待核」。如果改过第一步，写什么时候约定新标准、实际做到了哪里。
+      label: 约定的第一步和实际进展
+      description: 一句话就行。写下第一步、哪天做完或卡在哪。做完但记不清日期，可以写「做完了，日期待核」。如果改过第一步，写什么时候约定新标准、实际做到了哪里。
       placeholder: 第一步是练一遍开场，我在 2026-11-24 练完了。
   - type: markdown
     attributes:
