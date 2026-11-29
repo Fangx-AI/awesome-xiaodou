@@ -7,7 +7,7 @@ from pathlib import Path
 from statistics import median
 
 from build_catalog import REMINDER_TRIGGER_EVIDENCE, S0_CORE_FLOW, read as read_catalog, self_tested_ids
-from build_life_plans import PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
+from build_life_plans import GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
 from render_pilot_report import ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, render, render_cumulative
 from verify_candidate import SHORT_STARTER, verify
 
@@ -34,7 +34,7 @@ COMPARISON_SCENARIOS = {
     "comparison-reading-threshold": "阅读改完成标准",
     "comparison-event-budget": "读书会改物料预算",
 }
-TRIAL_STARTERS = ("xiaodou-start.txt", SHORT_STARTER, PLAN_PACK.name,
+TRIAL_STARTERS = ("xiaodou-start.txt", SHORT_STARTER, GENERAL_SHORT_STARTER.name, PLAN_PACK.name,
                   *(f"life-plans/{path.stem}.txt" for path in PLAN_FILES),
                   *(f"life-plans/{path.name}" for path in SCENE_FILES.values()),
                   *(f"life-plans/{path.name}" for path in PLAN_STARTER_FILES.values()))

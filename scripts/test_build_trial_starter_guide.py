@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from build_life_plans import PLAN_STARTER_FILES, ROOT, SCENE_FILES
+from build_life_plans import GENERAL_SHORT_STARTER, PLAN_STARTER_FILES, ROOT, SCENE_FILES
 from build_trial_starter_guide import copied_blocks, make_guide
 from verify_candidate import REPOSITORY, SHORT_STARTER
 
@@ -61,6 +61,19 @@ class TrialStarterGuideTest(unittest.TestCase):
         (self.copies / "life-plans" / "scene-english.txt").write_text("changed", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "checked text: english"):
             make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
+
+    def test_general_short_opener_is_linked_only_when_present_in_the_candidate(self):
+        with patch("build_trial_starter_guide.subprocess.run",
+                   return_value=subprocess.CompletedProcess([], 128, stdout=b"")):
+            old_guide = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
+            self.assertNotIn("#short-start-any-goal", old_guide)
+            copy = self.copies / GENERAL_SHORT_STARTER.name
+            copy.write_bytes(GENERAL_SHORT_STARTER.read_bytes())
+            guide = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
+            self.assertIn(f"/blob/{'a' * 40}/docs/install.md#short-start-any-goal", guide)
+            copy.write_text("changed", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "general short start"):
+                make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
 
     def test_candidate_has_to_match_the_plain_text_copy(self):
         (self.copies / "life-plans" / "p01.txt").write_text("changed", encoding="utf-8")

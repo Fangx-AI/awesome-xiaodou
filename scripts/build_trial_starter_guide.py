@@ -6,7 +6,8 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from build_life_plans import (
-    PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
+    GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT,
+    SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
 )
 from verify_candidate import REPOSITORY, SHORT_STARTER, read_candidate
 
@@ -43,9 +44,17 @@ def make_guide(copies, candidate, public, repository):
         "「同版公开开局」表示该固定公开版本的代码块内容相同。",
         "发出开局后可自愿点「回报试用」，链接只代填开局来源。", "",
         f"[短开局 · 减肥示例]({quick}) · {report_link(repository, quick)}",
+    ]
+    general_copy = copies / GENERAL_SHORT_STARTER.name
+    if general_copy.is_file():
+        if general_copy.read_bytes() != GENERAL_SHORT_STARTER.read_bytes():
+            raise ValueError("Candidate general short start does not match its copyable text")
+        general = f"{candidate_root}/docs/install.md#short-start-any-goal"
+        lines.append(f"[通用短开局 · 填一件想办的事]({general}) · {report_link(repository, general)}")
+    lines.extend([
         f"[完整版通用开局 · 展开后自填目标]({custom}) · {report_link(repository, custom)}", "",
         "### 五个常用场景", "",
-    ]
+    ])
     scene_markdown = SCENE_COPY_PAGE.read_text(encoding="utf-8")
     scenes_page = SCENE_COPY_PAGE.relative_to(ROOT).as_posix()
     for scene, title in SCENE_TITLES.items():
