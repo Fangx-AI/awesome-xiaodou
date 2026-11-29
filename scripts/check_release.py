@@ -23,8 +23,13 @@ def text(path):
 def verify(archive, source_commit=None):
     readme = text(ROOT / "README.md")
     starter = text(ROOT / "prompts/xiaodou-start.txt").strip()
-    block = re.search(r"^`{3}text\n(.*?)\n`{3}$", readme, re.MULTILINE | re.DOTALL)
-    assert block and block[1] == starter, "README starter must match its copyable text"
+    first_use = readme.split("## 一句话在小豆里开始", 1)[1].split("## 朕要减肥", 1)[0]
+    install_short = text(ROOT / "docs/install.md").split('<a name="short-start"></a>', 1)[1]
+    code_block = r"^`{3}text\n(.*?)\n`{3}$"
+    quick, full = re.findall(code_block, first_use, re.MULTILINE | re.DOTALL)
+    short = re.search(code_block, install_short, re.MULTILINE | re.DOTALL)
+    assert short and quick == short[1], "README quick start must match the install guide"
+    assert full == starter, "README full starter must match its copyable text"
     guide = text(ROOT / "docs/field-tests/pilot-s0.md")
     sample = re.search(r"^```text\n(.*?)\n```$", guide, re.MULTILINE | re.DOTALL)
     pilot = text(ROOT / "prompts/xiaodou-pilot-start.txt").strip()
