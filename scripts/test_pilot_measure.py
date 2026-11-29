@@ -929,12 +929,14 @@ class PilotMeasurementTests(unittest.TestCase):
         answers = dict.fromkeys(("identity", "where", "how", "confirmation"), True)
         report = summarize({"as_of": "2026-12-12", "cold_reads": [
             {"id": "P-0001", "first_click": "quick", "assisted": False,
-             "found_start": True, "answers": answers, "copy_result": "blocked"},
+             "found_start": True, "answers": answers, "copy_result": "blocked", "starter_matches_goal": False},
             {"id": "P-0002", "first_click": "install", "assisted": False, "found_start": False},
             {"id": "P-0003", "first_click": "example", "assisted": False},
             {"id": "P-0004", "first_click": "custom", "assisted": True,
-             "found_start": True, "answers": answers, "copy_result": "copied"},
+             "found_start": True, "answers": answers, "copy_result": "copied", "starter_matches_goal": True},
             {"id": "P-0005", "first_click": "scene", "found_start": True, "copy_result": "copied"},
+            {"id": "P-0006", "assisted": False, "found_start": True, "starter_matches_goal": True},
+            {"id": "P-0007", "assisted": False, "found_start": True},
         ]})
         self.assertEqual(report["cold_read"], {"numerator": 1, "denominator": 1, "percent": 100.0})
         self.assertEqual(report["cold_read_first_clicks"], {
@@ -943,9 +945,12 @@ class PilotMeasurementTests(unittest.TestCase):
             "案例或三省六部分工": {"found": 0, "not_found": 0, "unobserved": 1},
         })
         self.assertEqual(report["cold_read_copy_attempts"], {"copied": 0, "blocked": 1})
+        self.assertEqual(report["cold_read_starter_matches"], {"matched": 1, "wrong_goal": 1, "unobserved": 1})
         self.assertIn("| 首页直接复制短开局 | 1 | 0 | 0 |", render(report))
+        self.assertIn("选了不适用的开局 1 人", render(report))
         for attributes, reason in (({"first_click": "anything-else"}, "first_click"),
                                    ({"copy_result": "unknown"}, "copy_result"),
+                                     ({"starter_matches_goal": True}, "starter_matches_goal"),
                                    ({"copy_result": "copied", "found_start": False}, "copied starter")):
             with self.subTest(attributes=attributes), self.assertRaisesRegex(ValueError, reason):
                 summarize({"as_of": "2026-12-12", "cold_reads": [{"id": "P-0001", **attributes}]})

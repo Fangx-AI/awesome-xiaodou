@@ -16,6 +16,8 @@
 
 从通过的候选构建的「小豆候选包」摘要下载工件，记下运行号和候选提交。早期运行可在 Artifacts 区找到工件。冷读用 `CANDIDATE.txt` 里的 `public_readme`，观察记录填对应的 `public_readme_commit`。如果测的是仓库根页，另外记下打开时的默认分支提交号。同一批按同一个公开首页版本汇总。只看到分支链接的自报先用来找问题，核对提交号后再并入对应批次。 [候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot) · [GitHub 文件永久链接](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
 
+为了看读者能否找到适合自己的计划，阅读前请对方选一件真想做的事。先收集首次反应，再问他停在哪份开局。若两者都能核对，填写 `starter_matches_goal`。读者想练英语、最后停在减肥短开局，填 `false`。若后来独立找到英语开局，或能说清怎样用自填目标推进英语，填 `true`，同时保留原来的 `first_click`。只找到一个通用入口却还没选实际用法，留空。这个字段只在 `found_start: true` 时填写，用来判断场景分流，原有 10/12 门槛沿用。
+
 [公开冷读入口](cold-read.md)用于自愿参与和未观察反馈。自行反馈单独归类，只有记录了首次反应、入口选择和四项评分的观察才计入 12 人验收。
 
 ## 接收公开反馈

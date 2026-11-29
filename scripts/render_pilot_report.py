@@ -189,6 +189,12 @@ def render(report):
     copied = report["cold_read_copy_attempts"]
     if any(copied.values()):
         lines.extend([f"主动尝试复制开局时，复制到全文 {copied['copied']} 人，复制卡住 {copied['blocked']} 人。", ""])
+    matches = report["cold_read_starter_matches"]
+    if matches["matched"] or matches["wrong_goal"]:
+        lines.extend([
+            f"独立找到开局的读者中，找到适合原目标的开局 {matches['matched']} 人，"
+            f"选了不适用的开局 {matches['wrong_goal']} 人，是否适用待核 {matches['unobserved']} 人。", "",
+        ])
     if incomplete:
         progress = "，".join(
             f"{label} {count} 人" for label, count in report["seven_day_incomplete_progress"].items()

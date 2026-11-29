@@ -379,12 +379,15 @@ def summarize(data):
     read_checks = dict.fromkeys((*READ_ANSWERS, "found_start"), 0)
     read_paths = {}
     copy_results = {"copied": 0, "blocked": 0}
+    starter_matches = {"matched": 0, "wrong_goal": 0, "unobserved": 0}
     for item in reads:
-        check_keys(item, ("id", "answers", "found_start", "assisted", "first_click", "copy_result"), "cold read")
+        flags = ("found_start", "assisted", "starter_matches_goal")
+        check_keys(item, ("id", "answers", *flags, "first_click", "copy_result"), "cold read")
         answers = item.get("answers", {})
         check_flags(answers, READ_ANSWERS, "cold read answers")
-        flags = ("found_start", "assisted")
         check_flags({key: item[key] for key in flags if key in item}, flags, "cold read")
+        if "starter_matches_goal" in item and item.get("found_start") is not True:
+            raise ValueError("starter_matches_goal requires an observed start entry")
         route = item.get("first_click")
         if "first_click" in item and (not isinstance(route, str) or route not in READ_PATHS):
             raise ValueError("first_click must name a cold-read route")
@@ -404,6 +407,9 @@ def summarize(data):
             counts[status] += 1
         if copy_result is not None:
             copy_results[copy_result] += 1
+        if item.get("found_start") is True:
+            match = {True: "matched", False: "wrong_goal", None: "unobserved"}[item.get("starter_matches_goal")]
+            starter_matches[match] += 1
         if "found_start" not in item:
             continue
         if not all(key in answers for key in READ_ANSWERS):
@@ -606,6 +612,7 @@ def summarize(data):
         "cold_read_checks": {key: ratio(correct, scored_reads) for key, correct in read_checks.items()},
         "cold_read_first_clicks": {label: read_paths[key] for key, label in READ_PATHS.items() if key in read_paths},
         "cold_read_copy_attempts": copy_results,
+        "cold_read_starter_matches": starter_matches,
         "app_access": summarize_access(data["access_blocks"], starts, as_of) if "access_blocks" in data else None,
         "first_action": ratio(ready, len(trials)),
         "first_action_observed_not_ready": first_action_observed - ready,
