@@ -682,5 +682,14 @@
     "sources": ["S52"],
     "evidence": "作者在安卓模拟器试用：发现卡片进入对话，手作建议只有概算",
     "self_tested": false
+  },
+  {
+    "id": "54",
+    "title": "找回刷到过的抖音教程，挑一条用起来",
+    "path": "playbooks/54-douyin-watch-recall.md",
+    "category": "创作与内容整理",
+    "sources": ["S29"],
+    "evidence": "作者实测返回 24 条观看或收藏记录的飞书表。找回教程与练习流程由本库整理。",
+    "self_tested": false
   }
 ]

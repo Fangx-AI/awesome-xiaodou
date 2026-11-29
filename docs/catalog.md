@@ -1,14 +1,14 @@
 # 小豆玩法目录
 
-**53 个小豆玩法**
+**54 个小豆玩法**
 
 [回到首页](../README.md) · [最新线索](radar.md) · [下载 CSV](../data/playbooks.csv) · [来源登记](source-ledger.md)
 
 ## 最近收录
 
+- [找回刷到过的抖音教程，挑一条用起来](../playbooks/54-douyin-watch-recall.md)
 - [雨天去哪儿，把周末卡片变成预算内的安排](../playbooks/53-rainy-weekend.md)
 - [今晚记一笔，生成当天消费小结](../playbooks/52-expense-check-in.md)
-- [半天看展，先查对馆和入场时间](../playbooks/51-exhibition-visit.md)
 
 [购物与消费](#购物与消费) · [办公与个人管理](#办公与个人管理) · [生活与出行](#生活与出行) · [长期跟进与兴趣](#长期跟进与兴趣) · [创作与内容整理](#创作与内容整理)
 
@@ -91,3 +91,4 @@
 | 39 | [为抖音评论拟回复](../playbooks/39-comment-replies.md) | 作者帖二次聚合，待原帖 | S16 |
 | 43 | [先列抖音账号基线，再做每周复盘](../playbooks/43-douyin-weekly-review.md) | 第三方体验：读账号概况、建议复盘节奏 | S27 |
 | 50 | [从自己的抖音素材找一个能拍的选题](../playbooks/50-douyin-saved-topic.md) | 作者实测：从关联账号的内容记录筛选题素材并整理成表 | S28 |
+| 54 | [找回刷到过的抖音教程，挑一条用起来](../playbooks/54-douyin-watch-recall.md) | 作者实测返回 24 条观看或收藏记录的飞书表。找回教程与练习流程由本库整理。 | S29 |
