@@ -228,3 +228,5 @@
 公开首页的短消息入口使用提交 `3c0e2a1`。在实际 GitHub 页面点击后，320 像素深色与 390 像素浅色的浏览器视口均定位到短消息，按钮复制的 98 字与发布正文一致。 [公开使用指南](https://github.com/Fangx-AI/awesome-xiaodou/blob/3c0e2a13b3fc16382ba825457c26a8ef453415f2/docs/install.md#short-start)
 
 2026 年 11 月 29 日，从使用指南读取三条续办消息，在同一个虚构小豆对话里回放散步已完成、英语只写了稿且今天先收工、只改本周六这一次。连同初始两件事核对，共 4 轮通过。重复回报的散步仍只记一次，英语朗读留到下次。本地使用 Codex CLI，小豆 App 中的实际续办待验证。
+
+公开首页的续办入口使用提交 `4324d76`。在实际 GitHub 页面点击后，320 像素深色与 390 像素浅色视口都定位到「做完、卡住、改期都回原对话」。三个复制按钮逐一核对，剪贴板与回放使用的原文一致。 [公开续办入口](https://github.com/Fangx-AI/awesome-xiaodou/blob/4324d763f4db7de5086307bb613f1fe389ac9711/docs/install.md#continue-in-chat)
