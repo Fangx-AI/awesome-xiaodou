@@ -149,7 +149,7 @@ def copy_packs():
         "复制全文，把第二行换成你想办的事，再发到**小豆独立 App**的新对话。", "",
         f"[打开纯文本](./{GENERAL_SHORT_STARTER.name})", "",
         "```text", GENERAL_SHORT_STARTER.read_text(encoding="utf-8").rstrip("\n"), "```", "",
-        "[下载和开通小豆](../docs/install.md#下载和开通) · [挑一个现成的计划](../README.md#一句话在小豆里开始)", "",
+        "[下载和开通小豆](../docs/install.md#下载和开通) · [挑一个现成的计划](../README.md#一句话在小豆里开始) · [在原对话开早朝、晚朝](../README.md#daily-check-in)", "",
     ])
     copies[LOT_START_PAGE] = "\n".join([
         "# 御前问签开局", "",
