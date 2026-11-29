@@ -53,7 +53,7 @@ def verify(archive, source_commit=None):
     assert text(WEIGHT_SHORT_PAGE) == copies[WEIGHT_SHORT_PAGE], "Standalone weight opener must match its generated page"
     assert text(GENERAL_SHORT_PAGE) == copies[GENERAL_SHORT_PAGE], "Standalone short opener must match its generated page"
     share_page = text(SHARE_CARDS)
-    assert share_page == render_share_openers(share_page, copies), "Share-card openers must match the released scene texts"
+    assert share_page == render_share_openers(share_page), "Share cards must link to the scene openers"
     gallery_path = SCENE_COPY_PAGE.relative_to(ROOT).as_posix()
     for title in SCENE_TITLES.values():
         target = f"{gallery_path}#{title})"

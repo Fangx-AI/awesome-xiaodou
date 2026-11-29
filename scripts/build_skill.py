@@ -74,7 +74,7 @@ def write_zip(path, files):
 def main(output_folder, source_commit=None):
     copies = copy_packs()
     share_page = SHARE_CARDS.read_text(encoding="utf-8")
-    rendered_share_page = render_share_openers(share_page, copies)
+    rendered_share_page = render_share_openers(share_page)
     if rendered_share_page != share_page:
         SHARE_CARDS.write_text(rendered_share_page, encoding="utf-8", newline="\n")
     for path, content in copies.items():
