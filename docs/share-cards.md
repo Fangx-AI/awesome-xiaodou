@@ -6,7 +6,7 @@
 
 还没开通？先看下面的计划示例，再按手机上的提示操作。 [下载小豆 App](install.md#下载和开通) · [没有邀请码](install.md#没有邀请码怎么办)
 
-[制定减肥计划](#制定减肥计划) · [健身](#健身) · [自律](#自律) · [学英语](#学英语) · [留学](#留学) · [每周回顾](#每周回顾)
+[制定减肥计划](#制定减肥计划) · [健身](#健身) · [自律](#自律) · [学英语](#学英语) · [留学](#留学) · [只有二十分钟](#只有二十分钟) · [每周回顾](#每周回顾)
 
 分享整个 Skill 时，可以附上[项目封面](../assets/xiaodou-github-preview.jpg)和[仓库链接](https://github.com/Fangx-AI/awesome-xiaodou#readme)。
 
@@ -72,6 +72,14 @@ https://github.com/Fangx-AI/awesome-xiaodou#%E6%9C%95%E8%A6%81%E5%87%8F%E8%82%A5
 想请你帮我看一下这个 GitHub 首页。按你平时的习惯读，用自己的话告诉我，你觉得它能做什么、会先点哪里。看不明白的地方也想听听。不用装 App。
 https://github.com/Fangx-AI/awesome-xiaodou#readme
 ```
+
+## 只有二十分钟
+
+**两件事至少要 35 分钟，手头只有 20 分钟。** 工作短稿今天截止，已有三条要点。考证案例周五才考，完整做一题要 20 分钟。让小豆先算时间，再给出现在能做的一步。
+
+[打开通用短开局](../prompts/xiaodou-general-short-start.md) · [看三省六部怎么排](../README.md#二十分钟先办哪件) · [保存分享图](../assets/xiaodou-twenty-minutes-share.jpg)
+
+<img src="../assets/xiaodou-twenty-minutes-share.jpg" width="460" alt="两件事至少需要 35 分钟，眼下只有 20 分钟。中书保留三条已写好的要点，门下核对时间，尚书先排 15 分钟写短稿、5 分钟核对提交要求。">
 
 ## 每周回顾
 
