@@ -285,7 +285,7 @@
 
 小豆还用着旧称呼或旧偏好？可以[只纠正那一条记忆](playbooks/23-memory-correction.md)，并核对是否真的保存。
 
-第一步做完、做到一半或卡住了，都可以[复制一句话回报](docs/field-tests/seven-day.md#做完就回报)。已经登记过，就回原帖补一句。
+第一步做完、做到一半或卡住了，都可以[让小豆从原对话拟一句回报](docs/field-tests/seven-day.md#draft-a-trial-update)。确认后再发，已经登记过就在原帖补一句。
 
 [用同一件事对比普通小豆和皇帝模式](docs/field-tests/replan-comparison.md)，看看改计划时各自保留了哪些进度。
 

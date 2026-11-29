@@ -36,7 +36,7 @@ body:
     id: first-update
     attributes:
       label: 约定的第一步和实际进展
-      description: 一句话就行。写下第一步、哪天做完或卡在哪。做完但记不清日期，可以写「做完了，日期待核」。如果改过第一步，写什么时候约定新标准、实际做到了哪里。
+      description: 一句话就行。写第一步、哪天做完或卡在哪。可以[让小豆帮你拟一句](https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/field-tests/seven-day.md#draft-a-trial-update)，核对后再贴。改过第一步时，补上什么时候约定了新标准。
       placeholder: 第一步是练一遍开场，我在 2026-11-24 练完了。
   - type: markdown
     attributes:
