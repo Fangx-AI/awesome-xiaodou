@@ -224,6 +224,8 @@
 
 做到一半、想先暂停，或改期，都可以[复制一句续办消息](docs/install.md#continue-in-chat)。
 
+**已经错过截止？** 手里有完成的草稿，系统也还能上传时，先看验收方是否同意补交、收哪一版。小豆可以先给一条问清楚的消息草稿，实际发送前由你确认。 [截止过了怎么接着办](skills/xiaodou-skill/references/life-plans/career.md#截止过了先确认能不能补办)
+
 想换用新版或旧版开局？把这件事的续聊摘要带过去，就能继续核对进度。 [查看换版本步骤](docs/install.md#change-starter-version)
 
 计划一直没开始？可以说「资料都在，我卡在开头。给我一句能直接放进草稿的话，今天先做这一句。」缺资料时，就说缺哪一份。 [复制拖延任务的开局](prompts/life-plans/habits.md#p26--拖延任务的起步)
