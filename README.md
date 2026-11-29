@@ -167,7 +167,7 @@
 >
 > **小豆**「皇上，周二的 15 分钟照样算。这周六改到周日走 10 分钟。下周六和饮食记录都照旧。」
 
-[复制减肥计划开局](prompts/life-plans/scenes.md#减肥) · [看完整的四周示例](docs/weight-first-week.md#一个月的减肥计划怎么排) · [第一周体重没变怎么排](docs/weight-first-week.md#第一周体重没变下一周怎么排) · [分享这套流程](docs/share-cards.md#制定减肥计划)
+[复制减肥计划开局](prompts/life-plans/scenes.md#减肥) · [看完整的四周示例](docs/weight-first-week.md#一个月的减肥计划怎么排) · [第七天怎么回奏](docs/weight-first-week.md#第七天怎么回奏) · [分享这套流程](docs/share-cards.md#制定减肥计划)
 
 <details>
 <summary>看五步流程图</summary>
