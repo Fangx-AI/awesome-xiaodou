@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from build_life_plans import PLAN_STARTER_FILES, ROOT, SCENE_FILES
 from build_trial_starter_guide import copied_blocks, make_guide
-from verify_candidate import REPOSITORY
+from verify_candidate import REPOSITORY, SHORT_STARTER
 
 
 class TrialStarterGuideTest(unittest.TestCase):
@@ -16,6 +16,7 @@ class TrialStarterGuideTest(unittest.TestCase):
         self.addCleanup(self.folder.cleanup)
         self.copies = Path(self.folder.name)
         (self.copies / "life-plans").mkdir()
+        (self.copies / SHORT_STARTER).write_bytes((ROOT / "prompts" / SHORT_STARTER).read_bytes())
         for path in (*PLAN_STARTER_FILES.values(), *SCENE_FILES.values()):
             (self.copies / "life-plans" / path.name).write_bytes(path.read_bytes())
 
@@ -41,7 +42,9 @@ class TrialStarterGuideTest(unittest.TestCase):
                    return_value=subprocess.CompletedProcess([], 128, stdout=b"")):
             doc = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
         routes = [line for line in doc.splitlines() if "[回报试用]" in line]
-        self.assertEqual(len(routes), 36)
+        self.assertEqual(len(routes), 37)
+        self.assertIn("/docs/install.md#short-start", routes[0])
+        self.assertIn("/README.md#full-start", routes[1])
         for line in routes:
             opener = line.split("](", 1)[1].split(")", 1)[0]
             form = line.rsplit("[回报试用](", 1)[1].removesuffix(")")

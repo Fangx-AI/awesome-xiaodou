@@ -9,10 +9,11 @@ from statistics import median
 from build_catalog import REMINDER_TRIGGER_EVIDENCE, S0_CORE_FLOW, read as read_catalog, self_tested_ids
 from build_life_plans import PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
 from render_pilot_report import ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, render, render_cumulative
-from verify_candidate import verify
+from verify_candidate import SHORT_STARTER, verify
 
 READ_ANSWERS = ("identity", "where", "how", "confirmation")
 READ_PATHS = {
+    "quick": "首页直接复制短开局",
     "scene": "首页推荐场景",
     "custom": "自填目标",
     "catalog": "全部计划或分类",
@@ -33,7 +34,7 @@ COMPARISON_SCENARIOS = {
     "comparison-reading-threshold": "阅读改完成标准",
     "comparison-event-budget": "读书会改物料预算",
 }
-TRIAL_STARTERS = ("xiaodou-start.txt", PLAN_PACK.name,
+TRIAL_STARTERS = ("xiaodou-start.txt", SHORT_STARTER, PLAN_PACK.name,
                   *(f"life-plans/{path.stem}.txt" for path in PLAN_FILES),
                   *(f"life-plans/{path.name}" for path in SCENE_FILES.values()),
                   *(f"life-plans/{path.name}" for path in PLAN_STARTER_FILES.values()))
@@ -686,6 +687,9 @@ def candidate_evidence(observations, report, directory):
     if not public_readme and observations.get("cold_reads"):
         raise ValueError("cold-read observations need the actual public_readme_commit")
     verified_commit, starters = verify(directory, expected_commit=candidate, expected_public_readme_commit=public_readme)
+    missing_starters = {row["starter"] for row in observations.get("trials", []) if "starter" in row} - starters.keys()
+    if missing_starters:
+        raise ValueError(f"trial starters absent from the candidate manifest: {', '.join(sorted(missing_starters))}")
     runs = [run for run in read_catalog("self-tests.json")["runs"]
             if run["case_id"] == "S0" and run.get("candidate_commit") == verified_commit]
     try:

@@ -163,13 +163,13 @@ def render(report):
         lines.append("")
     if report["cold_read_first_clicks"]:
         lines.extend([
-            "### 首次读者点哪里", "",
+            "### 首次读者从哪里开始", "",
             "| 第一处 | 找到开局 | 未找到 | 后续未观察 |",
             "| --- | ---: | ---: | ---: |",
         ])
         for label, result in report["cold_read_first_clicks"].items():
             lines.append(f"| {label} | {result['found']} | {result['not_found']} | {result['unobserved']} |")
-        lines.extend(["", "仅统计观察者未提示时的点击。", ""])
+        lines.extend(["", "仅统计观察者未提示时的首次操作。", ""])
     copied = report["cold_read_copy_attempts"]
     if any(copied.values()):
         lines.extend([f"主动尝试复制开局时，复制到全文 {copied['copied']} 人，复制卡住 {copied['blocked']} 人。", ""])

@@ -41,6 +41,19 @@ class PilotMeasurementTests(unittest.TestCase):
             with self.subTest(key=key), self.assertRaisesRegex(ValueError, expected):
                 candidate_evidence({key: [{}]}, {"candidate_commit": None, "public_readme_commit": None}, Path("artifact"))
 
+    def test_trial_short_start_must_exist_in_the_verified_candidate(self):
+        starter, commit = "xiaodou-short-start.txt", "a" * 40
+        observations = {"as_of": "2026-12-12", "candidate_commit": commit,
+                        "trials": [{"id": "P-0001", "started_on": "2026-12-01", "starter": starter}]}
+        report = summarize(observations)
+        self.assertIn(starter, report["seven_day_by_starter"])
+        with patch("pilot_measure.verify", return_value=(commit, {"xiaodou-start.txt": "identical"})):
+            with self.assertRaisesRegex(ValueError, "trial starters absent"):
+                candidate_evidence(observations, report, Path("artifact"))
+        with patch("pilot_measure.verify", return_value=(commit, {"xiaodou-start.txt": "identical", starter: "identical"})):
+            with patch("pilot_measure.read_catalog", return_value={"runs": []}):
+                self.assertTrue(candidate_evidence(observations, report, Path("artifact"))["app_trial_version_checked"])
+
     def test_public_summary_uses_pairs_and_missing_counts_without_individual_data(self):
         report = summarize({"as_of": "2026-12-12", "candidate_commit": "a" * 40,
                             "public_readme_commit": "b" * 40, "cohort": "internal-id",
@@ -817,7 +830,7 @@ class PilotMeasurementTests(unittest.TestCase):
     def test_cold_read_paths_and_copy_attempts_do_not_change_the_scored_cohort(self):
         answers = dict.fromkeys(("identity", "where", "how", "confirmation"), True)
         report = summarize({"as_of": "2026-12-12", "cold_reads": [
-            {"id": "P-0001", "first_click": "install", "assisted": False,
+            {"id": "P-0001", "first_click": "quick", "assisted": False,
              "found_start": True, "answers": answers, "copy_result": "blocked"},
             {"id": "P-0002", "first_click": "install", "assisted": False, "found_start": False},
             {"id": "P-0003", "first_click": "example", "assisted": False},
@@ -827,11 +840,12 @@ class PilotMeasurementTests(unittest.TestCase):
         ]})
         self.assertEqual(report["cold_read"], {"numerator": 1, "denominator": 1, "percent": 100.0})
         self.assertEqual(report["cold_read_first_clicks"], {
-            "下载或开通说明": {"found": 1, "not_found": 1, "unobserved": 0},
+            "首页直接复制短开局": {"found": 1, "not_found": 0, "unobserved": 0},
+            "下载或开通说明": {"found": 0, "not_found": 1, "unobserved": 0},
             "案例或三省六部分工": {"found": 0, "not_found": 0, "unobserved": 1},
         })
         self.assertEqual(report["cold_read_copy_attempts"], {"copied": 0, "blocked": 1})
-        self.assertIn("| 下载或开通说明 | 1 | 1 | 0 |", render(report))
+        self.assertIn("| 首页直接复制短开局 | 1 | 0 | 0 |", render(report))
         for attributes, reason in (({"first_click": "anything-else"}, "first_click"),
                                    ({"copy_result": "unknown"}, "copy_result"),
                                    ({"copy_result": "copied", "found_start": False}, "copied starter")):

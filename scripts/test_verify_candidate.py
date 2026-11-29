@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from verify_candidate import EXPECTED, PLAN_STARTERS, REPOSITORY, SCENE_STARTERS, STARTERS, verify
+from verify_candidate import EXPECTED, PLAN_STARTERS, REPOSITORY, SCENE_STARTERS, SHORT_STARTER, STARTERS, verify
 
 
 class CandidateVerificationTests(unittest.TestCase):
@@ -77,6 +77,18 @@ class CandidateVerificationTests(unittest.TestCase):
         app_pack.write_bytes(b"different app pack")
         with self.assertRaisesRegex(ValueError, "checksum mismatch: xiaodou-app-starters"):
             verify(self.directory)
+
+    def test_advertised_short_starter_must_be_checksummed_and_versioned(self):
+        with (self.directory / "CANDIDATE.txt").open("a", encoding="utf-8") as file:
+            file.write("short_starter=true\n")
+        self.write_hashes(EXPECTED)
+        with self.assertRaisesRegex(ValueError, SHORT_STARTER):
+            verify(self.directory)
+        (self.directory / SHORT_STARTER).write_text("short opening\n", encoding="utf-8")
+        with (self.directory / "STARTERS.tsv").open("a", encoding="utf-8") as file:
+            file.write(f"{SHORT_STARTER}\t{REPOSITORY}/blob/{self.candidate_commit}/prompts/{SHORT_STARTER}\t\tmissing\n")
+        self.write_hashes(EXPECTED | {SHORT_STARTER})
+        self.assertEqual(verify(self.directory)[1][SHORT_STARTER], "missing")
 
     def test_advertised_scene_starters_require_every_checksum_and_pinned_link(self):
         metadata = self.directory / "CANDIDATE.txt"

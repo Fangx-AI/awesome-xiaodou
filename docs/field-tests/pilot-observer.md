@@ -12,7 +12,7 @@
 
 观察完整且评审前未提示时，明确填写 `assisted: false`，再填写四项 `answers` 和 `found_start`。漏记是否提示的观察归入不完整记录，补记前不进入分母。读者明确答错或在约定时间里没找到，记录 `false`。因中途退出或记录遗失而无法判断时留空。观察者在评分前解释过关键位置或答案时填 `assisted: true`，这条用于找问题。报告只用完整、未提示的观察判断是否达到 10/12，另列不完整、提前提示以及各项通过数。
 
-观察到第一次点击后，可以填 `first_click`。首页推荐场景用 `scene`，自填目标用 `custom`，全部计划或分类用 `catalog`，下载或开通用 `install`，案例或分工用 `example`，其他路线用 `other`。确认全程没点链接或折叠区用 `none`，没看到则留空。读者主动尝试复制时，可以用 `copy_result` 记录复制到全文（`copied`）或受阻（`blocked`）。首次点击和复制结果用于定位卡点，评分仍按原有五项观察判断。
+观察到第一次操作后，可以填 `first_click`。直接复制或尝试选中首页短开局用 `quick`，首页完整场景用 `scene`，展开自填目标用 `custom`，全部计划或分类用 `catalog`，下载或开通用 `install`，案例或分工用 `example`，其他路线用 `other`。确认未操作用 `none`，没看到则留空。读者主动尝试复制时，可以用 `copy_result` 记录复制到全文（`copied`）或受阻（`blocked`）。首次入口和复制结果用于定位卡点，评分仍按原有五项观察判断。
 
 从通过的候选构建的「小豆候选包」摘要下载工件，记下运行号和候选提交。早期运行可在 Artifacts 区找到工件。冷读用 `CANDIDATE.txt` 里的 `public_readme`，观察记录填对应的 `public_readme_commit`。如果测的是仓库根页，另外记下打开时的默认分支提交号。同一批按同一个公开首页版本汇总。只看到分支链接的自报先用来找问题，核对提交号后再并入对应批次。 [候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot) · [GitHub 文件永久链接](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
 
@@ -44,6 +44,8 @@
 第一步改过时，核对原定行动、变动原因、新的完成标准、同意时间和实际完成日期。替代行动仍服务于同一目标，并且用户是在执行前同意了可核对的完成标准，才可以按替代行动填 `finished_on`。事后才定下的新标准留给下一次，已做的部分按当时标准保留。换目标时分别记录旧任务进展和新任务开局。七天队列沿用首次启动日期，每人最多计一次。判断不了先约定还是先执行时，保留进展并将 `finished_on` 留空，直到核对到实际结果。
 
 App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把构建摘要「手机可复制的固定开局」或工件 `STARTERS.md` 里的对应链接发给参与者。它直接打开固定提交下的代码块。用 P 编号核对 `STARTERS.tsv`，例如 P23 对应 `life-plans/p23.txt`，填入 `starter`。通用、整包、分类和五份场景开局也可在 `STARTERS.tsv` 取得固定文本链接。固定功能演练使用 `pilot`。
+
+使用首页短开局记 `xiaodou-short-start.txt`，展开自填目标的完整版记 `xiaodou-start.txt`。实际使用的版本以固定链接及文本为准。用候选工件核对时，已登记的开局须在该候选的 `STARTERS.tsv` 中。旧候选没有短开局时，按实际使用的新版本另记，个人编号沿用。重复回报原有首步或改案仍更新原观察记录。
 
 固定指南里的「回报试用」链接会把对应开局地址带到 GitHub 表单。参与者实际发出开局后，再核对来源、填写日期并自愿提交。链接代填的版本只作来源线索，观察者仍要核对实际使用的开局。同一人后来补报时沿用原帖和试用编号。
 

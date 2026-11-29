@@ -8,7 +8,7 @@ from urllib.parse import quote, urlencode
 from build_life_plans import (
     PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
 )
-from verify_candidate import REPOSITORY, read_candidate
+from verify_candidate import REPOSITORY, SHORT_STARTER, read_candidate
 
 
 def copied_blocks(markdown):
@@ -33,13 +33,17 @@ def report_link(repository, starter_url):
 def make_guide(copies, candidate, public, repository):
     candidate_root = f"{repository}/blob/{candidate}"
     public_root = f"{repository}/blob/{public}"
-    custom = f"{candidate_root}/README.md#{quote('一句话在小豆里开始')}"
+    quick = f"{candidate_root}/docs/install.md#short-start"
+    custom = f"{candidate_root}/README.md#full-start"
+    if (copies / SHORT_STARTER).read_bytes() != (ROOT / "prompts" / SHORT_STARTER).read_bytes():
+        raise ValueError("Candidate quick start does not match its copyable text")
     lines = [
         "## 手机可复制的固定开局", "",
         "选一个目标，点开后复制对应代码块。把整段发到小豆独立 App 的新对话。",
         "「同版公开开局」表示该固定公开版本的代码块内容相同。",
         "发出开局后可自愿点「回报试用」，链接只代填开局来源。", "",
-        f"[自填目标的通用开局]({custom}) · {report_link(repository, custom)}", "",
+        f"[短开局 · 减肥示例]({quick}) · {report_link(repository, quick)}",
+        f"[完整版通用开局 · 展开后自填目标]({custom}) · {report_link(repository, custom)}", "",
         "### 五个常用场景", "",
     ]
     scene_markdown = SCENE_COPY_PAGE.read_text(encoding="utf-8")

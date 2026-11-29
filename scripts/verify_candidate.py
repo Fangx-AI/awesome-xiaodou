@@ -9,6 +9,7 @@ from build_life_plans import PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FI
 
 REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 STARTERS = ("xiaodou-start.txt", PLAN_PACK.name, *(f"life-plans/{path.stem}.txt" for path in PLAN_FILES))
+SHORT_STARTER = "xiaodou-short-start.txt"
 EXPECTED = {"xiaodou-skill.zip", "xiaodou-pilot-start.txt", "CANDIDATE.txt", "STARTERS.tsv", *STARTERS}
 SCENE_STARTERS = tuple(f"life-plans/{path.name}" for path in SCENE_FILES.values())
 PLAN_STARTERS = tuple(f"life-plans/{path.name}" for path in PLAN_STARTER_FILES.values())
@@ -50,7 +51,8 @@ def read_candidate(directory):
 def verify(directory, expected_commit=None, repository=REPOSITORY, *, expected_public_readme_commit=None):
     fields = read_candidate(directory)
     starters = set(STARTERS)
-    for field, files in (("scene_starters", SCENE_STARTERS), ("plan_starters", PLAN_STARTERS)):
+    for field, files in (("short_starter", (SHORT_STARTER,)), ("scene_starters", SCENE_STARTERS),
+                         ("plan_starters", PLAN_STARTERS)):
         if fields.get(field) not in (None, "true"):
             raise ValueError(f"invalid {field} metadata")
         if fields.get(field) == "true":
