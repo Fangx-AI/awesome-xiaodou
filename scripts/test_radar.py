@@ -56,6 +56,23 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(result, [{**new_link, "first_seen": detected}])
         self.assertEqual(radar.merge_queue(result, [previous], [], now, aliases), (result, aliases))
 
+    def test_author_post_matches_mobile_and_search_links_without_dropping_another_post(self):
+        now = datetime(2026, 11, 29, 11, 5, tzinfo=radar.CHINA)
+        title = "小豆不认生：实测字节Personal Agent，先有记忆后有助理"
+        desktop = "https://www.laohu8.com/post/633124981347360"
+        mobile = "https://www.laohu8.com/m/post/633124981347360?utm_source=test"
+        indexed = "https://news.google.com/rss/articles/from-search"
+        defaults = {"published": now.isoformat(), "first_seen": now.isoformat(),
+                    "publisher": "新立场", "feed": "公开索引"}
+        rows = [
+            {**defaults, "title": title, "url": indexed},
+            {**defaults, "title": "新立场体验小豆的日程和文档", "url": mobile},
+            {**defaults, "title": "实测豆包小豆的另一条记录", "url": "https://www.laohu8.com/m/post/633124981347361"},
+        ]
+        self.assertEqual(radar.article_key(desktop), radar.article_key(mobile))
+        queue, _ = radar.merge_queue(rows, [], [{"url": desktop, "title": title}], now)
+        self.assertEqual(queue, [rows[-1]])
+
     def test_reviewed_aliases_and_mirrors_stay_out_of_the_queue(self):
         now = datetime(2026, 11, 28, 12, 10, tzinfo=radar.CHINA)
         reviewed = [

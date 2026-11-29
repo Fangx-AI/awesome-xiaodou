@@ -48,3 +48,4 @@
 | S42 | [上海博物馆](https://www.shanghaimuseum.cn/mu/frontend/pg/m/article/id/E00004253) | 馆方展览页面 | 展期和展厅位于东馆一楼的证据。这一页面不能查询实时排队。 |
 | S43 | [上海博物馆](https://www.shanghaimuseum.cn/mu/frontend/pg/m/service/visit-east) | 馆方参观说明 | 东馆分馆地址、日常开放与停止入场时间、散客进馆和互动体验专项预约；特殊日期以馆方当日公告为准。 |
 | S44 | [App Store 中国区用户](https://apps.apple.com/cn/app/%E5%B0%8F%E8%B1%86-%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B-ai-%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86/id6815582077?platform=iphone&see-all=reviews) | 公开商店评论 | 一位用户描述自己当时只能读取饮食记录，并希望加上写入。用于识别同餐重复录入的需求。当前账号的读写能力和可用字段以实际权限与记录核对为准。 |
+| S45 | [新立场](https://www.laohu8.com/post/633124981347360) | 作者公开发布的一手体验正文 [读取页面](https://www.laohu8.com/m/post/633124981347360) | 作者称小豆找到飞书里的文章初稿并起草告知信息，确认发送意图后继续发送。文章未说明同名不同版本的消歧方式。移动与桌面地址对应同一帖子。 |
