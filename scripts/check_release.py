@@ -3,6 +3,7 @@ import json
 import posixpath
 import re
 import sys
+from functools import cache
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
 from zipfile import ZipFile
@@ -19,6 +20,39 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def text(path):
     return path.read_text(encoding="utf-8").replace("\r\n", "\n")
+
+
+def check_reader_links(pages):
+    """Check the local Markdown routes and headings used by the public guides."""
+    @cache
+    def body(page):
+        return re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", text(page), flags=re.M | re.S)
+
+    @cache
+    def headings(page):
+        anchors = set(re.findall(r'<a\s+name="([^"]+)"', body(page)))
+        used_slugs = set()
+        for heading in re.findall(r"^#{1,6}\s+([^\n]+)", body(page), re.M):
+            slug = re.sub(r"[^\w -]", "", heading.strip().lower()).replace(" ", "-")
+            anchor = slug
+            suffix = 0
+            while anchor in used_slugs:
+                suffix += 1
+                anchor = f"{slug}-{suffix}"
+            used_slugs.add(anchor)
+        return anchors | used_slugs
+
+    for page in pages:
+        targets = re.findall(r"\]\(([^)]+)\)|\bsrc=\"([^\"]+)\"", body(page))
+        for link, image in targets:
+            target = urlsplit(link or image)
+            if target.scheme or target.netloc:
+                continue
+            dest = (page.parent / unquote(target.path)).resolve() if target.path else page
+            assert dest.is_file(), f"{page.relative_to(ROOT)} links to missing file: {link or image}"
+            if not target.fragment or dest.suffix.lower() != ".md":
+                continue
+            assert unquote(target.fragment) in headings(dest), f"{page.relative_to(ROOT)} links to missing heading: {link}"
 
 
 def verify(archive, source_commit=None):
@@ -77,12 +111,11 @@ def verify(archive, source_commit=None):
     pack_target = PLAN_PACK_PAGE.relative_to(ROOT).as_posix() + ")"
     assert pack_target in readme and pack_target in plan_index, "Missing mobile life-plan pack route"
 
-    markdown_targets = re.findall(r"\]\(([^)]+)\)", readme)
-    image_targets = re.findall(r'src="([^"]+)"', readme)
-    for target in markdown_targets + image_targets:
-        if "://" in target or target.startswith("#"):
-            continue
-        assert (ROOT / target.split("#")[0]).is_file(), f"missing README target: {target}"
+    check_reader_links([
+        ROOT / "README.md", ROOT / "docs/install.md", SHARE_CARDS, ROOT / "docs/weight-first-week.md",
+        WEIGHT_SHORT_PAGE, GENERAL_SHORT_PAGE, SCENE_COPY_PAGE, PLAN_INDEX,
+        *(PLAN_COPY_DIR / chapter.name for chapter in PLAN_FILES),
+    ])
 
     counters = ("xiaodou-quick-pack.txt", "xiaodou-paste-pack.txt")
     prompt_ids = []
