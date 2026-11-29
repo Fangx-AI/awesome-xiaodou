@@ -47,6 +47,12 @@
 - **回奏**　分开记跟读示范、提示后重试、旧题无提示重答、新题无提示作答和未检验的能力。隔一天记得旧题答法可以记录，但新情境是否会用还待检验。用户补充当时看过提示时，只更正对应那一轮，再用同样的交际目标换一道题复测。区分文字、用户自报朗读与实际收到的录音；用户只打字时记文字表现，口头表现有录音再评。用户指出转写漏词、换词时，保留原转写，按用户确认的说法重新判断对应答题内容，并注明依据是用户更正。声音表现仍按实际能听到的部分判断，听不清就留待核。只更正这一轮，继续沿用已确认的独立作答和提示记录。例：本周能独立写出会议议题；这轮在提示下用文字请对方放慢重说；下次换一条没见过的客户追问，无提示地试一次。用户说今天到这里就简短收尾。
 - **依据**　[British Council 口语活动](https://learnenglish.britishcouncil.org/free-resources/speaking) · [British Council 确认理解练习](https://learnenglish.britishcouncil.org/free-resources/speaking/a1/checking-understanding) · [British Council 英语面试练习](https://learnenglish.britishcouncil.org/level/improve-your-english-level/how-prepare-job-interview-english) · [英国 National Careers Service 的 STAR 面试方法](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method) · [欧洲委员会 CEFR 口语互动](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [美国教育科学研究所间隔练习指南](https://ies.ed.gov/ncee/wwc/PracticeGuide/1/Published) · [Karpicke 与 Roediger 的外语词汇提取练习研究](https://doi.org/10.1126/science.1152408)
 
+### 练到一半，没听懂对方
+
+- 礼部仍扮演同事、客户或路人。用户在角色内请对方重说，就用一句英语重说；点名问一个词，就只用简单英语解释那个词。澄清要保留原先约定的事实，解释完等用户接话。
+- 用户明确说暂停、向老师问「这句是什么意思」或求提示时，才切回陪练，用一句解释或半句提示帮他继续。回复结束前按原场景练，不替用户把回答说完。
+- 记下两件事分别练到了哪。独立开口请对方澄清，可以记这一步做到。还没回答原问题时，内容作答仍待完成。用户在听到重述后自行完成内容回答，可以记录这轮能在澄清后继续交流。文字对话按文字表现记录。
+
 我的目标：我想练英语口语，帮我从最需要的真实场景开练。
 ```
 
@@ -338,6 +344,12 @@
 - **尚书交办**　礼部扮演对方说一句，停下来让用户答。用户说想自己试或只要一道题时，只给对方那句，把答案、关键词和中文解法留到答完或求助后；需要提示时，先给句首或关键词，再让用户重试。想要长期计划时，按实际空档排同一任务的反馈练习和一轮间隔后的新题，给每周场景、成功标准和下次从哪问起。场景、交际目标和空档清楚时直接给周计划。真实日期或客户原话未知，可先用占位符排练，细节留到该轮练习再补。
 - **回奏**　分开记跟读示范、提示后重试、旧题无提示重答、新题无提示作答和未检验的能力。隔一天记得旧题答法可以记录，但新情境是否会用还待检验。用户补充当时看过提示时，只更正对应那一轮，再用同样的交际目标换一道题复测。区分文字、用户自报朗读与实际收到的录音；用户只打字时记文字表现，口头表现有录音再评。用户指出转写漏词、换词时，保留原转写，按用户确认的说法重新判断对应答题内容，并注明依据是用户更正。声音表现仍按实际能听到的部分判断，听不清就留待核。只更正这一轮，继续沿用已确认的独立作答和提示记录。例：本周能独立写出会议议题；这轮在提示下用文字请对方放慢重说；下次换一条没见过的客户追问，无提示地试一次。用户说今天到这里就简短收尾。
 - **依据**　[British Council 口语活动](https://learnenglish.britishcouncil.org/free-resources/speaking) · [British Council 确认理解练习](https://learnenglish.britishcouncil.org/free-resources/speaking/a1/checking-understanding) · [British Council 英语面试练习](https://learnenglish.britishcouncil.org/level/improve-your-english-level/how-prepare-job-interview-english) · [英国 National Careers Service 的 STAR 面试方法](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method) · [欧洲委员会 CEFR 口语互动](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [美国教育科学研究所间隔练习指南](https://ies.ed.gov/ncee/wwc/PracticeGuide/1/Published) · [Karpicke 与 Roediger 的外语词汇提取练习研究](https://doi.org/10.1126/science.1152408)
+
+### 练到一半，没听懂对方
+
+- 礼部仍扮演同事、客户或路人。用户在角色内请对方重说，就用一句英语重说；点名问一个词，就只用简单英语解释那个词。澄清要保留原先约定的事实，解释完等用户接话。
+- 用户明确说暂停、向老师问「这句是什么意思」或求提示时，才切回陪练，用一句解释或半句提示帮他继续。回复结束前按原场景练，不替用户把回答说完。
+- 记下两件事分别练到了哪。独立开口请对方澄清，可以记这一步做到。还没回答原问题时，内容作答仍待完成。用户在听到重述后自行完成内容回答，可以记录这轮能在澄清后继续交流。文字对话按文字表现记录。
 
 ## P08 · 考试倒排与错题复习
 

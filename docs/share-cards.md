@@ -244,6 +244,8 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 
 **开场已经熟了？** 在同一对话说「朕已经能说清会议议题。明天改跟海外客户开会，今天只有三分钟。你当客户，给朕一条没练过的英文追问，先别给答案。」卡住时再请小豆给一个句首。下次换一道题，试试自己能不能问清楚。
 
+**没听懂时继续演下去。** 你问「What does ‘contingency’ mean here?」，小豆作为客户回一句「I mean your backup plan if the review is delayed.」，然后等你自己回答。这个回合可以记下你独立问清了一个词，原问题回答到哪另外记录。
+
 **要面试？** 把开局最后一行换成「朕想练英文面试。用一句英文问我在这个项目里亲自做了什么，让我先答。」如果把试着用了两次说成整个团队都上线了，小豆先帮你把事实说准，再让你重答。 [面试复盘怎么做](../skills/xiaodou-skill/references/life-plans/career.md#p17--面试备战和模拟)
 
 ### 三周后要开英语会
