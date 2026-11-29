@@ -12,7 +12,7 @@
 
 设提醒、发消息，先由你确认。
 
-<img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
+<img src="assets/xiaodou-imperial-court.webp" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
 
 <a name="start-in-xiaodou"></a>
 
