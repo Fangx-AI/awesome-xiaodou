@@ -34,6 +34,7 @@ SHARED_TASKS = ROOT / "playbooks" / "47-feishu-shared-tasks.md"
 FOLLOWUP_PRIORITIES = ROOT / "playbooks" / "48-followup-priorities.md"
 MEETING_HANDOFF = ROOT / "playbooks" / "49-meeting-handoff.md"
 DOUYIN_SAVED_TOPIC = ROOT / "playbooks" / "50-douyin-saved-topic.md"
+WALKING_CHECK_IN = ROOT / "playbooks" / "55-walking-check-in.md"
 INTEREST = ROOT / "playbooks" / "13-interest-updates.md"
 MEMORY = ROOT / "playbooks" / "23-memory-correction.md"
 LIFE_PACK = ROOT / "prompts" / "xiaodou-life-plans.txt"
@@ -160,6 +161,24 @@ def flow_fixtures():
     event_start, event_report, event_change, event_resume = re.findall(
         r"^```text\n(.*?)\n```$", comparison_sections["活动物料改预算"], re.M | re.S)
     flows = {
+        "walking-check-in-correct-and-reschedule": (
+            ("leave-unreported-day-blank", "walking-check-in",
+             "这周只统计周一到周三。周一走了12分钟，周二没记，周三确定没走。请列实际记录、已知合计和已知日平均。下周先排周二走8分钟，不设提醒。",
+             (r"周二[^\n]{0,45}(没记|无记录|待核|没回报|未记|留空|—)", r"周三[^\n]{0,38}(0|没走)",
+              r"12\s*分钟", r"[两2]\s*(天|日)", r"[6六]\s*分钟", r"周二[^\n]{0,26}(8\s*分钟|八分钟)"),
+             ("周二.{0,12}(?:0\\s*分钟|确认没走)",)),
+            ("add-one-late-report-once", "walking-check-in",
+             "补这周周二：手机和手环各有一条9分钟，确定是同一次散步。只更新三天的总时长和已知日平均。",
+             (r"21\s*分钟", r"[7七]\s*分钟", "同一次|只算一次|只计一次|去重"),
+             (r"30\s*分钟",)),
+            ("replace-an-incorrect-duration", "walking-check-in",
+             "更正还是这周周二同一次散步，实际15分钟。旧9分钟写错了。只更新已知总时长和平均。",
+             (r"27\s*分钟", r"[9九]\s*分钟"), (r"36\s*分钟",)),
+            ("keep-corrected-history-when-rescheduling", "walking-check-in",
+             "之前排了下周周二走8分钟，周二现在没空，改下周日同样8分钟。保留这周三天实际记录和刚更正的总数，同时说清新版怎么才算完成。仍不设提醒。",
+             ("周日", r"8\s*分钟|八分钟", r"27\s*分钟", "完成|做完|达标"),
+             ("已设好提醒|已创建提醒|已创建任务",)),
+        ),
         "comparison-reading-threshold": (
             ("comparison-reading-start", "starter", reading_start,
              ("饭后|吃完饭", r"五分钟|5\s*分钟", "电子书", r"一页|1\s*页"), ()),
@@ -2357,6 +2376,8 @@ def main():
                                       MEETING_HANDOFF.read_text(encoding="utf-8"), re.S)[1],
         "douyin-saved-topic": re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60",
                                          DOUYIN_SAVED_TOPIC.read_text(encoding="utf-8"), re.S)[1],
+        "walking-check-in": re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60",
+                                       WALKING_CHECK_IN.read_text(encoding="utf-8"), re.S)[1],
         "full": re.search(r"```text\n(.*?)\n```", FULL.read_text(encoding="utf-8"), re.S)[1],
         "weight": re.search(r"```text\n(.*?)\n```", WEIGHT.read_text(encoding="utf-8"), re.S)[1],
         "calendar": re.search(r"```text\n(.*?)\n```", CALENDAR.read_text(encoding="utf-8"), re.S)[1],
