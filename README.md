@@ -260,7 +260,7 @@
 
 小豆还用着旧称呼或旧偏好？可以[只纠正那一条记忆](playbooks/23-memory-correction.md)，并核对是否真的保存。
 
-发过开局，就可以自愿回报第一步。做完、做到一半或卡住都可以写。以后有进展，回原帖补一句。 [回报第一步](docs/field-tests/seven-day.md#做完就回报)
+第一步做完、做到一半或卡住了，都可以[复制一句话回报](docs/field-tests/seven-day.md#做完就回报)。已经登记过，就回原帖补一句。
 
 [用同一件事对比普通小豆和皇帝模式](docs/field-tests/replan-comparison.md)，看看改计划时各自保留了哪些进度。
 
