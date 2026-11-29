@@ -240,6 +240,8 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 
 **一次练习示例。** 客户问「日期变了什么时候通知我们？」你答「预计下周五上线，还要等最终批准」。小豆会指出你写清了预计日期，客户问的通知时间还没答到。用文字练习时，记下这次独立写出了什么，发音留到有录音时检查。
 
+语音转写漏掉了一个词，也可以直接告诉小豆。例如转写写着 `The date is confirmed`，你实际说的是 `The date isn't confirmed`。小豆按你确认的原句重新点评这一轮。想听发音方面的反馈，可以再发一段听得清的录音。
+
 [下载或开通小豆](install.md#下载和开通) · [查看英语陪练计划](../skills/xiaodou-skill/references/life-plans/learning.md#p07--英语真实场景陪练)
 
 <details>
