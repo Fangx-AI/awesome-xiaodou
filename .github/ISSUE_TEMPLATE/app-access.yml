@@ -1,5 +1,5 @@
 name: 小豆下载与开通反馈
-description: 反馈小豆独立 App 在下载、登录、开通、发送消息或首次开局时遇到的问题
+description: 回报小豆独立 App 的商店、安装、开通和首次发送结果
 title: "[小豆准入] "
 labels: [app-access]
 body:
@@ -10,7 +10,7 @@ body:
   - type: dropdown
     id: stage
     attributes:
-      label: 卡在哪一步
+      label: 你走到了哪一步
       options:
         - 搜索不到小豆独立 App
         - 找到了，无法下载或安装
@@ -19,6 +19,7 @@ body:
         - 已登录，无法开通或仍在等待
         - 已开通，无法发出第一条消息
         - 开局已发出，小豆没开始办我的事
+        - 已找到且能打开，补充这个设备的入口
         - 其他或不确定
     validations:
       required: true
@@ -27,7 +28,7 @@ body:
     attributes:
       label: 设备、系统和应用商店
       placeholder: 例如 iPhone、iOS 18、中国区 App Store
-      description: 搜不到应用或收到地区不可用提示时，可填实际使用的商店地区。已安装时可补小豆版本。
+      description: 搜不到应用或收到地区不可用提示时，可填商店地区。已安装时可补小豆版本。鸿蒙设备可补系统版本和搜索结果显示的服务提供方，例如卓易通。
     validations:
       required: true
   - type: input
@@ -41,7 +42,7 @@ body:
     id: message
     attributes:
       label: 页面提示或小豆回复
-      description: 用一句话概括即可。发不出开局时可填普通消息能否发送。已收到回复时可填用的是哪份开局，以及卡在收集情况还是给计划。后来解决了，欢迎回原帖说是哪一步恢复了。
+      description: 用一句话概括即可。补充可用入口时，写明怎么找到、能否发出消息。发不出开局时可填普通消息能否发送。已收到回复时可填用的是哪份开局。后来解决了，欢迎回原帖说是哪一步恢复了。
   - type: dropdown
     id: surface
     attributes:

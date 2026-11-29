@@ -7,6 +7,7 @@
 | 环节 | 验证状态 | 对应证据 |
 | --- | --- | --- |
 | 下载入口 | 已核对中国区 App Store 和小米应用商店的公开条目，手机下载安装待实测 | [商店版本和网页状态](app-stores.md) · [下载步骤](install.md#下载和开通) |
+| HarmonyOS 5 及以上 | 媒体提及卓易通路径。小豆的原生鸿蒙详情页、设备下载安装和打开结果待核对 | [鸿蒙设备查找应用](install.md#harmony-store-check) |
 | 登录和开通 | 豆包官方宣布 11 月 24 日启动邀请制公测。账号进度以 App 显示为准 | [豆包官方公告](https://sina.cn/news/detail/5368723595591761.html) · [等候与开通](install.md#没有邀请码怎么办) |
 | 一条消息开局、报进度、门下改案 | 已有本地对话回放，小豆独立 App 仍待实测 | [本地回放](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/prompt-quality.md#本地候选回放) |
 | 原生提醒 | 小豆官网介绍可跟进任务、到点提醒，以及按需改停。本项目待核对创建、任务卡、实际到点消息与系统通知 | [小豆官网](https://www.doubao.com/xiaodou/) · [真机结果](field-tests/README.md) |

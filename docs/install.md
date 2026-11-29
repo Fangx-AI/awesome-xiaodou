@@ -10,6 +10,7 @@
 
 - **iPhone / iPad**　打开中国区 App Store 的「小豆 - 豆包旗下 AI 个人助理」条目。商店标注 iOS 或 iPadOS 15.0 起，年龄分级 18+。链接打开失败时，在手机的 App Store 搜完整名称或「小豆」，核对开发者。 [App Store 中国区](https://apps.apple.com/cn/app/id6815582077)
 - **Android**　先在手机自带的应用商店搜「小豆」，核对上面的开发者。小米公开条目列出的包名是 `com.larus.doubaom`。 [小米应用商店](https://app.mi.com/details?id=com.larus.doubaom) · [Android 网页查询结果](#android-store-check)
+- **华为 HarmonyOS 5 及以上**　先在华为应用市场搜索「小豆」，查看结果是否显示服务提供方。小豆经卓易通使用来自媒体报道，本项目还没有核对对应机型的下载安装或打开结果。 [鸿蒙设备查找应用](#harmony-store-check)
 
 App Store 提示「你所在的国家或地区不可用」时，先核对手机上 Apple 账户的商店地区。2026 年 11 月 29 日按同一个应用 ID 查询公开目录，中国大陆有条目，中国香港、中国台湾和美国未查到该条目。 [中国区目录查询](https://itunes.apple.com/lookup?id=6815582077&country=cn) · [Apple 关于地区可用性的说明](https://support.apple.com/zh-cn/118205)
 
@@ -24,6 +25,14 @@ App Store 提示「你所在的国家或地区不可用」时，先核对手机�
 2026 年 11 月 29 日按包名查询：小米应用商店网页显示「维护中」；应用宝和 Google Play 的对应详情地址均返回 404。手机商店的实际搜索和安装结果仍待核对。 [小米网页](https://app.mi.com/details?id=com.larus.doubaom) · [应用宝查询地址](https://sj.qq.com/appdetail/com.larus.doubaom) · [Google Play 查询地址](https://play.google.com/store/apps/details?id=com.larus.doubaom)
 
 看到网页维护提示时，可以切回手机自带商店搜索一次。商店里也搜不到，就[回报你用的手机和商店][access-feedback]，并注明提示出现在商店 App 还是网页。已经装好时，可以直接打开小豆，按页面提示登录和开通。
+
+<a name="harmony-store-check"></a>
+
+#### HarmonyOS 5 及以上怎么核对
+
+在华为应用市场搜索「小豆」，进入搜索结果页，看条目的应用名称、开发者和服务提供方。华为说明应用市场可能显示由卓易通或出境易提供服务的应用。媒体报道提到小豆的卓易通路径，公开查询尚未找到可核对的小豆原生鸿蒙详情页。 [华为下载说明](https://consumer.huawei.com/cn/support/content/zh-cn16061787/) · [小豆相关报道](https://www.pcd.com.cn/technews/202611/159287.html)
+
+如果你在手机上找到了，或打开时遇到提示，可以[回报商店结果][access-feedback]，填手机系统版本，并注明显示「卓易通」、其他服务提供方，或没有看到服务提供方。能打开 App 和能发出消息请按实际结果分别写。已经能发消息的话，直接[发一条消息开局](#发一条消息开局)。
 
 ### 没有邀请码怎么办
 
