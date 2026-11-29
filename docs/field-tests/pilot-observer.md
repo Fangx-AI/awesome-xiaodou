@@ -124,7 +124,7 @@ App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把�
 
 复核某次 S0 候选时，用 `python -X utf8 scripts/pilot_measure.py <匿名快照.json> --candidate-artifact <解开的候选包目录> --public-markdown`。有冷读记录时，首页提交须与包内 `public_readme_commit` 对上。有 App 试用或对照记录时，候选提交须与包内 `candidate_commit` 对上。报告会标出公开通用开局是否与候选一致，并只列同一候选版本的真机轮次和核心流程同轮通过数。首次读者门槛、浏览器回归和兼容范围仍需各自的证据。
 
-登记 `reminder_triggered: "通过"` 时，先核对该次任务的执行记录或同一条到点消息，并在 `reminder_execution`、`reminder_app_notice` 或 `reminder_system_notice` 至少一项填「通过」。报告按这三项分开统计。例如只有任务执行记录，App 和系统通知都继续按实际观察填写。只有任务创建记录时，到点状态先留在「未测」。通过时同时填 `reminder_observation`，保留本轮独有编号、预览与任务卡约定时刻、实际执行或到达时间。 [登记示例](../../CONTRIBUTING.md#登记小豆-app-真机结果)
+登记 `reminder_triggered: "通过"` 时，先核对该次任务的执行记录或同一条到点消息，并在 `reminder_execution`、`reminder_app_notice` 或 `reminder_system_notice` 至少一项填「通过」。报告按这三项分开统计。例如只有任务执行记录，App 和系统通知都继续按实际观察填写。只有任务创建记录时，到点状态先留在「未测」。通过时同时填 `reminder_observation`，保留本轮独有编号和预览、任务卡的约定时刻。各渠道的首次核对时间记为 `observed_at`，来源显示的执行或通知时刻另填 `event_at`。来源时刻待核时，把后者留空。汇总可分别看来源和核对时间。 [登记示例](../../CONTRIBUTING.md#登记小豆-app-真机结果)
 
 确认发生真实计划变动时写入 `change`，暂时拿不到任何评分证据时写 `"change": {}`。某一项明确失败就填 `false`，无法判断的项留空。`replanning` 的分母包括全部已确认的变化，只有三项都通过才进分子。`replanning_unscored` 单列证据不足、尚无法确定成败的变化。`replanning_checks` 逐项显示通过、失败和未观察的次数，便于定位最常出错的环节。
 
