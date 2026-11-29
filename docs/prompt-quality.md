@@ -24,6 +24,8 @@
 
 ## 先测两条主路径
 
+用 `--flow weekly-review-confirmed-time-plan-p30` 和 `--flow weekly-review-confirmed-time-life` 核对 P30 复盘。确认有 30 分钟时，先排有硬截止的报名核对，练习保留原稿和候选时段。报名有回执后按完成记录，周四只剩 10 分钟时先核对周日有没有连续 15 分钟，沿用练习的完成标准。两条开局共四轮，加上原有跨周补报的四轮均在 Codex CLI 回放通过。 [每周回顾开局](../prompts/life-plans/habits.md#p30--每周回顾与下周安排)
+
 通用短开局用 `--flow general-short-own-goal` 回放两轮。空白模板只问用户想办什么。随后收到英语开场已写一句、只剩三分钟且只用文字的条件，沿用第一句，只交下一句的动作和完成标准。回放使用 Codex CLI。 [通用短开局](install.md#short-start-any-goal)
 
 普通小豆与 Skill 分开新建对话，使用相同的输入、资料、账号权限和 App 版本。记录首次追问次数、任务是否实际完成，以及改变条件后是否保留进展。开局测试可先用[首页指令](../README.md#一句话在小豆里开始)，再用完整版复跑并分别记结果。
