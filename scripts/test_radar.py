@@ -217,7 +217,7 @@ class RadarTests(unittest.TestCase):
         self.assertIn("Google 新闻 · 抖音与公众号　0 条", partial)
         self.assertIn("Bing 新闻　未读到", partial)
         self.assertIn("近 7 天暂无新线索", clean)
-        self.assertIn("本次未读到：Bing 新闻", partial)
+        self.assertIn("生成快照时未读到：Bing 新闻", partial)
         self.assertNotIn("近 7 天暂无新线索", partial)
         self.assertIn("仅看自动定时扫描", clean)
 
@@ -258,7 +258,7 @@ class RadarTests(unittest.TestCase):
             self.assertEqual(queue.read_text(encoding="utf-8"), baseline)
             self.assertEqual(aliases.read_text(encoding="utf-8"), '[{"saved": true}]')
             status = page.read_text(encoding="utf-8")
-            self.assertIn("本次读到 0/", status)
+            self.assertIn("生成快照时读到 0/", status)
             self.assertIn("所有来源均未读到", status)
             self.assertIn("小豆已有体验笔记", status)
 
@@ -274,11 +274,12 @@ class RadarTests(unittest.TestCase):
             with patch.multiple(radar, ROOT=root, QUEUE=root / "queue.json", PAGE=root / "radar.md",
                                 ALIAS_CACHE=root / "aliases.json", FEEDS={"测试索引": "unused"}), \
                     patch.object(radar, "collect", return_value=[row, row]), \
-                    patch.dict(radar.os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}), \
+                    patch.dict(radar.os.environ, {"GITHUB_STEP_SUMMARY": str(summary), "GITHUB_EVENT_NAME": "push"}), \
                     redirect_stdout(io.StringIO()):
                 radar.main()
                 radar.main()
             report = summary.read_text(encoding="utf-8")
+            self.assertIn("触发方式为仓库更新", report)
             self.assertIn("读到 1/1 个入口", report)
             self.assertIn("检索候选 2 条", report)
             self.assertIn("近 7 天待整理 1 条", report)

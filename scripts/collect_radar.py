@@ -19,6 +19,7 @@ QUEUE = ROOT / "data/radar.json"
 ALIAS_CACHE = ROOT / "data/radar-aliases.json"
 PAGE = ROOT / "docs/radar.md"
 CHINA = timezone(timedelta(hours=8))
+SCAN_TRIGGERS = {"schedule": "自动定时", "push": "仓库更新", "workflow_dispatch": "手动运行"}
 
 
 def google(query):
@@ -192,7 +193,7 @@ def output_page(rows, now, failures, candidate_counts=None):
     lines = [
         "# 小豆玩法雷达", "",
         "这里收集近 7 天的公开新闻和社区线索。GitHub 每 15 分钟排程，可能延迟或跳过。首页、玩法或来源更新也会触发扫描。"
-        "线索未变时，页面保留最近的内容快照。打开运行记录中的最新一轮，可查看本轮检查时间、入口结果和过去 24 小时的定时运行次数。"
+        "线索和入口结果未变时，页面保留最近的快照。打开扫描运行记录中的最新一轮，可查看实际检查时间、触发方式，以及过去 24 小时的定时运行和成功次数。"
         "下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
         "抖音和 B 站公开链接带有明确视频编号时，按视频编号去重，B 站不同分 P 分别保留。"
         "LINUX DO 同一主题的不同语言链接合并，独立楼层链接保留。"
@@ -204,7 +205,7 @@ def output_page(rows, now, failures, candidate_counts=None):
         "社区讨论：[观猹 · 小豆产品页](https://watcha.cn/products/xiao-dou) · [已整理的玩法更新](updates.md) · [来源登记](source-ledger.md)", "",
     ]
     succeeded = len(FEEDS) - len(failures)
-    lines.extend([f"本次读到 {succeeded}/{len(FEEDS)} 个检索入口。", ""])
+    lines.extend([f"生成快照时读到 {succeeded}/{len(FEEDS)} 个检索入口。", ""])
     scan = f"快照扫描时间：{now:%Y-%m-%d %H:%M}（北京时间）"
     run_id = os.environ.get("GITHUB_RUN_ID", "")
     if re.fullmatch(r"[0-9]+", run_id):
@@ -212,7 +213,7 @@ def output_page(rows, now, failures, candidate_counts=None):
     lines.extend([scan, ""])
     if failures:
         labels = "、".join(markdown_text(name) for name in failures)
-        lines.extend([f"本次未读到：{labels}。", ""])
+        lines.extend([f"生成快照时未读到：{labels}。", ""])
     if candidate_counts is not None:
         lines.extend(["<details>", "<summary>查看各入口本轮命中的候选数</summary>", "",
                       "候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。", ""])
@@ -365,9 +366,10 @@ def main():
         change = "线索列表有变动。" if queue != previous else "线索列表无变动。"
         result = f"检索候选 {len(scanned)} 条，合并重复项并排除已登记来源后，近 7 天待整理 {len(queue)} 条。{change}"
     if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        trigger = SCAN_TRIGGERS.get(os.environ.get("GITHUB_EVENT_NAME"), "来源未记录")
         with open(summary_path, "a", encoding="utf-8") as log:
             log.write(f"## 数据源扫描\n\n实际检查时间 {now:%Y-%m-%d %H:%M}（北京时间）。"
-                      f"读到 {len(FEEDS) - len(failures)}/{len(FEEDS)} 个入口。\n\n"
+                      f"触发方式为{trigger}。读到 {len(FEEDS) - len(failures)}/{len(FEEDS)} 个入口。\n\n"
                       f"{result}\n\n" + "\n".join(summary) + "\n")
     write_page(queue, now, failures, candidate_counts)
     if all_failed:

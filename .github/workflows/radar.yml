@@ -48,10 +48,19 @@ jobs:
           since=$(date -u -d '24 hours ago' '+%Y-%m-%dT%H:%M:%SZ')
           {
             printf '\n## 自动定时扫描记录\n\n'
-            if count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/radar.yml/runs" \
-                 -f branch=main -f event=schedule -f "created=>=$since" \
-                 --jq '.total_count'); then
-              printf '近 24 小时 GitHub 登记了 %s 次定时运行。此处按触发时间计数，包含执行中或未成功的运行。\n' "$count"
+            if runs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/radar.yml/runs" \
+                 -f branch=main -f event=schedule -f "created=>=$since" -F per_page=100 --paginate --slurp); then
+              jq -r '
+                def cst: fromdateiso8601 + 28800 | strftime("%Y-%m-%d %H:%M");
+                def state:
+                  if .conclusion == "success" then "成功"
+                  elif .status == "completed" then "已结束（\(.conclusion)）"
+                  else "尚未完成（\(.status)）" end;
+                map(.workflow_runs[]) | sort_by(.created_at) | reverse |
+                "近 24 小时 GitHub 登记了 \(length) 次定时运行，其中 \(map(select(.conclusion == "success")) | length) 次成功。配置排程为每 15 分钟一次。",
+                (if length == 0 then "这段时间没有定时记录。提交触发与手动运行见工作流列表。"
+                 else "最近一次定时运行在 \(.[0].created_at | cst)（北京时间），状态为\(.[0] | state)。[打开这次运行](\(.[0].html_url))" end)
+              ' <<< "$runs"
             else
               printf '本轮未能读取 GitHub 的定时运行记录。\n'
             fi
