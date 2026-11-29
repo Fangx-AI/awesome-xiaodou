@@ -9,7 +9,7 @@ import subprocess
 from pathlib import Path
 
 from build_life_plans import GENERAL_SHORT_STARTER, PLAN_STARTER_FILES, SCENE_FILES
-from life_plan_cases import LIFE_CASES
+from life_plan_cases import LIFE_CASES, LIFE_FOLLOWUPS
 
 ROOT = Path(__file__).resolve().parents[1]
 STARTER = ROOT / "prompts" / "xiaodou-start.txt"
@@ -2305,6 +2305,14 @@ def replay_individual_life(args, fixtures, pool):
 
     def run(fixture):
         plan_id, goal, required, forbidden = fixture
+        if args.life_followups:
+            reply, next_required, next_forbidden = LIFE_FOLLOWUPS[plan_id]
+            flow = replay_flow(args, plan_id, (
+                (f"{plan_id}-opening", plan_id, "", required, forbidden),
+                (f"{plan_id}-continuation", plan_id, reply, next_required, next_forbidden),
+            ), prompts)
+            flow["records"][0]["input"] = goal
+            return flow
         record = replay(args, (plan_id, plan_id, "", required, forbidden), prompts)
         record["input"] = goal
         return record
@@ -2321,6 +2329,8 @@ def main():
     parser.add_argument("--all-life", action="store_true", help="Run one independent case for each of the 30 plans")
     parser.add_argument("--individual-life", action="store_true",
                         help="Replace the final goal and send each selected standalone plan as one opening")
+    parser.add_argument("--life-followups", action="store_true",
+                        help="Continue each standalone plan with a synthetic reply in the same dialogue")
     parser.add_argument("--life-pack", type=Path, default=LIFE_PACK, help="Use the selected life planning copy text")
     parser.add_argument("--flow", action="append", choices=tuple(flows),
                         help="Replay actual prior outputs for the selected scenario. Repeat for multiple flows.")
@@ -2330,8 +2340,10 @@ def main():
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--codex", default=shutil.which("codex") or "codex")
     args = parser.parse_args()
-    if sum(bool(option) for option in (args.case or args.individual_life, args.all_life, args.flow or args.compare, args.all_flows)) > 1:
-        parser.error("use one replay mode; --individual-life can take --case, and --compare can take --flow")
+    standalone_life = args.individual_life or args.life_followups
+    modes_requested = (args.case or standalone_life, args.all_life, args.flow or args.compare, args.all_flows)
+    if sum(map(bool, modes_requested)) > 1 or (args.individual_life and args.life_followups):
+        parser.error("use one replay mode; standalone plan modes can take --case, and --compare can take --flow")
     if args.compare and args.flow and set(args.flow) - set(MATCHED_FLOWS):
         parser.error("--compare requires a matched task flow")
     args.output = args.output.resolve()
@@ -2406,7 +2418,7 @@ def main():
             prompts["pilot"] = PILOT.read_text(encoding="utf-8").strip()
             prompts["fresh-from-summary"] = ""
             records = list(pool.map(lambda pair: replay_flow(args, *pair, prompts), selected_flows))
-        elif args.individual_life:
+        elif standalone_life:
             try:
                 prompts, records = replay_individual_life(args, LIFE_CASES, pool)
             except ValueError as exc:
@@ -2425,7 +2437,9 @@ def main():
                 prompts["life"] = args.life_pack.read_text(encoding="utf-8").strip()
             records = list(pool.map(lambda fixture: replay(args, fixture, prompts), selected))
     environment = "independent sessions with synthetic fixture inputs"
-    if args.individual_life:
+    if args.life_followups:
+        environment = "standalone openings filled with synthetic goals, followed by a second request with the actual preceding reply"
+    elif args.individual_life:
         environment = "one standalone opening per synthetic goal"
     elif args.flow or args.all_flows or args.compare:
         environment = "preceding responses reinjected as dialogue history; fresh-from-summary receives only the exported reply and current input"
