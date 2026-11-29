@@ -92,10 +92,21 @@ def reminder_time(value):
         raise AssertionError('invalid reminder datetime') from exc
 
 
+def reminder_channel_times(channel, marker):
+    required = {'marker', 'observed_at'}
+    assert isinstance(channel, dict) and required <= channel.keys() <= required | {'event_at'}, (
+        'reminder channel needs a marker and observation time, with an optional event time'
+    )
+    assert channel['marker'] == marker, 'reminder channel must match the confirmed task marker'
+    observed = reminder_time(channel['observed_at'])
+    event = reminder_time(channel['event_at']) if 'event_at' in channel else None
+    return observed, event
+
+
 def check_reminder_observation(observation, checks):
     required = {'preview', 'task', 'trigger'}
     assert isinstance(observation, dict) and required <= observation.keys() <= required | {
-        'notification_context', 'not_seen_through',
+        'notification_context', 'not_seen_through', 'early',
     }, (
         'reminder observation needs preview, task, and trigger evidence'
     )
@@ -126,16 +137,21 @@ def check_reminder_observation(observation, checks):
     passed_channels = {key for key in REMINDER_TRIGGER_EVIDENCE if checks.get(key) == '通过'}
     assert isinstance(trigger, dict) and trigger.keys() == passed_channels, 'record each passing reminder channel once'
     for channel in trigger.values():
-        required = {'marker', 'observed_at'}
-        assert isinstance(channel, dict) and required <= channel.keys() <= required | {'event_at'}, (
-            'reminder channel needs a marker and observation time, with an optional event time'
-        )
-        assert channel['marker'] == marker, 'reminder channel must match the confirmed task marker'
-        observed = reminder_time(channel['observed_at'])
+        observed, event = reminder_channel_times(channel, marker)
         assert observed >= scheduled, 'reminder observation precedes the scheduled time'
-        if 'event_at' in channel:
-            event = reminder_time(channel['event_at'])
+        if event is not None:
             assert scheduled <= event <= observed, 'reminder event time must be between the scheduled and observed times'
+    early = observation.get('early', {})
+    assert isinstance(early, dict) and early.keys() <= set(REMINDER_TRIGGER_EVIDENCE), 'unknown early reminder channel'
+    for key, channel in early.items():
+        assert checks.get(key) in {'通过', '未通过'}, 'record the observed status of an early reminder channel'
+        observed, event = reminder_channel_times(channel, marker)
+        assert event is None or event <= observed, 'early event time follows its observation'
+        assert (event or observed) < scheduled, 'early evidence must precede the scheduled time'
+        if key in trigger:
+            assert 'event_at' in trigger[key], 'later evidence in the same channel needs a source event time'
+    if early and trigger:
+        assert any('event_at' in channel for channel in trigger.values()), 'a pass after early evidence needs a separate source event time'
     missed = observation.get('not_seen_through', {})
     assert isinstance(missed, dict) and missed.keys() <= set(REMINDER_TRIGGER_EVIDENCE), 'unknown reminder observation channel'
     for key, channel in missed.items():
@@ -160,6 +176,12 @@ def reminder_timing(observation):
         )
         yield f'约定时刻：{state}，{permission}'
     for key in REMINDER_TRIGGER_EVIDENCE:
+        if early := observation.get('early', {}).get(key):
+            observed = reminder_time(early['observed_at'])
+            event = reminder_time(early['event_at']) if 'event_at' in early else None
+            seconds = int((scheduled - (event or observed)).total_seconds())
+            evidence = '来源显示' if event is not None else '首次核对到'
+            yield f'{S0_CHECKS[key]}，提前 {seconds} 秒（{evidence}）'
         if missed := observation.get('not_seen_through', {}).get(key):
             seconds = int((reminder_time(missed['until_at']) - scheduled).total_seconds())
             yield f'{S0_CHECKS[key]}，截至约定后 {seconds} 秒未核对到'
