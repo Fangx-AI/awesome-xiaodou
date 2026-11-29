@@ -60,5 +60,14 @@ body:
   - type: input
     id: replay-notes
     attributes:
-      label: 观察上限或两次对话相互影响的线索（选填）
-      description: 例如「比较两组的第一条回复」。如果第二组提前提到只在第一组出现过的信息，写下首次出现的步骤和内容。
+      label: 观察上限、等待时间或对话相互影响的线索（选填）
+      description: 例如「只比较第一条回复」或「普通小豆第 3 条等了五分钟仍没回复」。第二组提前说出尚未收到的细节时，写下最早出现在哪一步。
+  - type: textarea
+    id: finished-action
+    attributes:
+      label: 两组各自实际完成的第一步（选填）
+      description: 有实际观察再填写。没观察到的一组写「未观察」。请省略隐私、材料原文和截图。
+      placeholder: |
+        两组共同的完成标准和时间：
+        普通小豆实际做到：
+        皇帝模式实际做到：
