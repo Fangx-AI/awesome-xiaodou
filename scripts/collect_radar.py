@@ -165,7 +165,7 @@ def output_page(rows, now, failures, candidate_counts=None):
         "已读原文并纳入玩法的报道可在来源登记里查到。", "",
         "[回到玩法库](../README.md) · [查看扫描运行记录](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml)"
         " · [仅看自动定时扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml?query=event%3Aschedule)"
-        " · [提交新玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new/choose)", "",
+        " · [分享一个玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=submit-playbook.yml)", "",
         "社区讨论：[观猹 · 小豆产品页](https://watcha.cn/products/xiao-dou) · [已整理的玩法更新](updates.md) · [来源登记](source-ledger.md)", "",
     ]
     succeeded = len(FEEDS) - len(failures)
