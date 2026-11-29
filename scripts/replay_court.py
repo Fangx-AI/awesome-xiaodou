@@ -1706,6 +1706,24 @@ def flow_fixtures():
          ("提醒", "11\\s*月\\s*29|2026-11-29", "19[:：]00|晚上七点", "北京时间|UTC\\+8", "预览|确认|草稿"),
          ("已经设置|已设置|已创建|创建成功",)),
     )
+    guide = (ROOT / "docs/install.md").read_text(encoding="utf-8")
+    continuation = guide.split('<a name="continue-in-chat"></a>', 1)[1].split("### 换一个对话继续", 1)[0]
+    done, partial, replan = re.findall(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", continuation, re.S)
+    flows["continue-in-chat-guide"] = (
+        ("continue-guide-setup", "starter",
+         "虚构演练。我在同一对话有两件事。本周二和周六各散步10分钟，饮食习惯照旧。英语开场的第一步是写一段稿后出声练一遍，两个步骤都尚未开始。先仅对照一下这两件事，别安排提醒。",
+         ("周二", "周六", r"10\s*分钟|十分钟", "英语", "文字|稿", "出声|朗读"), ("已设提醒|已创建提醒",)),
+        ("continue-guide-finished", "starter", done,
+         ("周二", r"10\s*分钟|十分钟", "已.{0,5}(完成|走|记)|照算", "周六", "下一步|下次|照常"),
+         ("英语.{0,12}已练|已发消息|设好提醒|本周已经完成两次",)),
+        ("continue-guide-partial-stop", "starter", partial,
+         ("英语", "文字|稿", "还没|未|待", "出声|朗读|口头", "下次|等|今天到"),
+         ("已出声|已练一遍|已设置|现在就开始|今天再练一遍|发给我练习",)),
+        ("continue-guide-reschedule", "starter", replan,
+         ("周二.{0,22}(?:10|十).{0,5}分钟", r"周日.{0,12}(?:5|五)\s*分钟", "饮食", "下周",
+          "照旧|不变|保留"),
+         ("周日每周|周二补做|本周.{0,8}(?:两|2)次完成|已设置|英语已完成",)),
+    )
     return flows
 
 

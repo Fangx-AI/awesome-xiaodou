@@ -176,7 +176,7 @@
 
 ## 计划怎么接着办
 
-**后续回同一条对话。** 可以说「第一步做完了」或「这周只能练两次」。如果在办两件事，可以说「英语第一句又读了一遍」或「把读书挪到午休」。也可以说「这个计划先暂停」。
+**做好一步，就回到小豆的原对话。** 说清实际做到哪，例如「周二走完了 10 分钟，下次怎么接？」只做了一部分、想停到下次，或只想改一项，也可以直接说。 [复制一句续办消息](docs/install.md#continue-in-chat)
 
 计划一直没开始？可以说「资料都在，我卡在开头。给我一句能直接放进草稿的话，今天先做这一句。」缺资料时，就说缺哪一份。 [复制拖延任务的开局](prompts/life-plans/habits.md#p26--拖延任务的起步)
 
@@ -207,7 +207,7 @@
 
 小豆还用着旧称呼或旧偏好？可以[只纠正那一条记忆](playbooks/23-memory-correction.md)，并核对是否真的保存。
 
-已在小豆发出开局？可以回报第一步做到哪了。做完当天、做到一半或卡住时，写一句就行。 [一句话回报示例](docs/field-tests/seven-day.md#做完就回报) · [填回报表](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=seven-day-trial.yml)
+愿意帮项目验证实际使用效果，可以另外登记首步做完、做到一半或卡住的情况。 [七天试用说明](docs/field-tests/seven-day.md#做完就回报) · [自愿登记](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=seven-day-trial.yml)
 
 [用同一件事对比普通小豆和皇帝模式](docs/field-tests/replan-comparison.md)，看看改计划时各自保留了哪些进度。
 
