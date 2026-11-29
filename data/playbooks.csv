@@ -53,3 +53,4 @@
 52,今晚记一笔，生成当天消费小结,办公与个人管理,社区楼主自报：到点提醒记账、记完后整理当日消费,S49,False,playbooks/52-expense-check-in.md
 53,雨天去哪儿，把周末卡片变成预算内的安排,生活与出行,作者在安卓模拟器试用：发现卡片进入对话，手作建议只有概算,S52,False,playbooks/53-rainy-weekend.md
 54,找回刷到过的抖音教程，挑一条用起来,创作与内容整理,作者实测返回 24 条观看或收藏记录的飞书表。找回教程与练习流程由本库整理。,S29,False,playbooks/54-douyin-watch-recall.md
+55,散步漏记了一天，下周接着走,办公与个人管理,公开散步记录练习说明缺失日期与补录重算，示例为演练数据。,S53,False,playbooks/55-walking-check-in.md

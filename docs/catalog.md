@@ -1,14 +1,14 @@
 # 小豆玩法目录
 
-**54 个小豆玩法**
+**55 个小豆玩法**
 
 [回到首页](../README.md) · [最新线索](radar.md) · [下载 CSV](../data/playbooks.csv) · [来源登记](source-ledger.md)
 
 ## 最近收录
 
+- [散步漏记了一天，下周接着走](../playbooks/55-walking-check-in.md)
 - [找回刷到过的抖音教程，挑一条用起来](../playbooks/54-douyin-watch-recall.md)
 - [雨天去哪儿，把周末卡片变成预算内的安排](../playbooks/53-rainy-weekend.md)
-- [今晚记一笔，生成当天消费小结](../playbooks/52-expense-check-in.md)
 
 [购物与消费](#购物与消费) · [办公与个人管理](#办公与个人管理) · [生活与出行](#生活与出行) · [长期跟进与兴趣](#长期跟进与兴趣) · [创作与内容整理](#创作与内容整理)
 
@@ -49,6 +49,7 @@
 | 48 | [只跟进我交代的事，先报重要卡点](../playbooks/48-followup-priorities.md) | 作者实测：未完成事项与营销提示同时出现 | S26 |
 | 49 | [把会议里的决定变成可交接的任务](../playbooks/49-meeting-handoff.md) | 作者实测：从周会文档整理后续工作 | S39 |
 | 52 | [今晚记一笔，生成当天消费小结](../playbooks/52-expense-check-in.md) | 社区楼主自报：到点提醒记账、记完后整理当日消费 | S49 |
+| 55 | [散步漏记了一天，下周接着走](../playbooks/55-walking-check-in.md) | 公开散步记录练习说明缺失日期与补录重算，示例为演练数据。 | S53 |
 
 ## 生活与出行
 

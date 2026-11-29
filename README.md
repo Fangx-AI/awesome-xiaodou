@@ -338,7 +338,9 @@
 
 ## 玩法目录
 
-[56 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [54 个社区案例与出处](docs/catalog.md)
+[57 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [55 个社区案例与出处](docs/catalog.md)
+
+散步有一天漏记？按实际记录算清做了多少，再用下周的空档排一次。 [补记散步进度](playbooks/55-walking-check-in.md)
 
 **刷到教程没收藏，想用时找不到？** 告诉小豆大概哪天刷到、还记得哪些线索，找回一条就能做个小练习。 [找回抖音教程](playbooks/54-douyin-watch-recall.md) · [最近收录](docs/catalog.md#最近收录)
 
