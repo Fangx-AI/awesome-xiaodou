@@ -6,13 +6,15 @@
 
 ### 下载和开通
 
-认准开发者**北京春田知韵科技有限公司**。小米商店显示「小豆」，中国区 App Store 显示完整名称。
+在手机商店搜 **小豆**。先核对名称和图标，再看开发者是否为**北京春田知韵科技有限公司**。已打开小豆并能发消息的用户，可以直接[复制一条开局](#发一条消息开局)。登录后仍看到邀请码提示的用户，可以先[保存想做的计划](#没有邀请码怎么办)。
 
 | 中国区 App Store | 小米应用商店 |
 | :---: | :---: |
 | <img src="../assets/xiaodou-appstore-icon.jpg" width="72" alt="中国区 App Store 的小豆图标，蓝底上的棕发角色"> | <img src="../assets/xiaodou-xiaomi-store-icon.png" width="72" alt="小米应用商店的小豆图标，带蓝色圆角的棕发角色"> |
 
 两张图均来自 2026 年 11 月 29 日核对的对应商店条目。 [中国区 App Store](https://apps.apple.com/cn/app/id6815582077) · [小米应用商店](https://app.mi.com/details?id=com.larus.doubaom)
+
+小米商店的「小豆」和「豆包」显示同一家开发者。搜索结果里两项都出现时，按应用名称和包名核对。「小豆」的包名是 `com.larus.doubaom`，「豆包」的包名是 `com.larus.nova`。 [小豆条目](https://app.mi.com/details?id=com.larus.doubaom) · [豆包条目](https://app.mi.com/details?id=com.larus.nova)
 
 - **iPhone / iPad**　打开中国区 App Store 的「小豆 - 豆包旗下 AI 个人助理」条目。商店标注 iOS 或 iPadOS 15.0 起，年龄分级 18+。链接打开失败时，在手机的 App Store 搜完整名称或「小豆」，核对开发者。 [App Store 中国区](https://apps.apple.com/cn/app/id6815582077)
 - **Android**　先在手机自带的应用商店搜「小豆」，核对上面的开发者。小米公开条目列出的包名是 `com.larus.doubaom`。 [小米应用商店](https://app.mi.com/details?id=com.larus.doubaom) · [Android 网页查询结果](#android-store-check)
