@@ -14,6 +14,8 @@
 
 <img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
 
+<a name="start-in-xiaodou"></a>
+
 ## 一句话在小豆里开始
 
 选一件你现在想办的事，复制开局到 **小豆独立 App** 的新对话。小豆会先问影响计划的情况，再给方案和第一步。
@@ -328,7 +330,7 @@
 
 **有一句话帮你把计划救回来？** 可以只分享「原打算做什么 → 发生了什么 → 最后做成哪一步」。发之前去掉个人资料。也可以点个 Star，把这个入口存下来。
 
-[回报第一步](docs/field-tests/seven-day.md#做完就回报) · [把进展写成分享稿](docs/share-cards.md#share-result) · [把开局转给朋友](docs/share-cards.md#share-starter-text) · [保存场景示例图](docs/share-cards.md) · [分享一个玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=submit-playbook.yml)
+[回报第一步](docs/field-tests/seven-day.md#做完就回报) · [把进展写成分享稿](docs/share-cards.md#share-result) · [把开局转给朋友](docs/share-cards.md#share-starter-text) · [分享项目封面和介绍](docs/share-cards.md#share-project) · [保存场景示例图](docs/share-cards.md) · [分享一个玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=submit-playbook.yml)
 
 [第一次看首页？告诉我们你会从哪开始](docs/field-tests/cold-read.md)。没有开通小豆也可以参加。
 

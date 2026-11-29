@@ -8,13 +8,25 @@
 
 [制定减肥计划](#制定减肥计划) · [健身](#健身) · [自律](#自律) · [学英语](#学英语) · [留学](#留学) · [只有二十分钟](#只有二十分钟) · [每周回顾](#每周回顾)
 
-分享整个 Skill 时，可以附上[项目封面](../assets/xiaodou-github-preview.jpg)和[仓库链接](https://github.com/Fangx-AI/awesome-xiaodou#readme)。
+[转发项目封面和介绍](#share-project)
 
 [把自己的进展写成分享稿](#把自己的进展写成分享稿) · [请朋友一起试](#转发试用邀请)
 
 页面中的图片用虚构场景演示。 [查看小豆真机记录](field-tests/README.md)
 
 已在小豆发出开局消息？可以[带这件事试七天](field-tests/seven-day.md)，做完第一步就能回报。
+
+<a name="share-project"></a>
+
+## 把小豆皇帝模拟器介绍给朋友
+
+可以把[项目封面](../assets/xiaodou-github-preview.jpg)和下面这段一起转发。链接直接到开局入口。
+
+```text
+在小豆独立 App 里，你当皇上，小豆用三省六部帮你办一件真实的事。说一个目标，它先问情况，再排第一步。计划改了，做过的还能接着用。
+选减肥、健身、英语等 30 个开局，或填自己的目标。
+https://github.com/Fangx-AI/awesome-xiaodou#start-in-xiaodou
+```
 
 <a name="share-result"></a>
 
