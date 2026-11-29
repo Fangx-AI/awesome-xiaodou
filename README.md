@@ -282,7 +282,7 @@
 
 **哪件事被小豆帮你办成了？** 欢迎分享你说的那句话和实际结果。觉得有用，点个 Star，下次需要时回来找。
 
-[分享实际结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml) · [复制邀请，让朋友试第一步](docs/share-cards.md#转发试用邀请) · [保存场景示例图](docs/share-cards.md) · [贡献玩法](CONTRIBUTING.md)
+[把进展写成分享稿](docs/share-cards.md#share-result) · [回报使用结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml) · [邀请朋友试第一步](docs/share-cards.md#转发试用邀请) · [保存场景示例图](docs/share-cards.md) · [贡献玩法](CONTRIBUTING.md)
 
 [第一次看首页？告诉我们你会从哪开始](docs/field-tests/cold-read.md)。没有开通小豆也可以参加。
 

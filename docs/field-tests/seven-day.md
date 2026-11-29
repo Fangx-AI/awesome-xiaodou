@@ -68,4 +68,6 @@
 
 GitHub 登记和留言会公开显示你的账号。用「英语」「练习开场一次」这类概括就够了。请省略姓名、病史、体重、学校、公司、邀请码和对话截图。 [App 兼容与实测状态](../compatibility.md)
 
+想把做成的一步告诉朋友，可以请小豆用原对话写一段分享稿，再附上对方能试的开局。 [复制写分享稿的指令](../share-cards.md#share-result)
+
 [trial-form]: https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=seven-day-trial.yml
