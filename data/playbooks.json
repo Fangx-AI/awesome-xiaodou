@@ -691,5 +691,14 @@
     "sources": ["S29"],
     "evidence": "作者实测返回 24 条观看或收藏记录的飞书表。找回教程与练习流程由本库整理。",
     "self_tested": false
+  },
+  {
+    "id": "55",
+    "title": "散步漏记了一天，下周接着走",
+    "path": "playbooks/55-walking-check-in.md",
+    "category": "办公与个人管理",
+    "sources": ["S53"],
+    "evidence": "公开散步记录练习说明缺失日期与补录重算，示例为演练数据。",
+    "self_tested": false
   }
 ]
