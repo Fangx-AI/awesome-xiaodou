@@ -181,9 +181,11 @@ def render_share_openers(source, copies):
         title = SCENE_TITLES[scene]
         instructions = copies[SCENE_FILES[scene]].rstrip()
         return "\n".join([
-            f"<!-- scene-opener:{scene} -->", "<details>", "<summary>展开并复制开局</summary>", "",
+            f"<!-- scene-opener:{scene} -->",
+            f"[打开{title}开局去复制](../prompts/life-plans/scenes.md#{title}) · [下载与开通小豆](install.md#下载和开通)", "",
+            "<details>", "<summary>直接在本页展开开局</summary>", "",
             "复制全文，发到小豆独立 App 的新对话。", "", "```text", instructions, "```", "",
-            f"[单独打开此开局](../prompts/life-plans/scenes.md#{title})", "", "</details>", "<!-- /scene-opener -->",
+            "</details>", "<!-- /scene-opener -->",
         ])
 
     return block.sub(opener, source)
