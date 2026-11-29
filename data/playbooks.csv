@@ -4,7 +4,7 @@
 03,日程冲突检查,办公与个人管理,媒体报道场景，iCalendar 标准支持事件边界与忙闲口径,S2;S38,False,playbooks/03-calendar-check.md
 04,请小豆打电话问餐厅,生活与出行,第三方分别记录了咨询和订位,S3;S6;S7;S8;S37,False,playbooks/04-restaurant-call.md
 05,猫粮补货提醒,生活与出行,作者实测：创建余量提醒和独立盯价任务,S3;S35,False,playbooks/05-restock.md
-06,日常健康信息汇总,长期跟进与兴趣,第三方记录读取睡眠与创建健康日报，实际订阅送达待测,S2;S5;S24;S31;S37,False,playbooks/06-health-summary.md
+06,日常健康信息汇总,长期跟进与兴趣,第三方记录读取睡眠与创建健康日报，实际订阅送达待测,S2;S5;S24;S31;S37;S44,False,playbooks/06-health-summary.md
 07,行业动态早报,长期跟进与兴趣,社区文章,S4,False,playbooks/07-daily-brief.md
 08,短视频作品复盘,创作与内容整理,作者体验与描述,S4;S5,False,playbooks/08-video-review.md
 09,从抖音收藏找附近餐厅,生活与出行,作者体验分享,S5,False,playbooks/09-saved-restaurants.md

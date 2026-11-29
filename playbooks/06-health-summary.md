@@ -16,4 +16,6 @@
 
 例如，周二「健康」当日汇总是 5,200 步，小豆显示 4,900 步。先在同一天、同一查看时点核对来源，在原因明确前把这天留作待核。周三没有读到数值，就在表里留下空项。这样回顾时能看出哪些数据需要补，再按实际活动安排下一周。 [减肥计划怎么制定](../docs/weight-first-week.md)
 
+午餐已经在「健康」记了一部分？可以先[核对同一餐再补缺项](../docs/weight-first-week.md#health-meal-reconcile)。一条 App Store 用户反馈提出希望加上饮食数据写入。小豆是否能写入要看当前权限和实际记录，需要时可以自己在 Apple「健康」补填。 [App Store 用户反馈](https://apps.apple.com/cn/app/%E5%B0%8F%E8%B1%86-%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B-ai-%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86/id6815582077?platform=iphone&see-all=reviews) · [Apple 手动添加说明](https://support.apple.com/zh-cn/108779)
+
 极果作者授权 Apple 健康后创建了定时健康日报，可在「帮你跟进」查看任务。想设自己的日报时，先挑要读的指标并确认时间。到点再核对第一份日报的日期、指标和实际送达时间。 [极果实测](https://www.jiguo.com/article/article/121111.html)
