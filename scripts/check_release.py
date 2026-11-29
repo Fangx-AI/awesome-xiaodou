@@ -11,7 +11,7 @@ from zipfile import ZipFile
 from build_life_plans import (
     APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, ENGLISH_SHORT_PAGE, GENERAL_SHORT_PAGE, GENERAL_SHORT_STARTER, LOT_START_PAGE,
     PLAN_COPY_DIR, PLAN_FILES,
-    PLAN_INDEX, PLAN_PACK_PAGE, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
+    PLAN_INDEX, PLAN_PACK_PAGE, SCENE_COPY_PAGE, SCENE_FILES, SCENE_SHORT_FILES, SCENE_TITLES,
     SHARE_CARDS, WEIGHT_SHORT_PAGE, WEIGHT_SHORT_STARTER, app_pack_files, copy_packs, packaged_plan_index,
     render_share_openers,
 )
@@ -167,6 +167,12 @@ def verify(archive, source_commit=None):
             packaged_scene = app.read(f"{APP_SCENE_DIR}/{title}.txt").decode("utf-8")
             assert title in offline_guide, f"Offline guide is missing {title}"
             assert packaged_scene == text(SCENE_FILES[scene]), f"{title} differs from the online starter"
+        for scene, path in SCENE_SHORT_FILES.items():
+            short_title = f"{SCENE_TITLES[scene]}短开局"
+            short = text(path)
+            assert f"「{short_title}.txt」" in offline_guide, f"Offline guide is missing {short_title}"
+            assert len(short) < len(text(SCENE_FILES[scene])), f"{short_title} must be shorter than the full opener"
+            assert f"## {short_title}\n\n[打开纯文本](./{path.name})\n\n```text\n{short.rstrip()}\n```" in text(SCENE_COPY_PAGE)
     with ZipFile(archive) as bundle:
         assert bundle.testzip() is None, "damaged ZIP contents"
         for path, expected in copies.items():
