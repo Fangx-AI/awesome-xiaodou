@@ -240,7 +240,8 @@ def output_page(rows, now, failures, candidate_counts=None, schedule_report=""):
         "# 小豆玩法雷达", "",
         "这里收集近 7 天的公开新闻和社区线索。GitHub 每 15 分钟排程，可能延迟或跳过。首页、玩法或来源更新也会触发扫描。"
         "线索和扫描结果未变时，页面保留最近的快照。扫描运行记录列出每一轮实际触发的时间和结果。"
-        "文章标索引发布时间，GitHub 项目标最近推送时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
+        "文章标索引发布时间，GitHub 项目标最近推送时间（北京时间）。已读仓库在核对日期之后再有推送，会重新进入待整理列表。"
+        "已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
         "抖音和 B 站公开链接带有明确视频编号时，按视频编号去重，B 站不同分 P 分别保留。"
         "LINUX DO 同一主题的不同语言链接合并，独立楼层链接保留。"
         "遇到 Google 新闻的跳转链接，可以用旁边的标题搜索找原文。"
@@ -331,6 +332,11 @@ def merge_queue(previous, scanned, existing, now, known_aliases=()):
     reviewed_titles.update(normalize_title(source["title"]) for source in existing
                            if source.get("title") and not article_key(source["url"]).startswith(video_keys))
     reviewed = {("url", url) for url in reviewed_urls} | {("title", title) for title in reviewed_titles}
+    review_days = {}
+    for source in existing:
+        if source.get("checked"):
+            key = article_key(source["url"]).lower().rstrip("/")
+            review_days[key] = max(review_days.get(key, ""), source["checked"])
     cutoff = now - timedelta(days=7)
     aliases, observations, candidates = {}, [], []
     for entry in known_aliases:
@@ -366,7 +372,10 @@ def merge_queue(previous, scanned, existing, now, known_aliases=()):
     by_group = {}
     for key, row in candidates:
         group = aliases[key]
-        if not group.isdisjoint(reviewed):
+        review_day = review_days.get(key[1].lower().rstrip("/")) if row["publisher"] == GITHUB_REPOS else None
+        if review_day and row["published"][:10] <= review_day:
+            continue
+        if review_day is None and not group.isdisjoint(reviewed):
             continue
         identifier = min(group)
         current = by_group.get(identifier)

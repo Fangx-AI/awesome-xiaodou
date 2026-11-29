@@ -83,6 +83,11 @@ class RadarTests(unittest.TestCase):
         later = {**rows[0], 'published': now.isoformat(), 'first_seen': (now + timedelta(minutes=10)).isoformat()}
         merged, _ = radar.merge_queue(rows, [later], [], now + timedelta(minutes=10))
         self.assertEqual(merged, [{**later, 'first_seen': rows[0]['first_seen']}])
+        reviewed = [{'url': 'https://github.com/example/plan-skill/', 'checked': '2026-11-29'}]
+        self.assertEqual(radar.merge_queue(rows, [later], reviewed, now + timedelta(minutes=10)), ([], []))
+        next_day = now + timedelta(days=1)
+        updated = {**rows[0], 'published': next_day.isoformat(), 'first_seen': next_day.isoformat()}
+        self.assertEqual(radar.merge_queue([], [updated], reviewed, next_day), ([updated], []))
         with patch.object(radar, 'read_feed', return_value=b'{"incomplete_results":true,"items":[]}'):
             with self.assertRaisesRegex(ValueError, 'did not finish'):
                 radar.collect(label, radar.FEEDS[label], now)
