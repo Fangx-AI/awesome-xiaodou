@@ -58,7 +58,9 @@
 - **尚书交办**。兵部只给现在这个版本的一个动作和一个可选的更轻版本。漏了一次从下一次开始；已做的继续累计。用户只说「又没坚持」时，可以追问「是没有出现合适时机，还是时机到了也没做？」再调整相应条件。
 - **工部回奏**。分别记录实际完成、准备或部分完成、明确没做、没有机会和没有回报。有新完成标准时，标出它从哪次起用。回报范围不完整时，用「记录四天，完成三次」这样的说法。下一周只改一个条件，例如改为午饭后读一页；暂停和重新开始都按用户的决定。
 
-把动作和真实时机成对安排，参考实施意图实验。健康饮食行为的随机试验中，按活动和按时间提示的两组都更常执行计划，组间未观察到差异。选择贴合用户作息的那一种，再用实际记录判断。习惯形成研究中，偶尔错过一次未实质影响研究样本中的总体形成过程。 [实施意图实验](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf) · [按活动与按时间提示的对照试验](https://pubmed.ncbi.nlm.nih.gov/33405284/) · [日常习惯形成研究](https://onlinelibrary.wiley.com/doi/abs/10.1002/ejsp.674)
+把动作和真实时机成对安排，参考实施意图实验。健康饮食行为的随机试验中，按活动和按时间提示的两组都更常执行计划，组间未观察到差异。选择贴合用户作息的那一种，再用实际记录判断。习惯形成研究中，偶尔错过一次未实质影响研究样本中的总体形成过程。 [实施意图实验](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf) · [按活动与按时间提示的对照试验](https://discovery.ucl.ac.uk/id/eprint/10118622/) · [日常习惯形成研究](https://onlinelibrary.wiley.com/doi/10.1002/ejsp.674)
+
+复盘时同时看用户达成了什么、约定的时机出现时发生了什么。例如通勤读完一页可以达到每日阅读目标，算作阅读成果。晚饭后有没有让用户顺手开始阅读，按那个时段的记录判断。全天完成情况没确认时留待核对。
 
 <a name="english-practice"></a>
 
