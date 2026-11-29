@@ -43,7 +43,7 @@ class TrialStarterGuideTest(unittest.TestCase):
             doc = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
         routes = [line for line in doc.splitlines() if "[回报试用]" in line]
         self.assertEqual(len(routes), 37)
-        self.assertIn("/docs/install.md#short-start", routes[0])
+        self.assertIn("/prompts/xiaodou-short-start.md#一个月减肥计划", unquote(routes[0]))
         self.assertIn("/README.md#full-start", routes[1])
         for line in routes:
             opener = line.split("](", 1)[1].split(")", 1)[0]
@@ -70,7 +70,7 @@ class TrialStarterGuideTest(unittest.TestCase):
             copy = self.copies / GENERAL_SHORT_STARTER.name
             copy.write_bytes(GENERAL_SHORT_STARTER.read_bytes())
             guide = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
-            self.assertIn(f"/blob/{'a' * 40}/prompts/xiaodou-general-short-start.md", guide)
+            self.assertIn(f"/blob/{'a' * 40}/prompts/xiaodou-general-short-start.md#通用短开局", unquote(guide))
             copy.write_text("changed", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "general short start"):
                 make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)

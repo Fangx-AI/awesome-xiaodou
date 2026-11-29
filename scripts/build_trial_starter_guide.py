@@ -7,7 +7,7 @@ from urllib.parse import quote, urlencode
 
 from build_life_plans import (
     GENERAL_SHORT_PAGE, GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT,
-    SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
+    SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES, WEIGHT_SHORT_PAGE,
 )
 from verify_candidate import REPOSITORY, SHORT_STARTER, read_candidate
 
@@ -34,10 +34,13 @@ def report_link(repository, starter_url):
 def make_guide(copies, candidate, public, repository):
     candidate_root = f"{repository}/blob/{candidate}"
     public_root = f"{repository}/blob/{public}"
-    quick = f"{candidate_root}/docs/install.md#short-start"
+    quick = f"{candidate_root}/{WEIGHT_SHORT_PAGE.relative_to(ROOT).as_posix()}#{quote('一个月减肥计划')}"
     custom = f"{candidate_root}/README.md#full-start"
     if (copies / SHORT_STARTER).read_bytes() != (ROOT / "prompts" / SHORT_STARTER).read_bytes():
         raise ValueError("Candidate quick start does not match its copyable text")
+    quick_text = (copies / SHORT_STARTER).read_text(encoding="utf-8").rstrip("\n")
+    if f"```text\n{quick_text}\n```" not in WEIGHT_SHORT_PAGE.read_text(encoding="utf-8"):
+        raise ValueError("Candidate weight short page does not match its copyable text")
     lines = [
         "## 手机可复制的固定开局", "",
         "选一个目标，点开后复制对应代码块。把整段发到小豆独立 App 的新对话。",
@@ -49,7 +52,7 @@ def make_guide(copies, candidate, public, repository):
     if general_copy.is_file():
         if general_copy.read_bytes() != GENERAL_SHORT_STARTER.read_bytes():
             raise ValueError("Candidate general short start does not match its copyable text")
-        general = f"{candidate_root}/{GENERAL_SHORT_PAGE.relative_to(ROOT).as_posix()}"
+        general = f"{candidate_root}/{GENERAL_SHORT_PAGE.relative_to(ROOT).as_posix()}#{quote('通用短开局')}"
         lines.append(f"[通用短开局 · 填一件想办的事]({general}) · {report_link(repository, general)}")
     lines.extend([
         f"[完整版通用开局 · 展开后自填目标]({custom}) · {report_link(repository, custom)}", "",
