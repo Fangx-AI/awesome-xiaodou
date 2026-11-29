@@ -82,6 +82,16 @@ def article_key(url):
         post = re.fullmatch(r"/[^/]+/status/(\d+)/?", parts.path)
         if post:
             return "x:" + post[1]
+    if host in {"douyin.com", "www.douyin.com", "m.douyin.com", "iesdouyin.com", "www.iesdouyin.com"}:
+        video = re.fullmatch(r"/(?:share/)?video/([0-9]+)/?", parts.path)
+        if video:
+            return "douyin-video:" + video[1]
+    if host in {"bilibili.com", "www.bilibili.com", "m.bilibili.com"}:
+        video = re.fullmatch(r"/video/(BV[0-9A-Za-z]{10}|av[0-9]+)/?", parts.path)
+        if video:
+            part = parse_qs(parts.query).get("p", ["1"])[0]
+            suffix = f":{part}" if re.fullmatch(r"(?:[2-9]|[1-9][0-9]+)", part) else ""
+            return "bilibili-video:" + video[1] + suffix
     return parts.geturl()
 
 
@@ -162,6 +172,7 @@ def output_page(rows, now, failures, candidate_counts=None):
         "这里收集近 7 天的公开新闻和社区线索。GitHub 每 15 分钟排程，可能延迟或跳过。首页、玩法或来源更新也会触发扫描。"
         "线索未变时，页面保留最近的内容快照。打开运行记录中的最新一轮，可查看本轮检查时间、入口结果和过去 24 小时的定时运行次数。"
         "下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
+        "抖音和 B 站公开链接带有明确视频编号时，按视频编号去重，B 站不同分 P 分别保留。"
         "已读原文并纳入玩法的报道可在来源登记里查到。", "",
         "[回到玩法库](../README.md) · [查看扫描运行记录](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml)"
         " · [仅看自动定时扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml?query=event%3Aschedule)"
@@ -237,7 +248,9 @@ def merge_queue(previous, scanned, existing, now, known_aliases=()):
         if url
     }
     reviewed_titles = {normalize_title("豆包推出小豆，大厂争夺个人AI入口")}
-    reviewed_titles.update(normalize_title(source["title"]) for source in existing if source.get("title"))
+    video_keys = ("douyin-video:", "bilibili-video:")
+    reviewed_titles.update(normalize_title(source["title"]) for source in existing
+                           if source.get("title") and not article_key(source["url"]).startswith(video_keys))
     reviewed = {("url", url) for url in reviewed_urls} | {("title", title) for title in reviewed_titles}
     cutoff = now - timedelta(days=7)
     aliases, observations, candidates = {}, [], []
@@ -255,7 +268,8 @@ def merge_queue(previous, scanned, existing, now, known_aliases=()):
         if classify_headline(row["title"], publisher) is None:
             continue
         title_key, url_key = ("title", title), ("url", url)
-        link_aliases(aliases, (title_key, url_key))
+        keys = (url_key,) if url.startswith(video_keys) else (title_key, url_key)
+        link_aliases(aliases, keys)
         observations.append((url_key, row["published"], row["first_seen"]))
         candidates.append((url_key, {**row, "publisher": publisher}))
 

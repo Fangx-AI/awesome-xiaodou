@@ -56,6 +56,22 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(result, [{**new_link, "first_seen": detected}])
         self.assertEqual(radar.merge_queue(result, [previous], [], now, aliases), (result, aliases))
 
+    def test_video_keys_merge_share_links_but_keep_same_title_videos_and_parts(self):
+        now = datetime(2026, 11, 29, 14, 0, tzinfo=radar.CHINA)
+        row = {"title": "实测豆包小豆购物", "published": now.isoformat(), "first_seen": now.isoformat(),
+               "publisher": "", "feed": "公开索引"}
+        desktop = "https://www.douyin.com/video/7713255251571082596"
+        share = "https://www.iesdouyin.com/share/video/7713255251571082596/?utm_source=copy"
+        other = "https://www.douyin.com/video/7713255251571082597"
+        direct_bv = "https://www.bilibili.com/video/BV1oAj66nEGe/"
+        mobile_bv = "https://m.bilibili.com/video/BV1oAj66nEGe?p=1&t=10"
+        second_part = "https://m.bilibili.com/video/BV1oAj66nEGe?p=2&t=10"
+        rows = [{**row, "url": url} for url in (desktop, share, other, direct_bv, mobile_bv, second_part)]
+        queue, _ = radar.merge_queue(rows, [], [], now)
+        self.assertEqual({item["url"] for item in queue}, {desktop, other, direct_bv, second_part})
+        reviewed, _ = radar.merge_queue(rows, [], [{**row, "url": share}], now)
+        self.assertEqual({item["url"] for item in reviewed}, {other, direct_bv, second_part})
+
     def test_author_post_matches_mobile_and_search_links_without_dropping_another_post(self):
         now = datetime(2026, 11, 29, 11, 5, tzinfo=radar.CHINA)
         title = "小豆不认生：实测字节Personal Agent，先有记忆后有助理"
