@@ -30,11 +30,13 @@
 
 [减肥](prompts/life-plans/scenes.md#减肥) · [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
 
-手机上找不到复制按钮？可以长按选中上面的短消息，或点完整开局里的「打开纯文本」。 [整段发不出？用短消息继续](docs/install.md#short-start)
+手机上找不到复制按钮？可以长按选中上面的短消息，或打开对应的纯文本。 [短开局纯文本](prompts/xiaodou-short-start.txt) · [整段发不出？用短消息继续](docs/install.md#short-start)
 
 设提醒、发消息这类操作，先看预览，由你确认。做完或改期，回到原对话说结果。 [怎么报进度](docs/install.md#continue-in-chat)
 
 **还没开通小豆？** [下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办)
+
+<a name="full-start"></a>
 
 <details>
 <summary><strong>自填目标 · 展开并复制开局</strong></summary>

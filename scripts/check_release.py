@@ -29,6 +29,8 @@ def verify(archive, source_commit=None):
     quick, full = re.findall(code_block, first_use, re.MULTILINE | re.DOTALL)
     short = re.search(code_block, install_short, re.MULTILINE | re.DOTALL)
     assert short and quick == short[1], "README quick start must match the install guide"
+    assert quick + "\n" == text(ROOT / "prompts/xiaodou-short-start.txt"), "README quick start must match its copyable text"
+    assert '<a name="full-start"></a>\n\n<details>' in first_use, "README full starter needs its own entry point"
     assert full == starter, "README full starter must match its copyable text"
     guide = text(ROOT / "docs/field-tests/pilot-s0.md")
     sample = re.search(r"^```text\n(.*?)\n```$", guide, re.MULTILINE | re.DOTALL)
