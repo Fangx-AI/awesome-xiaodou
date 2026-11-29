@@ -11,7 +11,8 @@ from subprocess import TimeoutExpired
 from build_catalog import REMINDER_TRIGGER_EVIDENCE, S0_CORE_FLOW, read as read_catalog, self_tested_ids
 from build_life_plans import ENGLISH_SHORT_STARTER, GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
 from render_pilot_report import (
-    ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, CHANGE_REASON_LABELS, SHARE_CARD_LABELS, render, render_cumulative,
+    ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, CHANGE_REASON_LABELS, INVITE_STATUS_LABELS, SHARE_CARD_LABELS,
+    render, render_cumulative,
 )
 from verify_candidate import SHORT_STARTER, verify
 
@@ -358,13 +359,18 @@ def summarize_comparisons(records):
 
 def summarize_access(records, starts, as_of):
     check_ids(records, "access_blocks")
-    by_stage = {stage: {"reported": 0, "recovered": 0, "started_trial": 0} for stage in ACCESS_STAGE_LABELS}
+    count_fields = ("reported", "recovered", "started_trial")
+    by_stage = {stage: dict.fromkeys(count_fields, 0) for stage in ACCESS_STAGE_LABELS}
+    by_invite_status = {status: dict.fromkeys(count_fields, 0) for status in INVITE_STATUS_LABELS}
     by_surface = dict.fromkeys(ACCESS_SURFACE_LABELS, 0)
     for item in records:
-        check_keys(item, ("id", "stage", "surface", "observed_on", "recovered_on"), "access block")
+        check_keys(item, ("id", "stage", "surface", "invite_status", "observed_on", "recovered_on"), "access block")
         stage = item.get("stage")
         if not isinstance(stage, str) or stage not in ACCESS_STAGE_LABELS:
             raise ValueError("access block stage must name a supported pre-start step")
+        invite = item.get("invite_status", "unknown")
+        if "invite_status" in item and (stage != "activate" or not isinstance(invite, str) or invite not in INVITE_STATUS_LABELS):
+            raise ValueError("invite_status must name an observed activation outcome")
         surface = item.get("surface", "unknown")
         if not isinstance(surface, str) or surface not in ACCESS_SURFACE_LABELS:
             raise ValueError("access block surface must name where the participant saw the problem")
@@ -376,15 +382,18 @@ def summarize_access(records, starts, as_of):
             recovered = read_day(item["recovered_on"], "recovered_on")
             if not observed <= recovered <= (start or as_of):
                 raise ValueError("recovered_on is outside the observed pre-start interval")
-        counts = by_stage[stage]
         by_surface[surface] += 1
-        counts["reported"] += 1
-        counts["recovered"] += "recovered_on" in item or start is not None
-        counts["started_trial"] += start is not None
+        groups = [by_stage[stage]]
+        if stage == "activate":
+            groups.append(by_invite_status[invite])
+        for counts in groups:
+            counts["reported"] += 1
+            counts["recovered"] += "recovered_on" in item or start is not None
+            counts["started_trial"] += start is not None
 
     for counts in by_stage.values():
         counts["recovery_unconfirmed"] = counts["reported"] - counts["recovered"]
-    return {"by_stage": by_stage, "by_surface": by_surface, "people": len(records)}
+    return {"by_stage": by_stage, "by_invite_status": by_invite_status, "by_surface": by_surface, "people": len(records)}
 
 
 def summarize(data):

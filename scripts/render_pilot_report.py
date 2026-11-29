@@ -40,6 +40,14 @@ ACCESS_SURFACE_LABELS = {
     "xiaodou_app": "小豆独立 App",
     "unknown": "位置待核",
 }
+INVITE_STATUS_LABELS = {
+    "no_code": "手头没有邀请码",
+    "waitlisted": "已加入等候名单",
+    "rejected": "邀请码已用、无效或过期",
+    "rate_limited": "验证次数受限",
+    "other": "其他开通提示",
+    "unknown": "开通原因待核",
+}
 
 
 def fraction(metric):
@@ -97,8 +105,17 @@ def access_lines(result):
                          f"{counts['recovered']} | {counts['started_trial']} |")
     surfaces = "，".join(f"{ACCESS_SURFACE_LABELS[key]} {count} 人"
                         for key, count in result["by_surface"].items() if count)
-    return [*lines, "", f"提示位置包括 {surfaces}。每人记录开局前最后一个已确认的卡点。",
-            "七天完成率从已发出开局并走完观察窗口的人数计算。", ""]
+    lines.extend(["", f"提示位置包括 {surfaces}。每人记录开局前最后一个已确认的卡点。"])
+    invite = result.get("by_invite_status", {})
+    if any(counts["reported"] for counts in invite.values()):
+        lines.extend(["", "| 开通页看到的情况 | 报告人数 | 已确认恢复 | 后来发出开局 |",
+                      "| --- | ---: | ---: | ---: |"])
+        for status, counts in invite.items():
+            if counts["reported"]:
+                lines.append(f"| {INVITE_STATUS_LABELS[status]} | {counts['reported']} | "
+                             f"{counts['recovered']} | {counts['started_trial']} |")
+        lines.append("")
+    return [*lines, "七天完成率从已发出开局并走完观察窗口的人数计算。", ""]
 
 
 def checkpoint_lines(report):

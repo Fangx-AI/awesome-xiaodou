@@ -284,6 +284,25 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertNotIn("发出开局前卡在哪里", render(summarize({"as_of": "2026-12-12"})))
         self.assertIn("本批已登记的此类卡点为 0", render(summarize({"as_of": "2026-12-12", "access_blocks": []})))
 
+    def test_invite_outcomes_preserve_pre_start_denominator_and_legacy_rows(self):
+        snapshot = {"as_of": "2026-12-12", "access_blocks": [
+            {"id": "P-0001", "stage": "activate", "invite_status": "no_code", "observed_on": "2026-12-01"},
+            {"id": "P-0002", "stage": "activate", "invite_status": "rate_limited", "observed_on": "2026-12-01",
+             "recovered_on": "2026-12-02"},
+            {"id": "P-0003", "stage": "activate", "observed_on": "2026-12-01"},
+            {"id": "P-0004", "stage": "activate", "invite_status": "waitlisted", "observed_on": "2026-12-01"},
+            {"id": "P-0005", "stage": "login", "observed_on": "2026-12-01"},
+        ], "trials": [{"id": "P-0004", "started_on": "2026-12-03", "finished_on": "2026-12-04"}]}
+        report = summarize(snapshot)
+        reasons = report["app_access"]["by_invite_status"]
+        self.assertEqual(sum(row["reported"] for row in reasons.values()), 4)
+        self.assertEqual(reasons["unknown"]["reported"], 1)
+        self.assertEqual(reasons["rate_limited"], {"reported": 1, "recovered": 1, "started_trial": 0})
+        self.assertEqual(reasons["waitlisted"], {"reported": 1, "recovered": 1, "started_trial": 1})
+        self.assertEqual(report["seven_day_completion"]["denominator"], 1)
+        self.assertIn("| 手头没有邀请码 | 1 | 0 | 0 |", render(report))
+        self.assertIn("| 已加入等候名单 | 1 | 1 | 1 |", render(report))
+
     def test_access_rejects_invalid_stage_duplicate_person_and_date_order(self):
         block = {"id": "P-0001", "stage": "send", "observed_on": "2026-12-02"}
         snapshot = {"as_of": "2026-12-12", "trials": [{"id": "P-0001", "started_on": "2026-12-04"}]}
@@ -291,6 +310,8 @@ class PilotMeasurementTests(unittest.TestCase):
             ([block, block], "duplicate participant"),
             ([{**block, "stage": "finished"}], "supported pre-start step"),
             ([{**block, "surface": "finished"}], "surface must name where"),
+            ([{**block, "invite_status": "no_code"}], "observed activation outcome"),
+            ([{**block, "stage": "activate", "invite_status": "unrecognized"}], "observed activation outcome"),
             ([{**block, "observed_on": "2026-12-05"}], "no later than trial start"),
             ([{**block, "recovered_on": "2026-12-01"}], "outside the observed"),
             ([{**block, "recovered_on": "2026-12-05"}], "outside the observed"),
