@@ -6,17 +6,17 @@
 
 想试用，先从[首页选一个开局](../README.md#一句话在小豆里开始)。想对照版本，可直接查看[最新发布](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest)、[核对过的兼容范围](compatibility.md)或[更新与换回开局](install.md#change-starter-version)。
 
-下表的 GitHub 快照采集于 2026 年 11 月 29 日 07:17（北京时间）。访问与克隆接口返回的日期桶均为 11 月 14 日至 27 日（UTC）。
+下表的 GitHub 快照采集于 2026 年 11 月 29 日 11:17（北京时间）。访问与克隆接口返回的日期桶均为 11 月 14 日至 27 日（UTC），和同日 07:17 的观测覆盖同一个窗口。
 
 | 观测项 | 已有结果 |
 | --- | --- |
 | GitHub | 2 Star、0 Fork。最近 14 天记录 68 次浏览、31 个独立访客，以及 271 次克隆、115 个独立克隆者。 [仓库与实时 Star](https://github.com/Fangx-AI/awesome-xiaodou/stargazers) |
 | 最常打开的页面 | 仓库首页记录 44 次浏览、26 个独立访客，是接口返回中访问最多的页面。 [仓库首页](https://github.com/Fangx-AI/awesome-xiaodou#readme) |
-| 公开发布 | 观测时最新版为 v2.6.24，App 开局包和 Skill 包各记录 1 次下载，计数包含维护者校验。 [本次记录的发行版](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.24) |
+| 公开发布 | 观测时最新版为 v2.6.40，两份 ZIP 的下载计数接口均返回 0。新版本的附件是新计数对象，按版本和附件 ID 保留历史。 [本次记录的发行版](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.40) |
 | 已校验的入口 | GitHub 复制路径已检查 320px、390px 和桌面视口。30 个计划均提供同版本的纯文本开局。 [使用状态](compatibility.md) · [计划目录](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划) |
 | 用户证据 | 当前登记为 0 次 App 真机测试，尚无经核对的首步完成记录。冷读、七天试用和两种模式对照暂未收到公开回报。 [真机登记](field-tests/README.md) · [冷读回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Acold-read) · [七天试用回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Aseven-day-trial) · [两种模式对照回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Amode-comparison) |
 
-访问和克隆用 GitHub 的滚动窗口，附件下载量按版本累计。第一个真实任务的完成人数按核对过的用户回报去重。浏览、克隆和下载可以观察传播，只有实际发出开局消息才进入试用统计。 [GitHub 流量口径](https://docs.github.com/en/rest/metrics/traffic) · [试用观察与统计](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-observer.md)
+访问和克隆用 GitHub 的滚动窗口，附件下载量按版本累计，可能包含维护者校验。相同窗口的访问与克隆不跨快照相加。只有实际发出开局消息才进入试用统计，第一个真实任务的完成人数按核对过的用户回报去重。 [GitHub 流量口径](https://docs.github.com/en/rest/metrics/traffic) · [试用观察与统计](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-observer.md)
 
 ## 按验证结果推进
 
