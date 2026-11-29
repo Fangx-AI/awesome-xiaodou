@@ -10,7 +10,7 @@
 | HarmonyOS 5 及以上 | 媒体提及卓易通路径。小豆的原生鸿蒙详情页、设备下载安装和打开结果待核对 | [鸿蒙设备查找应用](install.md#harmony-store-check) |
 | 登录和开通 | 豆包官方宣布 11 月 24 日启动邀请制公测。账号进度以 App 显示为准 | [豆包官方公告](https://sina.cn/news/detail/5368723595591761.html) · [等候与开通](install.md#没有邀请码怎么办) |
 | 一条消息开局、报进度、门下改案 | 已有本地对话回放，小豆独立 App 仍待实测 | [本地回放](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/prompt-quality.md#本地候选回放) |
-| 原生提醒 | 小豆官网介绍可跟进任务、到点提醒，以及按需改停。本项目待核对创建、任务卡、实际到点消息与系统通知 | [小豆官网](https://www.doubao.com/xiaodou/) · [真机结果](field-tests/README.md) |
+| 原生提醒 | 小豆官网介绍可跟进任务、到点提醒，以及按需改停。本项目待核对创建、任务卡、实际到点消息与系统通知 | [小豆官网](https://www.doubao.com/xiaodou/) · [提醒没响怎么查](failures.md#reminder-notification-check) · [真机结果](field-tests/README.md) |
 | 猫粮补货 | 作者公开记录了余量提醒和盯价任务的创建。项目已做用量变化后的重算回放，原生改提醒和实际送达仍待实测 | [猫粮补货玩法](../playbooks/05-restock.md) |
 | 飞书会签 | 离线回放用虚构回执核对个人完成、会签归档和邀请接受。飞书权限、实际操作与回执仍待实测 | [会签玩法](../playbooks/47-feishu-shared-tasks.md) |
 | 截图记日历、飞书周报 | 文字回放覆盖日程预览和周报草稿。图片识别、日历写入和飞书连接器仍待实测 | [截图日历](../playbooks/11-screenshot-calendar.md) · [飞书周报](../playbooks/36-weekly-report.md) |
