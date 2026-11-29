@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from build_life_plans import (
-    GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT,
+    GENERAL_SHORT_PAGE, GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT,
     SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
 )
 from verify_candidate import REPOSITORY, SHORT_STARTER, read_candidate
@@ -49,7 +49,7 @@ def make_guide(copies, candidate, public, repository):
     if general_copy.is_file():
         if general_copy.read_bytes() != GENERAL_SHORT_STARTER.read_bytes():
             raise ValueError("Candidate general short start does not match its copyable text")
-        general = f"{candidate_root}/docs/install.md#short-start-any-goal"
+        general = f"{candidate_root}/{GENERAL_SHORT_PAGE.relative_to(ROOT).as_posix()}"
         lines.append(f"[通用短开局 · 填一件想办的事]({general}) · {report_link(repository, general)}")
     lines.extend([
         f"[完整版通用开局 · 展开后自填目标]({custom}) · {report_link(repository, custom)}", "",

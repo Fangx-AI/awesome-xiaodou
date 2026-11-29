@@ -66,11 +66,11 @@ class TrialStarterGuideTest(unittest.TestCase):
         with patch("build_trial_starter_guide.subprocess.run",
                    return_value=subprocess.CompletedProcess([], 128, stdout=b"")):
             old_guide = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
-            self.assertNotIn("#short-start-any-goal", old_guide)
+            self.assertNotIn("xiaodou-general-short-start.md", old_guide)
             copy = self.copies / GENERAL_SHORT_STARTER.name
             copy.write_bytes(GENERAL_SHORT_STARTER.read_bytes())
             guide = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
-            self.assertIn(f"/blob/{'a' * 40}/docs/install.md#short-start-any-goal", guide)
+            self.assertIn(f"/blob/{'a' * 40}/prompts/xiaodou-general-short-start.md", guide)
             copy.write_text("changed", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "general short start"):
                 make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
