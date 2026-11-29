@@ -35,7 +35,7 @@
 等我确认再做。
 ```
 
-手机上找不到复制按钮？可以长按选中上面的短消息，或打开对应的纯文本。 [短开局纯文本](prompts/xiaodou-short-start.txt) · [整段发不出？用短消息继续](docs/install.md#short-start)
+手机上找不到复制按钮？可以长按选中上面的短消息，或打开对应的纯文本。 [减肥短开局纯文本](prompts/xiaodou-short-start.txt) · [其他目标也能用的短开局](docs/install.md#short-start-any-goal)
 
 设提醒、发消息这类操作，先看预览，由你确认。做完或改期，回到原对话说结果。 [怎么报进度](docs/install.md#continue-in-chat)
 

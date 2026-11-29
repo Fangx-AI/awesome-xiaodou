@@ -13,6 +13,7 @@ CUSTOM_GOAL_HEADING = "自填目标"
 ONLINE_PROMPTS = "../../../../prompts/"
 PUBLIC_REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 APP_PACK_NAME = "xiaodou-app-starters.zip"
+GENERAL_SHORT_STARTER = ROOT / "prompts/xiaodou-general-short-start.txt"
 PLAN_FIELDS = ("触发", "中书立案", "门下核对", "尚书交办", "回奏", "依据")
 SCENES = {
     "weight": ("P01", "帮我制定一个减肥计划。"),
@@ -218,7 +219,8 @@ def app_pack_files(copies, source_commit=None):
         "要换到新对话时，先在原对话发「给我一份续聊摘要」，再把摘要全文发到新对话。", "",
         "找其他计划，在下面的目录里按分类找文件。",
         "有自己的目标，用对应分类的「自填目标.txt」，在末尾写上你的事一起发送。",
-        "还没选分类，可以用「通用开局.txt」。要一起安排几件事，可以用「30个生活计划整包.txt」。",
+        "想用短消息开局，可以用「通用短开局.txt」，把第二行换成自己的事。",
+        "需要完整分工和续聊方法，可以用「通用开局.txt」。要一起安排几件事，可以用「30个生活计划整包.txt」。",
         "下载与开通小豆 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md#下载和开通",
         "文本文件不方便复制时，可打开网页，从对应代码块右上角复制。",
         f"{public_prompts_url(source_commit)}life-plans/scenes.md", "",
@@ -233,6 +235,7 @@ def app_pack_files(copies, source_commit=None):
         for scene, title in SCENE_TITLES.items()
     }
     files["通用开局.txt"] = (ROOT / "prompts/xiaodou-start.txt").read_text(encoding="utf-8")
+    files["通用短开局.txt"] = GENERAL_SHORT_STARTER.read_text(encoding="utf-8")
     files["30个生活计划整包.txt"] = copies[PLAN_PACK]
     for chapter in PLAN_FILES:
         source = chapter.read_text(encoding="utf-8")

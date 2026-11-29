@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from zipfile import ZipFile
 
 from build_life_plans import (
-    APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, PLAN_COPY_DIR, PLAN_FILES,
+    APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES,
     PLAN_INDEX, PLAN_PACK_PAGE, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
     SHARE_CARDS, app_pack_files, copy_packs, packaged_plan_index, render_share_openers,
 )
@@ -30,6 +30,9 @@ def verify(archive, source_commit=None):
     short = re.search(code_block, install_short, re.MULTILINE | re.DOTALL)
     assert short and quick == short[1], "README quick start must match the install guide"
     assert quick + "\n" == text(ROOT / "prompts/xiaodou-short-start.txt"), "README quick start must match its copyable text"
+    general = re.search(code_block, install_short.split('<a name="short-start-any-goal"></a>', 1)[1], re.MULTILINE | re.DOTALL)
+    assert general and general[1] + "\n" == text(GENERAL_SHORT_STARTER), "General short start must match its copyable text"
+    assert "docs/install.md#short-start-any-goal)" in first_use, "README needs the general short fallback"
     assert '<a name="full-start"></a>\n\n<details>' in first_use, "README full starter needs its own entry point"
     assert full == starter, "README full starter must match its copyable text"
     intro = readme.split("## 一句话在小豆里开始", maxsplit=1)[0]
