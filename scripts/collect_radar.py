@@ -70,6 +70,10 @@ def article_key(url):
         return "sohu:" + parts.path.rstrip("/")
     if host in {"www.nbd.com.cn", "m.nbd.com.cn"} and re.fullmatch(r"/articles/\d{4}-\d{2}-\d{2}/\d+\.html", parts.path):
         return "nbd:" + parts.path
+    if host in {"laohu8.com", "www.laohu8.com"}:
+        post = re.fullmatch(r"/(?:m/)?post/(\d+)/?", parts.path)
+        if post:
+            return "laohu:" + post[1]
     if host in {"weibo.com", "www.weibo.com", "m.weibo.cn", "sina.cn", "www.sina.cn"}:
         post = re.fullmatch(r"/(?:\d+/|news/)?detail/(\d+)(?:\.html)?/?", parts.path)
         if post:

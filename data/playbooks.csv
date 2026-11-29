@@ -25,7 +25,7 @@
 24,从评论反馈找选题,创作与内容整理,媒体功能描述,S7,False,playbooks/24-comment-insights.md
 25,搜索并播放音乐,生活与出行,作者体验（聚合页）,S10,False,playbooks/25-music.md
 26,查车次并发现目的地活动,生活与出行,作者体验（聚合页）,S10,False,playbooks/26-train-events.md
-27,搜索和修改飞书文档,办公与个人管理,作者功能体验描述（聚合页）,S10,False,playbooks/27-feishu-docs.md
+27,搜索和修改飞书文档,办公与个人管理,作者聚合描述与原文体验,S10;S45,False,playbooks/27-feishu-docs.md
 28,用对话发起话费充值,购物与消费,作者自述，缺交易回执,S12,False,playbooks/28-phone-credit.md
 29,查询自己的 GitHub 信息,办公与个人管理,作者自述，缺执行细节,S12,False,playbooks/29-github-info.md
 30,将一件事拆成多阶段提醒,办公与个人管理,媒体任务创建记录,S13,False,playbooks/30-staged-reminders.md
