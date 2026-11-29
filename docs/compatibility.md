@@ -40,3 +40,5 @@ v2.6.16 的 S0 候选包与公开首页版本已对齐。核对了候选包的 4
 另从发布页下载了 v2.6.12 的两份 ZIP，校验值均匹配。App 包的「先读这里.txt」和技能包的 30 个计划目录都指向这次发布对应的固定提交。 [v2.6.12 发布页](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.12)
 
 用两个发布包中的求职开局做了双向续聊回放。把原对话生成的摘要填入另一版本开局的「我的目标」，两边都沿用未提交的草稿和新给出的五分钟空档。回旧版时，第一条回复只说旧申请已结案。随后追问，仍能回报原来已投过、已收到拒绝。六轮均使用虚构岗位以及无连接器的 Codex CLI，小豆 App 内换版本的表现待实测。
+
+使用 v2.6.36 和 v2.6.37 正式下载包里的 P05 备餐开局双向续聊。两份 ZIP 均通过各自发布页的校验值。把上一版的实际摘要发到另一版，再报周二增加一人，两边都带回了库存、待退金额和超时提醒。后来 12 元实际到账、用户自购 4 元青菜，净支出更新为 38 元，余量为 12 元。两种方向各三轮使用虚构资料和 Codex CLI。 [查看换版本步骤](install.md#change-starter-version) · [v2.6.36](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.36) · [v2.6.37](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.37)
