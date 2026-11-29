@@ -11,16 +11,18 @@
 | 登录和开通 | 豆包官方宣布 11 月 24 日启动邀请制公测。账号进度以 App 显示为准 | [豆包官方公告](https://sina.cn/news/detail/5368723595591761.html) · [等候与开通](install.md#没有邀请码怎么办) |
 | 一条消息开局、报进度、门下改案 | 已有本地对话回放，小豆独立 App 仍待实测 | [本地回放](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/prompt-quality.md#本地候选回放) |
 | 原生提醒 | 小豆官网介绍可跟进任务、到点提醒，以及按需改停。本项目待核对创建、任务卡、实际到点消息与系统通知 | [小豆官网](https://www.doubao.com/xiaodou/) · [提醒没响怎么查](failures.md#reminder-notification-check) · [真机结果](field-tests/README.md) |
-
-外部作者公开了两份记录。REDMI K80 真机完成普通文字收发和当次改称呼，未注明小豆版本。安卓模拟器的小豆 15.7.0 完成一次提醒创建及对话内送达，锁屏通知待另测。 [原始测试说明](https://xiaodouji.com/check.html)
 | 猫粮补货 | 作者公开记录了余量提醒和盯价任务的创建。项目已做用量变化后的重算回放，原生改提醒和实际送达仍待实测 | [猫粮补货玩法](../playbooks/05-restock.md) |
 | 飞书会签 | 离线回放用虚构回执核对个人完成、会签归档和邀请接受。飞书权限、实际操作与回执仍待实测 | [会签玩法](../playbooks/47-feishu-shared-tasks.md) |
 | 截图记日历、飞书周报 | 文字回放覆盖日程预览和周报草稿。图片识别、日历写入和飞书连接器仍待实测 | [截图日历](../playbooks/11-screenshot-calendar.md) · [飞书周报](../playbooks/36-weekly-report.md) |
 | App 内原生技能导入 | 小豆官网和商店说明中尚未核对到导入第三方技能包的步骤。当前公开用法是把开局发到新对话。豆包工作另有本地导入说明 | [小豆官网](https://www.doubao.com/xiaodou/) · [复制开局](../README.md#一句话在小豆里开始) · [豆包工作官方技能说明](https://www.feishu.cn/content/article/7677519271848610746) |
 
+外部作者公开了两份记录。REDMI K80 真机完成普通文字收发和当次改称呼，未注明小豆版本。安卓模拟器的小豆 15.7.0 完成一次提醒创建及对话内送达，锁屏通知待另测。 [原始测试说明](https://xiaodouji.com/check.html)
+
 2026 年 11 月 29 日核对：豆包开放平台的技能与插件文档面向豆包开放平台的客户端，豆包工作的本地导入用工作端的「技能」入口。小豆独立 App 里的导入步骤仍待核实。遇到「无法安装」时，可以照公开开局复制整段指令和目标，用聊天方式开始。 [豆包技能接入指南](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide) · [小豆开局排查](install.md#小豆回复了怎么继续)
 
 ## GitHub 入口验证
+
+2026 年 11 月 29 日，复查首次发送说明和全部计划入口。在公开 GitHub 仓库的 320px 深色触摸视口，从首页复制通用短开局全文，并跳到下载指南。在 390px 浅色触摸视口，从「全部 30 个计划」进入目录，再复制久坐活动开局，邀请码链接也定位到对应说明。在 1440px 浅色视口，从「带着进度接着办」复制同一段对话的改期消息。三份剪贴板内容与源码一致，核对时统一了换行和全角空格。三个视口的开局链接均在插画上方，页面无整体横向溢出。 [对应的仓库首页](https://github.com/Fangx-AI/awesome-xiaodou/tree/cee86978e03597ed7d2c9dff71aceb7874e4c42c#readme)
 
 2026 年 11 月 29 日复查首页。320、390 和 1440 像素视口里，通用开局、减肥开局、下载和邀请码四个入口都在插画上方。390 像素视口里，下载链接距 README 顶部由约 860 像素移至约 324 像素。浏览器点到对应地址后，重新加载核对了下载、邀请码和通用短开局三个目标，通用开局的剪贴板全文与对应源码一致。首次读者的实际操作另由冷读记录。 [本次核对的首页](https://github.com/Fangx-AI/awesome-xiaodou/tree/e74418ee866c2756af0ddc2fcca15a64bb28cedc#readme)
 
