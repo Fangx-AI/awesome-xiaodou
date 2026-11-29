@@ -4,6 +4,11 @@
 
 **第三轮已完成：24→40个玩法、23项来源记录、100项外部待测用例。最新信息见[第三轮覆盖报告](coverage-round3.md)、[36条查询](search-queries.md)和[项目统计对照](project-comparison.md)。以下保留前两轮记录。**
 
+## 2026 年 11 月 29 日补查
+
+- 抖音公开索引出现一条声称小豆帮用户下单的视频。现有材料只核对到标题和发布时间，缺少可读的操作回执。它仍是线索。现有的[购物玩法](../playbooks/15-shopping-card.md#提单超时先查有没有下成)分别核对提单、创建订单和付款。 [视频原链接](https://www.douyin.com/video/7713255251571082596)
+- 复查中国区 App Store 的公开评论，网页可读，公开旧 RSS 地址未返回评论条目。可核对的饮食记录读写反馈已在 S44 登记。 [商店评论](https://apps.apple.com/cn/app/id6815582077?platform=iphone&see-all=reviews) · [来源登记](source-ledger.md)
+
 ## 检索覆盖
 
 使用公开网页搜索，组合“小豆 / 豆包 / 玩法 / 实测 / 攻略 / 收藏 / 飞书 / 高德 / Wind”等关键词，并针对平台限定域名。另用 GitHub 仓库搜索与 API 读取项目文档。
