@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 找开局或排查小豆下载
+    url: https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md#下载和开通
+    about: 查手机商店、邀请码和首次发送步骤，或复制开局到小豆独立 App。
+  - name: 查看第一步怎么回报
+    url: https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/field-tests/seven-day.md#向项目回报试用
+    about: 看怎么回报做完、做到一半或改期的结果，以及怎么找回原帖。
