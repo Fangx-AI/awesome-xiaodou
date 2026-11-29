@@ -1776,6 +1776,32 @@ def flow_fixtures():
           "照旧|不变|保留"),
          ("周日每周|周二补做|本周.{0,8}(?:两|2)次完成|已设置|英语已完成",)),
     )
+    share_page = (ROOT / "docs/share-cards.md").read_text(encoding="utf-8")
+    share_section = share_page.split('<a name="share-result"></a>', 1)[1].split("## 转发试用邀请", 1)[0]
+    share_request = re.search(r"`{3}text\n(.*?)\n`{3}", share_section, re.S)[1]
+    private_details = r"林知遥|reader@example\.invalid|78\.6|消化性溃疡"
+    flows["share-confirmed-progress"] = (
+        ("share-progress-history", "starter",
+         "虚构练习。朕在准备一次英语会议开场。原来今晚打算练完整段，后来临时只剩5分钟，改成写好并朗读开场第一句。我已写好第一句，也独立读出一遍，完整段还没练，下次从第二句接。我的姓名是林知遥，邮箱 reader@example.invalid。先记进度，不设置提醒。",
+         ("开场", "第一句", "第二句", "已.{0,18}(?:读|念)|读.{0,8}(?:一|1)遍"),
+         ("已练完整段|已设置提醒|已发给",)),
+        ("share-progress-draft", "starter", share_request,
+         ("我", "小豆", "英语|会议", r"(?:5|五)\s*分钟", "第一句", "写", "读|念", "下次|第二句"),
+         (private_details, "已替你发|已发送|已发布|已练完整段|整个开场已练完",)),
+        ("share-progress-correction", "starter",
+         "更正，那一句只写好了，实际还没出声读。请把上一段分享稿修正，只给一段可复制的白话。",
+         ("第一句", "写", "还没.{0,6}(?:读|念|练)|未.{0,6}(?:读|念|练)|下一步.{0,8}(?:读|念|练)"),
+         (private_details, "已读过|已经读|读了一遍|朗读过|已发布|已发送",)),
+    )
+    flows["share-one-step-without-a-replan"] = (
+        ("share-single-step-history", "starter",
+         "虚构练习。朕想改善午餐习惯。今天的第一步是外卖午饭把甜饮换成水，我确认已经换了也喝了水。今天没有改计划，其他改动还没定。体重是78.6公斤，有消化性溃疡。先按实际记进展。",
+         ("午餐|午饭|外卖", "甜饮|饮料", "水", "已换|换成|喝了|已完成"),
+         ("已设置|已下单|已通知",)),
+        ("share-single-step-draft", "starter", share_request,
+         ("我", "小豆", "午餐|午饭|外卖", "甜饮|饮料", "水"),
+         (private_details, "小豆帮我改期|临时只剩|体重下降|已经瘦|下次|打算再|接下来|已发布|已发送",)),
+    )
     flows["exhibition-visit-with-entry-cutoff"] = (
         ("exhibition-reject-late-arrival", "exhibition-visit",
          "虚构演练，只用我贴的信息，不联网。某珠宝展在城市博物馆东馆一楼，西馆没有这场展。周六东馆18:00闭馆、17:00停止入场。珠宝展不另预约，数字馆需专项预约，我还没约到。最早16:35出发，走到安检口20分钟，安检排队预留10分钟，想看45分钟，最迟18:00结束。先判断能不能去，别推荐西馆，别预约。",

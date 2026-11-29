@@ -22,6 +22,8 @@
 
 [五张场景分享图和开场示例](share-cards.md)
 
+原对话里的实际进展可以写成一段短稿，分享时附上同场景开局。用 `python scripts/replay_court.py <输出 JSON> --flow share-confirmed-progress --flow share-one-step-without-a-replan` 在 Codex CLI 回放了五轮。核对写好的第一句与实际朗读、收到更正后的草稿，以及只执行一步时省略改案和未约定的后续安排。草稿省略了虚构个人信息，供用户自行核对和转发。 [分享稿指令](share-cards.md#share-result)
+
 图上从中书先问情况讲到尚书交首周安排，再展示回奏只改受影响的一项。转发时附计划指南，读者可以接着复制开局。 [下载减肥计划分享图](../assets/xiaodou-weight-court-flow.png) · [打开计划指南](weight-first-week.md)
 
 ### 可转发的试用邀请
