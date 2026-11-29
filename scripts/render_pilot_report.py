@@ -109,12 +109,14 @@ def checkpoint_lines(report):
     changes = report["replanning"]
     screenings = report["matched_comparison"]["same_app_version_screened"]["outcomes"]
 
-    def status(key, observed, version):
-        if not observed:
-            return "暂无可评分记录"
+    def measurement(key, metric, version):
+        result = fraction(metric)
+        if not metric["denominator"]:
+            return result
         if not version:
-            return "观察版本待登记"
-        return "按登记数据达到门槛" if thresholds[key] else "按登记数据未达门槛"
+            return f"{result}。观察版本待登记"
+        status = "达到门槛" if thresholds[key] else "未达门槛"
+        return f"{result}。按登记数据{status}"
 
     if evidence is None:
         native = "尚未随本报告核对候选包和真机记录"
@@ -126,15 +128,15 @@ def checkpoint_lines(report):
         "## 阶段证据速览", "",
         "| 阶段 | 验收项 | 本批观察 |",
         "| --- | --- | --- |",
-        f"| S0 | 首页冷读（至少 12 人，至少 10/12 通过） | {fraction(cold)}。"
-        f"{status('cold_read', cold['denominator'], report['public_readme_commit'])} |",
+        f"| S0 | 首页冷读（至少 12 人，至少 10/12 通过） | "
+        f"{measurement('cold_read', cold, report['public_readme_commit'])} |",
         f"| S0 | 同一候选版的真机开局、回报、改案和原生操作 | {native} |",
         f"| S1 | 至少 100 人开局（七天完成率以已到期样本统计） | "
         f"开局 {report['first_action']['denominator']} 人，已到期 {finished['denominator']} 人 |",
-        f"| S1 | 七天内完成首步（至少 100 人到期，至少 60% 完成） | {fraction(finished)}。"
-        f"{status('seven_day_completion', finished['denominator'], report['candidate_commit'])} |",
-        f"| S1 | 改案（至少 30 次，至少 85% 保留进展且能继续） | {fraction(changes)}。"
-        f"{status('replanning', changes['denominator'], report['candidate_commit'])} |",
+        f"| S1 | 七天内完成首步（至少 100 人到期，至少 60% 完成） | "
+        f"{measurement('seven_day_completion', finished, report['candidate_commit'])} |",
+        f"| S1 | 改案（至少 30 次，至少 85% 保留进展且能继续） | "
+        f"{measurement('replanning', changes, report['candidate_commit'])} |",
         f"| S1 | 普通小豆与皇帝模式（同版本且已筛查对话沿用） | "
         f"首步 {screenings['first_action']['pairs']} 对，实际完成 {screenings['finished_first_action']['pairs']} 对，"
         f"改案 {screenings['replan']['pairs']} 对可评分 |",
