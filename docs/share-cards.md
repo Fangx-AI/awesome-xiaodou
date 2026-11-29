@@ -232,6 +232,8 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 
 **第一次说**「朕想练英语会议开场，帮我从第一句开始。」
 
+[只练三分钟，复制短开局](../prompts/xiaodou-english-short-start.md)
+
 <!-- scene-opener:english -->
 [打开学英语开局去复制](../prompts/life-plans/scenes.md#学英语) · [纯文本](../prompts/life-plans/scene-english.txt) · [下载与开通小豆](install.md#下载和开通)
 <!-- /scene-opener -->
