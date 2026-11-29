@@ -2,15 +2,17 @@
 
 **把日常交给小豆**
 
-在**小豆独立 App**里，你当皇上，小豆扮演**明代朝堂风格的三省六部**。想减肥、健身或学英语，说一句目标，小豆就帮你做一份排得进日常的计划。
+在**小豆独立 App**里，你当皇上，小豆扮演**明代朝堂风格的三省六部**。说一句想办的事，小豆给你排计划和第一步。
 
-[制定减肥计划](prompts/xiaodou-short-start.md#一个月减肥计划) · [用自己的目标开始](prompts/xiaodou-general-short-start.md) · [全部 30 个计划](#30-个生活计划)
-
-<img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
+[制定减肥计划](prompts/xiaodou-short-start.md#一个月减肥计划) · [用自己的目标开始](prompts/xiaodou-general-short-start.md#通用短开局) · [全部 30 个计划](#30-个生活计划)
 
 **中书省**先问你的情况，**门下省**退回排不进去的安排，**尚书省**交给**六部**排出首周和第一步。
 
 **周二已经做完，周六没空了？** 小豆照样记下周二的进度，只改周六那一项。 [看三省六部分工](#三省六部怎么帮忙)
+
+设提醒、发消息，先由你确认。
+
+<img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
 
 ## 一句话在小豆里开始
 
@@ -44,7 +46,7 @@
 
 手机上找不到复制按钮？可以长按选中上面的短消息，或打开[减肥短开局纯文本](prompts/xiaodou-short-start.txt)。
 
-设提醒、发消息这类操作，先看预览，由你确认。做完或改期，回到原对话说结果。 [怎么报进度](docs/install.md#continue-in-chat)
+做完或改期，回到原对话说结果。 [怎么报进度](docs/install.md#continue-in-chat)
 
 <a name="full-start"></a>
 
