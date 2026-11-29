@@ -25,6 +25,18 @@ class FieldTestCatalogTest(unittest.TestCase):
         }
         self.record['checks']['opening'] = '通过'
 
+    def add_reminder_observation(self, record, marker='S0-T03'):
+        record['checks']['reminder_preview'] = '通过'
+        schedule = {'marker': marker, 'scheduled_at': '2000-01-01T09:00+08:00'}
+        record['reminder_observation'] = {
+            'preview': schedule.copy(),
+            'task': {**schedule, 'scheduled_at': '2000-01-01T01:00Z'},
+            'trigger': {
+                key: {'marker': marker, 'observed_at': '2000-01-01T09:00:10+08:00'}
+                for key in build_catalog.REMINDER_TRIGGER_EVIDENCE if record['checks'].get(key) == '通过'
+            },
+        }
+
     def test_trigger_requires_confirmed_creation(self):
         self.record['checks']['reminder_triggered'] = '通过'
         with self.assertRaisesRegex(AssertionError, 'confirmed task'):
@@ -33,6 +45,9 @@ class FieldTestCatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'confirmed execution record or delivery channel'):
             build_catalog.check_s0(self.record)
         self.record['checks']['reminder_execution'] = '通过'
+        with self.assertRaisesRegex(AssertionError, 'reminder observation needs'):
+            build_catalog.check_s0(self.record)
+        self.add_reminder_observation(self.record)
         build_catalog.check_s0(self.record)
 
     def test_unknown_check_is_rejected(self):
@@ -46,6 +61,7 @@ class FieldTestCatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'record confirmed trigger evidence'):
             build_catalog.check_s0(self.record)
         self.record['checks']['reminder_triggered'] = '通过'
+        self.add_reminder_observation(self.record)
         build_catalog.check_s0(self.record)
 
     def test_trigger_cannot_pass_when_explicit_notification_checks_do_not_confirm_delivery(self):
@@ -56,6 +72,7 @@ class FieldTestCatalogTest(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, 'confirmed execution record or delivery channel'):
                     build_catalog.check_s0(self.record)
         self.record['checks']['reminder_system_notice'] = '通过'
+        self.add_reminder_observation(self.record)
         build_catalog.check_s0(self.record)
 
     def test_execution_can_confirm_trigger_without_claiming_notification_delivery(self):
@@ -67,10 +84,44 @@ class FieldTestCatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'confirmed task'):
             build_catalog.check_s0(self.record)
         checks['reminder_created'] = '通过'
+        self.add_reminder_observation(self.record)
         build_catalog.check_s0(self.record)
         checks['reminder_execution'] = '未测'
         with self.assertRaisesRegex(AssertionError, 'confirmed execution record'):
             build_catalog.check_s0(self.record)
+
+    def test_trigger_evidence_needs_the_same_task_at_the_expected_time(self):
+        self.record['checks'].update(reminder_created='通过', reminder_triggered='通过', reminder_app_notice='通过')
+        for section, key, value, reason in (
+            ('task', 'marker', 'S0-OLD-03', 'task must match'),
+            ('task', 'scheduled_at', '2000-01-01T09:01+08:00', 'task must match'),
+            ('trigger', 'marker', 'S0-OLD-03', 'channel must match'),
+            ('trigger', 'observed_at', '2000-01-01T08:58+08:00', 'precedes the scheduled time'),
+            ('trigger', 'observed_at', '2000-01-01T09:00', 'and timezone'),
+        ):
+            with self.subTest(section=section, key=key, value=value):
+                self.add_reminder_observation(self.record)
+                entry = self.record['reminder_observation'][section]
+                if section == 'trigger':
+                    entry = entry['reminder_app_notice']
+                entry[key] = value
+                with self.assertRaisesRegex(AssertionError, reason):
+                    build_catalog.check_s0(self.record)
+
+    def test_s0_cannot_count_one_reminder_for_two_runs(self):
+        self.record['checks'].update(reminder_created='通过', reminder_triggered='通过', reminder_app_notice='通过')
+        self.add_reminder_observation(self.record)
+        with tempfile.TemporaryDirectory() as temp:
+            register = Path(temp) / 'docs/field-tests'
+            register.mkdir(parents=True)
+            records = []
+            for name in ('first', 'second'):
+                evidence = register / f'{name}.md'
+                evidence.write_text('Synthetic duplicate reminder test', encoding='utf-8')
+                records.append({**self.record, 'evidence_path': evidence.relative_to(temp).as_posix()})
+            with patch.object(build_catalog, 'ROOT', Path(temp)):
+                with self.assertRaisesRegex(AssertionError, 'distinct confirmed reminder markers'):
+                    build_catalog.self_tested_ids(records, set())
 
     def test_public_page_accepts_legacy_and_expiry_reports(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -91,8 +142,11 @@ class FieldTestCatalogTest(unittest.TestCase):
             ):
                 evidence = register / f'{name}.md'
                 evidence.write_text('Synthetic regression fixture', encoding='utf-8')
-                runs.append({**self.record, 'checks': checks,
-                             'evidence_path': evidence.relative_to(root).as_posix()})
+                run = {**self.record, 'checks': checks,
+                       'evidence_path': evidence.relative_to(root).as_posix()}
+                if checks['reminder_triggered'] == '通过':
+                    self.add_reminder_observation(run, f'S0-{name.upper()}')
+                runs.append(run)
             (root / 'data/self-tests.json').write_text(
                 json.dumps({'runs': runs}), encoding='utf-8')
             with patch.object(build_catalog, 'ROOT', root), patch('builtins.print'):

@@ -49,6 +49,20 @@
 | `reminder_app_notice` | 小豆内的到点消息是否出现（可选） |
 | `reminder_system_notice` | 手机系统通知是否出现（可选） |
 
-确认创建后，如果任务详情有可核对的执行记录，就可以登记触发；App 内消息和系统通知各自按观察登记。只看到任务卡或通用提示时，先把触发留待核对。证据里记下约定时刻、实际执行或到达时刻，以及如何确认是同一条提醒。早期没有拆分渠道的记录可以沿用原来的证据格式。
+确认创建后，如果任务详情有可核对的执行记录，就可以登记触发。App 内消息和系统通知各自按观察登记。只看到任务卡或通用提示时，先把触发留待核对。
+
+登记触发通过时，在 `reminder_observation` 记预览、任务卡及通过的执行或通知渠道。所有地方使用本轮同一个测试编号，其他演练用新编号。时间用带时区的 ISO 格式。仅看到执行记录时，`trigger` 里只填执行这一项。以下是格式示例。
+
+```json
+{
+  "preview": {"marker": "S0-EXAMPLE-03", "scheduled_at": "2026-12-01T19:00+08:00"},
+  "task": {"marker": "S0-EXAMPLE-03", "scheduled_at": "2026-12-01T19:00+08:00"},
+  "trigger": {
+    "reminder_execution": {"marker": "S0-EXAMPLE-03", "observed_at": "2026-12-01T19:00:03+08:00"}
+  }
+}
+```
+
+预览与任务卡的预定时刻对应同一时点即可。执行或到达时刻早于预约、编号无法对应或时间未知时，在脱敏证据里说明实况，再按实际观察填写检查结果。
 
 [真机演练](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-s0.md) · [提交脱敏结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=s0-pilot.yml)
