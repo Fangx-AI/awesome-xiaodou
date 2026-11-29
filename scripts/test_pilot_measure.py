@@ -1024,17 +1024,19 @@ class PilotMeasurementTests(unittest.TestCase):
              "return": {"day": "2026-12-07", "prompted": False}},
             {"id": "P-0002", "started_on": "2026-12-01", "channel": "referral",
              "return": {"day": "2026-12-09", "prompted": True}},
-            {"id": "P-0003", "started_on": "2026-12-01"},
+            {"id": "P-0003", "started_on": "2026-12-01",
+             "return": {"day": "2026-12-08"}},
             {"id": "P-0004", "started_on": "2026-12-02", "channel": "github",
-             "return": {"day": "2026-12-09", "prompted": True}},
+             "return": {"day": "2026-12-09", "prompted": None}},
         ]})
-        for key in ("unprompted_return", "prompted_return"):
+        for key in ("unprompted_return", "prompted_return", "prompt_unknown_return"):
             self.assertEqual(report[key], {"numerator": 1, "denominator": 3, "percent": 33.3})
         github = report["channel_engagement"]["github"]
         self.assertEqual(github["first_action"]["denominator"], 2)
         self.assertEqual(github["prompted_return"], {"numerator": 0, "denominator": 1, "percent": 0.0})
         self.assertEqual(report["channel_engagement"]["referral"]["prompted_return"]["numerator"], 1)
-        self.assertIn("| GitHub | 2 | 1/2（50%） | 1/2（50%） | 1/1（100%） | 0/1（0%） |", render(report))
+        self.assertIn("| GitHub | 2 | 1/2（50%） | 1/2（50%） | 1/1（100%） | 0/1（0%） | 0/1（0%） |", render(report))
+        self.assertIn("| 第 6–8 天已回访，是否经提醒待核 | 1/3（33.3%） |", render(report))
 
 
 if __name__ == "__main__":

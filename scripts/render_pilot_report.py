@@ -143,6 +143,8 @@ def render(report):
         f"| 七天内实际完成第一步（已到期） | {fraction(report['seven_day_completion'])} |",
         f"| 改案保留进度且能继续 | {fraction(report['replanning'])} |",
         f"| 第 6–8 天主动回访 | {fraction(report['unprompted_return'])} |",
+        f"| 第 6–8 天提醒后回访 | {fraction(report['prompted_return'])} |",
+        f"| 第 6–8 天已回访，是否经提醒待核 | {fraction(report['prompt_unknown_return'])} |",
         "",
         f"开局后，{report['first_action_observed_not_ready']} 人已观察到未拿到合格首步，"
         f"{report['first_action_unobserved']} 人的首步情况尚未核对。",
@@ -250,8 +252,8 @@ def render(report):
     if public_channels:
         lines.extend([
             "### 按首次获知渠道查看", "",
-            "| 渠道 | 已开局 | 拿到可做的第一步 | 七天内完成 | 主动回访 | 提醒后回访 |",
-            "| --- | ---: | --- | --- | --- | --- |",
+            "| 渠道 | 已开局 | 拿到可做的第一步 | 七天内完成 | 主动回访 | 提醒后回访 | 已回访，提醒待核 |",
+            "| --- | ---: | --- | --- | --- | --- | --- |",
         ])
         for channel in sorted(public_channels):
             engagement = report["channel_engagement"][channel]
@@ -260,7 +262,7 @@ def render(report):
             lines.append(
                 f"| {label} | {counts['started']} | {fraction(engagement['first_action'])} | "
                 f"{fraction(counts['completion'])} | {fraction(engagement['unprompted_return'])} | "
-                f"{fraction(engagement['prompted_return'])} |"
+                f"{fraction(engagement['prompted_return'])} | {fraction(engagement['prompt_unknown_return'])} |"
             )
         lines.extend([
             "", "首步以已开局人数为分母。七天完成和第 6–8 天回访分别用已走完整个观察窗口的人数。",
