@@ -34,6 +34,14 @@ body:
     validations:
       required: true
   - type: textarea
+    id: first-actions
+    attributes:
+      label: 两组开局时各给了什么第一步（选填）
+      description: 贴相关回复，并写下各自问了哪些问题。回看不到时可留空。
+      placeholder: |
+        普通小豆的第一步或追问：
+        皇帝模式的第一步或追问：
+  - type: textarea
     id: replies
     attributes:
       label: 两组各自保留了什么，改后能做什么
@@ -44,3 +52,8 @@ body:
         补问后的变化或卡住的步骤：
     validations:
       required: true
+  - type: input
+    id: replay-notes
+    attributes:
+      label: 观察上限或两次对话相互影响的线索（选填）
+      description: 例如「比较两组的第一条回复」。如果第二组提前提到只在第一组出现过的信息，写下首次出现的步骤和内容。
