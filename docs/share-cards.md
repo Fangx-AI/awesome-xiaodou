@@ -420,6 +420,12 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD
 
 沿用写好的个人陈述。门下审核当届官方费用，费用缺项的学校留待核对。
 
+**同时看到奖助优先、常规和滚动申请？** 告诉小豆你申请的项目和入学季、自己属于哪类申请人、奖助是否影响选择。请它写清每个截止前要提交、收齐还是完成核验，并核对你能不能走后续轮次。Tufts 按项目和申请人条件列轮次，GW 公共卫生硕士也有把奖助优先递交与平台核验分开记录的例子。 [Tufts 申请轮次](https://asegrad.tufts.edu/applying/application-deadlines) · [GW 公共卫生研究生招生](https://publichealth.gwu.edu/admissions/graduate-admissions)
+
+```text
+朕想把这几个申请轮次排明白。请按当届、项目和我的申请人类别，分别写清奖助优先、常规与滚动受理的条件，到时要递交、收齐还是核验。保留已写好的材料。先给我今天能办的一件事。
+```
+
 **托福送了，系统还显示 Awaiting？** 可以说「考试机构显示已送，院系说已收但还没匹配。今天是核验截止，帮我找下一步。」小豆先按同一份申请核对核验截止，再给官方工单草稿。单项核验通过后，清单里待收的其他材料照样保留。
 
 斯坦福研究生招生 FAQ 说明自填成绩可用于初审。MIT 研究生教育办公室提醒按院系要求核对正式成绩的核验截止。小豆会先查你所申请项目的当届说明。 [斯坦福成绩 FAQ](https://gradadmissions.stanford.edu/apply/faq) · [MIT 语言成绩核验要求](https://oge.mit.edu/graduate-admissions/admissions-policies/elp-test-requirement/)
