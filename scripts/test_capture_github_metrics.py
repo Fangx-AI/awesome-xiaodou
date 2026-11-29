@@ -9,6 +9,35 @@ import capture_github_metrics as metrics
 
 
 class GithubMetricsTests(unittest.TestCase):
+    def test_public_report_keeps_counts_and_dates_without_publishing_referrers(self):
+        app, skill = metrics.DOWNLOAD_ASSETS
+        bucket = {"timestamp": "2026-11-27T00:00:00Z"}
+        prior = {
+            "observed_at_utc": "2026-11-29T09:14:00+00:00", "stars": 2, "forks": 0,
+            "traffic": {
+                "views": {"count": 68, "uniques": 31, "views": [bucket]},
+                "clones": {"count": 271, "uniques": 115, "clones": [bucket]},
+                "popular_paths": [
+                    {"path": f"/{metrics.REPOSITORY}", "count": 44, "uniques": 26},
+                    {"path": "/unrelated/raw/path", "count": 1, "uniques": 1},
+                ],
+                "popular_referrers": [{"referrer": "unshared.test"}],
+            },
+            "latest_release": {"tag": "skill-v2.6.85", "asset_downloads": {app: 0, skill: 2}},
+            "public_feedback_issues": {label: {"open": 0, "closed": 0} for label in metrics.FEEDBACK_LABELS},
+        }
+        latest = {**prior, "observed_at_utc": "2026-11-29T10:56:00+00:00"}
+        report = metrics.summarize({"snapshots": {"prior": prior, "latest": latest}})
+        output = metrics.render_public(report)
+        self.assertIn("2026-11-29 18:56（北京时间）", output)
+        self.assertIn("44 次，26 个独立访客", output)
+        self.assertIn("2026-11-27 至 2026-11-27（UTC）", output)
+        self.assertIn("手机开局包 0，完整技能包 2", output)
+        self.assertIn("7 个反馈标签均为 0 帖", output)
+        self.assertIn("返回日期及总计均相同", output)
+        self.assertNotIn("unshared.test", output)
+        self.assertNotIn("/unrelated/raw/path", output)
+
     def test_capture_keeps_assets_from_all_published_release_pages(self):
         stable = {
             "tag_name": "skill-v2.2.0", "id": 11, "published_at": "2026-11-28T08:30:00Z",

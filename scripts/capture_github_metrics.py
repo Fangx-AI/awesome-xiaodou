@@ -2,12 +2,15 @@
 import argparse
 import json
 import subprocess
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from urllib.parse import quote
 
 
 REPOSITORY = "Fangx-AI/awesome-xiaodou"
+GITHUB = f"https://github.com/{REPOSITORY}"
+BEIJING = timezone(timedelta(hours=8))
 DOWNLOAD_ASSETS = ("xiaodou-app-starters.zip", "xiaodou-skill.zip")
 FEEDBACK_LABELS = (
     "app-access", "cold-read", "mode-comparison", "playbook-submission",
@@ -130,12 +133,20 @@ def summarize(history, compare_from=None):
         "observed_at_utc": latest["observed_at_utc"],
         "previous_observed_at_utc": prior["observed_at_utc"] if prior else None,
         "stars": latest["stars"],
+        "forks": latest.get("forks"),
         "star_change": latest["stars"] - prior["stars"] if prior else None,
         "repository_traffic_window": {"views": view["count"], "unique_visitors": view["uniques"]},
         "repository_clone_window": {"clones": clone["count"], "unique_cloners": clone["uniques"]} if clone else None,
         "traffic_bucket_dates": bucket_dates,
         "traffic_comparison": traffic_comparison,
         "public_feedback_issues": latest.get("public_feedback_issues"),
+        "latest_release_tag": latest.get("latest_release", {}).get("tag"),
+        "latest_release_downloads": {name: latest.get("latest_release", {}).get("asset_downloads", {}).get(name)
+                                     for name in DOWNLOAD_ASSETS},
+        "homepage_traffic": next(({
+            "views": row["count"], "unique_visitors": row["uniques"],
+        } for row in traffic.get("popular_paths", ())
+            if row["path"].rstrip("/").casefold() == f"/{REPOSITORY}".casefold()), None),
         "zip_downloads": [],
     }
     prior_releases = prior.get("published_releases", {}) if prior else {}
@@ -165,18 +176,66 @@ def summarize(history, compare_from=None):
     return output
 
 
+def render_public(report):
+    def local_time(timestamp):
+        return datetime.fromisoformat(timestamp).astimezone(BEIJING).strftime("%Y-%m-%d %H:%M")
+
+    def date_range(kind):
+        dates = report["traffic_bucket_dates"][kind]
+        return f"{dates['first_utc']} 至 {dates['last_utc']}（UTC）" if dates else "接口无按日记录"
+
+    def count(value):
+        return f"{value:,}" if value is not None else "暂无读数"
+
+    viewed = report["repository_traffic_window"]
+    cloned = report["repository_clone_window"] or {}
+    lines = [
+        f"GitHub 快照采集于 {local_time(report['observed_at_utc'])}（北京时间）。", "",
+        "| 观测项 | 接口结果 |", "| --- | --- |",
+        f"| Star 与 Fork | {count(report['stars'])} Star，{count(report['forks'])} Fork。 [仓库 Star]({GITHUB}/stargazers) |",
+        f"| 仓库浏览 | {count(viewed['views'])} 次，{count(viewed['unique_visitors'])} 个独立访客。{date_range('views')} |",
+        f"| 仓库克隆 | {count(cloned.get('clones'))} 次，{count(cloned.get('unique_cloners'))} 个独立克隆者。"
+        f"{date_range('clones')} |",
+    ]
+    if home := report["homepage_traffic"]:
+        lines.append(f"| 首页浏览 | {count(home['views'])} 次，{count(home['unique_visitors'])} 个独立访客。"
+                     f"取 GitHub 热门页面列表的仓库首页一项。 [仓库首页]({GITHUB}#readme) |")
+    if tag := report["latest_release_tag"]:
+        assets = report["latest_release_downloads"]
+        tag_text = quote(tag, safe=".-_")
+        lines.append(f"| 最新版附件下载 | 手机开局包 {count(assets.get(DOWNLOAD_ASSETS[0]))}，"
+                     f"完整技能包 {count(assets.get(DOWNLOAD_ASSETS[1]))}。 [发布版本 {tag_text}]({GITHUB}/releases/tag/{tag_text}) |")
+    if feedback := report["public_feedback_issues"]:
+        totals = {label: sum(feedback[label].values()) for label in FEEDBACK_LABELS if label in feedback}
+        if len(totals) == len(FEEDBACK_LABELS) and not any(totals.values()):
+            trial_counts = f"已检查的 {len(totals)} 个反馈标签均为 0 帖。"
+        else:
+            trial_counts = (f"冷读 {count(totals.get('cold-read'))} 帖，七天试用 {count(totals.get('seven-day-trial'))} 帖，"
+                            f"模式对照 {count(totals.get('mode-comparison'))} 帖。")
+        lines.append(f"| 公开反馈 | {trial_counts}统计范围包含已关闭的帖子。"
+                     f" [试用回报]({GITHUB}/issues?q=is%3Aissue+label%3Aseven-day-trial) |")
+    lines.append("")
+    before = report["previous_observed_at_utc"]
+    if before and all(row["totals_unchanged"] is True for row in report["traffic_comparison"].values()):
+        lines.extend([f"与 {local_time(before)}（北京时间）的快照相比，浏览和克隆的返回日期及总计均相同。", ""])
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("history", type=Path, help="History file, normally kept outside the public checkout")
-    parser.add_argument("--report", action="store_true", help="Print aggregate counts from the saved snapshots")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--report", action="store_true", help="Print aggregate counts from the saved snapshots")
+    output.add_argument("--public-markdown", action="store_true", help="Render only the GitHub aggregate for the public roadmap")
     parser.add_argument("--compare-from", type=date.fromisoformat, metavar="YYYY-MM-DD",
                         help="Compare to the most recent earlier UTC snapshot on or before this date")
     args = parser.parse_args()
-    if args.compare_from is not None and not args.report:
-        parser.error("--compare-from requires --report")
+    if args.compare_from is not None and not (args.report or args.public_markdown):
+        parser.error("--compare-from requires --report or --public-markdown")
     try:
-        if args.report:
-            print(json.dumps(summarize(read_history(args.history), args.compare_from), ensure_ascii=False, indent=2))
+        if args.report or args.public_markdown:
+            report = summarize(read_history(args.history), args.compare_from)
+            print(render_public(report) if args.public_markdown else json.dumps(report, ensure_ascii=False, indent=2))
             return
         observation = capture()
         observed_at = save(args.history, observation)
