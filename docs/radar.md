@@ -8,7 +8,7 @@
 
 本次读到 8/8 个检索入口。
 
-快照扫描时间：2026-11-29 10:34（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46216396836)
+快照扫描时间：2026-11-29 10:37（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46216695741)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -16,11 +16,11 @@
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
 - Google 新闻 · 实测　8 条
-- Google 新闻 · 工作流　3 条
+- Google 新闻 · 工作流　2 条
 - Google 新闻 · 社区　4 条
 - Google 新闻 · 知乎与视频社区　13 条
 - Google 新闻 · 抖音与公众号　0 条
-- Bing 新闻　3 条
+- Bing 新闻　2 条
 - 华尔街见闻　0 条
 - IT之家　0 条
 
@@ -33,7 +33,6 @@
 - 2026-11-27 07:32 · [豆包刚发布的「小豆」，我替你先用了：0 基础从安装到上手，一篇讲清](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE9TYTNIX3FGVXZ2OHZnRTA1RFp6VWVjTVpXYllncncxaGc3eWdjSFRGMHh2al9sQk43S1Z3SDVPb2hEbVY1RDJfSVgzcnE4b3lWUnowM0poZV9ORTY3>) · 知乎专栏
 - 2026-11-26 18:01 · [体验小豆App：支持主动AI，豆包迎来进化？](<https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yVHRFZVBJdlNYNnFTNDlqV2NCQzJ1RmFDaWY3M1V2TG1PemthUC1VT1h0RTVGTHZ5dHVVX2FFQ2U1czhqM182aUVzdzZDMVBQUEN5eTRZUURzX2VKSGU1VA>) · Jiemian.com
 - 2026-11-26 01:10 · [小豆上手体验：AI 个人助理能帮我们做什么？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBjbDlTMzV5ZmRzUXNsR09mVE9mYVRORWV6eTl1N2laTXYzVnpOWlg1c3Iya1RhcEx6ZnVZdTZXa0VSaldiaU93ZGZfdTNPcEhJY0dFNksxS3dCVEg3>) · 知乎专栏
-- 2026-11-25 19:31 · [小豆不认生：实测字节Personal Agent，先有记忆后有助理](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFAwRDZENDFKS2pnUUlGWUFhdGcyNkR3ZDdMNTBDdUg2RW80bkgydUNTa0V4R21FT1dGUXdUNEV1OUNTT1Fqa2pCazlMYk5oaHdzODM3QkNIODRTS0x2>) · 知乎专栏
 - 2026-11-25 11:31 · [实测小豆手机 我用豆包旗下的 AI 助理「小豆」连接 Apple 健康，核对步数，再建好 12 周跟进任务、称重提醒和每日汇总。 这篇不晒减重成果，只讲我怎么设置、核对时发现了什么，以及你照着做要注意哪些事👇 https://t.co/Z3R9AI5bwB](<https://news.google.com/rss/articles/CBMiZ0FVX3lxTE15T0Qxd2lLUW5faVRYOWFEaXBLWDREV0t4YWlVbVY2M3ZZckRfUVFzUHpaclVkLXRVUFl2M01wOEdPN25DMzU4b19KcU0yeWg1V0NqNWtBS3NESDFWMkhQT1pTdTlDcE0>) · X
 - 2026-11-25 08:18 · [国产Muse来了？豆包小豆首日实测](<https://news.google.com/rss/articles/CBMicEFVX3lxTFBZV2M0SjVUcTJYQWNiNnFTRnhFbGJZM0xNemNhN2N6eDRlc05UekpMWGNxTC1pRVhVbng5MC1pU3FVOG9UNzl2dWIxWncyUjBmdUlmbmJrbkRnQV9QLUZJX1pDc1JhNHJKUlZHM2xOR3A>) · 53AI
 - 2026-11-25 03:55 · [实测豆包「小豆」：让它给海底捞打电话订座，聊得比我还溜](<https://x.com/finalbsd/status/2125438163762192857>) · X
