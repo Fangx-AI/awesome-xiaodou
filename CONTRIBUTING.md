@@ -73,4 +73,6 @@
 
 `observed_at` 填首次核对到同一条记录的时间。来源显示执行、消息或通知时刻时，另填 `event_at`。只知道看到的时间时，把 `event_at` 留空，公开表会写明来源时刻待核。预览和任务卡的预约时刻对应同一时点即可。来源时刻早于预约、晚于首次核对或编号无法对应时，先在脱敏证据里记录差异，再按可核对的结果填写。
 
+知道约定时刻的设备情况时，可在 `reminder_observation` 里加 `notification_context`。`app_state` 填 `foreground`（小豆在前台）、`background`（小豆在后台）或 `locked`（手机锁屏）。`notifications_allowed` 填当时手机系统是否允许小豆通知，写 `true` 或 `false`。两项可各自留空。核对记录时看到的设备状态和约定时刻不同时，按约定时刻的观察填写，实在不清楚就留空。
+
 [真机演练](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-s0.md) · [提交脱敏结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=s0-pilot.yml)

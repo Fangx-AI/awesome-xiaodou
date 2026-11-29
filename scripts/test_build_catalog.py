@@ -148,6 +148,10 @@ class FieldTestCatalogTest(unittest.TestCase):
                        'evidence_path': evidence.relative_to(root).as_posix()}
                 if checks['reminder_triggered'] == '通过':
                     self.add_reminder_observation(run, f'S0-{name.upper()}')
+                if name == 'app-only':
+                    run['reminder_observation']['notification_context'] = {
+                        'app_state': 'locked', 'notifications_allowed': False,
+                    }
                 if name == 'execution-only':
                     run['reminder_observation']['trigger']['reminder_execution']['event_at'] = '2000-01-01T01:00:04Z'
                 runs.append(run)
@@ -162,6 +166,7 @@ class FieldTestCatalogTest(unittest.TestCase):
             self.assertIn('小豆内提醒消息通过、手机系统通知权限受限', page)
             self.assertIn('任务执行记录通过、小豆内提醒消息未通过、手机系统通知权限受限', page)
             self.assertIn('小豆内提醒消息，来源时刻待核，约定后 10 秒核对到', page)
+            self.assertIn('约定时刻：手机锁屏，系统通知权限未允许', page)
             self.assertIn('任务执行记录，来源显示为约定后 4 秒，约定后 10 秒核对到', page)
             self.assertIn('?template=s0-pilot.yml', page)
             self.assertIn('**0/4 轮**', page)
@@ -174,6 +179,17 @@ class FieldTestCatalogTest(unittest.TestCase):
             page = (register / 'README.md').read_text(encoding='utf-8')
             self.assertIn('**1/4 轮**', page)
             self.assertEqual(page.count('| 同轮通过 |'), 1)
+
+    def test_notification_context_rejects_invalid_values(self):
+        self.record['checks'].update({'reminder_preview': '通过', 'reminder_created': '通过',
+                                      'reminder_triggered': '通过', 'reminder_app_notice': '通过'})
+        self.add_reminder_observation(self.record)
+        observation = self.record['reminder_observation']
+        for context, error in (({'app_state': 'somewhere'}, 'invalid reminder app state'),
+                               ({'notifications_allowed': 0}, 'permission must be boolean'),
+                               ({'private_detail': 'example'}, 'invalid reminder notification context')):
+            with self.subTest(context=context), self.assertRaisesRegex(AssertionError, error):
+                build_catalog.check_reminder_observation({**observation, 'notification_context': context}, self.record['checks'])
 
 
     def test_plan_evidence_uses_pinned_links_and_keeps_community_counts_separate(self):

@@ -23,6 +23,7 @@ S0_CHECKS = {
     'reminder_system_notice': '手机系统通知',
 }
 REMINDER_TRIGGER_EVIDENCE = ('reminder_execution', 'reminder_app_notice', 'reminder_system_notice')
+REMINDER_APP_STATES = {'foreground': '小豆在前台', 'background': '小豆在后台', 'locked': '手机锁屏'}
 S0_CORE_FLOW = ('opening', 'replan', 'progress', 'reminder_preview', 'reminder_created', 'reminder_triggered')
 S0_REQUIRED_CHECKS = S0_CHECKS.keys() - {'expired_preview', *REMINDER_TRIGGER_EVIDENCE}
 S0_STATUSES = {'通过', '未通过', '权限受限', '未测'}
@@ -92,7 +93,8 @@ def reminder_time(value):
 
 
 def check_reminder_observation(observation, checks):
-    assert isinstance(observation, dict) and observation.keys() == {'preview', 'task', 'trigger'}, (
+    required = {'preview', 'task', 'trigger'}
+    assert isinstance(observation, dict) and required <= observation.keys() <= required | {'notification_context'}, (
         'reminder observation needs preview, task, and trigger evidence'
     )
     assert checks['reminder_preview'] == '通过' and checks['reminder_created'] == '通过', (
@@ -109,6 +111,16 @@ def check_reminder_observation(observation, checks):
     assert task['marker'] == marker and reminder_time(task['scheduled_at']) == scheduled, (
         'reminder task must match the preview marker and scheduled time'
     )
+    if 'notification_context' in observation:
+        context = observation['notification_context']
+        assert isinstance(context, dict) and context and context.keys() <= {'app_state', 'notifications_allowed'}, (
+            'invalid reminder notification context'
+        )
+        if 'app_state' in context:
+            state = context['app_state']
+            assert isinstance(state, str) and state in REMINDER_APP_STATES, 'invalid reminder app state'
+        if 'notifications_allowed' in context:
+            assert type(context['notifications_allowed']) is bool, 'reminder notification permission must be boolean'
     passed_channels = {key for key in REMINDER_TRIGGER_EVIDENCE if checks.get(key) == '通过'}
     assert isinstance(trigger, dict) and trigger.keys() == passed_channels, 'record each passing reminder channel once'
     for channel in trigger.values():
@@ -126,6 +138,13 @@ def check_reminder_observation(observation, checks):
 
 def reminder_timing(observation):
     scheduled = reminder_time(observation['preview']['scheduled_at'])
+    context = observation.get('notification_context', {})
+    if context:
+        state = REMINDER_APP_STATES.get(context.get('app_state'), 'App 状态待核')
+        permission = {True: '系统通知权限已允许', False: '系统通知权限未允许'}.get(
+            context.get('notifications_allowed'), '系统通知权限待核'
+        )
+        yield f'约定时刻：{state}，{permission}'
     for key in REMINDER_TRIGGER_EVIDENCE:
         channel = observation['trigger'].get(key)
         if channel is None:
