@@ -17,8 +17,8 @@ body:
   - type: textarea
     id: find-start
     attributes:
-      label: 你当时想点哪里，实际点了哪里
-      description: 写下第一次点击的文字和接下来看到什么。中途停下的话，说说停在哪。要是你自己试过复制，也可以写是否复制到了全文。
+      label: 你想办什么，最后找到了什么
+      description: 写下你当时想办的事、第一次点的文字和最后找到的内容。中途停下的话，说说停在哪。试过复制的话，也可以写是否复制到了全文。
     validations:
       required: true
   - type: input
