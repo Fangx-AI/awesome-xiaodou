@@ -18,7 +18,7 @@ body:
     id: find-start
     attributes:
       label: 你想办什么，最后找到了什么
-      description: 写下你当时想办的事、第一次点的文字和最后找到的内容。中途停下的话，说说停在哪。试过复制的话，也可以写是否复制到了全文。
+      description: 写下你当时想办的事、第一次点的文字和最后找到的内容。中途停下的话，说说停在哪。试过复制时，可以补上用了哪个按钮或文件，以及拿到的是全文、部分文字还是没复制到。
     validations:
       required: true
   - type: input

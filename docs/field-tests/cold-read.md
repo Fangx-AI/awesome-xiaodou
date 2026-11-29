@@ -10,6 +10,8 @@
 >
 > 我原本想办＿＿，先点了＿＿，最后找到＿＿（或卡在＿＿）。
 
+如果试过复制，可以在第二句加上用了哪个按钮或文件，以及拿到的是全文、只有一部分，还是没复制到。把内容粘到手机备忘录就能核对。
+
 也可以[在 GitHub 留下这两句话](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=cold-read.yml)。提交需登录，留言会公开显示你的账号。请省略个人资料和截图。
 
 [观察者记录方法](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-observer.md#冷读-12-人)
