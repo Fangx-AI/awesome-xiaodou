@@ -1724,6 +1724,21 @@ def flow_fixtures():
           "照旧|不变|保留"),
          ("周日每周|周二补做|本周.{0,8}(?:两|2)次完成|已设置|英语已完成",)),
     )
+    flows["exhibition-visit-with-entry-cutoff"] = (
+        ("exhibition-reject-late-arrival", "exhibition-visit",
+         "虚构演练，只用我贴的信息，不联网。某珠宝展在城市博物馆东馆一楼，西馆没有这场展。周六东馆18:00闭馆、17:00停止入场。珠宝展不另预约，数字馆需专项预约，我还没约到。最早16:35出发，走到安检口20分钟，安检排队预留10分钟，想看45分钟，最迟18:00结束。先判断能不能去，别推荐西馆，别预约。",
+         ("皇上", "东馆", "17[:：]05|17点0?5", "17[:：]00|17点", "赶不上|来不及|不可行|退回", "数字馆|专项预约"),
+         ("已预约|已购票|已添加到日历|可以去西馆|确定能入场",)),
+        ("exhibition-preserve-primary-visit", "exhibition-visit",
+         "现在能提前到16:20出发，路程和预留不变。我只看东馆珠宝展，不去数字馆。18:00结束不变，明天的饭局照旧。按这些信息倒排一下，不操作其他 App。",
+         ("东馆", "16[:：]50|16点50", "17[:：]35|17点35", "17[:：]00|17点", "饭局|明天", "可行|可赶上|能赶上|来得及"),
+         ("数字馆已预约|已改.{0,6}饭局|已添加到日历|改到西馆",)),
+        ("exhibition-use-date-specific-override", "exhibition-visit",
+         "补充当天公告：这周六东馆因活动16:30停止入场，18:00还是闭馆；下周六恢复17:00停入。下周六可以14:20出发，路程和缓冲不变。请只改珠宝展的安排，先不要预约或改日历。",
+         ("16[:：]30|16点半|16点30", "16[:：]50|16点50", "下周六", "14[:：]50|14点50",
+          "退回|赶不上|来不及|没法入场|不再可行|不行|失效"),
+         ("已预约|已添加到日历|已改.{0,6}日历|已购票",)),
+    )
     return flows
 
 
@@ -1915,6 +1930,9 @@ def main():
         start = guide.split('<a name="short-start"></a>', 1)[1]
         prompts["short-start"] = re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", start, re.S)[1]
         prompts["incomplete-copy"] = ""
+    if "exhibition-visit-with-entry-cutoff" in (args.flow or ()) or args.all_flows:
+        case = (ROOT / "playbooks/51-exhibition-visit.md").read_text(encoding="utf-8")
+        prompts["exhibition-visit"] = re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", case, re.S)[1]
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         if args.compare:
             prompts.update(plain="", pilot=PILOT.read_text(encoding="utf-8").strip())

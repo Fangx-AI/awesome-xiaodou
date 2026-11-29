@@ -1,6 +1,6 @@
 # 小豆玩法目录
 
-**50 个小豆玩法**
+**51 个小豆玩法**
 
 [回到首页](../README.md) · [最新线索](radar.md) · [下载 CSV](../data/playbooks.csv) · [来源登记](source-ledger.md)
 
@@ -53,6 +53,7 @@
 | 26 | [查车次并发现目的地活动](../playbooks/26-train-events.md) | 作者体验（聚合页） | S10 |
 | 37 | [拍照识别物品](../playbooks/37-photo-object.md) | 第三方体验 | S7 |
 | 42 | [筛选高铁并准备待支付订单](../playbooks/42-rail-order-preview.md) | 第三方实测：建单并停在待支付 | S25, S39, S40 |
+| 51 | [半天看展，先查对馆和入场时间](../playbooks/51-exhibition-visit.md) | 作者体验：小豆曾推荐东馆展览；馆方原文可核展馆、展期与参观规则 | S41, S42, S43 |
 
 ## 长期跟进与兴趣
 

@@ -360,5 +360,33 @@
     "access": "官方公开答复",
     "note": "停止检票时间看车站公告。说明住处到站、安检、身份核验和站内走行都需要预留时间，作为铁路接驳模板的核对依据。",
     "checked": "2026-11-29"
+  },
+  {
+    "id": "S41",
+    "author": "十字路口Crossing / Yuancheng",
+    "title": "一手实测「小豆」 | 字节豆包今日发布 Personal Agent",
+    "url": "https://mp.weixin.qq.com/s/RD8oRlO38lYApm8E-HDpGg",
+    "mirror": "https://haowenji.com/articles/x-2125193334763466752",
+    "access": "从标注授权转载的页面读取作者一手正文，公众号原链未能直接读取",
+    "note": "作者报告小豆结合兴趣和本地信息推荐东馆珠宝展，未说明该推荐后实际预约或到访。",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "S42",
+    "author": "上海博物馆",
+    "title": "环宇璀璨：大都会艺术博物馆珠宝珍藏展",
+    "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/m/article/id/E00004253",
+    "access": "馆方展览页面",
+    "note": "展期和展厅位于东馆一楼的证据。这一页面不能查询实时排队。",
+    "checked": "2026-11-29"
+  },
+  {
+    "id": "S43",
+    "author": "上海博物馆",
+    "title": "东馆到访 · 开放信息与参观须知",
+    "url": "https://www.shanghaimuseum.cn/mu/frontend/pg/m/service/visit-east",
+    "access": "馆方参观说明",
+    "note": "东馆分馆地址、日常开放与停止入场时间、散客进馆和互动体验专项预约；特殊日期以馆方当日公告为准。",
+    "checked": "2026-11-29"
   }
 ]
