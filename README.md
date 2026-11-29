@@ -283,7 +283,7 @@
 
 **有一句话帮你把计划救回来？** 可以只分享「原打算做什么 → 发生了什么 → 最后做成哪一步」。发之前去掉个人资料。也可以点个 Star，把这个入口存下来。
 
-[分享实际结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml) · [复制邀请，让朋友试第一步](docs/share-cards.md#转发试用邀请) · [保存场景示例图](docs/share-cards.md) · [贡献玩法](CONTRIBUTING.md)
+[把进展写成分享稿](docs/share-cards.md#share-result) · [回报使用结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml) · [邀请朋友试第一步](docs/share-cards.md#转发试用邀请) · [保存场景示例图](docs/share-cards.md) · [贡献玩法](CONTRIBUTING.md)
 
 [第一次看首页？告诉我们你会从哪开始](docs/field-tests/cold-read.md)。没有开通小豆也可以参加。
 

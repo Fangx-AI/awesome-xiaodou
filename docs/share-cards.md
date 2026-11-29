@@ -10,19 +10,39 @@
 
 分享整个 Skill 时，可以附上[项目封面](../assets/xiaodou-github-preview.jpg)和[仓库链接](https://github.com/Fangx-AI/awesome-xiaodou#readme)。
 
-[想请朋友一起试？复制一条邀请](#转发试用邀请)
+[把自己的进展写成分享稿](#把自己的进展写成分享稿) · [请朋友一起试](#转发试用邀请)
 
 页面中的图片用虚构场景演示。 [查看小豆真机记录](field-tests/README.md)
 
 已在小豆发出开局消息？可以[带这件事试七天](field-tests/seven-day.md)，做完第一步就能回报。
+
+<a name="share-result"></a>
+
+## 把自己的进展写成分享稿
+
+如果在小豆里已经做完一步，或计划改过后接着做了，把这句发到**原对话**。
+
+```text
+请从这件事的实际进展写一段我能自己转发的短稿。
+用第一人称说我用小豆办什么、后来怎么调整、我实际做到了哪一步。
+有改案才写调整。只把已经约好的后续安排写成下一步。
+省略姓名、账号、联系方式、体重、病史和其他私人细节。
+用白话，只给稿子，不发布、不发给任何人。
+```
+
+核对文字和实际进展一致，再附一个朋友可以打开的入口。
+
+- 朋友想跟着做同一个计划，可以附上[减肥](#制定减肥计划)、[健身](#健身)、[自律阅读](#自律)、[学英语](#学英语)或[留学](#留学)的场景页。
+- 朋友有自己的目标，可以附上[30 个完整计划](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)。
+- 想让项目维护者看看哪一步做成或卡住，可以[提交一次使用反馈](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml)。参加七天试用并已登记时，回原帖留言即可。
 
 ## 转发试用邀请
 
 **朋友已经开通小豆，想拿自己的事试一次**
 
 ```text
-最近有哪件事一直想开始？我想和你一起试试小豆的三省六部。打开下面的链接，展开「自填目标」，复制到小豆的新对话，把你的事写在最后一行再发。等它问清情况，就挑一个今天能做的动作。做完或卡住了，回我一句实际发生了什么就行。
-https://github.com/Fangx-AI/awesome-xiaodou#%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%9C%A8%E5%B0%8F%E8%B1%86%E9%87%8C%E5%BC%80%E5%A7%8B
+哪件事一直想开始？小豆皇帝模拟器用三省六部帮你定第一步。打开链接，展开「自填目标」，把这件事写在最后一行，整段发到小豆独立 App。做完或卡住了，回我一句实际发生了什么就行。
+https://github.com/Fangx-AI/awesome-xiaodou/blob/main/README.md#full-start
 ```
 
 **朋友想试一件小事，先从读一段开始**
@@ -122,11 +142,11 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 <summary>复制转发文案</summary>
 
 ```text
-试过好几次减肥计划，还是总卡在第一周？小豆先问清目标、习惯和空档，再排首周。点链接复制减肥计划开局，发到小豆独立 App。
+看个小豆计划示例。试过好几次减肥计划，还是总卡在第一周？小豆先问清目标、习惯和空档，再排首周。点链接复制减肥计划开局，发到小豆独立 App。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88%B6%E5%AE%9A%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E8%AF%95%E8%BF%87%E5%A5%BD%E5%87%A0%E6%AC%A1%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92%EF%BC%8C%E8%BF%98%E6%98%AF%E6%80%BB%E5%8D%A1%E5%9C%A8%E7%AC%AC%E4%B8%80%E5%91%A8%EF%BC%9F%E5%B0%8F%E8%B1%86%E5%85%88%E9%97%AE%E6%B8%85%E7%9B%AE%E6%A0%87%E3%80%81%E4%B9%A0%E6%83%AF%E5%92%8C%E7%A9%BA%E6%A1%A3%EF%BC%8C%E5%86%8D%E6%8E%92%E9%A6%96%E5%91%A8%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%2588%25B6%25E5%25AE%259A%25E5%2587%258F%25E8%2582%25A5%25E8%25AE%25A1%25E5%2588%2592)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E8%AF%95%E8%BF%87%E5%A5%BD%E5%87%A0%E6%AC%A1%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92%EF%BC%8C%E8%BF%98%E6%98%AF%E6%80%BB%E5%8D%A1%E5%9C%A8%E7%AC%AC%E4%B8%80%E5%91%A8%EF%BC%9F%E5%B0%8F%E8%B1%86%E5%85%88%E9%97%AE%E6%B8%85%E7%9B%AE%E6%A0%87%E3%80%81%E4%B9%A0%E6%83%AF%E5%92%8C%E7%A9%BA%E6%A1%A3%EF%BC%8C%E5%86%8D%E6%8E%92%E9%A6%96%E5%91%A8%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%2588%25B6%25E5%25AE%259A%25E5%2587%258F%25E8%2582%25A5%25E8%25AE%25A1%25E5%2588%2592)
 
 </details>
 
@@ -208,11 +228,11 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88
 <summary>复制转发文案</summary>
 
 ```text
-周二已经练过，周六出差只剩八分钟。小豆保留周二的进度，按手边条件重排周六。点链接复制健身开局，发到小豆独立 App。
+看个小豆计划示例。周二已经练过，周六出差只剩八分钟。小豆保留周二的进度，按手边条件重排周六。点链接复制健身开局，发到小豆独立 App。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%81%A5%E8%BA%AB
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E5%91%A8%E4%BA%8C%E5%B7%B2%E7%BB%8F%E7%BB%83%E8%BF%87%EF%BC%8C%E5%91%A8%E5%85%AD%E5%87%BA%E5%B7%AE%E5%8F%AA%E5%89%A9%E5%85%AB%E5%88%86%E9%92%9F%E3%80%82%E5%B0%8F%E8%B1%86%E4%BF%9D%E7%95%99%E5%91%A8%E4%BA%8C%E7%9A%84%E8%BF%9B%E5%BA%A6%EF%BC%8C%E6%8C%89%E6%89%8B%E8%BE%B9%E6%9D%A1%E4%BB%B6%E9%87%8D%E6%8E%92%E5%91%A8%E5%85%AD%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E5%81%A5%E8%BA%AB%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%2581%25A5%25E8%25BA%25AB)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E5%91%A8%E4%BA%8C%E5%B7%B2%E7%BB%8F%E7%BB%83%E8%BF%87%EF%BC%8C%E5%91%A8%E5%85%AD%E5%87%BA%E5%B7%AE%E5%8F%AA%E5%89%A9%E5%85%AB%E5%88%86%E9%92%9F%E3%80%82%E5%B0%8F%E8%B1%86%E4%BF%9D%E7%95%99%E5%91%A8%E4%BA%8C%E7%9A%84%E8%BF%9B%E5%BA%A6%EF%BC%8C%E6%8C%89%E6%89%8B%E8%BE%B9%E6%9D%A1%E4%BB%B6%E9%87%8D%E6%8E%92%E5%91%A8%E5%85%AD%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E5%81%A5%E8%BA%AB%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%2581%25A5%25E8%25BA%25AB)
 
 </details>
 
@@ -294,11 +314,11 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%81
 <summary>复制转发文案</summary>
 
 ```text
-昨晚漏读了，今天午饭后还有五分钟。小豆保留已经读过的两次，带你从书签处接着读。点链接复制自律阅读开局，发到小豆独立 App。
+看个小豆计划示例。昨晚漏读了，今天午饭后还有五分钟。小豆保留已经读过的两次，带你从书签处接着读。点链接复制自律阅读开局，发到小豆独立 App。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87%AA%E5%BE%8B
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E6%98%A8%E6%99%9A%E6%BC%8F%E8%AF%BB%E4%BA%86%EF%BC%8C%E4%BB%8A%E5%A4%A9%E5%8D%88%E9%A5%AD%E5%90%8E%E8%BF%98%E6%9C%89%E4%BA%94%E5%88%86%E9%92%9F%E3%80%82%E5%B0%8F%E8%B1%86%E4%BF%9D%E7%95%99%E5%B7%B2%E7%BB%8F%E8%AF%BB%E8%BF%87%E7%9A%84%E4%B8%A4%E6%AC%A1%EF%BC%8C%E5%B8%A6%E4%BD%A0%E4%BB%8E%E4%B9%A6%E7%AD%BE%E5%A4%84%E6%8E%A5%E7%9D%80%E8%AF%BB%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E8%87%AA%E5%BE%8B%E9%98%85%E8%AF%BB%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E8%2587%25AA%25E5%25BE%258B)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E6%98%A8%E6%99%9A%E6%BC%8F%E8%AF%BB%E4%BA%86%EF%BC%8C%E4%BB%8A%E5%A4%A9%E5%8D%88%E9%A5%AD%E5%90%8E%E8%BF%98%E6%9C%89%E4%BA%94%E5%88%86%E9%92%9F%E3%80%82%E5%B0%8F%E8%B1%86%E4%BF%9D%E7%95%99%E5%B7%B2%E7%BB%8F%E8%AF%BB%E8%BF%87%E7%9A%84%E4%B8%A4%E6%AC%A1%EF%BC%8C%E5%B8%A6%E4%BD%A0%E4%BB%8E%E4%B9%A6%E7%AD%BE%E5%A4%84%E6%8E%A5%E7%9D%80%E8%AF%BB%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E8%87%AA%E5%BE%8B%E9%98%85%E8%AF%BB%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E8%2587%25AA%25E5%25BE%258B)
 
 </details>
 
@@ -388,11 +408,11 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 <summary>复制转发文案</summary>
 
 ```text
-会议开场写好一句，今晚只剩五分钟。让小豆用这句陪你练一轮，找出最卡的地方。点链接复制英语开局，发到小豆独立 App。
+看个小豆计划示例。会议开场写好一句，今晚只剩五分钟。让小豆用这句陪你练一轮，找出最卡的地方。点链接复制英语开局，发到小豆独立 App。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD%A6%E8%8B%B1%E8%AF%AD
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E4%BC%9A%E8%AE%AE%E5%BC%80%E5%9C%BA%E5%86%99%E5%A5%BD%E4%B8%80%E5%8F%A5%EF%BC%8C%E4%BB%8A%E6%99%9A%E5%8F%AA%E5%89%A9%E4%BA%94%E5%88%86%E9%92%9F%E3%80%82%E8%AE%A9%E5%B0%8F%E8%B1%86%E7%94%A8%E8%BF%99%E5%8F%A5%E9%99%AA%E4%BD%A0%E7%BB%83%E4%B8%80%E8%BD%AE%EF%BC%8C%E6%89%BE%E5%87%BA%E6%9C%80%E5%8D%A1%E7%9A%84%E5%9C%B0%E6%96%B9%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E8%8B%B1%E8%AF%AD%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%25AD%25A6%25E8%258B%25B1%25E8%25AF%25AD)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E4%BC%9A%E8%AE%AE%E5%BC%80%E5%9C%BA%E5%86%99%E5%A5%BD%E4%B8%80%E5%8F%A5%EF%BC%8C%E4%BB%8A%E6%99%9A%E5%8F%AA%E5%89%A9%E4%BA%94%E5%88%86%E9%92%9F%E3%80%82%E8%AE%A9%E5%B0%8F%E8%B1%86%E7%94%A8%E8%BF%99%E5%8F%A5%E9%99%AA%E4%BD%A0%E7%BB%83%E4%B8%80%E8%BD%AE%EF%BC%8C%E6%89%BE%E5%87%BA%E6%9C%80%E5%8D%A1%E7%9A%84%E5%9C%B0%E6%96%B9%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E8%8B%B1%E8%AF%AD%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%25AD%25A6%25E8%258B%25B1%25E8%25AF%25AD)
 
 </details>
 
@@ -476,10 +496,10 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD
 <summary>复制转发文案</summary>
 
 ```text
-留学预算从 30 万降到 22 万。小豆沿用已经写好的个人陈述，帮你用当届官网信息重筛学校。点链接复制留学开局，发到小豆独立 App。
+看个小豆计划示例。留学预算从 30 万降到 22 万。小豆沿用已经写好的个人陈述，帮你用当届官网信息重筛学校。点链接复制留学开局，发到小豆独立 App。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E7%95%99%E5%AD%A6
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%95%99%E5%AD%A6%E9%A2%84%E7%AE%97%E4%BB%8E+30+%E4%B8%87%E9%99%8D%E5%88%B0+22+%E4%B8%87%E3%80%82%E5%B0%8F%E8%B1%86%E6%B2%BF%E7%94%A8%E5%B7%B2%E7%BB%8F%E5%86%99%E5%A5%BD%E7%9A%84%E4%B8%AA%E4%BA%BA%E9%99%88%E8%BF%B0%EF%BC%8C%E5%B8%AE%E4%BD%A0%E7%94%A8%E5%BD%93%E5%B1%8A%E5%AE%98%E7%BD%91%E4%BF%A1%E6%81%AF%E9%87%8D%E7%AD%9B%E5%AD%A6%E6%A0%A1%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E7%95%99%E5%AD%A6%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E7%2595%2599%25E5%25AD%25A6)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E7%95%99%E5%AD%A6%E9%A2%84%E7%AE%97%E4%BB%8E+30+%E4%B8%87%E9%99%8D%E5%88%B0+22+%E4%B8%87%E3%80%82%E5%B0%8F%E8%B1%86%E6%B2%BF%E7%94%A8%E5%B7%B2%E7%BB%8F%E5%86%99%E5%A5%BD%E7%9A%84%E4%B8%AA%E4%BA%BA%E9%99%88%E8%BF%B0%EF%BC%8C%E5%B8%AE%E4%BD%A0%E7%94%A8%E5%BD%93%E5%B1%8A%E5%AE%98%E7%BD%91%E4%BF%A1%E6%81%AF%E9%87%8D%E7%AD%9B%E5%AD%A6%E6%A0%A1%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E7%95%99%E5%AD%A6%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E7%2595%2599%25E5%25AD%25A6)
 
 </details>
