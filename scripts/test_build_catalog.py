@@ -204,7 +204,8 @@ class ArchiveBuildTest(unittest.TestCase):
         commit = "a" * 40
         prefix = f"https://github.com/Fangx-AI/awesome-xiaodou/blob/{commit}/prompts/"
         index = packaged_plan_index(commit)
-        self.assertEqual(index.count(prefix), 36)
+        self.assertEqual(index.count(prefix), 66)
+        self.assertIn(f"[纯文本]({prefix}life-plans/p15.txt)", index)
         self.assertIn("[流程与依据](career.md#p15--求职投递与跟进)", index)
         self.assertIn(prefix + "life-plans/career.md#p15--求职投递与跟进", index)
         guide = app_pack_files(copy_packs(), commit)["先读这里.txt"]

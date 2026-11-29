@@ -110,18 +110,19 @@ def copy_packs():
             title = body.splitlines()[0]
             sections.setdefault(path.stem, []).append((plan_id, title))
             anchor = f"{plan_id.lower()}--{title.lower().replace(' ', '-')}"
-            expected_links.append((path.name, anchor, path.name, anchor))
+            expected_links.append((path.name, anchor, PLAN_STARTER_FILES[plan_id].name, path.name, anchor))
         chapters[path.stem] = source
     if list(plans) != [f"P{number:02}" for number in range(1, 31)] or plans.keys() != PLAN_GOALS.keys():
         raise ValueError("Expected one workflow and opening goal for each plan P01–P30 in order")
     actual_links = re.findall(
-        rf"^- \*\*[^*]+\*\*　[^\n]+ \[复制开局\]\({re.escape(ONLINE_PROMPTS)}life-plans/([\w-]+\.md)#([^\)]+)\) · "
+        rf"^- \*\*[^*]+\*\*　[^\n]+ \[打开开局\]\({re.escape(ONLINE_PROMPTS)}life-plans/([\w-]+\.md)#([^\)]+)\) · "
+        rf"\[纯文本\]\({re.escape(ONLINE_PROMPTS)}life-plans/(p\d{{2}}\.txt)\) · "
         r"\[流程与依据\]\(([\w-]+\.md)#([^\)]+)\)$",
         PLAN_INDEX.read_text(encoding="utf-8"),
         re.MULTILINE,
     )
     if actual_links != expected_links:
-        raise ValueError("Each life-plan index entry must link to its opener and matching workflow")
+        raise ValueError("Each life-plan index entry must link to its Markdown opener, plain-text opener, and workflow")
     intro = "\n".join(INTRO) + "\n\n"
     copies = {PLAN_PACK: intro + "\n\n".join(chapters.values()) + "\n"}
     copies[PLAN_PACK_PAGE] = "\n".join([
