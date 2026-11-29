@@ -142,6 +142,7 @@ def copy_packs():
         f"[打开纯文本](./{WEIGHT_SHORT_STARTER.name})", "",
         "```text", WEIGHT_SHORT_STARTER.read_text(encoding="utf-8").rstrip("\n"), "```", "",
         "[看小豆怎么问、怎么排](../README.md#朕要减肥) · [下载和开通小豆](../docs/install.md#下载和开通)", "",
+        "想算 BMI 或看热量估算？[先选你要核对的数字](../docs/weight-first-week.md#estimate-for-weight-plan)。", "",
         "第一周做过几次、下周哪天有空，回到小豆的原对话说一声。 [复制第七天回奏](../docs/weight-first-week.md#第七天怎么回奏)", "",
     ])
     copies[GENERAL_SHORT_PAGE] = "\n".join([
