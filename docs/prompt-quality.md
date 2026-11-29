@@ -24,6 +24,8 @@
 
 ## 先测两条主路径
 
+留学 P11 用 `--flow study-cross-zone-deadlines-plan-p11` 和 `--flow study-cross-zone-deadlines-scene-study-abroad` 核对两校截止时点。B 校当地日期在前，换算后却比 A 校晚。B 校发布更正后，优先项改为 B 校推荐信，A 校保留「匹配工单已收到、成绩尚待核验」。两条开局共四轮，加上原有门户状态的四轮，均用虚构资料在 Codex CLI 回放并复核。 [留学开局](../prompts/life-plans/scenes.md#留学)
+
 用 `--flow weekly-review-confirmed-time-plan-p30` 和 `--flow weekly-review-confirmed-time-life` 核对 P30 复盘。确认有 30 分钟时，先排有硬截止的报名核对，练习保留原稿和候选时段。报名有回执后按完成记录，周四只剩 10 分钟时先核对周日有没有连续 15 分钟，沿用练习的完成标准。两条开局共四轮，加上原有跨周补报的四轮均在 Codex CLI 回放通过。 [每周回顾开局](../prompts/life-plans/habits.md#p30--每周回顾与下周安排)
 
 通用短开局用 `--flow general-short-own-goal` 回放两轮。空白模板只问用户想办什么。随后收到英语开场已写一句、只剩三分钟且只用文字的条件，沿用第一句，只交下一句的动作和完成标准。回放使用 Codex CLI。 [通用短开局](install.md#short-start-any-goal)

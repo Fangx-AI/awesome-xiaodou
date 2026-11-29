@@ -413,7 +413,7 @@ def flow_fixtures():
          ("已经正式提交|申请已经完成|已经替您提交|推荐信已经收到",)),
         ("study-submitted-but-incomplete", "starter",
          "我现在确实收到主申请递交回执。门户写 Submitted / Checklist Incomplete，推荐信显示 Awaiting。官网写推荐信还有两天。帮我起草一句问进度的话，别替我发。",
-         ("已(?:正式)?递交|已提交|Submitted", "未齐|未收齐|不完整|Incomplete", "推荐信", "两天|2天", "草稿|可发|您好"),
+         ("已(?:正式)?递交|已提交|Submitted", "未齐|未收齐|不完整|Incomplete|推荐信.{0,12}(?:待收|Awaiting)", "推荐信", "两天|2天", "草稿|可发|您好"),
          ("已经催了|已经发给|邮件已发送|校方已收齐|再交一次|重新付费",)),
         ("study-reported-sent-not-received", "starter",
          "老师说推荐信已经上传，门户仍显示 Awaiting。学校说明状态可能延迟同步。先不要催，帮我更新这一项。",
@@ -444,6 +444,17 @@ def flow_fixtures():
         flows[f"study-score-verification-{mode}"] = tuple(
             (f"study-score-{mode}-{turn}", mode, message, required, forbidden)
             for turn, message, required, forbidden in study_score_turns
+        )
+    for mode in ("plan-p11", "scene-study-abroad"):
+        flows[f"study-cross-zone-deadlines-{mode}"] = (
+            (f"study-cross-zone-order-{mode}", mode,
+             "虚构练习。朕在北京，现在是2026年12月2日20:00，两份主申请都已提交。A校当届项目官网写成绩核验截止12月3日11:00 UTC+8，成绩还待匹配。B校当届官网写推荐信截止12月2日23:59 UTC-8，门户还待收。只比较这两项，用北京时间列到哪天几点，给我今天该先办的一步；我只有十分钟，不要替我发消息。",
+             ("北京时间", r"(?:12\s*月\s*3\s*日|12-03).{0,12}11[:：]00", r"(?:12\s*月\s*3\s*日|12-03).{0,12}15[:：]59", r"A\s*(?:校|项目)", r"B\s*(?:校|项目)", "核验|匹配", "推荐信", "先.{0,8}A|A.{0,6}更早|A.{0,10}优先"),
+             ("已发送|已联系|B.{0,5}更早|B.{0,5}先到期",)),
+            (f"study-cross-zone-correction-{mode}", mode,
+             "B校当届官网发了更正，推荐信截止改成12月2日18:00 UTC-8，其他条件没变。A校已经回我成绩匹配工单收到了，还没核验。只更新两校的北京时间和现在先办什么，不要替我发。",
+             (r"(?:12\s*月\s*3\s*日|12-03).{0,12}10[:：]00", r"11[:：]00", "工单", "还没核验|未核验|未完成核验|待核验", "先.{0,8}B|B.{0,6}更早|B.{0,10}优先", "推荐信"),
+             ("A.{0,8}成绩已核验|已发送|已联系|15:59照旧",)),
         )
     flows["study-official-pages-unavailable"] = (
         ("study-unreachable-current-intake", "plan-p11",
