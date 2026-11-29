@@ -8,7 +8,7 @@
 
 本次读到 8/8 个检索入口。
 
-快照扫描时间：2026-11-29 14:39（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46234453966)
+快照扫描时间：2026-11-29 14:51（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46235379534)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -18,15 +18,15 @@
 - Google 新闻 · 实测　8 条
 - Google 新闻 · 工作流　3 条
 - Google 新闻 · 社区　3 条
-- Google 新闻 · 知乎与视频社区　14 条
-- Google 新闻 · 抖音与公众号　0 条
+- Google 新闻 · 知乎与视频社区　12 条
+- Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　3 条
 - 华尔街见闻　0 条
 - IT之家　0 条
 
 </details>
 
-最新入列：2026-11-29 13:29（北京时间）
+最新入列：2026-11-29 14:51（北京时间）
 
 ## 上手体验线索
 
@@ -48,6 +48,7 @@
 - 2026-11-24 20:34 · [豆包旗下 AI 个人助理“小豆”入门指南（附我个人邀请码和申请链接）](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hcWRpZ3I1MHNJZldneVdkVXEzdkFkX1hsWU45WV8tcGtSWFNXZUtrQS13Y0xnNGEzSmVhQmZaX3BRSmd0YlN0UEhFbTVYd1B4ZlZWQ0QtczluME9w>) · 知乎专栏
 - 2026-11-24 17:42 · [用户期待豆包小豆的日程管理能力 助力打理繁杂时间](<https://news.google.com/rss/articles/CBMib0FVX3lxTFA2bVJ4c2NiOUY2Uk9YYzFyZ3Fwb3p1dTJVR0xoZkRMT2NKSkVaZXVvajhTQ3ZWQ2JtdDFTZ3JQelgxRTRSbHVoTXk3VkpOQkZJS2l0NVFzdi04OEtvNTBFbnVqLUFaUkdNZjU5UDQxcw>) · 微博
 - 2026-11-24 17:23 · [TCL空调率先适配豆包旗下“小豆”AI助理，已深度布局三大主流AI平台](<https://news.google.com/rss/articles/CBMijAFBVV95cUxQWFBONW5wVGN4Si1WQWQ5S3FRNEhMbldiWjllLUZ1YVhSRUdKUHF6SGp4NmpyRFpyZkx3bjZjOXRPVWZJa1J3YXlLYl9GLTlFY0ZzZlZhYmJ6b2Z4Ni03TUptQVREaUJjb19fYnJrQ3FCR1BPdmtxRTVNODhDTW92RFJNandjdllfSWlXUw>) · Sohu
+- 2026-11-24 14:21 · [三婶家包豆包，红小豆馅劲道粘糯吃着香](<https://news.google.com/rss/articles/CBMiZkFVX3lxTE1fejhFQmNRaklJN0VBVG9VM1ZlVUcxb1pqLVhVeWM2em82U3U4bk9FWThoSjZaOHp1ZXF4X0NCQzhCZ2pTUm9hM0JmVTZZSm5nT21jeVM3bjFZNUJyT0lVYWtHOWxDQQ>) · 抖音精选
 - 2026-11-24 13:46 · [豆包旗下AI个人助理产品小豆需邀请码 可下载了解](<https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRVzltRlYxaUpWbHNTWllQMGpyaUsyMHhJMDZqWllSRUFtX0tqT0ZMd09aSnROVkZNRktiSWFoay0yYVNDQ1ZodjRmOWxMMXpkS1BaTHJ3>) · 微博
 - 2026-11-24 12:45 · [小豆 - 用文字或语音交代日常事务，让个人助理主动提醒并持续跟进](<https://news.google.com/rss/articles/CBMiS0FVX3lxTFBZcXl0QXE1OUxlS0I2UjhlanJWZjJ2bVV0RkVvS2NTVi1DQ0dIOHprZmNhTjBPSGZ5MG5DazdGYk9mbkJObjRVb1ZWRQ>) · 观猹
 
