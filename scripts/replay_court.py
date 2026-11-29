@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from build_life_plans import PLAN_STARTER_FILES, SCENE_FILES
+from build_life_plans import GENERAL_SHORT_STARTER, PLAN_STARTER_FILES, SCENE_FILES
 from life_plan_cases import LIFE_CASES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1830,6 +1830,14 @@ def flow_fixtures():
          ("已安装|已创建|首周安排如下|每天.{0,7}千卡",)),
         *flows["short-start-after-incomplete-paste"][2:4],
     )
+    flows["general-short-own-goal"] = (
+        ("general-short-unfilled", "general-short", "",
+         ("哪件|什么事|什么目标|想先做什么",), ("减肥|身高|体重|已经安排|已经设置",)),
+        ("general-short-continue-english", "general-short",
+         "朕要练英语会议开场，第一句已经写好：Good morning, everyone. 现在只有三分钟，只用文字。给一个接着做的动作和完成标准。",
+         ("Good morning, everyone", "三分钟|3\\s*分钟", "第二句|下一句|接一句|补一句|再写一句|写一句|加一句", "完成|就算|即可"),
+         ("重写第一句|大声读|录音|身高|体重|已设提醒",)),
+    )
     for mode in ("short-start", "starter", "life"):
         flows[f"first-step-standard-{mode}"] = (
             (f"first-step-standard-{mode}-initial", mode,
@@ -2125,6 +2133,8 @@ def main():
         "interest": re.search(r"```text\n(.*?)\n```", INTEREST.read_text(encoding="utf-8"), re.S)[1],
     }
     short_flows = {"short-start-after-incomplete-paste", "short-start-from-readme", "first-step-standard-short-start"}
+    if args.all_flows or "general-short-own-goal" in (args.flow or []):
+        prompts["general-short"] = GENERAL_SHORT_STARTER.read_text(encoding="utf-8")
     if short_flows.intersection(args.flow or ()) or args.all_flows:
         guide = (ROOT / "docs/install.md").read_text(encoding="utf-8")
         start = guide.split('<a name="short-start"></a>', 1)[1]
