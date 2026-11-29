@@ -227,7 +227,24 @@ def render_share_openers(source):
             "<!-- /scene-opener -->",
         ])
 
-    return block.sub(opener, source)
+    shared_starters = {
+        "english": (ENGLISH_SHORT_STARTER, "试试「小豆皇帝模拟器」的三分钟英语练习。复制「开局」下面的内容，发到小豆独立 App 的新对话。"),
+        "general": (GENERAL_SHORT_STARTER, "试试「小豆皇帝模拟器」。复制「开局」下面的内容，把第二行换成想办的事，发到小豆独立 App 的新对话。"),
+    }
+    direct = re.compile(r"^<!-- share-starter:([a-z]+) -->\n.*?^<!-- /share-starter -->$", re.M | re.S)
+    if direct.findall(source) != list(shared_starters):
+        raise ValueError("The share page needs one direct text per short opener")
+
+    def shared_text(match):
+        name = match[1]
+        starter, instructions = shared_starters[name]
+        return "\n".join([
+            f"<!-- share-starter:{name} -->", "", "```text", instructions,
+            "", "开局", starter.read_text(encoding="utf-8").rstrip("\n"),
+            "```", "", "<!-- /share-starter -->",
+        ])
+
+    return direct.sub(shared_text, block.sub(opener, source))
 
 
 def plan_starter(intro, plan, goal):
