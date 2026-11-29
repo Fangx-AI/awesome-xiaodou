@@ -121,6 +121,22 @@ class GithubMetricsTests(unittest.TestCase):
         self.assertIsNone(output["star_change"])
         self.assertTrue(all(asset["download_change"] is None for asset in output["zip_downloads"]))
 
+    def test_traffic_comparison_checks_every_reported_day(self):
+        first, middle, last = ({"timestamp": f"2026-11-{day}T00:00:00Z"} for day in (24, 25, 26))
+        views = {"count": 4, "uniques": 3, "views": [last, middle, first]}
+        old = {"observed_at_utc": "2026-11-29T08:00:00+00:00", "stars": 2,
+               "traffic": {"views": views, "clones": {"count": 9, "uniques": 8, "clones": [first, last]}}}
+        latest = {"observed_at_utc": "2026-11-29T09:00:00+00:00", "stars": 2,
+                  "traffic": {"views": {**views, "views": [first, middle, last]},
+                              "clones": {"count": 9, "uniques": 8, "clones": [first, middle, last]}}}
+        history = {"snapshots": {"old": old, "latest": latest}}
+        self.assertEqual(metrics.summarize(history)["traffic_comparison"], {
+            "views": {"status": "same_reported_days", "totals_unchanged": True},
+            "clones": {"status": "different_reported_days", "totals_unchanged": None},
+        })
+        latest["traffic"]["views"]["count"] += 1
+        self.assertFalse(metrics.summarize(history)["traffic_comparison"]["views"]["totals_unchanged"])
+
     def test_reports_bucket_bounds_and_counter_decrease_separately(self):
         app, _ = metrics.DOWNLOAD_ASSETS
         old = {"observed_at_utc": "2026-11-27T13:30:00+00:00", "stars": 2,

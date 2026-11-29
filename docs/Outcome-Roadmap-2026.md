@@ -25,9 +25,9 @@
 
 周度记录使用 `python scripts/capture_github_metrics.py <仓库外的历史文件路径>`。读取需要有此仓库流量权限的 `gh` 登录状态。每次保存 GitHub 的 Star、Fork、14 天访问与克隆窗口、热门页面与引荐来源，以及各个已发布 Release 的附件下载计数。历史快照继续保留原口径，旧记录里没观测的版本留空。按版本和附件 ID 对比下载数，同名附件换了 ID 时分别记录。GitHub 附件计数含维护者校验下载，不等于独立下载者。按 UTC 采集时刻逐次保留快照。同一天发布多个版本时也能保留各次观测。旧的按日快照继续可读。访问与克隆的滚动独立人数不可跨窗口相加；热门页和来源只显示 GitHub 返回的前十项，缺席的页面无法据此判定无访问。实际启动和首步完成以试用登记为准。
 
-在同一命令末尾加 `--report`，即可读出已有记录中的最新流量、Star 与净变化，以及各版本两个 ZIP 的下载数。默认使用最近两次 UTC 日期的快照。要对照周初，再加 `--compare-from YYYY-MM-DD`。当天缺快照时取不晚于该日的最近快照，报告标出实际比较的时间。没有同一附件的基线或计数回退时，差值留空。后台访问、下载与试用完成分别统计。
+在同一命令末尾加 `--report`，即可读出已有记录中的最新流量、Star 与净变化，以及各版本两个 ZIP 的下载数。默认使用按采集时间排列的最近两次快照，两次可在同一个 UTC 日期。要对照周初，再加 `--compare-from YYYY-MM-DD`。当天缺快照时取不晚于该日的最近快照，报告标出实际比较的时间。没有同一附件的基线或计数回退时，差值留空。后台访问、下载与试用完成分别统计。
 
-`traffic_bucket_dates` 列出访问与克隆接口实际返回的首尾日期（UTC）。统计窗口仍是 GitHub 的滚动 14 天，日期桶没有返回的日子不自行补零。附件净增的 `download_change_status` 分别标出可比、无基线、附件更换与计数回退。只有可比时才给数值。 [GitHub 流量接口](https://docs.github.com/en/rest/metrics/traffic)
+`traffic_bucket_dates` 列出访问与克隆接口实际返回的首尾日期（UTC）。`traffic_comparison` 会核对两次返回的全部日期。日期逐个一致时才报告总量和去重计数是否未变。统计窗口仍是 GitHub 的滚动 14 天，未返回的日期留空。附件净增的 `download_change_status` 分别标出可比、无基线、附件更换与计数回退。只有可比时才给数值。 [GitHub 流量接口](https://docs.github.com/en/rest/metrics/traffic)
 
 `public_feedback_issues` 按反馈标签显示打开和关闭的公开 Issue 计数，只保存合计。一个帖子带多个反馈标签时，各标签各计一次。未采集这一字段的旧记录显示空值。公开帖子用于统计反馈量，启动、完成和改案有效样本由观察记录核对。 [GitHub Issue 接口](https://docs.github.com/en/rest/issues/issues#list-repository-issues)
 

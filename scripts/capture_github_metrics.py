@@ -112,9 +112,20 @@ def summarize(history, compare_from=None):
     view = traffic["views"]
     clone = traffic.get("clones")
     bucket_dates = {}
+    traffic_comparison = {}
     for kind in ("views", "clones"):
-        days = [row["timestamp"][:10] for row in traffic.get(kind, {}).get(kind, ())]
+        current = traffic.get(kind, {})
+        baseline = prior.get("traffic", {}).get(kind, {}) if prior else {}
+        days = {row["timestamp"][:10] for row in current.get(kind, ())}
+        prior_days = {row["timestamp"][:10] for row in baseline.get(kind, ())}
         bucket_dates[kind] = {"first_utc": min(days), "last_utc": max(days)} if days else None
+        status = "unavailable"
+        unchanged = None
+        if days and prior_days:
+            status = "same_reported_days" if days == prior_days else "different_reported_days"
+            if days == prior_days:
+                unchanged = all(current[field] == baseline[field] for field in ("count", "uniques"))
+        traffic_comparison[kind] = {"status": status, "totals_unchanged": unchanged}
     output = {
         "observed_at_utc": latest["observed_at_utc"],
         "previous_observed_at_utc": prior["observed_at_utc"] if prior else None,
@@ -123,6 +134,7 @@ def summarize(history, compare_from=None):
         "repository_traffic_window": {"views": view["count"], "unique_visitors": view["uniques"]},
         "repository_clone_window": {"clones": clone["count"], "unique_cloners": clone["uniques"]} if clone else None,
         "traffic_bucket_dates": bucket_dates,
+        "traffic_comparison": traffic_comparison,
         "public_feedback_issues": latest.get("public_feedback_issues"),
         "zip_downloads": [],
     }
