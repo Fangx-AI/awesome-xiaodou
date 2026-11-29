@@ -146,6 +146,22 @@ def render(report):
     ])
     if claimed > date_pending:
         lines.extend([f"共收到 {claimed} 条完成日期待核的回报。日期核实后再更新完成数。", ""])
+    version_changes = report.get("opening_version_changes", {})
+    if version_changes.get("observed"):
+        lines.extend([
+            "### 试用中更换开局版本", "",
+            f"有 {version_changes['observed']} 人确认更换开局版本，其中 {version_changes['during_window']} 人在七天内更换。",
+            f"在已走完七天窗口且按时完成的换版者中，换版前完成 {version_changes['completed_before']} 人，"
+            f"换版后完成 {version_changes['completed_after']} 人，同日先后待核 {version_changes['completed_order_unknown']} 人。",
+            "以上依据已核对的换版记录。整体完成率仍按首次开局日期汇总。", "",
+        ])
+        replanning = report.get("replanning_around_opening_version_change", {})
+        if any(metric["denominator"] for metric in replanning.values()):
+            lines.extend([
+                f"有换版记录的用户，其改案保真情况为换版前 {fraction(replanning['before'])}，"
+                f"换版后 {fraction(replanning['after'])}，顺序待核 {fraction(replanning['order_unknown'])}。"
+                "同日或未记日期的改案归入顺序待核。", "",
+            ])
     outcomes = report["seven_day_outcomes_by_first_action"]
     if report["seven_day_completion"]["denominator"]:
         lines.extend([

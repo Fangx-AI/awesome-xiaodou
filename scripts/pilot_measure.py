@@ -124,11 +124,11 @@ def trial_changes(item, start, as_of):
         if "changes" in item:
             raise ValueError("use either change or changes for a trial")
         check_flags(item["change"], CHANGE_SCORES, "change")
-        return [item["change"]]
+        return [(None, item["change"])]
     events = item.get("changes", [])
     if not isinstance(events, list):
         raise ValueError("changes must be a list of distinct events")
-    seen, scores = set(), []
+    seen, observations = set(), []
     for event in events:
         check_keys(event, ("event", "observed_on", "scores"), "change event")
         number = event.get("event")
@@ -140,8 +140,27 @@ def trial_changes(item, start, as_of):
             raise ValueError("change observed_on is outside the observed interval")
         grades = event.get("scores", {})
         check_flags(grades, CHANGE_SCORES, "change scores")
-        scores.append(grades)
-    return scores
+        observations.append((observed, grades))
+    return observations
+
+
+def opening_version_change(item, start, due, end, as_of):
+    change = item["opening_version_change"]
+    check_keys(change, ("day", "before_finish"), "opening version change")
+    day = read_day(change.get("day"), "opening version change day")
+    if not start <= day <= as_of:
+        raise ValueError("opening version change day is outside the observed interval")
+    elif "before_finish" in change and (type(change["before_finish"]) is not bool or end != day):
+        raise ValueError("before_finish requires a boolean and completion on the same day as the opening version change")
+    outcome = None
+    if end is not None and end <= due <= as_of:
+        if end < day or change.get("before_finish") is False:
+            outcome = "completed_before"
+        elif day < end or change.get("before_finish") is True:
+            outcome = "completed_after"
+        else:
+            outcome = "completed_order_unknown"
+    return day, outcome
 
 
 def score_comparison_pairs(records):
@@ -411,12 +430,16 @@ def summarize(data):
     app_versions = {}
     first_step_blocks = {}
     first_action_timing = {}
+    version_changes = dict.fromkeys(("observed", "during_window", "completed_before",
+                                    "completed_after", "completed_order_unknown"), 0)
+    changes_around_switch = {key: {"observed": 0, "passed": 0}
+                             for key in ("before", "after", "order_unknown")}
     starts = {}
     for item in trials:
         check_keys(item, ("id", "channel", "starter", "shared_scene", "platform", "app_version",
                           "started_on", "first_action", "first_action_observation", "finished_on",
                           "completion_reported_on", "completion_claimed_on", "no_completion_reported_on", "incomplete_progress",
-                          "first_step_block", "cross_cohort_id_pending",
+                          "first_step_block", "cross_cohort_id_pending", "opening_version_change",
                           "change", "changes", "return"), "trial")
         channel = item.get("channel", "unspecified")
         if not isinstance(channel, str) or not re.fullmatch(r"[a-z0-9-]{1,32}", channel):
@@ -461,6 +484,13 @@ def summarize(data):
             end = read_day(item["finished_on"], "finished_on")
             if not start <= end <= as_of:
                 raise ValueError("finished_on is outside the observed interval")
+        switch_day = None
+        if "opening_version_change" in item:
+            switch_day, outcome = opening_version_change(item, start, due, end, as_of)
+            version_changes["observed"] += 1
+            version_changes["during_window"] += switch_day <= due
+            if outcome is not None:
+                version_changes[outcome] += 1
         if "completion_reported_on" in item:
             completed_report = read_day(item["completion_reported_on"], "completion_reported_on")
             if end is None or not end <= completed_report <= as_of:
@@ -528,11 +558,18 @@ def summarize(data):
 
         observed_changes = trial_changes(item, start, as_of)
         change_participants += bool(observed_changes)
-        for change in observed_changes:
+        for observed_on, change in observed_changes:
             changes += 1
             outcome = score_required_checks(change, CHANGE_SCORES)
             good_changes += outcome is True
             unscored_changes += outcome is None
+            if switch_day is not None:
+                timing = "order_unknown"
+                if observed_on is not None and observed_on != switch_day:
+                    timing = "before" if observed_on < switch_day else "after"
+                counts = changes_around_switch[timing]
+                counts["observed"] += 1
+                counts["passed"] += outcome is True
             for key, counts in change_checks.items():
                 result = change.get(key)
                 counts["passed"] += result is True
@@ -583,6 +620,11 @@ def summarize(data):
             starter: summarize_first_action_timing(group) for starter, group in sorted(first_action_timing.items())
         },
         "seven_day_completion": ratio(finished, seven_day_eligible),
+        "opening_version_changes": version_changes,
+        "replanning_around_opening_version_change": {
+            key: ratio(counts["passed"], counts["observed"])
+            for key, counts in changes_around_switch.items()
+        },
         "seven_day_outcomes_by_first_action": outcomes_by_first_action,
         "seven_day_late_reports": seven_day_late_reports,
         "completion_claims_pending": completion_claims_pending,

@@ -707,6 +707,64 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertEqual(updated["seven_day_late_reports"], 1)
         self.assertEqual(summarize_cumulative([revised])["unique_completed"], 1)
 
+    def test_opening_version_changes_keep_attribution_without_changing_completion(self):
+        trial = {"started_on": "2026-12-01", "finished_on": "2026-12-05"}
+        rows = [
+            {**trial, "id": "P-0001", "opening_version_change": {"day": "2026-12-09"}},
+            {**trial, "id": "P-0002", "opening_version_change": {"day": "2026-12-04"}},
+            {**trial, "id": "P-0003", "opening_version_change": {"day": "2026-12-05"}},
+            {**trial, "id": "P-0004", "opening_version_change": {"day": "2026-12-05", "before_finish": True}},
+            {**trial, "id": "P-0005", "opening_version_change": {"day": "2026-12-05", "before_finish": False}},
+            {**trial, "id": "P-0006"},
+            {"id": "P-0007", "started_on": "2026-12-08", "finished_on": "2026-12-10",
+             "opening_version_change": {"day": "2026-12-09"}},
+            {"id": "P-0008", "started_on": "2026-12-01", "opening_version_change": {"day": "2026-12-05"}},
+        ]
+        report = summarize({"as_of": "2026-12-12", "trials": rows})
+        self.assertEqual(report["opening_version_changes"], {
+            "observed": 7, "during_window": 6, "completed_before": 2,
+            "completed_after": 2, "completed_order_unknown": 1,
+        })
+        self.assertEqual(report["seven_day_completion"]["numerator"], 6)
+        self.assertEqual(report["seven_day_completion"]["denominator"], 7)
+        self.assertEqual(report["pending_seven_day_finished"], 1)
+        output = render(report)
+        self.assertIn("换版前完成 2 人，换版后完成 2 人，同日先后待核 1 人", output)
+        self.assertNotIn("P-000", output)
+
+    def test_replans_are_split_only_when_order_relative_to_opening_change_is_known(self):
+        good = dict.fromkeys(("preserved", "affected_only", "actionable"), True)
+        report = summarize({"as_of": "2026-12-12", "trials": [
+            {"id": "P-0001", "started_on": "2026-12-01", "opening_version_change": {"day": "2026-12-05"},
+             "changes": [
+                {"event": 1, "observed_on": "2026-12-04", "scores": good},
+                {"event": 2, "observed_on": "2026-12-05", "scores": good},
+                {"event": 3, "observed_on": "2026-12-06", "scores": {"preserved": False}},
+             ]},
+            {"id": "P-0002", "started_on": "2026-12-01", "opening_version_change": {"day": "2026-12-05"},
+             "change": {}},
+            {"id": "P-0003", "started_on": "2026-12-01", "change": good},
+        ]})
+        self.assertEqual(report["replanning_around_opening_version_change"], {
+            "before": {"numerator": 1, "denominator": 1, "percent": 100.0},
+            "after": {"numerator": 0, "denominator": 1, "percent": 0.0},
+            "order_unknown": {"numerator": 1, "denominator": 2, "percent": 50.0},
+        })
+        self.assertEqual(report["replanning"]["denominator"], 5)
+        self.assertEqual(report["replanning"]["numerator"], 3)
+        self.assertIn("换版前 1/1（100%），换版后 0/1（0%），顺序待核 1/2（50%）", render(report))
+
+    def test_opening_version_change_rejects_out_of_range_or_ambiguous_inputs(self):
+        trial = {"id": "P-0001", "started_on": "2026-12-01", "finished_on": "2026-12-05"}
+        for change, reason in (
+            ({"day": "2026-11-30"}, "outside the observed interval"),
+            ({"day": "2026-12-13"}, "outside the observed interval"),
+            ({"day": "2026-12-04", "before_finish": True}, "on the same day"),
+            ({"day": "2026-12-05", "before_finish": 1}, "requires a boolean"),
+        ):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, reason):
+                summarize({"as_of": "2026-12-12", "trials": [{**trial, "opening_version_change": change}]})
+
     def test_completion_claim_requires_an_observed_report_and_no_verified_date(self):
         trial = {"id": "P-0001", "started_on": "2026-12-01", "completion_claimed_on": "2026-12-08"}
         for invalid in ({"completion_claimed_on": "2026-11-30"}, {"completion_claimed_on": "2026-12-11"},
