@@ -61,7 +61,7 @@ body:
     id: candidate
     attributes:
       label: 使用的开局链接或文件名
-      description: 网页开局可填页面链接，用下载包可以填「先读这里.txt」里的来源链接和开局文件名。旧下载包也可以填发行版本和文件名。只记得计划名称也可以写。
+      description: 固定指南的「回报试用」会带上开局来源，先看一眼是否是你用的那条。也可填网页链接，或下载包「先读这里.txt」里的来源链接和开局文件名。只记得计划名也可以写。
   - type: input
     id: channel
     attributes:

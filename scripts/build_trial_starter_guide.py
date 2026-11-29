@@ -3,9 +3,11 @@ import argparse
 import re
 import subprocess
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
-from build_life_plans import PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT
+from build_life_plans import (
+    PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
+)
 from verify_candidate import REPOSITORY, read_candidate
 
 
@@ -23,15 +25,35 @@ def copied_blocks(markdown):
     return blocks
 
 
+def report_link(repository, starter_url):
+    query = urlencode({"template": "seven-day-trial.yml", "candidate": starter_url})
+    return f"[回报试用]({repository}/issues/new?{query})"
+
+
 def make_guide(copies, candidate, public, repository):
     candidate_root = f"{repository}/blob/{candidate}"
     public_root = f"{repository}/blob/{public}"
+    custom = f"{candidate_root}/README.md#{quote('一句话在小豆里开始')}"
     lines = [
         "## 手机可复制的固定开局", "",
         "选一个目标，点开后复制对应代码块。把整段发到小豆独立 App 的新对话。",
-        "右侧链接表示该固定公开版本的代码块内容相同。", "",
-        f"[自填目标的通用开局]({candidate_root}/README.md#一句话在小豆里开始)", "",
+        "「同版公开开局」表示该固定公开版本的代码块内容相同。",
+        "发出开局后可自愿点「回报试用」，链接只代填开局来源。", "",
+        f"[自填目标的通用开局]({custom}) · {report_link(repository, custom)}", "",
+        "### 五个常用场景", "",
     ]
+    scene_markdown = SCENE_COPY_PAGE.read_text(encoding="utf-8")
+    scenes_page = SCENE_COPY_PAGE.relative_to(ROOT).as_posix()
+    for scene, title in SCENE_TITLES.items():
+        filename = SCENE_FILES[scene].name
+        text = (copies / "life-plans" / filename).read_text(encoding="utf-8").rstrip("\n")
+        heading = f"## {title}\n\n[打开纯文本](./{filename})\n\n"
+        if f"{heading}\x60\x60\x60text\n{text}\n\x60\x60\x60" not in scene_markdown:
+            raise ValueError(f"Scenario copy block does not match the checked text: {scene}")
+        starter_url = f"{candidate_root}/{scenes_page}#{quote(title)}"
+        lines.append(f"- [{title}]({starter_url}) · {report_link(repository, starter_url)}")
+    lines.append("")
+
     covered = set()
     for chapter in PLAN_FILES:
         category = chapter.read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
@@ -51,10 +73,11 @@ def make_guide(copies, candidate, public, repository):
                 raise ValueError(f"Candidate copy block does not match the checked text: {plan_id}")
             covered.add(plan_id)
             public_match = public_blocks.get(plan_id)
-            line = f"- [{plan_id} · {title}]({candidate_root}/{name}#{anchor})"
+            starter_url = f"{candidate_root}/{name}#{anchor}"
+            line = f"- [{plan_id} · {title}]({starter_url})"
             if public_match and public_match[2] == text:
                 line += f" · [同版公开开局]({public_root}/{name}#{public_match[1]})"
-            lines.append(line)
+            lines.append(f"{line} · {report_link(repository, starter_url)}")
         lines.append("")
     if covered != PLAN_STARTER_FILES.keys():
         raise ValueError("The trial guide must contain each life plan once")

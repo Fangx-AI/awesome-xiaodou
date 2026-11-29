@@ -3,8 +3,9 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from urllib.parse import parse_qs, unquote, urlsplit
 
-from build_life_plans import PLAN_STARTER_FILES, ROOT
+from build_life_plans import PLAN_STARTER_FILES, ROOT, SCENE_FILES
 from build_trial_starter_guide import copied_blocks, make_guide
 from verify_candidate import REPOSITORY
 
@@ -15,7 +16,7 @@ class TrialStarterGuideTest(unittest.TestCase):
         self.addCleanup(self.folder.cleanup)
         self.copies = Path(self.folder.name)
         (self.copies / "life-plans").mkdir()
-        for path in PLAN_STARTER_FILES.values():
+        for path in (*PLAN_STARTER_FILES.values(), *SCENE_FILES.values()):
             (self.copies / "life-plans" / path.name).write_bytes(path.read_bytes())
 
     def test_only_public_blocks_with_the_same_text_get_the_same_version_link(self):
@@ -34,6 +35,29 @@ class TrialStarterGuideTest(unittest.TestCase):
         p23 = next(line for line in doc.splitlines() if line.startswith("- [P23"))
         self.assertIn(f"/blob/{'a' * 40}/prompts/life-plans/household.md#p23--", p23)
         self.assertNotIn("同版公开开局", p23)
+
+    def test_report_link_only_prefills_the_exact_opener(self):
+        with patch("build_trial_starter_guide.subprocess.run",
+                   return_value=subprocess.CompletedProcess([], 128, stdout=b"")):
+            doc = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
+        routes = [line for line in doc.splitlines() if "[回报试用]" in line]
+        self.assertEqual(len(routes), 36)
+        for line in routes:
+            opener = line.split("](", 1)[1].split(")", 1)[0]
+            form = line.rsplit("[回报试用](", 1)[1].removesuffix(")")
+            target = urlsplit(form)
+            source = urlsplit(opener)
+            self.assertEqual(target.netloc, source.netloc)
+            self.assertEqual(target.path, "/Fangx-AI/awesome-xiaodou/issues/new")
+            self.assertIn(f"/blob/{'a' * 40}/", source.path)
+            self.assertEqual(parse_qs(target.query), {"template": ["seven-day-trial.yml"], "candidate": [opener]})
+        scene = next(line for line in routes if line.startswith("- [学英语]("))
+        self.assertIn("/prompts/life-plans/scenes.md#学英语", unquote(scene))
+
+    def test_scenario_has_to_match_the_plain_text_copy(self):
+        (self.copies / "life-plans" / "scene-english.txt").write_text("changed", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "checked text: english"):
+            make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
 
     def test_candidate_has_to_match_the_plain_text_copy(self):
         (self.copies / "life-plans" / "p01.txt").write_text("changed", encoding="utf-8")
