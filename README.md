@@ -26,6 +26,8 @@
 
 现成计划可以直接发到小豆新对话。有自己的目标，就[打开通用短开局](prompts/xiaodou-general-short-start.md)，把第二行换成你要办的事。
 
+手机上长消息没发全？可以在原对话改用[健身短开局](prompts/life-plans/scenes.md#健身短开局)、[自律阅读短开局](prompts/life-plans/scenes.md#自律阅读短开局)或[留学短开局](prompts/life-plans/scenes.md#留学短开局)。
+
 **想制定减肥计划？** 复制下方代码块全文。也可以[单独打开这段短开局](prompts/xiaodou-short-start.md#一个月减肥计划)，或[复制含详细流程的版本](prompts/life-plans/scenes.md#减肥)。
 
 ```text

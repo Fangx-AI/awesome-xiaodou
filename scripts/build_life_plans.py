@@ -30,6 +30,7 @@ SCENES = {
     "study-abroad": ("P11", "朕准备申请留学，先帮我核对选校条件和当届申请时间。"),
 }
 SCENE_FILES = {scene: PLAN_COPY_DIR / f"scene-{scene}.txt" for scene in SCENES}
+SCENE_SHORT_FILES = {scene: PLAN_COPY_DIR / f"scene-{scene}-short.txt" for scene in ("fitness", "reading", "study-abroad")}
 SCENE_TITLES = {"weight": "减肥", "fitness": "健身", "reading": "自律阅读", "english": "学英语", "study-abroad": "留学"}
 SCENE_COPY_PAGE = PLAN_COPY_DIR / "scenes.md"
 SHARE_CARDS = ROOT / "docs/share-cards.md"
@@ -201,6 +202,9 @@ def copy_packs():
         "# 五个场景 · 一句话开局", "",
         "点对应代码块右上角的复制按钮，把全文发到小豆 App 的新对话。想用自己的情况，可以改最后一行。", "",
         " · ".join(f"[{title}](#{title})" for title in SCENE_TITLES.values()), "",
+        "粘贴长开局发不全？" + " · ".join(
+            f"[{SCENE_TITLES[scene]}短开局](#{SCENE_TITLES[scene]}短开局)" for scene in SCENE_SHORT_FILES
+        ), "",
     ]
     for scene, (plan_id, goal) in SCENES.items():
         opener = SCENE_FILES[scene]
@@ -209,6 +213,13 @@ def copy_packs():
             f"## {SCENE_TITLES[scene]}", "",
             f"[打开纯文本](./{opener.name})", "",
             "```text", copies[opener].rstrip(), "```", "",
+        ])
+    for scene, opener in SCENE_SHORT_FILES.items():
+        text = opener.read_text(encoding="utf-8").strip()
+        scene_rows.extend([
+            f"## {SCENE_TITLES[scene]}短开局", "",
+            f"[打开纯文本](./{opener.name})", "",
+            "```text", text, "```", "",
         ])
     copies[SCENE_COPY_PAGE] = "\n".join(scene_rows)
     return copies
@@ -274,6 +285,7 @@ def app_pack_files(copies, source_commit=None):
         f"第一次用？打开「{APP_SCENE_DIR}」，选一件现在想做的事。",
         " · ".join(SCENE_TITLES.values()), "",
         "想快速开始一个月的减肥计划，可打开「减肥短开局.txt」。",
+        "「五个常用开局」还收录 " + "、".join(f"「{SCENE_TITLES[scene]}短开局.txt」" for scene in SCENE_SHORT_FILES) + "。",
         "只想先练一次英语会议开场，可打开「三分钟英语开局.txt」。",
         "想聊近况或读一支签，可打开「御前问签开局.txt」。",
         "1. 打开对应的文本文件，把全文复制下来。",
@@ -299,6 +311,10 @@ def app_pack_files(copies, source_commit=None):
         f"{APP_SCENE_DIR}/{title}.txt": copies[SCENE_FILES[scene]]
         for scene, title in SCENE_TITLES.items()
     }
+    files.update({
+        f"{APP_SCENE_DIR}/{SCENE_TITLES[scene]}短开局.txt": path.read_text(encoding="utf-8")
+        for scene, path in SCENE_SHORT_FILES.items()
+    })
     files["通用开局.txt"] = (ROOT / "prompts/xiaodou-start.txt").read_text(encoding="utf-8")
     files["通用短开局.txt"] = GENERAL_SHORT_STARTER.read_text(encoding="utf-8")
     files["减肥短开局.txt"] = WEIGHT_SHORT_STARTER.read_text(encoding="utf-8")
