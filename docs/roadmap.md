@@ -6,7 +6,7 @@
 
 想试用，先从[首页选一个开局](../README.md#一句话在小豆里开始)。想对照版本，可直接查看[最新发布](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest)、[核对过的兼容范围](compatibility.md)或[更新与换回开局](install.md#change-starter-version)。
 
-GitHub 快照采集于 2026-11-29 18:55（北京时间）。
+GitHub 快照采集于 2026-11-29 19:45（北京时间）。
 
 | 观测项 | 接口结果 |
 | --- | --- |
@@ -14,10 +14,10 @@ GitHub 快照采集于 2026-11-29 18:55（北京时间）。
 | 仓库浏览 | 68 次，31 个独立访客。2026-11-14 至 2026-11-27（UTC） |
 | 仓库克隆 | 271 次，115 个独立克隆者。2026-11-14 至 2026-11-27（UTC） |
 | 首页浏览 | 44 次，26 个独立访客。取 GitHub 热门页面列表的仓库首页一项。 [仓库首页](https://github.com/Fangx-AI/awesome-xiaodou#readme) |
-| 最新版附件下载 | 手机开局包 0，完整技能包 0。 [发布版本 skill-v2.6.85](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.85) |
+| 最新版附件下载 | 手机开局包 0，完整技能包 0。 [发布版本 skill-v2.6.88](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.88) |
 | 公开反馈 | 已检查的 7 个反馈标签均为 0 帖。统计范围包含已关闭的帖子。 [试用回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Aseven-day-trial) |
 
-与 2026-11-29 17:14（北京时间）的快照相比，浏览和克隆的返回日期及总计均相同。
+与 2026-11-29 18:55（北京时间）的快照相比，浏览和克隆的返回日期及总计均相同。
 
 浏览器已核对 320px、390px 和桌面宽度的复制路径，30 个计划均有同版纯文本开局。项目登记的 App 真机测试仍为 0，首次任务完成尚待核对。 [查看使用状态](compatibility.md) · [真机登记](field-tests/README.md)
 
