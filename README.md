@@ -235,7 +235,9 @@
 
 ## 玩法目录
 
-[51 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [49 个社区案例与出处](docs/catalog.md)
+[52 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [50 个社区案例与出处](docs/catalog.md)
+
+收藏很多，还没想好拍什么？用两三条自己的素材笔记，先挑一个能拍的角度。 [从抖音素材找选题](playbooks/50-douyin-saved-topic.md)
 
 <details>
 <summary>下载、试用记录与建设计划</summary>

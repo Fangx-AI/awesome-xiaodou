@@ -48,3 +48,4 @@
 47,飞书会签待办，分清自己办完和整项办完,办公与个人管理,作者实测：普通待办和会签待办返回不同状态,S35,False,playbooks/47-feishu-shared-tasks.md
 48,只跟进我交代的事，先报重要卡点,办公与个人管理,作者实测：未完成事项与营销提示同时出现,S26,False,playbooks/48-followup-priorities.md
 49,把会议里的决定变成可交接的任务,办公与个人管理,作者实测：从周会文档整理后续工作,S39,False,playbooks/49-meeting-handoff.md
+50,从自己的抖音素材找一个能拍的选题,创作与内容整理,作者实测：从关联账号的内容记录筛选题素材并整理成表,S28,False,playbooks/50-douyin-saved-topic.md
