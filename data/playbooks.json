@@ -664,5 +664,14 @@
     "sources": ["S41", "S42", "S43"],
     "evidence": "作者体验：小豆曾推荐东馆展览；馆方原文可核展馆、展期与参观规则",
     "self_tested": false
+  },
+  {
+    "id": "52",
+    "title": "今晚记一笔，生成当天消费小结",
+    "path": "playbooks/52-expense-check-in.md",
+    "category": "办公与个人管理",
+    "sources": ["S49"],
+    "evidence": "社区楼主自报：到点提醒记账、记完后整理当日消费",
+    "self_tested": false
   }
 ]
