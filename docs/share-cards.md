@@ -279,6 +279,8 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD
 
 斯坦福研究生招生 FAQ 说明自填成绩可用于初审。MIT 研究生教育办公室提醒按院系要求核对正式成绩的核验截止。小豆会先查你所申请项目的当届说明。 [斯坦福成绩 FAQ](https://gradadmissions.stanford.edu/apply/faq) · [MIT 语言成绩核验要求](https://oge.mit.edu/graduate-admissions/admissions-policies/elp-test-requirement/)
 
+**同一个老师给两份申请写信。** A 项目显示已收到，B 项目仍在等，就分别记下来。B 项目快截止时，只核对这一份。MIT 的研究生申请指南说明，不同申请各自需要推荐信，延迟是否接受要查院系政策。 [MIT 推荐信递交说明](https://oge.mit.edu/graduate-admissions/applications/letters-of-recommendation/)
+
 [下载或开通小豆](install.md#下载和开通) · [查看留学申请计划](../skills/xiaodou-skill/references/life-plans/learning.md#p11--留学申请与选校)
 
 <details>
