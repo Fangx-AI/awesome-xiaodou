@@ -6,11 +6,12 @@
 
 | 想办的事 | 这版怎么帮你 | 开局与版本 |
 | --- | --- | --- |
+| 停了一阵，想继续健身 | 工作忙错过几次，从熟悉动作接回。伤后恢复时先核对能做的动作和范围，保留原来完成的训练。 | [新手力量与体能](../prompts/life-plans/health.md#p02--新手力量与体能) |
 | 自学 Excel | 跟完教程后换一张新表试做。先核对每类小计，再改一笔检查结果能否更新，知道哪一步已经能独立完成。 | [零基础自学开局](../prompts/life-plans/learning.md#p10--零基础自学一项技能) |
 | 排一个雨天周末 | 把门票、交通和必付材料费放进同一笔账，只留下能核对营业和预算的选项。 | [安排雨天周末](../playbooks/53-rainy-weekend.md) |
 | 今晚记一笔 | 记一笔实际消费，就能整理当天小结。漏项留待补，补记昨天只更新昨天。 | [记账与消费小结](../playbooks/52-expense-check-in.md) |
 | 练英语 | 小豆先等你独立答完旧题，再用新题检查能不能独立用上。看过例句、靠提示答出、自己答出分别记录。 | [英语开局](../prompts/life-plans/scenes.md#学英语) · [v2.6.45](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.45) |
-| 停练后恢复健身 | 从上次实际做完的训练接起。换了阻力带时，能比较的动作继续沿用进度，受影响的动作重新摸底。 | [健身开局](../prompts/life-plans/scenes.md#健身) · [v2.6.44](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.44) |
+| 换了一条阻力带 | 能比较的动作继续沿用进度，受器材变化影响的动作重新核对。 | [健身开局](../prompts/life-plans/scenes.md#健身) · [v2.6.44](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.44) |
 | 选日程里的空档 | 读不到完整日历时，按你提供的空闲和忙碌时段先筛一遍，其余时段标为待核。 | [日程核对](../playbooks/03-calendar-check.md#先用手填的忙碌时段) · [v2.6.43](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.43) |
 | 排留学申请 | 多所学校截止日看起来一样时，按各自官方时区换算时间，分开核对每所学校的材料状态。 | [留学开局](../prompts/life-plans/scenes.md#留学) · [v2.6.42](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.42) |
 | 安排下周 | 先用你下周实际有的空档安排优先事项，写清哪些未完成的事顺延、哪些已经做完。 | [每周回顾开局](share-cards.md#每周回顾) · [v2.6.41](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.41) |
