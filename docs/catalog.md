@@ -59,7 +59,7 @@
 
 | 编号 | 玩法 | 证据状态 | 来源 |
 | --- | --- | --- | --- |
-| 06 | [日常健康信息汇总](../playbooks/06-health-summary.md) | 第三方记录读取睡眠与创建健康日报，实际订阅送达待测 | S2, S5, S24, S31, S37 |
+| 06 | [日常健康信息汇总](../playbooks/06-health-summary.md) | 第三方记录读取睡眠与创建健康日报，实际订阅送达待测 | S2, S5, S24, S31, S37, S44 |
 | 07 | [行业动态早报](../playbooks/07-daily-brief.md) | 社区文章 | S4 |
 | 13 | [追踪游戏和赛事动态](../playbooks/13-interest-updates.md) | 作者体验分享 | S5, S26 |
 | 16 | [跟进演出开票](../playbooks/16-ticket-alert.md) | 媒体任务创建记录 | S6, S33 |
