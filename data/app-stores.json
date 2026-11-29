@@ -1,18 +1,20 @@
 {
   "apple": {
     "check": "success",
-    "observed_on": "2026-11-28",
+    "observed_on": "2026-11-29",
     "listing": {
       "version": "15.9.0",
-      "minimum_ios": "15.0"
+      "minimum_ios": "15.0",
+      "version_date": "2026-11-24"
     }
   },
   "xiaomi": {
     "check": "success",
-    "observed_on": "2026-11-28",
+    "observed_on": "2026-11-29",
     "listing": {
       "version": "16.0.0",
-      "download_maintenance": true
+      "download_maintenance": true,
+      "version_date": "2026-11-27"
     }
   }
 }
