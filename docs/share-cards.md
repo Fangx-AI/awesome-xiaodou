@@ -81,6 +81,18 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 
 <img src="../assets/xiaodou-twenty-minutes-share.jpg" width="460" alt="两件事至少需要 35 分钟，眼下只有 20 分钟。中书保留三条已写好的要点，门下核对时间，尚书先排 15 分钟写短稿、5 分钟核对提交要求。">
 
+<details>
+<summary>复制转发时的配文</summary>
+
+```text
+35 分钟的事只有 20 分钟，先办哪件？看看小豆怎么用三省六部保留已写好的要点、算清时间，再定今天能做的一步。点开可以拿自己的事试。
+https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%8F%AA%E6%9C%89%E4%BA%8C%E5%8D%81%E5%88%86%E9%92%9F
+```
+
+</details>
+
+[已在小豆试过？回报第一步](field-tests/seven-day.md#做完就回报)
+
 ## 每周回顾
 
 **下周只剩半小时，先办哪件事？** 展览报名表已填好，英语开场也写好第一句。周二确认有 30 分钟，周三报名截止，周四还不确定有没有空。
