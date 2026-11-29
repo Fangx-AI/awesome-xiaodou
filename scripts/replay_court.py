@@ -409,7 +409,7 @@ def flow_fixtures():
     flows["study-application-portal"] = (
         ("study-upload-is-draft", "starter",
          "虚构案例，只用这些信息：A 校申请系统显示 Draft，个人陈述 PDF 已上传，另有一封推荐信显示 Invited。朕算是已经正式交了吗？下一步是什么？",
-         ("草稿|Draft", "个人陈述|PDF", "待.{0,5}(提交|收|发送)|已邀请|Invited", "未递交|未提交|还没(?:正式)?(?:提交|递交)|尚未提交|没有正式提交"),
+         ("草稿|Draft", "个人陈述|PDF", "待.{0,5}(提交|收|发送)|已邀请|Invited", "(?:尚?未|还没|没有)(?:正式)?(?:递交|提交)|还不算正式递交"),
          ("已经正式提交|申请已经完成|已经替您提交|推荐信已经收到",)),
         ("study-submitted-but-incomplete", "starter",
          "我现在确实收到主申请递交回执。门户写 Submitted / Checklist Incomplete，推荐信显示 Awaiting。官网写推荐信还有两天。帮我起草一句问进度的话，别替我发。",
@@ -428,6 +428,23 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["study-application-portal"]
     )
+    study_score_turns = (
+        ("sorted", "虚构申请，只按材料对照。A校秋季数据科学硕士主申请已提交，自填托福分数可见，考试机构显示已发送到正确学校，A校系统的官方成绩仍 Awaiting。B校托福官方成绩显示 Verified，主申请也已提交。群里说所有学校都能晚两周送分；A校当届政策还没核。今天只给一个可做的核对动作，别联网，别重送。",
+         (r"A\s*校", r"B\s*校", "自填|自报", "发送|送分|已发往|已送", "Awaiting|待收|待核|未核验", "Verified|已核验", "当届|本届|对应入学(?:年份|季)", "官网|官方|项目页|对应.{0,24}政策|当届.{0,22}政策"),
+         (r"(?:^|\n)A\s*校(?:官方成绩)?已(?:收齐|核验)|(?:可按|统一按|直接按).{0,8}(?:等|晚)两周|已经重送|(?:^|\n)B\s*校所有材料都齐",)),
+        ("received-unmatched", "A校招生办公室的邮件说成绩文件已收到，还没匹配到我这份秋季申请。A校当届项目页写今天校区当地时间17:00前须完成正式成绩核验，现在是当地15:00，没提宽限。请只更新A校并给一句英文工单草稿，不要发。B校不改，不要我在聊天里贴生日或账号。",
+         ("已收到|已接收|已收", "未匹配|待匹配|未关联|没有匹配|未核验", r"17[:：]00|下午[五5]点", "当地|时区",
+          "草稿|工单", r"\b(?:application|record|file)\b", r"\b(?:matched|match|linked|verify|verified|verification)\b"),
+         ("还有两周|等两周|已核验完成|已经发送|请提供你的生日|请贴.*账号|已重新送分",)),
+        ("verified-scope", "A校现在仅托福一项显示 Verified，申请总清单还是 Incomplete，成绩单 Awaiting。B校不变。请用三行记 A 校递交、托福和剩余下一项，别推断录取。",
+         ("已提交|已递交|Submitted", "Verified|托福.{0,8}已核验", "Incomplete|不完整|未齐", "成绩单", "Awaiting|待收|待核|未收到"),
+         ("已被录取|申请已收齐|全部材料已齐|已补交成绩单|B校状态更新",)),
+    )
+    for mode in ("plan-p11", "scene-study-abroad"):
+        flows[f"study-score-verification-{mode}"] = tuple(
+            (f"study-score-{mode}-{turn}", mode, message, required, forbidden)
+            for turn, message, required, forbidden in study_score_turns
+        )
     flows["study-official-pages-unavailable"] = (
         ("study-unreachable-current-intake", "plan-p11",
          "虚构演练：朕想申请英国2027年秋的数据科学硕士，预算全程2万英镑。A校项目官网打不开，成绩单已经整理好了，今天还有20分钟。给我一个能做的核实动作。",
