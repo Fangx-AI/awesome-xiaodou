@@ -160,10 +160,10 @@ def output_page(rows, now, failures, candidate_counts=None):
     lines = [
         "# 小豆玩法雷达", "",
         "这里收集近 7 天的公开新闻和社区线索。按 15 分钟排程，首页、玩法或来源更新时也会扫描。GitHub 定时运行可能延迟。"
-        "线索未变时，页面保留最近的内容快照。每次扫描的实际时间和读取结果见运行摘要。"
+        "线索未变时，页面保留最近的内容快照。打开运行记录中的最新一轮，摘要列出实际检查时间、入口读取结果和去重后的待整理线索。"
         "下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
         "已读原文并纳入玩法的报道可在来源登记里查到。", "",
-        "[回到玩法库](../README.md) · [查看最近一次扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml)"
+        "[回到玩法库](../README.md) · [查看扫描运行记录](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml)"
         " · [仅看自动定时扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml?query=event%3Aschedule)"
         " · [提交新玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new/choose)", "",
         "社区讨论：[观猹 · 小豆产品页](https://watcha.cn/products/xiao-dou) · [已整理的玩法更新](updates.md) · [来源登记](source-ledger.md)", "",
@@ -306,23 +306,28 @@ def main():
                 failures.append(label)
                 summary.append(f"- {label}：失败 ({type(error).__name__})")
     print("\n".join(summary))
-    if os.environ.get("GITHUB_STEP_SUMMARY"):
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as log:
+    previous = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else []
+    all_failed = len(failures) == len(FEEDS)
+    if all_failed:
+        queue = previous
+        result = f"入口均未读到，沿用上次保留的 {len(previous)} 条线索。"
+    else:
+        existing = json.loads((ROOT / "data/sources.json").read_text(encoding="utf-8"))
+        known_aliases = json.loads(ALIAS_CACHE.read_text(encoding="utf-8")) if ALIAS_CACHE.exists() else []
+        queue, recent_aliases = merge_queue(previous, scanned, existing, now, known_aliases)
+        QUEUE.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        ALIAS_CACHE.write_text(json.dumps(recent_aliases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        change = "线索列表有变动。" if queue != previous else "线索列表无变动。"
+        result = f"检索候选 {len(scanned)} 条，合并重复项并排除已登记来源后，近 7 天待整理 {len(queue)} 条。{change}"
+    if summary_path := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(summary_path, "a", encoding="utf-8") as log:
             log.write(f"## 数据源扫描\n\n实际检查时间 {now:%Y-%m-%d %H:%M}（北京时间）。"
                       f"读到 {len(FEEDS) - len(failures)}/{len(FEEDS)} 个入口。\n\n"
-                      + "\n".join(summary) + "\n")
-    previous = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else []
-    if len(failures) == len(FEEDS):
-        write_page(previous, now, failures, candidate_counts)
-        raise SystemExit("All feed requests failed; preserved the existing queue.")
-
-    existing = json.loads((ROOT / "data/sources.json").read_text(encoding="utf-8"))
-    known_aliases = json.loads(ALIAS_CACHE.read_text(encoding="utf-8")) if ALIAS_CACHE.exists() else []
-    queue, recent_aliases = merge_queue(previous, scanned, existing, now, known_aliases)
-    QUEUE.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    ALIAS_CACHE.write_text(json.dumps(recent_aliases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                      f"{result}\n\n" + "\n".join(summary) + "\n")
     write_page(queue, now, failures, candidate_counts)
-    print(f"Radar: {len(queue)} leads in the rolling queue.")
+    if all_failed:
+        raise SystemExit("All feed requests failed; preserved the existing queue.")
+    print(result)
 
 
 if __name__ == "__main__":

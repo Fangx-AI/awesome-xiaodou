@@ -199,6 +199,29 @@ class RadarTests(unittest.TestCase):
             self.assertIn("所有来源均未读到", status)
             self.assertIn("小豆已有体验笔记", status)
 
+    def test_run_summary_counts_raw_candidates_and_deduplicated_queue(self):
+        now = datetime.now(radar.CHINA).isoformat(timespec="minutes")
+        row = {"title": "实测小豆安排读书会", "url": "https://example.com/reading",
+               "published": now, "first_seen": now, "feed": "测试索引", "publisher": "示例"}
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "data").mkdir()
+            (root / "data/sources.json").write_text("[]", encoding="utf-8")
+            summary = root / "summary.md"
+            with patch.multiple(radar, ROOT=root, QUEUE=root / "queue.json", PAGE=root / "radar.md",
+                                ALIAS_CACHE=root / "aliases.json", FEEDS={"测试索引": "unused"}), \
+                    patch.object(radar, "collect", return_value=[row, row]), \
+                    patch.dict(radar.os.environ, {"GITHUB_STEP_SUMMARY": str(summary)}), \
+                    redirect_stdout(io.StringIO()):
+                radar.main()
+                radar.main()
+            report = summary.read_text(encoding="utf-8")
+            self.assertIn("读到 1/1 个入口", report)
+            self.assertIn("检索候选 2 条", report)
+            self.assertIn("近 7 天待整理 1 条", report)
+            self.assertIn("线索列表有变动", report)
+            self.assertIn("线索列表无变动", report)
+
 
 if __name__ == "__main__":
     unittest.main()
