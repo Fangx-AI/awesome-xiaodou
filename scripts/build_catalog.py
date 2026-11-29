@@ -69,7 +69,7 @@ def check_s0(run):
     trigger_evidence = [checks[name] for name in REMINDER_TRIGGER_EVIDENCE if name in checks]
     if '通过' in trigger_evidence:
         assert checks['reminder_triggered'] == '通过', 'record confirmed trigger evidence in the trigger result'
-    elif trigger_evidence:
+    else:
         assert checks['reminder_triggered'] != '通过', 'a passing trigger needs a confirmed execution record or delivery channel'
 
 def build():

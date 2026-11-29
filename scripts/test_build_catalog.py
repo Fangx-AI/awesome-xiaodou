@@ -30,6 +30,9 @@ class FieldTestCatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'confirmed task'):
             build_catalog.check_s0(self.record)
         self.record['checks']['reminder_created'] = '通过'
+        with self.assertRaisesRegex(AssertionError, 'confirmed execution record or delivery channel'):
+            build_catalog.check_s0(self.record)
+        self.record['checks']['reminder_execution'] = '通过'
         build_catalog.check_s0(self.record)
 
     def test_unknown_check_is_rejected(self):
