@@ -1,6 +1,10 @@
 # 小豆提示词库
 
-共 54 条。可按场景或编号选用。
+选一条，复制整个代码块到**小豆独立 App**的新对话。这里有 54 条指令。
+
+[下载与开通小豆](https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md#下载和开通) · [用自己的目标开始](https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/xiaodou-general-short-start.md#通用短开局) · [30 个生活计划](life-plans/README.md#选一个你想做的计划)
+
+[购物与消费](#购物与消费) · [办公与个人管理](#办公与个人管理) · [生活与出行](#生活与出行) · [长期跟进与兴趣](#长期跟进与兴趣) · [创作与内容整理](#创作与内容整理) · [健康与习惯](#健康与习惯) · [个人治理](#个人治理)
 
 ## 购物与消费
 

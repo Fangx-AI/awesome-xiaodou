@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from build_life_plans import (
-    APP_PACK_NAME, PLAN_FILES, PLAN_INDEX, SHARE_CARDS,
+    APP_PACK_NAME, PLAN_FILES, PLAN_INDEX, PUBLIC_REPOSITORY, SHARE_CARDS,
     app_pack_files, copy_packs, packaged_plan_index, render_share_openers,
 )
 
@@ -89,7 +89,15 @@ def main(output_folder, source_commit=None):
     for case in cases:
         groups.setdefault(case["category"], []).append(case)
 
-    markdown = ["# 小豆提示词库", "", f"共 {len(cases)} 条。可按场景或编号选用。", ""]
+    public_docs = f"{PUBLIC_REPOSITORY}/blob/main"
+    markdown = [
+        "# 小豆提示词库", "",
+        f"选一条，复制整个代码块到**小豆独立 App**的新对话。这里有 {len(cases)} 条指令。", "",
+        f"[下载与开通小豆]({public_docs}/docs/install.md#下载和开通) · "
+        f"[用自己的目标开始]({public_docs}/prompts/xiaodou-general-short-start.md#通用短开局) · "
+        "[30 个生活计划](life-plans/README.md#选一个你想做的计划)", "",
+        " · ".join(f"[{category}](#{category})" for category in groups), "",
+    ]
     routing = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2].strip()
     routing = routing.replace("[提示词库](references/prompts.md)", "下方的提示词库")
     routing = routing.replace("[30 个生活计划](references/life-plans/README.md)", "当前对话已加载的生活计划资料（如有）")
