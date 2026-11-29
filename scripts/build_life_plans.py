@@ -231,6 +231,7 @@ def render_share_openers(source):
 
     shared_starters = {
         "english": (ENGLISH_SHORT_STARTER, "试试「小豆皇帝模拟器」的三分钟英语练习。复制「开局」下面的内容，发到小豆独立 App 的新对话。"),
+        "weight": (WEIGHT_SHORT_STARTER, "想做一个月的减肥计划？复制「开局」下面的内容，发到小豆独立 App 的新对话。它会先问你现在的饮食、活动和空档，再排首周。"),
         "general": (GENERAL_SHORT_STARTER, "试试「小豆皇帝模拟器」。复制「开局」下面的内容，把第二行换成想办的事，发到小豆独立 App 的新对话。"),
     }
     direct = re.compile(r"^<!-- share-starter:([a-z]+) -->\n.*?^<!-- /share-starter -->$", re.M | re.S)
@@ -242,6 +243,7 @@ def render_share_openers(source):
         starter, instructions = shared_starters[name]
         return "\n".join([
             f"<!-- share-starter:{name} -->", "", "```text", instructions,
+            f"还没开通小豆？先看 {PUBLIC_REPOSITORY}/blob/main/docs/install.md",
             "", "开局", starter.read_text(encoding="utf-8").rstrip("\n"),
             "```", "", "<!-- /share-starter -->",
         ])
