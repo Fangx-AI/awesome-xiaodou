@@ -29,6 +29,8 @@
 
 `traffic_bucket_dates` 列出访问与克隆接口实际返回的首尾日期（UTC）。统计窗口仍是 GitHub 的滚动 14 天，日期桶没有返回的日子不自行补零。附件净增的 `download_change_status` 分别标出可比、无基线、附件更换与计数回退。只有可比时才给数值。 [GitHub 流量接口](https://docs.github.com/en/rest/metrics/traffic)
 
+`public_feedback_issues` 按反馈标签显示打开和关闭的公开 Issue 计数，只保存合计。一个帖子带多个反馈标签时，各标签各计一次。未采集这一字段的旧记录显示空值。公开帖子用于统计反馈量，启动、完成和改案有效样本由观察记录核对。 [GitHub Issue 接口](https://docs.github.com/en/rest/issues/issues#list-repository-issues)
+
 | 参照仓库 | 当日 Star 快照 | 可复用的产品做法 |
 | --- | ---: | --- |
 | Edict | 17,135 | README 用同一任务说明中书拟案、门下退回与最终回奏；小豆版用对话呈现，无需部署看板 |

@@ -9,6 +9,10 @@ from tempfile import NamedTemporaryFile
 
 REPOSITORY = "Fangx-AI/awesome-xiaodou"
 DOWNLOAD_ASSETS = ("xiaodou-app-starters.zip", "xiaodou-skill.zip")
+FEEDBACK_LABELS = (
+    "app-access", "cold-read", "mode-comparison", "playbook-submission",
+    "prompt-feedback", "s0-pilot", "seven-day-trial",
+)
 
 
 def github(path="", *, paginate=False):
@@ -28,6 +32,12 @@ def capture():
     clones = github("/traffic/clones")
     release = github("/releases/latest")
     release_pages = github("/releases?per_page=100", paginate=True)
+    issue_pages = github("/issues?state=all&sort=created&direction=asc&per_page=100", paginate=True)
+    feedback = {label: {"open": 0, "closed": 0} for label in FEEDBACK_LABELS}
+    issues = {issue["number"]: issue for page in issue_pages for issue in page if "pull_request" not in issue}
+    for issue in issues.values():
+        for label in {item["name"].lower() for item in issue["labels"]} & feedback.keys():
+            feedback[label][issue["state"]] += 1
     published_releases = {
         item["tag_name"]: {
             "id": item["id"],
@@ -55,6 +65,7 @@ def capture():
             "asset_downloads": {asset["name"]: asset["download_count"] for asset in release["assets"]},
         },
         "published_releases": published_releases,
+        "public_feedback_issues": feedback,
     }
 
 
@@ -112,6 +123,7 @@ def summarize(history, compare_from=None):
         "repository_traffic_window": {"views": view["count"], "unique_visitors": view["uniques"]},
         "repository_clone_window": {"clones": clone["count"], "unique_cloners": clone["uniques"]} if clone else None,
         "traffic_bucket_dates": bucket_dates,
+        "public_feedback_issues": latest.get("public_feedback_issues"),
         "zip_downloads": [],
     }
     prior_releases = prior.get("published_releases", {}) if prior else {}

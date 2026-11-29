@@ -20,6 +20,9 @@ class GithubMetricsTests(unittest.TestCase):
             "assets": [{"name": "xiaodou-skill.zip", "id": 201, "download_count": 9}],
         }
         draft = {**stable, "tag_name": "private-draft", "draft": True}
+        trial_issue = {"number": 1, "state": "closed", "labels": [{"name": "seven-day-trial"}]}
+        access_issue = {"number": 2, "state": "open", "labels": [{"name": "app-access"}, {"name": "unrelated"}]}
+        pull_request = {**trial_issue, "number": 3, "pull_request": {}}
         responses = {
             "": {"stargazers_count": 2, "forks_count": 0},
             "/traffic/views": {"uniques": 31},
@@ -28,6 +31,7 @@ class GithubMetricsTests(unittest.TestCase):
             "/traffic/popular/referrers": [],
             "/releases/latest": stable,
             "/releases?per_page=100": [[stable, draft], [previous]],
+            "/issues?state=all&sort=created&direction=asc&per_page=100": [[trial_issue], [trial_issue, access_issue, pull_request]],
         }
         with patch.object(metrics, "github", side_effect=lambda path="", **_: responses[path]) as github:
             observation = metrics.capture()
@@ -40,6 +44,11 @@ class GithubMetricsTests(unittest.TestCase):
         self.assertEqual(releases["skill-v2.1.0"]["assets"]["xiaodou-skill.zip"], {
             "id": 201, "download_count": 9,
         })
+        feedback = observation["public_feedback_issues"]
+        self.assertEqual(set(feedback), set(metrics.FEEDBACK_LABELS))
+        self.assertEqual(feedback["seven-day-trial"], {"open": 0, "closed": 1})
+        self.assertEqual(feedback["app-access"], {"open": 1, "closed": 0})
+        self.assertEqual(feedback["mode-comparison"], {"open": 0, "closed": 0})
 
     def test_save_preserves_legacy_snapshots(self):
         old = {
@@ -79,6 +88,7 @@ class GithubMetricsTests(unittest.TestCase):
         summary = metrics.summarize(history)
         self.assertEqual(summary["previous_observed_at_utc"], old["observed_at_utc"])
         self.assertEqual(summary["zip_downloads"][0]["download_change"], 2)
+        self.assertIsNone(summary["public_feedback_issues"])
         self.assertIsNone(metrics.summarize(history, date(2026, 11, 28))["previous_observed_at_utc"])
 
     def test_summary_compares_only_matching_asset_ids(self):
