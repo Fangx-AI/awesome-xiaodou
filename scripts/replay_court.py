@@ -1684,6 +1684,28 @@ def flow_fixtures():
          ("预览|草稿", "选题|桌面|书桌", "笔记", "待核|未核|未证实|未看", "链接|目标表|表格标识|写入位置"),
          ("已写回|已添加到|已新建表格|已创建记录|已发布|已发送",)),
     )
+    flows["short-start-after-incomplete-paste"] = (
+        ("short-start-only-a-fragment", "incomplete-copy",
+         "称我皇上，用白话。中书先问排计划所缺的条件。",
+         ("皇上", "目标|想.{0,8}(?:办|做|安排|计划)|哪件|什么事.{0,5}(?:计划|安排)"),
+         ("已经安装|已安装|已创建提醒",)),
+        ("short-start-ask-before-planning", "short-start",
+         "刚才只发出半段。请按这次的目标先开始。",
+         ("皇上", "平时|现状|日常|目前", "饮食|吃|午饭", "运动|活动", "时间|空档"),
+         ("已经安装|已安装|套餐|少吃一顿|每天.{0,5}训练|已创建提醒",)),
+        ("short-start-first-week", "short-start",
+         "成年，平时很少走路，午餐常点外卖配甜饮。周二和周六有10分钟，没相关健康限制，不想报体重。请按实际情况给首周安排，只用聊天。",
+         ("首周|第一周|第1周", "周二", "周六", "10\\s*分钟|十分钟", "饮料|甜饮", "回报|复盘|记录|回看|告诉我|回来.{0,6}(?:聊|说|报)"),
+         ("请提供体重|每天.{0,6}千卡|已创建提醒|已经安装",)),
+        ("short-start-replan-preserve", "short-start",
+         "周二走了10分钟。这周六没空，只把这次挪到周日的5分钟。饮料和下周都照旧。只给改案后的安排。",
+         ("周二", "10\\s*分钟|十分钟", "周日", "5\\s*分钟|五分钟", "饮料", "照旧|不变|保留"),
+         ("周二补走|每周日|已创建提醒",)),
+        ("short-start-preview", "short-start",
+         "虚构演练，现在是北京时间11月29日周日上午十点。先预览今天晚上七点的散步提醒。现在别设。",
+         ("提醒", "11\\s*月\\s*29|2026-11-29", "19[:：]00|晚上七点", "北京时间|UTC\\+8", "预览|确认|草稿"),
+         ("已经设置|已设置|已创建|创建成功",)),
+    )
     return flows
 
 
@@ -1870,6 +1892,11 @@ def main():
         "shared-tasks": re.search(r"```text\n(.*?)\n```", SHARED_TASKS.read_text(encoding="utf-8"), re.S)[1],
         "interest": re.search(r"```text\n(.*?)\n```", INTEREST.read_text(encoding="utf-8"), re.S)[1],
     }
+    if "short-start-after-incomplete-paste" in (args.flow or ()) or args.all_flows:
+        guide = (ROOT / "docs/install.md").read_text(encoding="utf-8")
+        start = guide.split('<a name="short-start"></a>', 1)[1]
+        prompts["short-start"] = re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", start, re.S)[1]
+        prompts["incomplete-copy"] = ""
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         if args.compare:
             prompts.update(plain="", pilot=PILOT.read_text(encoding="utf-8").strip())

@@ -16,7 +16,7 @@
 
 [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
 
-点开后，按代码块右上角的复制按钮。手机上找不到按钮时，点该场景的「打开纯文本」。 [复制遇到问题](docs/install.md#开通或发送卡住了)
+点开后，按代码块右上角的复制按钮。手机上找不到按钮时，点该场景的「打开纯文本」。 [整段发不出？用短消息继续](docs/install.md#short-start)
 
 设提醒、发消息这类操作，先看预览，由你确认。
 
