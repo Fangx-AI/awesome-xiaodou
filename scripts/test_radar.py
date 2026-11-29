@@ -55,6 +55,38 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(radar.classify_headline("实测小豆：替我打电话", "X"), "上手体验线索")
         self.assertEqual(radar.classify_headline("小豆帮大家梳理一下别人文章里的实测", "X"), "其他公开线索")
 
+    def test_product_name_does_not_match_food_in_the_feed_or_existing_queue(self):
+        self.assertIsNone(radar.classify_headline("三婶家包豆包，红小豆馅劲道粘糯吃着香"))
+        self.assertEqual(radar.classify_headline("实测豆包小豆：安排红小豆备餐"), "上手体验线索")
+        now = datetime(2026, 11, 29, 16, 0, tzinfo=radar.CHINA)
+        row = {"title": "豆包和红小豆馅", "url": "https://example.com/recipe", "publisher": "示例",
+               "published": now.isoformat(), "first_seen": now.isoformat(), "feed": "新闻"}
+        self.assertEqual(radar.merge_queue([row], [], [], now), ([], []))
+
+    def test_github_search_lists_recent_peer_repositories_and_keeps_first_seen(self):
+        now = datetime(2026, 11, 29, 16, 0, tzinfo=radar.CHINA)
+        label = radar.GITHUB_REPOS
+        peer = {"full_name": "Example/Plan-Skill", "description": "豆包旗下小豆的生活计划资料",
+                "pushed_at": "2026-11-29T07:00:00Z"}
+        data = {"incomplete_results": False, "items": [
+            peer, {**peer, "full_name": "fangx-ai/awesome-xiaodou"},
+            {**peer, "full_name": "Example/invite", "description": "豆包旗下小豆邀请码"},
+            {**peer, "full_name": "Example/food", "description": "豆包和红小豆馅"},
+            {**peer, "full_name": "Example/archive", "archived": True},
+            {**peer, "full_name": "Example/old", "pushed_at": "2026-11-20T07:00:00Z"},
+        ]}
+        with patch.object(radar, 'read_feed', return_value=json.dumps(data).encode()):
+            rows = radar.collect(label, radar.FEEDS[label], now)
+        self.assertEqual([row['title'] for row in rows], ['Example/Plan-Skill'])
+        self.assertEqual(rows[0]['published'], '2026-11-29T15:00+08:00')
+        self.assertIn('## GitHub 开源项目线索', radar.output_page(rows, now, []))
+        later = {**rows[0], 'published': now.isoformat(), 'first_seen': (now + timedelta(minutes=10)).isoformat()}
+        merged, _ = radar.merge_queue(rows, [later], [], now + timedelta(minutes=10))
+        self.assertEqual(merged, [{**later, 'first_seen': rows[0]['first_seen']}])
+        with patch.object(radar, 'read_feed', return_value=b'{"incomplete_results":true,"items":[]}'):
+            with self.assertRaisesRegex(ValueError, 'did not finish'):
+                radar.collect(label, radar.FEEDS[label], now)
+
     def test_mobile_urls_and_already_cataloged_headlines_are_deduplicated(self):
         now = datetime(2026, 11, 28, 12, 10, tzinfo=radar.CHINA)
         reviewed = [{"url": "https://www.sohu.com/a/1105688835_161795",

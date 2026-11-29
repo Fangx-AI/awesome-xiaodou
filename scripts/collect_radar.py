@@ -20,6 +20,8 @@ ALIAS_CACHE = ROOT / "data/radar-aliases.json"
 PAGE = ROOT / "docs/radar.md"
 CHINA = timezone(timedelta(hours=8))
 SCAN_TRIGGERS = {"schedule": "自动定时", "push": "仓库更新", "workflow_dispatch": "手动运行"}
+GITHUB_REPOS = "GitHub · 仓库搜索"
+PRODUCT_NAME = re.compile(r"(?<!红)小豆(?!包|馅|沙|粥|糕|饼)")
 
 
 def google(query):
@@ -41,6 +43,9 @@ FEEDS = {
     ),
     "Bing 新闻": "https://www.bing.com/news/search?" + urlencode(
         {"q": '"豆包" "小豆" 实测 玩法', "format": "rss"}
+    ),
+    GITHUB_REPOS: "https://api.github.com/search/repositories?" + urlencode(
+        {"q": '"小豆" "豆包" in:name,description fork:false', "sort": "updated", "per_page": 50}
     ),
     "华尔街见闻": "https://dedicated.wallstreetcn.com/rss.xml",
     "IT之家": "https://www.ithome.com/rss/",
@@ -109,6 +114,10 @@ def google_article(url):
 
 
 def classify_headline(title, publisher=""):
+    if publisher == GITHUB_REPOS:
+        return "GitHub 开源项目线索"
+    if "小豆" in title and not PRODUCT_NAME.search(title):
+        return None
     if re.search(
         r"抓码站|买码|卖码|邀请码(出售|交易|接力|互助|主要靠)|求.{0,8}邀请码|"
         r"邀请码.{0,12}(元|块|套利|炒|卖到|被抢疯)|邀请码\s*[:：]\s*[A-Z0-9]{5,12}\b|"
@@ -149,6 +158,8 @@ def read_feed(request):
 
 
 def collect(label, url, now):
+    if label == GITHUB_REPOS:
+        return collect_repositories(url, now)
     request = Request(url, headers={"User-Agent": "AwesomeXiaodou-Radar/1.0"})
     body = read_feed(request)
     if len(body) > 8_000_000 or b"<!DOCTYPE" in body.upper():
@@ -166,7 +177,7 @@ def collect(label, url, now):
             headline = headline[:-len(suffix)]
         description = item.findtext("description", "")[:1500]
         text = headline + " " + description
-        if "小豆" not in headline or not any(term in text for term in ("豆包", "字节", "个人助理", "Personal Agent")):
+        if not PRODUCT_NAME.search(headline) or not any(term in text for term in ("豆包", "字节", "个人助理", "Personal Agent")):
             continue
         try:
             link = canonical_url(item.findtext("link", ""))
@@ -185,6 +196,41 @@ def collect(label, url, now):
     return candidates
 
 
+def collect_repositories(url, now):
+    headers = {"User-Agent": "AwesomeXiaodou-Radar/1.0", "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28"}
+    request = Request(url, headers=headers)
+    if token := os.environ.get("GH_TOKEN"):
+        request.add_unredirected_header("Authorization", f"Bearer {token}")
+    body = read_feed(request)
+    if len(body) > 8_000_000:
+        raise ValueError("GitHub repository response is too large")
+    result = json.loads(body)
+    if (not isinstance(result, dict) or result.get("incomplete_results") is not False
+            or not isinstance(result.get("items"), list)):
+        raise ValueError("GitHub repository search did not finish")
+
+    candidates = []
+    current_repo = os.environ.get("GITHUB_REPOSITORY", "Fangx-AI/awesome-xiaodou").lower()
+    for item in result["items"]:
+        name, description = item.get("full_name", ""), item.get("description") or ""
+        if (not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", name)
+                or name.lower() == current_repo or item.get("archived") or item.get("fork")):
+            continue
+        if not PRODUCT_NAME.search(description) or "豆包" not in description or "邀请码" in description:
+            continue
+        try:
+            pushed = datetime.fromisoformat(item["pushed_at"]).astimezone(CHINA)
+        except (KeyError, TypeError, ValueError):
+            continue
+        if now - timedelta(days=7) <= pushed <= now:
+            candidates.append({"title": name, "url": f"https://github.com/{name}",
+                               "published": pushed.isoformat(timespec="minutes"),
+                               "first_seen": now.isoformat(timespec="minutes"),
+                               "feed": GITHUB_REPOS, "publisher": GITHUB_REPOS})
+    return candidates
+
+
 def markdown_text(value):
     return re.sub(r'([\\`*_\[\]~!|@])', r'\\\1', escape(value))
 
@@ -194,7 +240,7 @@ def output_page(rows, now, failures, candidate_counts=None, schedule_report=""):
         "# 小豆玩法雷达", "",
         "这里收集近 7 天的公开新闻和社区线索。GitHub 每 15 分钟排程，可能延迟或跳过。首页、玩法或来源更新也会触发扫描。"
         "线索和扫描结果未变时，页面保留最近的快照。扫描运行记录列出每一轮实际触发的时间和结果。"
-        "下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
+        "文章标索引发布时间，GitHub 项目标最近推送时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
         "抖音和 B 站公开链接带有明确视频编号时，按视频编号去重，B 站不同分 P 分别保留。"
         "LINUX DO 同一主题的不同语言链接合并，独立楼层链接保留。"
         "遇到 Google 新闻的跳转链接，可以用旁边的标题搜索找原文。"
@@ -226,7 +272,7 @@ def output_page(rows, now, failures, candidate_counts=None, schedule_report=""):
         lines.extend(["", "</details>", ""])
     if not succeeded:
         lines.extend(["所有来源均未读到，以下保留上一次线索。", ""])
-    groups = {"上手体验线索": [], "其他公开线索": []}
+    groups = {"上手体验线索": [], "GitHub 开源项目线索": [], "其他公开线索": []}
     for row in rows:
         category = classify_headline(row["title"], row["publisher"])
         if category:
@@ -327,7 +373,9 @@ def merge_queue(previous, scanned, existing, now, known_aliases=()):
         if current is None:
             by_group[identifier] = row
         else:
-            best = row if google_article(current["url"]) and not google_article(row["url"]) else current
+            best = row if (row["publisher"] == GITHUB_REPOS and (
+                               current["publisher"] != GITHUB_REPOS or row["published"] > current["published"])
+                           or google_article(current["url"]) and not google_article(row["url"])) else current
             by_group[identifier] = {**best, "first_seen": min(current["first_seen"], row["first_seen"])}
     queue = [{**row, "first_seen": history.get(key, (None, row["first_seen"]))[1]}
              for key, row in by_group.items()]

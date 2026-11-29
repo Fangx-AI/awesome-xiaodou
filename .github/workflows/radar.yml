@@ -66,6 +66,8 @@ jobs:
           } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Collect public feed leads
         id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/collect_radar.py
       - name: Check public storefronts
         if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
