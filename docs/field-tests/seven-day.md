@@ -36,9 +36,11 @@
 
 **在小豆里继续计划**，回原对话说实际做到哪里。条件变了，就说哪一项变了、哪些已经做完，再看看小豆排的新一步能不能照做。
 
-**愿意向项目回报试用结果**，登记过就在 GitHub 原帖留言。第一次回报可以[用同一张表登记和填结果][trial-form]，有观察者就直接告诉对方。
+### 向项目回报试用
 
-遇到小豆答偏、日历写入出错或提醒没响时，也可以[单独报告问题][problem-form]。有试用原帖的话，附上原帖链接就行。
+- **第一次回报**　[登记开局日期和进展][trial-form]。只写约定的第一步，以及做完日期、已做到哪或遇到什么卡点。发帖需要 GitHub 账号，填写内容公开可见。
+- **已经登记过**　打开 [你发过的七天试用帖][my-trials]，回原帖补一句。有人带你试用的话，也可以直接回报给对方。
+- **小豆答偏、日历写错或提醒没响**　[单独报告问题][problem-form]。一句话写用的开局、预期和实际结果即可。有试用原帖可以附链接。
 
 原对话找不到时，可以用记得的进度开新对话。已经登记试用的，补报时仍用原帖。 [复制恢复进度的开局](../install.md#resume-without-old-chat)
 
@@ -80,3 +82,4 @@ GitHub 登记和留言会公开显示你的账号。用「英语」「练习开�
 
 [trial-form]: https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=seven-day-trial.yml
 [problem-form]: https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml
+[my-trials]: https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+author%3A%40me+label%3Aseven-day-trial
