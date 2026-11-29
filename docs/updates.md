@@ -1,5 +1,20 @@
 # 小豆 Skill 更新记录
 
+## 2026-11-29 · 计划有变化，接着办
+
+从下面选一件你要做的事，打开对应开局，复制到**小豆独立 App**的对话。
+
+| 想办的事 | 这版怎么帮你 | 开局与版本 |
+| --- | --- | --- |
+| 练英语 | 小豆先等你独立答完旧题，再用新题检查能不能独立用上。看过例句、靠提示答出、自己答出分别记录。 | [英语开局](../prompts/life-plans/scenes.md#学英语) · [v2.6.45](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.45) |
+| 停练后恢复健身 | 从上次实际做完的训练接起。换了阻力带时，能比较的动作继续沿用进度，受影响的动作重新摸底。 | [健身开局](../prompts/life-plans/scenes.md#健身) · [v2.6.44](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.44) |
+| 选日程里的空档 | 读不到完整日历时，按你提供的空闲和忙碌时段先筛一遍，其余时段标为待核。 | [日程核对](../playbooks/03-calendar-check.md#先用手填的忙碌时段) · [v2.6.43](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.43) |
+| 排留学申请 | 多所学校截止日看起来一样时，按各自官方时区换算时间，分开核对每所学校的材料状态。 | [留学开局](../prompts/life-plans/scenes.md#留学) · [v2.6.42](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.42) |
+| 安排下周 | 先用你下周实际有的空档安排优先事项，写清哪些未完成的事顺延、哪些已经做完。 | [每周回顾开局](share-cards.md#每周回顾) · [v2.6.41](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.41) |
+| 给自己的目标做计划 | 用一段短消息，把目标和当前情况交给小豆。可以直接打开纯文本复制。 | [通用短开局](install.md#short-start-any-goal) · [v2.6.40](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.40) |
+| 把减肥计划接到下个月 | 分开记上月达成的次数和下月的新目标。先按实际做得到的频率排下一周。 | [月底续办示例](weight-first-week.md#月底怎么把进度接到下个月) · [v2.6.39](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.39) |
+| 等资料时先推进 | 把依赖资料的部分留作待补，先交一份能继续用的草稿，写清下一步怎么接。 | [任务起步开局](../prompts/life-plans/habits.md#p26--拖延任务的起步) · [v2.6.38](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.38) |
+
 ## 2026-11-29 · 晚饭少了一顿，买菜清单怎么改
 
 - 原来要备两顿，周四取消了，小豆保留已经买到的食材，只核对周二还缺什么。退款获准但没到账时，先按现在能花的钱排。 [复制备餐开局](../prompts/life-plans/health.md#p05--一周备餐与购物)
