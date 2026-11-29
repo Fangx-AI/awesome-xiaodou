@@ -63,6 +63,7 @@ https://github.com/Fangx-AI/awesome-xiaodou#start-in-xiaodou
 
 ```text
 试试「小豆皇帝模拟器」的三分钟英语练习。复制「开局」下面的内容，发到小豆独立 App 的新对话。
+还没开通小豆？先看 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md
 
 开局
 称我皇上，用白话。
@@ -78,12 +79,55 @@ https://github.com/Fangx-AI/awesome-xiaodou#start-in-xiaodou
 </details>
 
 <details>
+<summary>复制整段 · 一个月减肥计划</summary>
+
+<!-- share-starter:weight -->
+
+```text
+想做一个月的减肥计划？复制「开局」下面的内容，发到小豆独立 App 的新对话。它会先问你现在的饮食、活动和空档，再排首周。
+还没开通小豆？先看 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md
+
+开局
+称我皇上，用白话。
+朕想做一个月的减肥计划。
+中书先问目标、饮食、活动、空档，
+以及是否成年和相关健康限制。
+分几次答也行，只补问关键缺项。
+只想先做饮食或活动，就按选定的部分问和排。
+健康情况先问有无相关限制，有需要再问细节。
+身高和体重选填。
+条件够了直接排，跳过选填也能开始。
+是否成年或健康限制不明时，
+可先记日常习惯，等核对后再排减肥方案。
+需医疗判断时，先建议咨询专业人士。
+未成年、孕哺或涉及进食障碍时，先寻求专业支持，暂不排减重方案。
+门下核对目标和空档。
+尚书给四周路线、首周安排，
+说清第一步、完成标准和回报方式。
+空档不固定就按次数和时长排，不先定日期。
+后面几周按实际进展调整。
+只做一部分就照实记。
+商定新标准后，下次再用。
+改期保留已做的，说清哪项改、
+哪些安排照旧。
+明确暂停计划时保留进度，等我回来。
+续办按新条件排，不补暂停期间的安排。
+设提醒或发消息先预览，
+等我确认再做。
+```
+
+<!-- /share-starter -->
+
+</details>
+
+<details>
 <summary>复制整段 · 换成自己的目标</summary>
 
 <!-- share-starter:general -->
 
 ```text
 试试「小豆皇帝模拟器」。复制「开局」下面的内容，把第二行换成想办的事，发到小豆独立 App 的新对话。
+还没开通小豆？先看 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md
 
 开局
 称我皇上，用白话。
@@ -130,6 +174,15 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/life-plans/scenes.
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E6%AF%8F%E5%91%A8%E5%9B%9E%E9%A1%BE
 ```
 
+<a name="share-daily-check-in"></a>
+
+**朋友已经排了计划，想每天接着做**
+
+```text
+手头只有十分钟，就说「早朝，朕今天先办哪件？」小豆从现有计划里选一步。晚上回同一对话说「晚朝，帮我记一下今天做到哪」，做完多少就记多少。点开能复制这两句，已开通小豆独立 App 就能试。
+https://github.com/Fangx-AI/awesome-xiaodou#daily-check-in
+```
+
 **朋友还没开通小豆，想先了解怎么玩**
 
 ```text
@@ -148,7 +201,7 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 
 **两件事至少要 35 分钟，手头只有 20 分钟。** 工作短稿今天截止，已有三条要点。考证案例周五才考，完整做一题要 20 分钟。让小豆先算时间，再给出现在能做的一步。
 
-[打开通用短开局](../prompts/xiaodou-general-short-start.md) · [看三省六部怎么排](../README.md#二十分钟先办哪件) · [保存分享图](../assets/xiaodou-twenty-minutes-share.jpg)
+[打开通用短开局](../prompts/xiaodou-general-short-start.md) · [下载与开通小豆](install.md#下载和开通) · [看三省六部怎么排](../README.md#二十分钟先办哪件) · [保存分享图](../assets/xiaodou-twenty-minutes-share.jpg)
 
 <img src="../assets/xiaodou-twenty-minutes-share.webp" width="460" alt="两件事至少需要 35 分钟，眼下只有 20 分钟。中书保留三条已写好的要点，门下核对时间，尚书先排 15 分钟写短稿、5 分钟核对提交要求。">
 
