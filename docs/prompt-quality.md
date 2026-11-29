@@ -208,3 +208,5 @@
 用 `--flow household-limited-coverage-plan-p29 --flow household-limited-coverage-life --flow household-temporary-coverage-keeps-ownership` 回放家庭交接。取回包裹就记代取完成，确认拿走才记接收，外箱标签和订单不同只记为待核。原负责人单方提出长期改派，两条入口都保留先前分工。洗衣液已归位、无异常且原先约定归位即完成时直接结案。九轮通过并人工复核。使用 Codex CLI 和虚构分工。 [Fair Play 家庭任务卡](https://fairplaypolicy.org/the-cards/)
 
 用 `--flow evening-report-date-correction-starter --flow evening-report-date-correction-life --flow evening-report-date-correction-full` 回放跨午夜的晚朝。按用户约定用实际读完的日期计数。更正时把同一段从 29 日移到 28 日，29 日只保留翻书的准备记录。另一段读完但日期不明时单留待核，核实为 27 日后才计入当天。十二轮人工复核通过，补入「尚未开始阅读」的等义表述。使用 Codex CLI 和虚构日期，没有运行小豆独立 App。
+
+用 `--flow skill-learning-independent-transfer-plan-p10 --flow skill-learning-independent-transfer-life` 检查一份含退款的虚构样表。两个入口均保留跟教程做出的成果，另给陌生案例和验收条件。用户漏算退款时，只指出该笔和受影响的汇总，保留做对的类别。修正后记为提示后完成，独立运用留待新题检验。八轮人工复核通过，补入「净额」和「再核对独立能力」等义表述。使用 Codex CLI，没有打开实际 Excel 文件或小豆 App。 [IES 学习指导](https://ies.ed.gov/ncee/wwc/PracticeGuide/1/Published)
