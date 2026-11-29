@@ -42,7 +42,7 @@
 
 ```text
 哪件事想做，却一直没找到合适的第一步？试试小豆皇帝模拟器。打开链接复制「通用短开局」，把括号里的目标换成自己的事，发到小豆独立 App。小豆会先问会影响计划的情况，再和你定一步。做完或卡住了，愿意的话回我一句。
-https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md#short-start-any-goal
+https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/xiaodou-general-short-start.md
 ```
 
 **朋友想试一件小事，先从读一段开始**

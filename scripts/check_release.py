@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from zipfile import ZipFile
 
 from build_life_plans import (
-    APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES,
+    APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, GENERAL_SHORT_PAGE, GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES,
     PLAN_INDEX, PLAN_PACK_PAGE, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
     SHARE_CARDS, app_pack_files, copy_packs, packaged_plan_index, render_share_openers,
 )
@@ -32,7 +32,8 @@ def verify(archive, source_commit=None):
     assert quick + "\n" == text(ROOT / "prompts/xiaodou-short-start.txt"), "README quick start must match its copyable text"
     general = re.search(code_block, install_short.split('<a name="short-start-any-goal"></a>', 1)[1], re.MULTILINE | re.DOTALL)
     assert general and general[1] + "\n" == text(GENERAL_SHORT_STARTER), "General short start must match its copyable text"
-    assert "docs/install.md#short-start-any-goal)" in first_use, "README needs the general short fallback"
+    general_target = f"({GENERAL_SHORT_PAGE.relative_to(ROOT).as_posix()})"
+    assert general_target in first_use, "README needs the standalone general short opener"
     assert '<a name="full-start"></a>\n\n<details>' in first_use, "README full starter needs its own entry point"
     assert full == starter, "README full starter must match its copyable text"
     guide = text(ROOT / "docs/field-tests/pilot-s0.md")
@@ -42,9 +43,11 @@ def verify(archive, source_commit=None):
     assert pilot.startswith(starter + "\n\n"), "S0 opening must include the current starter"
     intro = readme.split("## 一句话在小豆里开始", maxsplit=1)[0]
     assert intro.startswith("# 小豆皇帝模拟器\n"), "README must identify the Skill at the top"
+    assert general_target in intro, "README intro needs the standalone general short opener"
     assert all(role in intro for role in ("中书省", "门下省", "尚书省", "六部")), "the court workflow belongs in the README intro"
 
     copies = copy_packs()
+    assert text(GENERAL_SHORT_PAGE) == copies[GENERAL_SHORT_PAGE], "Standalone short opener must match its generated page"
     share_page = text(SHARE_CARDS)
     assert share_page == render_share_openers(share_page, copies), "Share-card openers must match the released scene texts"
     gallery_path = SCENE_COPY_PAGE.relative_to(ROOT).as_posix()

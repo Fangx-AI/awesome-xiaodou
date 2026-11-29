@@ -14,6 +14,7 @@ ONLINE_PROMPTS = "../../../../prompts/"
 PUBLIC_REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 APP_PACK_NAME = "xiaodou-app-starters.zip"
 GENERAL_SHORT_STARTER = ROOT / "prompts/xiaodou-general-short-start.txt"
+GENERAL_SHORT_PAGE = GENERAL_SHORT_STARTER.with_suffix(".md")
 PLAN_FIELDS = ("触发", "中书立案", "门下核对", "尚书交办", "回奏", "依据")
 SCENES = {
     "weight": ("P01", "帮我制定一个减肥计划。"),
@@ -125,6 +126,13 @@ def copy_packs():
         raise ValueError("Each life-plan index entry must link to its Markdown opener, plain-text opener, and workflow")
     intro = "\n".join(INTRO) + "\n\n"
     copies = {PLAN_PACK: intro + "\n\n".join(chapters.values()) + "\n"}
+    copies[GENERAL_SHORT_PAGE] = "\n".join([
+        "# 通用短开局", "",
+        "复制全文，把第二行换成你想办的事，再发到**小豆独立 App**的新对话。", "",
+        f"[打开纯文本](./{GENERAL_SHORT_STARTER.name})", "",
+        "```text", GENERAL_SHORT_STARTER.read_text(encoding="utf-8").rstrip("\n"), "```", "",
+        "[下载和开通小豆](../docs/install.md#下载和开通) · [挑一个现成的计划](../README.md#一句话在小豆里开始)", "",
+    ])
     copies[PLAN_PACK_PAGE] = "\n".join([
         "# 小豆 · 30 个生活计划整包", "",
         "需要在一次对话里处理不同类别的目标时，可以复制下面整段。把想先办的事写在末尾，一起发到小豆 App 的新对话。", "",
