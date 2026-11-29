@@ -79,6 +79,45 @@ class GithubMetricsTests(unittest.TestCase):
         self.assertEqual(feedback["app-access"], {"open": 1, "closed": 0})
         self.assertEqual(feedback["mode-comparison"], {"open": 0, "closed": 0})
 
+    def test_review_queue_uses_latest_metadata_and_lists_each_issue_once(self):
+        trial = {
+            "number": 41, "created_at": "2026-11-28T12:00:00Z", "updated_at": "2026-11-29T10:00:00Z",
+            "state": "closed", "comments": 1, "title": "private title", "body": "private body",
+            "user": {"login": "private author"},
+            "labels": [{"name": "Seven-Day-Trial"}, {"name": "prompt-feedback"}, {"name": "unrelated"}],
+        }
+        unlabelled = {**trial, "number": 42, "labels": []}
+        pull = {**trial, "number": 43, "pull_request": {}}
+        stale = {**trial, "comments": 0}
+        with patch.object(metrics, "github", return_value=[[stale], [trial, unlabelled, pull]]) as github:
+            issues = metrics.feedback_issues()
+        github.assert_called_once_with(
+            "/issues?state=all&sort=created&direction=asc&per_page=100", paginate=True
+        )
+        first = metrics.feedback_queue(issues, {})
+        self.assertEqual(first["pending"], [{
+            "number": 41, "url": f"{metrics.GITHUB}/issues/41", "created_at": trial["created_at"],
+            "reason": "first_review",
+            "review_marker": {
+                "updated_at": trial["updated_at"], "state": "closed", "comments": 1,
+                "labels": ["prompt-feedback", "seven-day-trial"],
+            },
+        }])
+        review = {"41": first["pending"][0]["review_marker"]}
+        self.assertEqual(metrics.feedback_queue(issues, review)["pending"], [])
+        for change in ({"comments": 2}, {"state": "open"}, {"updated_at": "2026-11-29T11:00:00Z"}):
+            pending = metrics.feedback_queue({41: {**trial, **change}}, review)["pending"]
+            self.assertEqual([row["reason"] for row in pending], ["changed"])
+
+    def test_review_file_does_not_accept_cursors_from_another_repository(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "local-reviews.json"
+            path.write_text(json.dumps({"repository": "elsewhere/repo", "reviewed": {}}), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                metrics.read_feedback_reviews(path)
+            path.write_text(json.dumps({"repository": metrics.REPOSITORY, "reviewed": {}}), encoding="utf-8-sig")
+            self.assertEqual(metrics.read_feedback_reviews(path), {})
+
     def test_save_preserves_legacy_snapshots(self):
         old = {
             "observed_at_utc": "2026-11-27T13:30:00+00:00", "stars": 2,

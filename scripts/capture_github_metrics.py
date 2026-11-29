@@ -1,4 +1,4 @@
-"""Capture aggregate GitHub traffic and distribution data for the project."""
+"""Capture GitHub traffic and show public feedback awaiting review."""
 import argparse
 import json
 import subprocess
@@ -29,16 +29,53 @@ def github(path="", *, paginate=False):
     return json.loads(result.stdout)
 
 
+def feedback_issues():
+    pages = github("/issues?state=all&sort=created&direction=asc&per_page=100", paginate=True)
+    issues = {issue["number"]: issue for page in pages for issue in page if "pull_request" not in issue}
+    return {
+        number: issue for number, issue in issues.items()
+        if any(label["name"].lower() in FEEDBACK_LABELS for label in issue["labels"])
+    }
+
+
+def feedback_queue(issues, reviewed):
+    pending = []
+    for number, issue in issues.items():
+        marker = {
+            "updated_at": issue["updated_at"],
+            "comments": issue["comments"],
+            "state": issue["state"],
+            "labels": sorted({label["name"].lower() for label in issue["labels"]} & set(FEEDBACK_LABELS)),
+        }
+        key = str(number)
+        if marker != reviewed.get(key):
+            pending.append({
+                "number": number,
+                "url": f"{GITHUB}/issues/{number}",
+                "created_at": issue["created_at"],
+                "reason": "changed" if key in reviewed else "first_review",
+                "review_marker": marker,
+            })
+    pending.sort(key=lambda row: (row["review_marker"]["updated_at"], row["number"]))
+    return {"repository": REPOSITORY, "pending": pending}
+
+
+def read_feedback_reviews(path):
+    data = json.loads(path.read_text(encoding="utf-8-sig"))
+    if (not isinstance(data, dict) or data.get("repository") != REPOSITORY
+            or not isinstance(data.get("reviewed"), dict)):
+        raise ValueError("Feedback review file must contain this repository and a reviewed object")
+    return data["reviewed"]
+
+
 def capture():
     repo = github()
     views = github("/traffic/views")
     clones = github("/traffic/clones")
     release = github("/releases/latest")
     release_pages = github("/releases?per_page=100", paginate=True)
-    issue_pages = github("/issues?state=all&sort=created&direction=asc&per_page=100", paginate=True)
     feedback = {label: {"open": 0, "closed": 0} for label in FEEDBACK_LABELS}
-    issues = {issue["number"]: issue for page in issue_pages for issue in page if "pull_request" not in issue}
-    for issue in issues.values():
+    for issue in feedback_issues().values():
         for label in {item["name"].lower() for item in issue["labels"]} & feedback.keys():
             feedback[label][issue["state"]] += 1
     published_releases = {
@@ -223,16 +260,28 @@ def render_public(report):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("history", type=Path, help="History file, normally kept outside the public checkout")
+    parser.add_argument("history", type=Path, nargs="?", help="History file, normally kept outside the public checkout")
     output = parser.add_mutually_exclusive_group()
     output.add_argument("--report", action="store_true", help="Print aggregate counts from the saved snapshots")
     output.add_argument("--public-markdown", action="store_true", help="Render only the GitHub aggregate for the public roadmap")
+    output.add_argument("--feedback-queue", action="store_true", help="List public feedback for manual review without writing records")
+    parser.add_argument("--reviewed-feedback", type=Path, help="Local file with the GitHub markers already reviewed")
     parser.add_argument("--compare-from", type=date.fromisoformat, metavar="YYYY-MM-DD",
                         help="Compare to the most recent earlier UTC snapshot on or before this date")
     args = parser.parse_args()
     if args.compare_from is not None and not (args.report or args.public_markdown):
         parser.error("--compare-from requires --report or --public-markdown")
+    if args.feedback_queue and args.history is not None:
+        parser.error("--feedback-queue does not use a traffic history file")
+    if not args.feedback_queue and args.history is None:
+        parser.error("a history file is required outside --feedback-queue")
+    if args.reviewed_feedback is not None and not args.feedback_queue:
+        parser.error("--reviewed-feedback requires --feedback-queue")
     try:
+        if args.feedback_queue:
+            reviewed = read_feedback_reviews(args.reviewed_feedback) if args.reviewed_feedback else {}
+            print(json.dumps(feedback_queue(feedback_issues(), reviewed), ensure_ascii=False, indent=2))
+            return
         if args.report or args.public_markdown:
             report = summarize(read_history(args.history), args.compare_from)
             print(render_public(report) if args.public_markdown else json.dumps(report, ensure_ascii=False, indent=2))
@@ -242,6 +291,8 @@ def main():
     except subprocess.CalledProcessError as exc:
         parser.exit(2, f"GitHub API request failed for {exc.cmd[-1]} (exit {exc.returncode}). History unchanged.\n")
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
+        if args.feedback_queue:
+            parser.exit(2, f"Feedback queue could not be read ({type(exc).__name__}).\n")
         parser.exit(2, f"Metrics could not be saved ({type(exc).__name__}).\n")
 
     print(f"{observed_at} | {observation['stars']} stars | "
