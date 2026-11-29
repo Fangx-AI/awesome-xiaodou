@@ -4,7 +4,7 @@
 
 在**小豆独立 App**里，你当皇上，小豆扮演**明代朝堂风格的三省六部**。想减肥、健身或学英语，说一句目标，小豆就帮你做一份排得进日常的计划。
 
-[选一个计划开始](#一句话在小豆里开始) · [看计划变了怎么接着做](#朕要减肥)
+[选一个计划开始](#一句话在小豆里开始) · [用自己的目标开始](docs/install.md#short-start-any-goal) · [看计划变了怎么接着做](#朕要减肥)
 
 <img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
 
@@ -16,7 +16,9 @@
 
 选一件你现在想办的事，复制开局到 **小豆独立 App** 的新对话。小豆会先问影响计划的情况，再给方案和第一步。
 
-[健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划) · [填自己的目标](#full-start)
+[健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
+
+有自己的目标？[打开通用短开局](docs/install.md#short-start-any-goal)，把第二行换成你要办的事。
 
 还没开通？[下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办)
 
@@ -39,14 +41,14 @@
 等我确认再做。
 ```
 
-手机上找不到复制按钮？可以长按选中上面的短消息，或打开对应的纯文本。 [减肥短开局纯文本](prompts/xiaodou-short-start.txt) · [其他目标也能用的短开局](docs/install.md#short-start-any-goal)
+手机上找不到复制按钮？可以长按选中上面的短消息，或打开[减肥短开局纯文本](prompts/xiaodou-short-start.txt)。
 
 设提醒、发消息这类操作，先看预览，由你确认。做完或改期，回到原对话说结果。 [怎么报进度](docs/install.md#continue-in-chat)
 
 <a name="full-start"></a>
 
 <details>
-<summary><strong>自填目标 · 展开并复制开局</strong></summary>
+<summary><strong>完整版开局 · 展开并填写目标</strong></summary>
 
 在小豆的输入框里，把自己的事写在最后一行「我的目标」后面，一起发出。忘了填，在同一对话补一句目标就行。
 
