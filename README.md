@@ -185,7 +185,7 @@
 - **财务与生活**　[做月度预算](prompts/life-plans/household.md#p19--个人月度预算) · [准备旅行](prompts/life-plans/household.md#p22--旅行筹备与日程) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#财务与生活) · [自填目标](prompts/life-plans/household.md#自填目标)
 - **习惯与关系**　[安排家庭分工](prompts/life-plans/habits.md#p29--家庭分工和交接) · [回顾这周、安排下周](prompts/life-plans/habits.md#p30--每周回顾与下周安排) · [看每周回顾示例](docs/share-cards.md#每周回顾) · [本类全部计划](skills/xiaodou-skill/references/life-plans/README.md#习惯与关系) · [自填目标](prompts/life-plans/habits.md#自填目标)
 
-[复制计划整包](prompts/xiaodou-life-plans.md) · [下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip)
+[复制计划整包](prompts/xiaodou-life-plans.md) · [下载小豆 App 开局包](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest/download/xiaodou-app-starters.zip) · [近期更新](docs/updates.md)
 
 | 你想做什么 | 可以这样开口 |
 | --- | --- |
