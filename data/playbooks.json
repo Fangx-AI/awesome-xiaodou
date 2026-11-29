@@ -41,13 +41,14 @@
     "title": "请小豆打电话问餐厅",
     "path": "playbooks/04-restaurant-call.md",
     "category": "生活与出行",
-    "evidence": "第三方分别记录了咨询和订位",
+    "evidence": "第三方分别记录了咨询、订位及接通后未获得答复",
     "sources": [
       "S3",
       "S6",
       "S7",
       "S8",
-      "S37"
+      "S37",
+      "S48"
     ],
     "self_tested": false
   },

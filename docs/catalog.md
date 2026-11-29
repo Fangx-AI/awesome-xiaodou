@@ -45,7 +45,7 @@
 
 | 编号 | 玩法 | 证据状态 | 来源 |
 | --- | --- | --- | --- |
-| 04 | [请小豆打电话问餐厅](../playbooks/04-restaurant-call.md) | 第三方分别记录了咨询和订位 | S3, S6, S7, S8, S37 |
+| 04 | [请小豆打电话问餐厅](../playbooks/04-restaurant-call.md) | 第三方分别记录了咨询、订位及接通后未获得答复 | S3, S6, S7, S8, S37, S48 |
 | 05 | [猫粮补货提醒](../playbooks/05-restock.md) | 作者实测：创建余量提醒和独立盯价任务 | S3, S35 |
 | 09 | [从抖音收藏找附近餐厅](../playbooks/09-saved-restaurants.md) | 作者体验分享 | S5 |
 | 14 | [用对话准备打车](../playbooks/14-ride-hailing.md) | 媒体体验 | S6 |
