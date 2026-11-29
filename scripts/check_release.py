@@ -117,7 +117,7 @@ def verify(archive, source_commit=None):
     assert pack_target in readme and pack_target in plan_index, "Missing mobile life-plan pack route"
 
     check_reader_links([
-        ROOT / "README.md", ROOT / "docs/install.md", SHARE_CARDS, ROOT / "docs/weight-first-week.md",
+        ROOT / "README.md", ROOT / "docs/install.md", ROOT / "docs/catalog.md", SHARE_CARDS, ROOT / "docs/weight-first-week.md",
         WEIGHT_SHORT_PAGE, GENERAL_SHORT_PAGE, SCENE_COPY_PAGE, PLAN_INDEX,
         *(PLAN_COPY_DIR / chapter.name for chapter in PLAN_FILES),
     ])
