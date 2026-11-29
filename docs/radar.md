@@ -1,6 +1,6 @@
 # 小豆玩法雷达
 
-这里收集近 7 天的公开新闻和社区线索。按 15 分钟排程，首页、玩法或来源更新时也会扫描。GitHub 定时运行可能延迟。线索未变时，页面保留最近的内容快照。打开运行记录中的最新一轮，摘要列出实际检查时间、入口读取结果和去重后的待整理线索。下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。已读原文并纳入玩法的报道可在来源登记里查到。
+这里收集近 7 天的公开新闻和社区线索。GitHub 每 15 分钟排程，可能延迟或跳过。首页、玩法或来源更新也会触发扫描。线索未变时，页面保留最近的内容快照。打开运行记录中的最新一轮，可查看本轮检查时间、入口结果和过去 24 小时的定时运行次数。下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。已读原文并纳入玩法的报道可在来源登记里查到。
 
 [回到玩法库](../README.md) · [查看扫描运行记录](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml) · [仅看自动定时扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml?query=event%3Aschedule) · [提交新玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new/choose)
 
@@ -8,7 +8,7 @@
 
 本次读到 8/8 个检索入口。
 
-快照扫描时间：2026-11-29 13:29（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46229336597)
+快照扫描时间：2026-11-29 13:36（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46229853227)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -17,7 +17,7 @@
 
 - Google 新闻 · 实测　8 条
 - Google 新闻 · 工作流　3 条
-- Google 新闻 · 社区　3 条
+- Google 新闻 · 社区　4 条
 - Google 新闻 · 知乎与视频社区　14 条
 - Google 新闻 · 抖音与公众号　0 条
 - Bing 新闻　3 条
