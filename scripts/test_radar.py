@@ -107,6 +107,29 @@ class RadarTests(unittest.TestCase):
         self.assertEqual(radar.article_key("https://m.weibo.cn/detail/5368835221753457"),
                          radar.article_key(reviewed[0]["url"]))
 
+    def test_linux_do_merges_localized_thread_urls_and_preserves_a_specific_reply(self):
+        now = datetime(2026, 11, 29, 12, 10, tzinfo=radar.CHINA)
+        thread = "https://linux.do/t/topic/3254314"
+        first = "https://linux.do/t/another-slug/3254314/1?tl=zh_CN"
+        reply = "https://linux.do/t/topic/3254314/9?tl=en"
+        original = {"title": "实测小豆处理表格", "publisher": "LINUX DO", "feed": "社区",
+                    "first_seen": now.isoformat(), "published": now.isoformat(), "url": first}
+        response = {**original, "url": reply}
+        indexed = {**original, "url": "https://news.google.com/rss/articles/known-title"}
+        self.assertEqual(radar.article_key(thread), radar.article_key(first))
+        queue, _ = radar.merge_queue([], [original, response, indexed], [{"url": thread, "title": original["title"]}], now)
+        self.assertEqual(queue, [response])
+
+    def test_google_news_wrapper_includes_title_search_fallback(self):
+        now = datetime(2026, 11, 29, 12, 10, tzinfo=radar.CHINA)
+        wrapper = {"title": "实测小豆整理行程 & 事项", "publisher": "媒体", "feed": "新闻",
+                   "first_seen": now.isoformat(), "published": now.isoformat(),
+                   "url": "https://news.google.com/rss/articles/bridge"}
+        direct = {**wrapper, "url": "https://example.com/story"}
+        page = radar.output_page([wrapper, direct], now, [])
+        self.assertEqual(page.count("[搜标题找原文]"), 1)
+        self.assertIn("https://cn.bing.com/search?q=" + radar.quote("实测小豆整理行程 & 事项 媒体").replace("%20", "+"), page)
+
     def test_later_feed_can_join_existing_headline_and_url_groups(self):
         now = datetime(2026, 11, 29, 3, 20, tzinfo=radar.CHINA)
         earlier = (now - timedelta(hours=2)).isoformat()

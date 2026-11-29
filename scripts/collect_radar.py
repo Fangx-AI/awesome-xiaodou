@@ -74,6 +74,11 @@ def article_key(url):
         post = re.fullmatch(r"/(?:m/)?post/(\d+)/?", parts.path)
         if post:
             return "laohu:" + post[1]
+    if host == "linux.do":
+        post = re.fullmatch(r"/t/[^/]+/([0-9]+)(?:/([0-9]+))?/?", parts.path)
+        if post:
+            reply = post[2]
+            return f"linux-do:{post[1]}:{reply}" if reply and reply != "1" else f"linux-do:{post[1]}"
     if host in {"weibo.com", "www.weibo.com", "m.weibo.cn", "sina.cn", "www.sina.cn"}:
         post = re.fullmatch(r"/(?:\d+/|news/)?detail/(\d+)(?:\.html)?/?", parts.path)
         if post:
@@ -173,6 +178,8 @@ def output_page(rows, now, failures, candidate_counts=None):
         "线索未变时，页面保留最近的内容快照。打开运行记录中的最新一轮，可查看本轮检查时间、入口结果和过去 24 小时的定时运行次数。"
         "下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
         "抖音和 B 站公开链接带有明确视频编号时，按视频编号去重，B 站不同分 P 分别保留。"
+        "LINUX DO 同一主题的不同语言链接合并，独立楼层链接保留。"
+        "遇到 Google 新闻的跳转链接，可以用旁边的标题搜索找原文。"
         "已读原文并纳入玩法的报道可在来源登记里查到。", "",
         "[回到玩法库](../README.md) · [查看扫描运行记录](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml)"
         " · [仅看自动定时扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml?query=event%3Aschedule)"
@@ -215,7 +222,12 @@ def output_page(rows, now, failures, candidate_counts=None):
             link = quote(row["url"], safe=":/?&=%+-._~#")
             source = markdown_text(row["publisher"] or row["feed"])
             title = markdown_text(row["title"])
-            lines.append(f'- {row["published"][:16].replace("T", " ")} · [{title}](<{link}>) · {source}')
+            entry = f'- {row["published"][:16].replace("T", " ")} · [{title}](<{link}>) · {source}'
+            if google_article(row["url"]):
+                query = " ".join(filter(None, (row["title"][:90], row["publisher"])))
+                search = "https://cn.bing.com/search?" + urlencode({"q": query})
+                entry += f" · [搜标题找原文](<{search}>)"
+            lines.append(entry)
         lines.append("")
     if not latest and not failures:
         lines.append("近 7 天暂无新线索。")
@@ -249,6 +261,7 @@ def merge_queue(previous, scanned, existing, now, known_aliases=()):
     }
     reviewed_titles = {normalize_title("豆包推出小豆，大厂争夺个人AI入口")}
     video_keys = ("douyin-video:", "bilibili-video:")
+    unique_post_keys = (*video_keys, "linux-do:")
     reviewed_titles.update(normalize_title(source["title"]) for source in existing
                            if source.get("title") and not article_key(source["url"]).startswith(video_keys))
     reviewed = {("url", url) for url in reviewed_urls} | {("title", title) for title in reviewed_titles}
@@ -268,7 +281,7 @@ def merge_queue(previous, scanned, existing, now, known_aliases=()):
         if classify_headline(row["title"], publisher) is None:
             continue
         title_key, url_key = ("title", title), ("url", url)
-        keys = (url_key,) if url.startswith(video_keys) else (title_key, url_key)
+        keys = (url_key,) if url.startswith(unique_post_keys) else (title_key, url_key)
         link_aliases(aliases, keys)
         observations.append((url_key, row["published"], row["first_seen"]))
         candidates.append((url_key, {**row, "publisher": publisher}))
