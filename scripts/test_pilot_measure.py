@@ -944,17 +944,26 @@ class PilotMeasurementTests(unittest.TestCase):
         all_passed = {"preserved": True, "affected_only": True, "actionable": True}
         failed = {"preserved": False}
         events = [
-            {"event": 1, "observed_on": "2026-12-03", "scores": failed, "recovery_scores": all_passed},
+            {"event": 1, "observed_on": "2026-12-03", "reason": "time", "scores": failed, "recovery_scores": all_passed},
             {"event": 2, "observed_on": "2026-12-03", "scores": failed, "recovery_scores": {"actionable": False}},
             {"event": 3, "observed_on": "2026-12-04", "scores": failed},
-            {"event": 4, "observed_on": "2026-12-04", "scores": all_passed},
+            {"event": 4, "observed_on": "2026-12-04", "reason": "time", "scores": all_passed},
+            {"event": 5, "observed_on": "2026-12-04", "reason": "budget"},
         ]
         trial = {"id": "P-0001", "started_on": "2026-12-01", "changes": events}
         batch = {"as_of": "2026-12-12", "trials": [trial]}
         report = summarize(batch)
-        self.assertEqual(report["replanning"], {"numerator": 1, "denominator": 4, "percent": 25.0})
+        self.assertEqual(report["replanning"], {"numerator": 1, "denominator": 5, "percent": 20.0})
         self.assertEqual(report["replanning_recovery"], {"passed": 1, "failed": 1, "unverified": 1})
+        self.assertEqual(report["replanning_by_reason"], {
+            "time": {"passed": 1, "failed": 1, "unobserved": 0},
+            "budget": {"passed": 0, "failed": 0, "unobserved": 1},
+            "unrecorded": {"passed": 0, "failed": 2, "unobserved": 0},
+        })
+        self.assertIn("| 时间或截止 | 1 | 1 | 0 |", render(report))
         self.assertIn("首次改案确认有误的 3 次中，补充后核对通过 1 次", render(report))
+        with self.assertRaisesRegex(ValueError, "supported categories"):
+            summarize({**batch, "trials": [{**trial, "changes": [{**events[0], "reason": ["time"]}]}]})
         with self.assertRaisesRegex(ValueError, "observed initial failure"):
             event = {**events[3], "recovery_scores": all_passed}
             summarize({**batch, "trials": [{**trial, "changes": [event]}]})

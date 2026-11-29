@@ -6,6 +6,14 @@ PUBLIC_CHANNEL_LABELS = {
     "referral": "朋友推荐",
     "unspecified": "来源待核",
 }
+CHANGE_REASON_LABELS = {
+    "time": "时间或截止",
+    "budget": "预算",
+    "resources": "材料、设备或协作条件",
+    "scope": "目标、范围或完成标准",
+    "other": "多项同时变化或其他原因",
+    "unrecorded": "原因待核",
+}
 SHARE_CARD_LABELS = {
     "weight": "制定减肥计划",
     "fitness": "健身",
@@ -297,6 +305,17 @@ def render(report):
             f"仍有误 {recovery['failed']} 次，后续待核 {recovery['unverified']} 次。",
             "同一次变动沿用原编号，改案保真率按首次实际方案评分。",
         ])
+    by_reason = report.get("replanning_by_reason", {})
+    if any(key != "unrecorded" for key in by_reason):
+        lines.extend([
+            "", "### 哪些变化需要更多帮助", "",
+            "| 主要变化 | 改案通过 | 失败 | 未观察 |",
+            "| --- | ---: | ---: | ---: |",
+        ])
+        for key, label in CHANGE_REASON_LABELS.items():
+            if key in by_reason:
+                counts = by_reason[key]
+                lines.append(f"| {label} | {counts['passed']} | {counts['failed']} | {counts['unobserved']} |")
     lines.extend([
         "",
         "## 普通小豆与皇帝模式", "",
