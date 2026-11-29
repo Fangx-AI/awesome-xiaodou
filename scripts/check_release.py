@@ -93,6 +93,18 @@ def verify(archive, source_commit=None):
     weight_target = f"({WEIGHT_SHORT_PAGE.relative_to(ROOT).as_posix()}#一个月减肥计划)"
     assert weight_target in intro, "README intro needs the standalone weight opener"
     assert all(role in intro for role in ("中书省", "门下省", "尚书省", "六部")), "the court workflow belongs in the README intro"
+    assert "(#pick-up-your-plan)" in intro and "(#pick-up-your-plan)" in first_use, (
+        "README intro and opener need a route to the copyable follow-up messages"
+    )
+    weight_story = readme.split("## 朕要减肥", 1)[1].split("## 30 个生活计划", 1)[0]
+    follow_up = readme.split('name="pick-up-your-plan"', 1)[1].split('name="daily-check-in"', 1)[0]
+    install_follow_up = text(ROOT / "docs/install.md").split('name="continue-in-chat"', 1)[1].split('name="pause-and-return"', 1)[0]
+    report, replan = re.findall(code_block, follow_up, re.MULTILINE | re.DOTALL)[:2]
+    install_messages = re.findall(code_block, install_follow_up, re.MULTILINE | re.DOTALL)
+    for message in (report, replan):
+        assert f"**皇上**「{message}」" in weight_story and message in install_messages, (
+            "Copyable follow-ups must match the weight example and the install guide"
+        )
 
     copies = copy_packs()
     assert text(WEIGHT_SHORT_PAGE) == copies[WEIGHT_SHORT_PAGE], "Standalone weight opener must match its generated page"
