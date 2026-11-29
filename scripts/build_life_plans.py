@@ -230,23 +230,35 @@ def render_share_openers(source):
     if block.findall(source) != list(SCENE_FILES):
         raise ValueError("The share cards need one opener block per scene in display order")
 
+    short_pages = {
+        "weight": ("一个月减肥短开局", "xiaodou-short-start.md#一个月减肥计划"),
+        "english": ("三分钟英语短开局", "xiaodou-english-short-start.md"),
+        **{scene: (f"{SCENE_TITLES[scene]}短开局", f"life-plans/scenes.md#{SCENE_TITLES[scene]}短开局")
+           for scene in SCENE_SHORT_FILES},
+    }
+
     def opener(match):
         scene = match[1]
         title = SCENE_TITLES[scene]
         plain_text = SCENE_FILES[scene].name
+        short_title, short_page = short_pages[scene]
         return "\n".join([
             f"<!-- scene-opener:{scene} -->",
-            f"[打开{title}开局去复制](../prompts/life-plans/scenes.md#{title}) · "
-            f"[纯文本](../prompts/life-plans/{plain_text}) · [下载与开通小豆](install.md#下载和开通)",
+            f"[复制{short_title}](../prompts/{short_page}) · "
+            f"[详细开局](../prompts/life-plans/scenes.md#{title}) · "
+            f"[详细版纯文本](../prompts/life-plans/{plain_text}) · [下载与开通小豆](install.md#下载和开通)",
             "<!-- /scene-opener -->",
         ])
 
     shared_starters = {
         "english": (ENGLISH_SHORT_STARTER, "试试「小豆皇帝模拟器」的三分钟英语练习。复制「开局」下面的内容，发到小豆独立 App 的新对话。"),
         "weight": (WEIGHT_SHORT_STARTER, "想做一个月的减肥计划？复制「开局」下面的内容，发到小豆独立 App 的新对话。它会先问你现在的饮食、活动和空档，再排首周。"),
+        "fitness": (SCENE_SHORT_FILES["fitness"], "刚开始练力量？复制「开局」下面的内容，发到小豆独立 App 的新对话，让它按你的空档和器材排首周。"),
+        "reading": (SCENE_SHORT_FILES["reading"], "总是读两天就停？复制「开局」下面的内容，发到小豆独立 App 的新对话，找一个今天能读一小段的时机。"),
+        "study-abroad": (SCENE_SHORT_FILES["study-abroad"], "准备留学申请？复制「开局」下面的内容，发到小豆独立 App 的新对话，先核对申请时间和手头的材料。"),
         "general": (GENERAL_SHORT_STARTER, "试试「小豆皇帝模拟器」。复制「开局」下面的内容，把第二行换成想办的事，发到小豆独立 App 的新对话。"),
     }
-    direct = re.compile(r"^<!-- share-starter:([a-z]+) -->\n.*?^<!-- /share-starter -->$", re.M | re.S)
+    direct = re.compile(r"^<!-- share-starter:([a-z-]+) -->\n.*?^<!-- /share-starter -->$", re.M | re.S)
     if direct.findall(source) != list(shared_starters):
         raise ValueError("The share page needs one direct text per short opener")
 
