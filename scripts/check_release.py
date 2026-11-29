@@ -39,7 +39,7 @@ def verify(archive, source_commit=None):
     assert full == starter, "README full starter must match its copyable text"
     intro = readme.split("## 一句话在小豆里开始", maxsplit=1)[0]
     assert intro.startswith("# 小豆皇帝模拟器\n"), "README must identify the Skill at the top"
-    assert general_target in intro, "README intro needs the standalone general short opener"
+    assert f"({GENERAL_SHORT_PAGE.relative_to(ROOT).as_posix()}#通用短开局)" in intro, +        "README intro must jump to the standalone general short opener"
     weight_target = f"({WEIGHT_SHORT_PAGE.relative_to(ROOT).as_posix()}#一个月减肥计划)"
     assert weight_target in intro, "README intro needs the standalone weight opener"
     assert all(role in intro for role in ("中书省", "门下省", "尚书省", "六部")), "the court workflow belongs in the README intro"
