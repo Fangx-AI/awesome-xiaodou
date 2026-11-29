@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
 
-from build_catalog import S0_CORE_FLOW, read as read_catalog, self_tested_ids
+from build_catalog import REMINDER_TRIGGER_EVIDENCE, S0_CORE_FLOW, read as read_catalog, self_tested_ids
 from build_life_plans import PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
 from render_pilot_report import ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, render, render_cumulative
 from verify_candidate import verify
@@ -692,6 +692,11 @@ def candidate_evidence(observations, report, directory):
         self_tested_ids(runs, set())
     except AssertionError as exc:
         raise ValueError(f"invalid matching S0 record: {exc}") from exc
+    evidence_counts = {source: dict.fromkeys(("通过", "未通过", "权限受限", "未测"), 0)
+                       for source in REMINDER_TRIGGER_EVIDENCE}
+    for run in runs:
+        for source, counts in evidence_counts.items():
+            counts[run["checks"].get(source, "未测")] += 1
     return {
         "candidate_commit": verified_commit,
         "cold_read_version_checked": public_readme is not None,
@@ -701,6 +706,7 @@ def candidate_evidence(observations, report, directory):
         "same_candidate_native_core_passes": sum(
             all(run["checks"][check] == "通过" for check in S0_CORE_FLOW) for run in runs
         ),
+        "reminder_evidence": evidence_counts,
     }
 
 

@@ -103,6 +103,18 @@ def render(report):
             f"同一候选版本已有 {evidence['same_candidate_native_runs']} 轮真机登记，"
             f"其中 {evidence['same_candidate_native_core_passes']} 轮在同一次演练通过核心流程。", "",
         ])
+        if evidence["same_candidate_native_runs"]:
+            lines.extend([
+                "| 到点证据 | 确认 | 未通过 | 权限受限 | 未测 |",
+                "| --- | ---: | ---: | ---: | ---: |",
+            ])
+            for channel, label in (("reminder_execution", "任务执行记录"),
+                                   ("reminder_app_notice", "小豆内消息"),
+                                   ("reminder_system_notice", "手机系统通知")):
+                counts = evidence["reminder_evidence"][channel]
+                lines.append(f"| {label} | {counts['通过']} | {counts['未通过']} | "
+                             f"{counts['权限受限']} | {counts['未测']} |")
+            lines.append("")
     if (access := report.get("app_access")) is not None:
         lines.extend(access_lines(access))
     started = report["first_action"]["denominator"]

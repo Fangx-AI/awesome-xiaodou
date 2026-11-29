@@ -16,8 +16,9 @@ class PilotMeasurementTests(unittest.TestCase):
         run = {"case_id": "S0", "candidate_commit": candidate}
         rounds = [
             {**run, "checks": {**complete, "reminder_triggered": "未测"}},
-            {**run, "checks": {**complete, "opening": "未测"}},
-            {**run, "candidate_commit": "c" * 40, "checks": complete},
+            {**run, "checks": {**complete, "opening": "未测", "reminder_execution": "通过",
+                               "reminder_app_notice": "未通过", "reminder_system_notice": "权限受限"}},
+            {**run, "candidate_commit": "c" * 40, "checks": {**complete, "reminder_system_notice": "通过"}},
         ]
         with patch("pilot_measure.verify", return_value=(candidate, {"xiaodou-start.txt": "different"})) as verify:
             with patch("pilot_measure.read_catalog", return_value={"runs": rounds}), patch("pilot_measure.self_tested_ids") as validate:
@@ -27,8 +28,12 @@ class PilotMeasurementTests(unittest.TestCase):
         evidence = report["candidate_evidence"]
         self.assertEqual(evidence["same_candidate_native_runs"], 2)
         self.assertEqual(evidence["same_candidate_native_core_passes"], 0)
-        self.assertIn("公开通用开局和候选通用开局未确认一致", render(report))
-        self.assertIn("其中 0 轮在同一次演练通过核心流程", render(report))
+        output = render(report)
+        self.assertIn("公开通用开局和候选通用开局未确认一致", output)
+        self.assertIn("其中 0 轮在同一次演练通过核心流程", output)
+        self.assertIn("| 任务执行记录 | 1 | 0 | 0 | 1 |", output)
+        self.assertIn("| 小豆内消息 | 0 | 1 | 0 | 1 |", output)
+        self.assertIn("| 手机系统通知 | 0 | 0 | 1 | 1 |", output)
 
     def test_candidate_evidence_does_not_assign_missing_versions_from_the_artifact(self):
         for key, expected in (("trials", "candidate_commit"), ("comparisons", "candidate_commit"),
