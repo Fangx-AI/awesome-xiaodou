@@ -3,7 +3,7 @@ import csv
 import json
 import re
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from build_life_plans import PLAN_STARTER_FILES
@@ -33,6 +33,7 @@ def read(name):
 def self_tested_ids(runs, known_ids):
     tested = set()
     pilot_evidence = set()
+    pilot_reminders = set()
     for run in runs:
         case_id = run['case_id']
         assert case_id in known_ids or case_id == 'S0', 'unknown case ID in self-test record'
@@ -46,6 +47,10 @@ def self_tested_ids(runs, known_ids):
             assert evidence not in pilot_evidence, 'S0 runs require distinct evidence records'
             pilot_evidence.add(evidence)
             check_s0(run)
+            if run['checks']['reminder_triggered'] == '通过':
+                marker = run['reminder_observation']['preview']['marker']
+                assert marker not in pilot_reminders, 'S0 runs require distinct confirmed reminder markers'
+                pilot_reminders.add(marker)
         else:
             assert run['outcome'] in {'通过', '部分通过', '未通过', '权限受限'}, 'record an observed outcome'
             if case_id in PLAN_STARTER_FILES and 'candidate_commit' in run:
@@ -71,6 +76,47 @@ def check_s0(run):
         assert checks['reminder_triggered'] == '通过', 'record confirmed trigger evidence in the trigger result'
     else:
         assert checks['reminder_triggered'] != '通过', 'a passing trigger needs a confirmed execution record or delivery channel'
+    if checks['reminder_triggered'] == '通过' or 'reminder_observation' in run:
+        check_reminder_observation(run.get('reminder_observation'), checks)
+
+
+def reminder_time(value):
+    assert isinstance(value, str), 'reminder times need an ISO datetime and timezone'
+    assert re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})', value), (
+        'reminder times need an ISO datetime and timezone'
+    )
+    try:
+        return datetime.fromisoformat(value)
+    except ValueError as exc:
+        raise AssertionError('invalid reminder datetime') from exc
+
+
+def check_reminder_observation(observation, checks):
+    assert isinstance(observation, dict) and observation.keys() == {'preview', 'task', 'trigger'}, (
+        'reminder observation needs preview, task, and trigger evidence'
+    )
+    assert checks['reminder_preview'] == '通过' and checks['reminder_created'] == '通过', (
+        'reminder observation needs a confirmed preview and task'
+    )
+    preview, task, trigger = (observation[key] for key in ('preview', 'task', 'trigger'))
+    for item in (preview, task):
+        assert isinstance(item, dict) and item.keys() == {'marker', 'scheduled_at'}, (
+            'reminder preview and task need a marker and scheduled time'
+        )
+    marker = preview['marker']
+    assert isinstance(marker, str) and re.fullmatch(r'S0-[A-Z0-9-]{1,24}', marker), 'use an anonymous S0 reminder marker'
+    scheduled = reminder_time(preview['scheduled_at'])
+    assert task['marker'] == marker and reminder_time(task['scheduled_at']) == scheduled, (
+        'reminder task must match the preview marker and scheduled time'
+    )
+    passed_channels = {key for key in REMINDER_TRIGGER_EVIDENCE if checks.get(key) == '通过'}
+    assert isinstance(trigger, dict) and trigger.keys() == passed_channels, 'record each passing reminder channel once'
+    for channel in trigger.values():
+        assert isinstance(channel, dict) and channel.keys() == {'marker', 'observed_at'}, (
+            'reminder channel needs a marker and actual observation time'
+        )
+        assert channel['marker'] == marker, 'reminder channel must match the confirmed task marker'
+        assert reminder_time(channel['observed_at']) >= scheduled, 'reminder observation precedes the scheduled time'
 
 def build():
     cases = read('playbooks.json')
