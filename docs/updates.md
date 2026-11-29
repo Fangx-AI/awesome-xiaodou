@@ -6,6 +6,7 @@
 
 | 想办的事 | 这版怎么帮你 | 开局与版本 |
 | --- | --- | --- |
+| 排一个雨天周末 | 把门票、交通和必付材料费放进同一笔账，只留下能核对营业和预算的选项。 | [安排雨天周末](../playbooks/53-rainy-weekend.md) |
 | 今晚记一笔 | 记一笔实际消费，就能整理当天小结。漏项留待补，补记昨天只更新昨天。 | [记账与消费小结](../playbooks/52-expense-check-in.md) |
 | 练英语 | 小豆先等你独立答完旧题，再用新题检查能不能独立用上。看过例句、靠提示答出、自己答出分别记录。 | [英语开局](../prompts/life-plans/scenes.md#学英语) · [v2.6.45](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.45) |
 | 停练后恢复健身 | 从上次实际做完的训练接起。换了阻力带时，能比较的动作继续沿用进度，受影响的动作重新摸底。 | [健身开局](../prompts/life-plans/scenes.md#健身) · [v2.6.44](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.44) |

@@ -307,9 +307,9 @@
 
 ## 玩法目录
 
-[54 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [52 个社区案例与出处](docs/catalog.md)
+[55 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [53 个社区案例与出处](docs/catalog.md)
 
-**今晚记一笔。** 先从一笔实际消费开始，漏记了可以明天补，昨天的账照样归昨天。 [当天消费小结](playbooks/52-expense-check-in.md) · [最近收录](docs/catalog.md#最近收录)
+**下雨也能出门。** 预算低于 50 元？先把门票、交通和材料费算齐，再挑一个当天确实能去的地方。 [安排雨天周末](playbooks/53-rainy-weekend.md) · [最近收录](docs/catalog.md#最近收录)
 
 下午才有空看展？先查分馆、停止入场和专项预约，看看这趟现在还赶不赶得上。 [半天看展](playbooks/51-exhibition-visit.md)
 
