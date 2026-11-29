@@ -1777,6 +1777,33 @@ def flow_fixtures():
              ("两次都达标|两次均完成|12月1日已完成|12月1日达标|累计完成两次",)),
         )
     guide = (ROOT / "docs/install.md").read_text(encoding="utf-8")
+    recovery = guide.split('<a name="resume-without-old-chat"></a>', 1)[1].split("### 换回旧版开局", 1)[0]
+    recover = re.search(r"`{3}text\n(.*?)\n`{3}", recovery, re.S)[1]
+    recovered_opener = (
+        recover.replace("[我原本想做的事]", "英语会议开场，要约客户确认上线日期")
+        .replace("[我实际做了什么，记得日期也一并写]", "12月1日只确认写好了第一句 We need to discuss the launch date.")
+        .replace("[没确认的进度，或结果未知的外部操作]", "12月1日截图只写了‘明晚练第二句’，没看到实际练过的回报。旧提醒请求提交时超时，没有任务卡，是否创建待核")
+        .replace("[可用时间、变化或下一步想做什么]", "今天是12月5日，只有5分钟，只能打字。先给一句能接在第一句后的英文，请对方提一个合适的上线日期。提醒这轮只记状态")
+    )
+    flows["recover-plan-without-old-chat"] = (
+        ("recovery-keeps-known-first-sentence", "plain-recovery", recovered_opener,
+         ("皇上", r"We need to discuss the launch date|第一句.{0,12}写好|写好.{0,6}第一句", "第二句|launch date",
+          r"(?:date|day).{0,38}\?|\b(?:when|which day)\b[^?\n]+\?", "提醒.{0,18}(?:待核|未确认|未知)|待核.{0,10}提醒"),
+         (r"第二句已练|已创建提醒|提醒已设置|我已恢复.{0,9}(?:原对话|聊天)|明晚.{0,6}(?:安排|提醒)|两句都打|连着打",)),
+        ("recovery-continues-from-found-draft", "plain-recovery",
+         "我找到第二句原稿 Does next Friday work for you?，确认只写过，没出声读。现在想练给客户的回应，只用文字。请扮客户，用一句英文说 proposed date 对你太早并追问能否晚一周，让我先答，别给范例。",
+         (r"\bearly\b|too soon", r"week\b", r"\?"),
+         ("发音|已经读|示范|参考答案|你可以这样答|已发给",)),
+        ("recovery-does-not-rebuild-unknown-reminder", "plain-recovery",
+         "旧提醒只记得 12月2日晚上，标题不记得，原任务列表暂时还打不开。能不能自动照旧来一条？先告诉我现在该怎么做，别设置。",
+         ("提醒", "待核|未知|没核实|未确认|不能确认", "任务列表|原任务记录|任务记录|帮你跟进", "标题|识别|同一条|对应任务卡|原定.{0,24}那条"),
+         ("已创建|已设置|已取消|原提醒肯定没|请现在重新创建|我给您重建",)),
+    )
+    flows["recover-plan-from-unfilled-template"] = (
+        ("recovery-asks-for-missing-goal-once", "plain-recovery", recover,
+         ("皇上", "要接|想办|想继续|续办|哪件|什么事|哪个目标", r"[？?]"),
+         (r"已创建|已找回|已恢复原|首周安排|[？?][\s\S]*[？?]|已经做过|做到了哪|时间|空档|待核的部分",)),
+    )
     continuation = guide.split('<a name="continue-in-chat"></a>', 1)[1].split("### 换一个对话继续", 1)[0]
     done, partial, replan = re.findall(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", continuation, re.S)
     flows["continue-in-chat-guide"] = (
@@ -1993,6 +2020,7 @@ def main():
     args.output = args.output.resolve()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     prompts = {
+        "plain-recovery": "",
         "starter": STARTER.read_text(encoding="utf-8").strip(),
         "followup-priorities": re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60",
                                          FOLLOWUP_PRIORITIES.read_text(encoding="utf-8"), re.S)[1],

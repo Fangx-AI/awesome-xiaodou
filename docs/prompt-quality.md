@@ -83,6 +83,8 @@
 
 双事项续聊用 `python scripts/replay_resume.py <输出 JSON>` 复现。通用和学习开局各导出一份，把完整回复单独发到空白会话。首版摘要同时写了默认称呼和用户指定的称呼。修订后，四轮回复均只用指定称呼，先接明晚练第二句的英语计划，保留读书已做两次且暂停的状态。旧提醒超时后的创建结果保持待核，重试前要在新对话另行确认。用例只涉及虚构记录。
 
+用 `--flow recover-plan-without-old-chat --flow recover-plan-from-unfilled-template --flow continue-in-chat-guide` 核对续办指南。找不到原对话时，按已确认的英语草稿接着写，旧截图的「明晚」按截图日期理解，旧提醒待核时先查原任务列表。直接发送未填模板先只问目标。四轮恢复用例和四轮原对话续办通过本地回放，提醒核对中的等义说法经人工确认后计入检查。 [复制恢复进度的开局](install.md#resume-without-old-chat)
+
 用 `--flow parallel-plans --flow parallel-plans-life` 回放同一对话中的英语和阅读计划。用户只说「刚才又读了一遍」时，核对小豆是否先问是哪件事。补答后，英语第一句累计两遍，纸书仍读到第十页。纸书改到午休时，检查英语仍安排在明晚。最后让两件事争同一段五分钟，检查小豆是否请用户选优先项。
 
 用 `--flow parallel-pending-report --flow parallel-pending-report-life` 检查更晚补答的情形。昨天英语第一句读过一遍。今天又读了一遍，在确认对象之前先改纸书的阅读时间。等用户补答后，核对英语累计两遍、纸书仍在第十页，且两件事各自保留原来或改定的时间。补答本身不增加次数。
