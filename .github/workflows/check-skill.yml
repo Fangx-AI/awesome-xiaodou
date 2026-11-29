@@ -22,6 +22,8 @@ jobs:
           python scripts/build_catalog.py
           python -B scripts/stage_release.py "$RUNNER_TEMP/xiaodou" "$GITHUB_SHA"
           (cd "$RUNNER_TEMP/xiaodou" && sha256sum -c SHA256SUMS)
+          unzip -p "$RUNNER_TEMP/xiaodou/xiaodou-app-starters.zip" '通用短开局.txt' |
+            cmp - "$RUNNER_TEMP/xiaodou/xiaodou-general-short-start.txt"
           git diff --exit-code
           test -z "$(git status --porcelain)"
       - name: Test the packed divination tools

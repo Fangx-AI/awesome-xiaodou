@@ -3,9 +3,8 @@
 import sys
 from hashlib import file_digest
 from pathlib import Path
-from shutil import copyfile
 
-from build_life_plans import APP_PACK_NAME, PLAN_PACK, SCENE_FILES
+from build_life_plans import APP_PACK_NAME, GENERAL_SHORT_STARTER, PLAN_PACK, SCENE_FILES
 from build_skill import PASTE_PACK, QUICK_PACK, ROOT, main as build_skill
 from check_release import verify
 
@@ -18,11 +17,14 @@ def stage_release(output, source_commit=None):
     skill_zip = output / "xiaodou-skill.zip"
     verify(skill_zip, source_commit)
 
-    text_sources = (ROOT / "prompts/xiaodou-start.txt", PLAN_PACK, QUICK_PACK, PASTE_PACK, *SCENE_FILES.values())
+    text_sources = (
+        ROOT / "prompts/xiaodou-start.txt", GENERAL_SHORT_STARTER,
+        PLAN_PACK, QUICK_PACK, PASTE_PACK, *SCENE_FILES.values(),
+    )
     assets = [skill_zip, output / APP_PACK_NAME]
     for source in text_sources:
         asset = output / source.name
-        copyfile(source, asset)
+        asset.write_text(source.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
         assets.append(asset)
 
     checksums = []
