@@ -8,7 +8,7 @@
 
 本次读到 8/8 个检索入口。
 
-快照扫描时间：2026-11-29 11:41（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46221506587)
+快照扫描时间：2026-11-29 11:45（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46221750036)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -17,7 +17,7 @@
 
 - Google 新闻 · 实测　8 条
 - Google 新闻 · 工作流　3 条
-- Google 新闻 · 社区　3 条
+- Google 新闻 · 社区　4 条
 - Google 新闻 · 知乎与视频社区　10 条
 - Google 新闻 · 抖音与公众号　0 条
 - Bing 新闻　3 条
@@ -34,7 +34,6 @@
 - 2026-11-26 18:01 · [体验小豆App：支持主动AI，豆包迎来进化？](<https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yVHRFZVBJdlNYNnFTNDlqV2NCQzJ1RmFDaWY3M1V2TG1PemthUC1VT1h0RTVGTHZ5dHVVX2FFQ2U1czhqM182aUVzdzZDMVBQUEN5eTRZUURzX2VKSGU1VA>) · Jiemian.com
 - 2026-11-26 01:10 · [小豆上手体验：AI 个人助理能帮我们做什么？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBjbDlTMzV5ZmRzUXNsR09mVE9mYVRORWV6eTl1N2laTXYzVnpOWlg1c3Iya1RhcEx6ZnVZdTZXa0VSaldiaU93ZGZfdTNPcEhJY0dFNksxS3dCVEg3>) · 知乎专栏
 - 2026-11-25 11:31 · [实测小豆手机 我用豆包旗下的 AI 助理「小豆」连接 Apple 健康，核对步数，再建好 12 周跟进任务、称重提醒和每日汇总。 这篇不晒减重成果，只讲我怎么设置、核对时发现了什么，以及你照着做要注意哪些事👇 https://t.co/Z3R9AI5bwB](<https://news.google.com/rss/articles/CBMiZ0FVX3lxTE15T0Qxd2lLUW5faVRYOWFEaXBLWDREV0t4YWlVbVY2M3ZZckRfUVFzUHpaclVkLXRVUFl2M01wOEdPN25DMzU4b19KcU0yeWg1V0NqNWtBS3NESDFWMkhQT1pTdTlDcE0>) · X
-- 2026-11-25 08:18 · [国产Muse来了？豆包小豆首日实测](<https://news.google.com/rss/articles/CBMicEFVX3lxTFBZV2M0SjVUcTJYQWNiNnFTRnhFbGJZM0xNemNhN2N6eDRlc05UekpMWGNxTC1pRVhVbng5MC1pU3FVOG9UNzl2dWIxWncyUjBmdUlmbmJrbkRnQV9QLUZJX1pDc1JhNHJKUlZHM2xOR3A>) · 53AI
 - 2026-11-25 03:55 · [实测豆包「小豆」：让它给海底捞打电话订座，聊得比我还溜](<https://x.com/finalbsd/status/2125438163762192857>) · X
 - 2026-11-24 17:34 · [豆包小豆公测上手惊喜 一键搭建测算工作台](<https://news.google.com/rss/articles/CBMib0FVX3lxTE9UWmhTbzNFWlI5VFZtUjdSUjhHREpmaUVfTFhFSDhxMUxLRTJUam5kWWxWX1Rhbzk1OHhNa3I1SFdyd3pOV19oSWp6bFNCSEdwQnoweG1mUkpTc2Vkal9qWTdQVkZtVzhRTEUyLXlKTQ>) · 微博
 - 2026-11-24 16:35 · [豆包小豆公测体验：随相处变贴心 萌生养老陪伴念头](<https://news.google.com/rss/articles/CBMibEFVX3lxTE9PVVhtNWNHTTJHWENaTExKeTZLU3lfV3hPNTBPcWswbmYtNmktZWszbzhDc20wSVczY0lKeEIxZFdWZDdvNE9ITDVPQVFCLUFKQ2JhbnFpOTdTbVo1N0ladl9kTDlKakdLTTAyWQ>) · 微博
