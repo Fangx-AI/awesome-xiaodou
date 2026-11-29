@@ -101,6 +101,48 @@ def access_lines(result):
             "七天完成率从已发出开局并走完观察窗口的人数计算。", ""]
 
 
+def checkpoint_lines(report):
+    thresholds = report["thresholds"]
+    evidence = report.get("candidate_evidence")
+    cold = report["cold_read"]
+    finished = report["seven_day_completion"]
+    changes = report["replanning"]
+    screenings = report["matched_comparison"]["same_app_version_screened"]["outcomes"]
+
+    def status(key, observed, version):
+        if not observed:
+            return "暂无可评分记录"
+        if not version:
+            return "观察版本待登记"
+        return "按登记数据达到门槛" if thresholds[key] else "按登记数据未达门槛"
+
+    if evidence is None:
+        native = "尚未随本报告核对候选包和真机记录"
+    else:
+        native = (f"{evidence['same_candidate_native_core_passes']} 轮完成核心流程，"
+                  f"同一候选共登记 {evidence['same_candidate_native_runs']} 轮")
+
+    return [
+        "## 阶段证据速览", "",
+        "| 阶段 | 验收项 | 本批观察 |",
+        "| --- | --- | --- |",
+        f"| S0 | 首页冷读（至少 12 人，至少 10/12 通过） | {fraction(cold)}。"
+        f"{status('cold_read', cold['denominator'], report['public_readme_commit'])} |",
+        f"| S0 | 同一候选版的真机开局、回报、改案和原生操作 | {native} |",
+        f"| S1 | 至少 100 人开局（七天完成率以已到期样本统计） | "
+        f"开局 {report['first_action']['denominator']} 人，已到期 {finished['denominator']} 人 |",
+        f"| S1 | 七天内完成首步（至少 100 人到期，至少 60% 完成） | {fraction(finished)}。"
+        f"{status('seven_day_completion', finished['denominator'], report['candidate_commit'])} |",
+        f"| S1 | 改案（至少 30 次，至少 85% 保留进展且能继续） | {fraction(changes)}。"
+        f"{status('replanning', changes['denominator'], report['candidate_commit'])} |",
+        f"| S1 | 普通小豆与皇帝模式（同版本且已筛查对话沿用） | "
+        f"首步 {screenings['first_action']['pairs']} 对，实际完成 {screenings['finished_first_action']['pairs']} 对，"
+        f"改案 {screenings['replan']['pairs']} 对可评分 |",
+        "",
+        "此表汇总批次记录。阶段验收还需复核试用者资格和版本，公布经核验的兼容范围及脱敏对照结果。", "",
+    ]
+
+
 def render(report):
     lines = ["# 小豆七天试用汇总", "", f"统计截至 {report['as_of']}。", ""]
     for key, label, path in (("candidate_commit", "试用候选版本", ""),
@@ -109,6 +151,7 @@ def render(report):
             lines.append(f"- [{label} {commit[:7]}]({REPOSITORY}/tree/{commit}{path})")
     if lines[-1]:
         lines.append("")
+    lines.extend(checkpoint_lines(report))
     if evidence := report.get("candidate_evidence"):
         commit = evidence["candidate_commit"]
         cold_read = "与包内声明一致" if evidence["cold_read_version_checked"] else "未登记"

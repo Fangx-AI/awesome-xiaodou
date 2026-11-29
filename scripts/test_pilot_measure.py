@@ -597,6 +597,10 @@ class PilotMeasurementTests(unittest.TestCase):
         versioned = summarize({**report_input, "public_readme_commit": "b" * 40})
         self.assertEqual(versioned["public_readme_commit"], "b" * 40)
         self.assertTrue(versioned["thresholds"]["cold_read"])
+        self.assertIn("10/12（83.3%）。观察版本待登记", render(unversioned))
+        output = render(versioned)
+        self.assertIn("10/12（83.3%）。按登记数据达到门槛", output)
+        self.assertIn("尚未随本报告核对候选包和真机记录", output)
         with self.assertRaises(ValueError):
             summarize({**report_input, "public_readme_commit": "main"})
 
@@ -657,6 +661,11 @@ class PilotMeasurementTests(unittest.TestCase):
 
         versioned = summarize({**data, "candidate_commit": "c" * 40})
         self.assertTrue(all(versioned["thresholds"][gate] for gate in gates))
+        output = render(versioned)
+        self.assertIn("开局 100 人，已到期 100 人", output)
+        self.assertIn("60/100（60%）。按登记数据达到门槛", output)
+        self.assertIn("26/30（86.7%）。按登记数据达到门槛", output)
+        self.assertIn("首步 0 对，实际完成 0 对，改案 0 对可评分", output)
 
     def test_explicit_incompletion_and_missing_reports_keep_the_same_denominator(self):
         report = summarize({"as_of": "2026-12-10", "trials": [
