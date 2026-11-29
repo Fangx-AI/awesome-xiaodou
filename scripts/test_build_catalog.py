@@ -7,7 +7,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 import build_catalog
-from build_life_plans import app_pack_files, copy_packs, packaged_plan_index
+from build_life_plans import ONLINE_PROMPTS, PLAN_INDEX, app_pack_files, copy_packs, packaged_plan_index
 from build_skill import write_zip
 
 
@@ -210,7 +210,10 @@ class ArchiveBuildTest(unittest.TestCase):
         commit = "a" * 40
         prefix = f"https://github.com/Fangx-AI/awesome-xiaodou/blob/{commit}/prompts/"
         index = packaged_plan_index(commit)
-        self.assertEqual(index.count(prefix), 66)
+        public_index = PLAN_INDEX.read_text(encoding='utf-8')
+        self.assertEqual(index.count(prefix), public_index.count(ONLINE_PROMPTS))
+        self.assertNotIn(ONLINE_PROMPTS, index)
+        self.assertIn(prefix + 'xiaodou-general-short-start.md#通用短开局', index)
         self.assertIn(f"[纯文本]({prefix}life-plans/p15.txt)", index)
         self.assertIn("[流程与依据](career.md#p15--求职投递与跟进)", index)
         self.assertIn(prefix + "life-plans/career.md#p15--求职投递与跟进", index)
