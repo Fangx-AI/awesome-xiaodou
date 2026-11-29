@@ -10,7 +10,13 @@
 
 ## 一句话在小豆里开始
 
-已开通**小豆独立 App**？复制下面这段，打开小豆的新对话发出。小豆会先问你的情况，再排首周。只想先试一次，用这段就可以。
+选一件你现在想办的事，复制开局到 **小豆独立 App** 的新对话。小豆会先问影响计划的情况，再给方案和第一步。
+
+[健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划) · [填自己的目标](#full-start)
+
+还没开通？[下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办)
+
+**想制定减肥计划？** 复制下面这段就能开局。也可以用[带四周流程的减肥开局](prompts/life-plans/scenes.md#减肥)。
 
 ```text
 称我皇上，用白话。
@@ -29,15 +35,9 @@
 等我确认再做。
 ```
 
-**选一份完整开局**，带上该场景的计划方法和复盘步骤。想用自己的情况，改最后一行「我的目标」。
-
-[减肥](prompts/life-plans/scenes.md#减肥) · [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
-
 手机上找不到复制按钮？可以长按选中上面的短消息，或打开对应的纯文本。 [短开局纯文本](prompts/xiaodou-short-start.txt) · [整段发不出？用短消息继续](docs/install.md#short-start)
 
 设提醒、发消息这类操作，先看预览，由你确认。做完或改期，回到原对话说结果。 [怎么报进度](docs/install.md#continue-in-chat)
-
-**还没开通小豆？** [下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办)
 
 <a name="full-start"></a>
 
