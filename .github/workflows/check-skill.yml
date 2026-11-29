@@ -23,6 +23,7 @@ jobs:
           python -B scripts/test_verify_candidate.py
           python -B scripts/test_build_trial_starter_guide.py
           python -B scripts/test_build_catalog.py
+          python -B scripts/replay_court.py --help > /dev/null
           python scripts/build_catalog.py
           python scripts/build_skill.py "$RUNNER_TEMP/xiaodou" "$GITHUB_SHA"
           python scripts/check_release.py "$RUNNER_TEMP/xiaodou/xiaodou-skill.zip" "$GITHUB_SHA"

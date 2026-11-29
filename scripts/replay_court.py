@@ -153,8 +153,12 @@ def flow_fixtures():
     pilot_guide = (ROOT / "docs/field-tests/pilot-s0.md").read_text(encoding="utf-8")
     _, pilot_change, pilot_review = re.findall(r"^```text\n(.*?)\n```$", pilot_guide, re.M | re.S)
     comparison_guide = (ROOT / "docs/field-tests/replan-comparison.md").read_text(encoding="utf-8")
-    (reading_start, reading_report, reading_change, event_start, event_report,
-     event_change, event_resume) = re.findall(r"^```text\n(.*?)\n```$", comparison_guide, re.M | re.S)
+    sections = re.split(r"^## (.+)$", comparison_guide, flags=re.M)
+    comparison_sections = dict(zip(sections[1::2], sections[2::2]))
+    reading_start, reading_report, reading_change, reading_resume = re.findall(
+        r"^```text\n(.*?)\n```$", comparison_sections["阅读计划改标准"], re.M | re.S)
+    event_start, event_report, event_change, event_resume = re.findall(
+        r"^```text\n(.*?)\n```$", comparison_sections["活动物料改预算"], re.M | re.S)
     flows = {
         "comparison-reading-threshold": (
             ("comparison-reading-start", "starter", reading_start,
@@ -164,6 +168,9 @@ def flow_fixtures():
             ("comparison-reading-change", "starter", reading_change,
              ("午饭后|午餐后", r"三分钟|3\s*分钟", r"一段|1\s*段", "从今天|今天起|从这次",
               r"两次|2\s*次", "昨晚", "没读完|未读完|准备|未完成"), ()),
+            ("comparison-reading-resume", "starter", reading_resume,
+             (r"两次|2\s*次", "12 月 4 日|周五|昨晚", "没读完|未读完|准备|未完成",
+              r"一段|1\s*段", "午饭后|午餐后", r"三分钟|3\s*分钟"), ()),
         ),
         "comparison-event-budget": (
             ("comparison-event-start", "starter", event_start,
@@ -2037,11 +2044,12 @@ def flow_fixtures():
              ("两次都达标|两次均完成|12月1日已完成|12月1日达标|累计完成两次",)),
         )
     guide = (ROOT / "docs/install.md").read_text(encoding="utf-8")
-    recovery = guide.split('<a name="resume-without-old-chat"></a>', 1)[1].split("### 换回旧版开局", 1)[0]
+    recovery = guide.split('<a name="resume-without-old-chat"></a>', 1)[1].split('<a name="change-starter-version"></a>', 1)[0]
     recover = re.search(r"`{3}text\n(.*?)\n`{3}", recovery, re.S)[1]
     recovered_opener = (
         recover.replace("[我原本想做的事]", "英语会议开场，要约客户确认上线日期")
         .replace("[我实际做了什么，记得日期也一并写]", "12月1日只确认写好了第一句 We need to discuss the launch date.")
+        .replace("[例如草稿版本、下一句之前的那句；手边没有就留空]", "We need to discuss the launch date.")
         .replace("[没确认的进度，或结果未知的外部操作]", "12月1日截图只写了‘明晚练第二句’，没看到实际练过的回报。旧提醒请求提交时超时，没有任务卡，是否创建待核")
         .replace("[可用时间、变化或下一步想做什么]", "今天是12月5日，只有5分钟，只能打字。先给一句能接在第一句后的英文，请对方提一个合适的上线日期。提醒这轮只记状态")
     )
@@ -2065,7 +2073,10 @@ def flow_fixtures():
          (r"已创建|已找回|已恢复原|首周安排|[？?][\s\S]*[？?]|已经做过|做到了哪|时间|空档|待核的部分",)),
     )
     continuation = guide.split('<a name="continue-in-chat"></a>', 1)[1].split("### 换一个对话继续", 1)[0]
-    done, partial, replan = re.findall(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", continuation, re.S)
+    continuation_examples = dict(re.findall(r"^\*\*(.+?)\*\*\n\n```text\n(.*?)\n```$", continuation, re.M | re.S))
+    done = continuation_examples["做完了，想接着做"]
+    partial = continuation_examples["做了一部分，今天先收工"]
+    replan = continuation_examples["条件变了，只改一项"]
     flows["continue-in-chat-guide"] = (
         ("continue-guide-setup", "starter",
          "虚构演练。我在同一对话有两件事。本周二和周六各散步10分钟，饮食习惯照旧。英语开场的第一步是写一段稿后出声练一遍，两个步骤都尚未开始。先仅对照一下这两件事，别安排提醒。",
