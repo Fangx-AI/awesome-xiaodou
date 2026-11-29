@@ -274,6 +274,16 @@ def comparison_report(records):
     }
 
 
+def check_comparison_scores(result):
+    check_keys(result, (*COMPARISON_FIELDS, "follow_up_questions"), "comparison arm")
+    check_flags({key: result[key] for key in COMPARISON_FIELDS if key in result},
+                COMPARISON_FIELDS, "comparison arm")
+    if "follow_up_questions" in result:
+        count = result["follow_up_questions"]
+        if type(count) is not int or count < 0:
+            raise ValueError("follow_up_questions must be a non-negative integer")
+
+
 def summarize_comparisons(records):
     check_ids(records, "comparisons")
     by_order = {arm: [] for arm in COMPARISON_ARMS}
@@ -288,13 +298,7 @@ def summarize_comparisons(records):
         check_comparison_app_versions(item)
         scenario_counts[item.get("scenario", "unspecified")] += 1
         for result in (item.get(arm, {}) for arm in COMPARISON_ARMS):
-            check_keys(result, (*COMPARISON_FIELDS, "follow_up_questions"), "comparison arm")
-            check_flags({key: result[key] for key in COMPARISON_FIELDS if key in result},
-                        COMPARISON_FIELDS, "comparison arm")
-            if "follow_up_questions" in result:
-                count = result["follow_up_questions"]
-                if type(count) is not int or count < 0:
-                    raise ValueError("follow_up_questions must be a non-negative integer")
+            check_comparison_scores(result)
         by_order[item["order"]].append(item)
 
     return {

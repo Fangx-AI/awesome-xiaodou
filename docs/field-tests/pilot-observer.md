@@ -169,6 +169,8 @@ python -X utf8 scripts/pilot_measure.py --cumulative --public-markdown <首批�
 3. 评审只在每条材料的 `scores` 填下文的评分字段，未观察到的字段留空。恢复时会核对每个随机编号对应的原任务和节选。发现材料需要修正时，回到原始材料重新打包。若回复风格仍可能暴露组别，在结论说明。
 4. 评分结束后运行 `python scripts/pilot_blind.py restore <private-key.json> <review.json> <评分结果.json>`。把输出数组放入同批统计文件顶层的 `comparisons`。原始节选、对应表和逐人评分保留在同意的范围内，公开报告使用汇总与获准引用的脱敏案例。
 
+如果同一批有两位独立评审，分别给同一份未评分的 `review.json`，各自保存打分结果。揭晓模式前运行 `python scripts/pilot_blind.py compare <原始review.json> <评审一.json> <评审二.json>`。输出按评分项列一致、分歧、仅一人打分和都没打分的数量。分歧只带随机编号、评分项和两份评分，方便找回同一条材料复核。把核对后的结果填入一份评分文件再运行 `restore`。仍无足够材料的项留空。公开汇总时用每项两人都打分的数量作一致率分母。
+
 ```json
 [
   {

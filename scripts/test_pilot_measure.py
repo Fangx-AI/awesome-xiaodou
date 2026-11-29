@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from pilot_blind import anonymize, restore
+from pilot_blind import anonymize, compare_reviews, restore
 from pilot_measure import S0_CORE_FLOW, candidate_evidence, summarize, summarize_comparisons, summarize_cumulative
 from render_pilot_report import render, render_cumulative
 
@@ -512,6 +512,46 @@ class PilotMeasurementTests(unittest.TestCase):
         review = [{"code": "legacy", "scores": {"first_action": False}}]
         restored = restore(key, review)
         self.assertEqual(restored[0]["regular"], {"first_action": False})
+
+    def test_second_blind_review_keeps_agreement_conflicts_and_missing_scores_distinct(self):
+        packet, _ = anonymize([
+            {"id": "P-0001", "order": "regular", "task": "练英语", "regular": "写一句。", "emperor": "读一句。"},
+            {"id": "P-0002", "order": "emperor", "task": "练英语", "emperor": "用这一句开始。"},
+        ])
+        first, second, third = packet
+        report = compare_reviews(packet, [
+            {**first, "scores": {"first_action": False, "preserved": True, "follow_up_questions": 0}},
+            {**second, "scores": {"first_action": True}},
+        ], [
+            {**third, "scores": {"affected_only": False}},
+            {**first, "scores": {"first_action": False, "preserved": False, "follow_up_questions": 2}},
+        ])
+        self.assertEqual(report["materials"], 3)
+        self.assertEqual(report["reviews"], {"first": 2, "second": 2})
+        self.assertEqual(report["criteria"]["first_action"],
+                         {"agreed": 1, "disagreed": 0, "first_only": 1, "second_only": 0, "unscored": 1})
+        self.assertEqual(report["criteria"]["affected_only"]["second_only"], 1)
+        self.assertEqual(report["criteria"]["replan_actionable"]["unscored"], 3)
+        self.assertEqual(report["disagreements"], [
+            {"code": first["code"], "criterion": "preserved", "first": True, "second": False},
+            {"code": first["code"], "criterion": "follow_up_questions", "first": 0, "second": 2},
+        ])
+        self.assertNotIn("P-0001", repr(report))
+        self.assertNotIn(first["excerpt"], repr(report))
+
+    def test_second_blind_review_checks_packet_codes_text_and_scores(self):
+        packet, _ = anonymize([
+            {"id": "P-0001", "order": "regular", "task": "练英语", "regular": "写一句。", "emperor": "读一句。"},
+        ])
+        row = packet[0]
+        for invalid, reason in (
+            ([{**row, "code": "different-packet"}], "unknown or duplicate"),
+            ([row, row], "unknown or duplicate"),
+            ([{**row, "excerpt": "改过的材料。"}], "does not match"),
+            ([{**row, "scores": {"follow_up_questions": True}}], "non-negative integer"),
+        ):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, reason):
+                compare_reviews(packet, [], invalid)
 
     def test_candidate_is_retained_and_must_identify_an_immutable_commit(self):
         commit = "91a7020c67480107c7e7f499d5993abb3cc92f11"

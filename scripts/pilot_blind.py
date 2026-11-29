@@ -7,7 +7,8 @@ import secrets
 from pathlib import Path
 
 from pilot_measure import (
-    COMPARISON_ARMS, check_carryover, check_comparison_app_versions, check_comparison_scenario, check_ids, check_keys, check_second_start,
+    COMPARISON_ARMS, COMPARISON_FIELDS, check_carryover, check_comparison_app_versions, check_comparison_scenario,
+    check_comparison_scores, check_ids, check_keys, check_second_start,
     summarize_comparisons,
 )
 
@@ -94,19 +95,7 @@ def restore(key, reviewer):
             ):
                 raise ValueError("private key needs one material digest per observed arm")
             digests.update({item[arm]: checksums[arm] for arm in arms})
-    unknown = set(codes)
-    scores = {}
-    if not isinstance(reviewer, list):
-        raise ValueError("review must be an array")
-    for item in reviewer:
-        check_keys(item, ("code", "scores", "task", "excerpt"), "review")
-        code = item.get("code")
-        if not isinstance(code, str) or code not in unknown:
-            raise ValueError("review contains an unknown or duplicate code")
-        if code in digests and material_digest(item.get("task"), item.get("excerpt")) != digests[code]:
-            raise ValueError("review material does not match its original task and excerpt")
-        unknown.remove(code)
-        scores[code] = item.get("scores", {})
+    scores = review_scores(reviewer, set(codes), digests)
 
     rows = []
     for item in key:
@@ -118,6 +107,55 @@ def restore(key, reviewer):
         rows.append(result)
     summarize_comparisons(rows)
     return rows
+
+
+def review_scores(reviewer, codes, digests):
+    scores = {}
+    if not isinstance(reviewer, list):
+        raise ValueError("review must be an array")
+    for item in reviewer:
+        check_keys(item, ("code", "scores", "task", "excerpt"), "review")
+        code = item.get("code")
+        if not isinstance(code, str) or code in scores or (codes is not None and code not in codes):
+            raise ValueError("review contains an unknown or duplicate code")
+        if code in digests and material_digest(item.get("task"), item.get("excerpt")) != digests[code]:
+            raise ValueError("review material does not match its original task and excerpt")
+        result = item.get("scores", {})
+        check_comparison_scores(result)
+        scores[code] = result
+    return scores
+
+
+def compare_reviews(packet, first, second):
+    codes = review_scores(packet, None, {}).keys()
+    digests = {row["code"]: material_digest(row.get("task"), row.get("excerpt")) for row in packet}
+    first_scores = review_scores(first, codes, digests)
+    second_scores = review_scores(second, codes, digests)
+    criteria = (*COMPARISON_FIELDS, "follow_up_questions")
+    counts = {criterion: dict.fromkeys(("agreed", "disagreed", "first_only", "second_only", "unscored"), 0)
+              for criterion in criteria}
+    conflicts = []
+    for code in sorted(codes):
+        first_result = first_scores.get(code, {})
+        second_result = second_scores.get(code, {})
+        for criterion in criteria:
+            if criterion in first_result and criterion in second_result:
+                if first_result[criterion] == second_result[criterion]:
+                    counts[criterion]["agreed"] += 1
+                else:
+                    counts[criterion]["disagreed"] += 1
+                    conflicts.append({"code": code, "criterion": criterion,
+                                      "first": first_result[criterion], "second": second_result[criterion]})
+            else:
+                status = ("first_only" if criterion in first_result
+                          else "second_only" if criterion in second_result else "unscored")
+                counts[criterion][status] += 1
+    return {
+        "materials": len(codes),
+        "reviews": {"first": len(first_scores), "second": len(second_scores)},
+        "criteria": counts,
+        "disagreements": conflicts,
+    }
 
 
 def read(path):
@@ -134,6 +172,10 @@ def main():
     prepare = subcommands.add_parser("prepare")
     prepare.add_argument("source", type=Path)
     prepare.add_argument("output_directory", type=Path)
+    compare = subcommands.add_parser("compare")
+    compare.add_argument("packet", type=Path)
+    compare.add_argument("first", type=Path)
+    compare.add_argument("second", type=Path)
     unblind = subcommands.add_parser("restore")
     unblind.add_argument("private_key", type=Path)
     unblind.add_argument("review", type=Path)
@@ -145,6 +187,8 @@ def main():
             args.output_directory.mkdir()
             (args.output_directory / "review.json").write_text(serialize(reviewer), encoding="utf-8")
             (args.output_directory / "private-key.json").write_text(serialize(key), encoding="utf-8")
+        elif args.command == "compare":
+            print(serialize(compare_reviews(read(args.packet), read(args.first), read(args.second))), end="")
         else:
             rows = restore(read(args.private_key), read(args.review))
             with args.output_file.open("x", encoding="utf-8") as output:
