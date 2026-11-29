@@ -13,6 +13,8 @@ CUSTOM_GOAL_HEADING = "自填目标"
 ONLINE_PROMPTS = "../../../../prompts/"
 PUBLIC_REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 APP_PACK_NAME = "xiaodou-app-starters.zip"
+WEIGHT_SHORT_STARTER = ROOT / "prompts/xiaodou-short-start.txt"
+WEIGHT_SHORT_PAGE = WEIGHT_SHORT_STARTER.with_suffix(".md")
 GENERAL_SHORT_STARTER = ROOT / "prompts/xiaodou-general-short-start.txt"
 GENERAL_SHORT_PAGE = GENERAL_SHORT_STARTER.with_suffix(".md")
 PLAN_FIELDS = ("触发", "中书立案", "门下核对", "尚书交办", "回奏", "依据")
@@ -126,6 +128,13 @@ def copy_packs():
         raise ValueError("Each life-plan index entry must link to its Markdown opener, plain-text opener, and workflow")
     intro = "\n".join(INTRO) + "\n\n"
     copies = {PLAN_PACK: intro + "\n\n".join(chapters.values()) + "\n"}
+    copies[WEIGHT_SHORT_PAGE] = "\n".join([
+        "# 一个月减肥计划", "",
+        "在**小豆独立 App**开一个新对话，复制全文发出。小豆先问你的情况，再排四周路线和首周行动。", "",
+        f"[打开纯文本](./{WEIGHT_SHORT_STARTER.name})", "",
+        "```text", WEIGHT_SHORT_STARTER.read_text(encoding="utf-8").rstrip("\n"), "```", "",
+        "[看小豆怎么问、怎么排](../README.md#朕要减肥) · [下载和开通小豆](../docs/install.md#下载和开通)", "",
+    ])
     copies[GENERAL_SHORT_PAGE] = "\n".join([
         "# 通用短开局", "",
         "复制全文，把第二行换成你想办的事，再发到**小豆独立 App**的新对话。", "",
@@ -222,6 +231,7 @@ def app_pack_files(copies, source_commit=None):
         "把日常交给小豆", "",
         f"第一次用？打开「{APP_SCENE_DIR}」，选一件现在想做的事。",
         " · ".join(SCENE_TITLES.values()), "",
+        "想快速开始一个月的减肥计划，可打开「减肥短开局.txt」。",
         "1. 打开对应的文本文件，把全文复制下来。",
         "2. 打开小豆独立 App，在新对话里粘贴。想换成自己的情况，可在发送前改最后一行「我的目标」。",
         "3. 回答小豆的提问。做完一步或条件有变化时，回到同一条对话告诉它。",
@@ -245,6 +255,7 @@ def app_pack_files(copies, source_commit=None):
     }
     files["通用开局.txt"] = (ROOT / "prompts/xiaodou-start.txt").read_text(encoding="utf-8")
     files["通用短开局.txt"] = GENERAL_SHORT_STARTER.read_text(encoding="utf-8")
+    files["减肥短开局.txt"] = WEIGHT_SHORT_STARTER.read_text(encoding="utf-8")
     files["30个生活计划整包.txt"] = copies[PLAN_PACK]
     for chapter in PLAN_FILES:
         source = chapter.read_text(encoding="utf-8")
