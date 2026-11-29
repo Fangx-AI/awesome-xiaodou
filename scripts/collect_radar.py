@@ -9,6 +9,8 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape, unescape
 from pathlib import Path
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, quote, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
@@ -129,10 +131,25 @@ def classify_headline(title, publisher=""):
     return "其他公开线索"
 
 
+def read_feed(request):
+    for attempt in range(2):
+        try:
+            with urlopen(request, timeout=18) as response:
+                return response.read(8_000_001)
+        except (URLError, TimeoutError, ConnectionResetError) as error:
+            if isinstance(error, HTTPError):
+                retry = error.code in {500, 502, 503, 504} and not (error.headers and error.headers.get("Retry-After"))
+            else:
+                reason = error.reason if isinstance(error, URLError) else error
+                retry = isinstance(reason, (TimeoutError, ConnectionResetError))
+            if attempt or not retry:
+                raise
+            sleep(2)
+
+
 def collect(label, url, now):
     request = Request(url, headers={"User-Agent": "AwesomeXiaodou-Radar/1.0"})
-    with urlopen(request, timeout=18) as response:
-        body = response.read(8_000_001)
+    body = read_feed(request)
     if len(body) > 8_000_000 or b"<!DOCTYPE" in body.upper():
         raise ValueError("unsupported feed document")
     tree = ET.fromstring(body)
@@ -331,7 +348,8 @@ def main():
                 summary.append(f"- {label}：{len(rows)} 条候选")
             except (OSError, ValueError, ET.ParseError) as error:
                 failures.append(label)
-                summary.append(f"- {label}：失败 ({type(error).__name__})")
+                detail = f"HTTP {error.code}" if isinstance(error, HTTPError) else type(error).__name__
+                summary.append(f"- {label}：失败 ({detail})")
     print("\n".join(summary))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as log:

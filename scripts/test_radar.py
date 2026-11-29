@@ -3,14 +3,38 @@ import json
 import unittest
 from contextlib import redirect_stdout
 from datetime import datetime, timedelta
+from email.message import Message
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 import collect_radar as radar
 
 
 class RadarTests(unittest.TestCase):
+    def test_transient_feed_errors_get_one_retry(self):
+        source = 'https://example.com/news.rss'
+        now = datetime(2026, 11, 29, 16, 0, tzinfo=radar.CHINA)
+        for error in (URLError(TimeoutError()), HTTPError(source, 503, 'unavailable', Message(), None)):
+            with self.subTest(error=error), patch.object(radar, 'urlopen', side_effect=[
+                error, io.BytesIO(b'<rss><channel /></rss>'),
+            ]) as open_feed, patch.object(radar, 'sleep') as wait:
+                self.assertEqual(radar.collect('Feed', source, now), [])
+                self.assertEqual(open_feed.call_count, 2)
+                wait.assert_called_once_with(2)
+
+    def test_feed_respects_explicit_retry_after_and_does_not_repeat_client_errors(self):
+        source = 'https://example.com/news.rss'
+        wait_headers = Message()
+        wait_headers['Retry-After'] = '120'
+        for status, headers in ((403, Message()), (429, Message()), (503, wait_headers)):
+            error = HTTPError(source, status, 'unavailable', headers, None)
+            with self.subTest(status=status), patch.object(radar, 'urlopen', side_effect=error) as open_feed:
+                with self.assertRaises(HTTPError):
+                    radar.read_feed(radar.Request(source))
+                open_feed.assert_called_once()
+
     def test_invite_code_boards_are_removed_without_hiding_experiences(self):
         self.assertIsNone(radar.classify_headline("小豆邀请码抓码站（社区收集）"))
         self.assertIsNone(radar.classify_headline("求小豆邀请码"))
