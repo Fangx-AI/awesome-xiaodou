@@ -134,6 +134,21 @@ def render(report):
     ])
     if claimed > date_pending:
         lines.extend([f"共收到 {claimed} 条完成日期待核的回报。日期核实后再更新完成数。", ""])
+    outcomes = report["seven_day_outcomes_by_first_action"]
+    if report["seven_day_completion"]["denominator"]:
+        lines.extend([
+            "### 拿到首步后做完了吗", "",
+            "仅列已走完七天观察窗口的人。首步是否合格按首次会话记录，完成按核对后的实际日期记录。", "",
+            "| 首次会话 | 已到期 | 七天内完成 | 七天后完成 | 确认未完成 | 完成日期待核 | 未回报 |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ])
+        for status, label in (("ready", "拿到可做的第一步"), ("not_ready", "未拿到可做的第一步"),
+                              ("unobserved", "首步情况待核")):
+            row = outcomes[status]
+            if total := sum(row.values()):
+                lines.append(f"| {label} | {total} | {row['on_time']} | {row['late']} | "
+                             f"{row['incomplete']} | {row['date_pending']} | {row['unreported']} |")
+        lines.append("")
     if report["cold_read_first_clicks"]:
         lines.extend([
             "### 首次读者点哪里", "",

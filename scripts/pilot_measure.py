@@ -51,6 +51,7 @@ INCOMPLETE_PROGRESS = {
     "partial": "做了一部分",
     "unknown": "进展程度待核",
 }
+SEVEN_DAY_OUTCOMES = ("on_time", "late", "incomplete", "date_pending", "unreported")
 
 
 def check_keys(value, allowed, label):
@@ -393,6 +394,10 @@ def summarize(data):
     seven_day_eligible = finished = reported_incomplete = changes = good_changes = 0
     seven_day_late_reports = pending_seven_day_finished = 0
     completion_claims_pending = seven_day_completion_date_pending = 0
+    outcomes_by_first_action = {
+        status: dict.fromkeys(SEVEN_DAY_OUTCOMES, 0)
+        for status in ("ready", "not_ready", "unobserved")
+    }
     incomplete_progress = dict.fromkeys(INCOMPLETE_PROGRESS, 0)
     unscored_changes = change_participants = 0
     change_checks = {key: {"passed": 0, "failed": 0, "unobserved": 0} for key in CHANGE_SCORES}
@@ -495,10 +500,23 @@ def summarize(data):
         version_counts["ready"] = version_counts.get("ready", 0) + (item.get("first_action") is True)
         if matured:
             finished += on_time
-            if reported_no_completion or (end is not None and end > due):
+            if on_time:
+                outcome = "on_time"
+            elif end is not None:
+                outcome = "late"
+            elif reported_no_completion:
+                outcome = "incomplete"
+            elif date_pending:
+                outcome = "date_pending"
+            else:
+                outcome = "unreported"
+            first_action = item.get("first_action")
+            status = {True: "ready", False: "not_ready", None: "unobserved"}[first_action]
+            outcomes_by_first_action[status][outcome] += 1
+            if outcome in ("incomplete", "late"):
                 reported_incomplete += 1
                 incomplete_progress[progress] += 1
-            elif date_pending:
+            elif outcome == "date_pending":
                 seven_day_completion_date_pending += 1
         else:
             pending_seven_day_finished += on_time
@@ -560,6 +578,7 @@ def summarize(data):
             starter: summarize_first_action_timing(group) for starter, group in sorted(first_action_timing.items())
         },
         "seven_day_completion": ratio(finished, seven_day_eligible),
+        "seven_day_outcomes_by_first_action": outcomes_by_first_action,
         "seven_day_late_reports": seven_day_late_reports,
         "completion_claims_pending": completion_claims_pending,
         "seven_day_completion_date_pending": seven_day_completion_date_pending,

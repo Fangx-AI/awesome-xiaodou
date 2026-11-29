@@ -80,6 +80,31 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertNotIn("100%", output)
         self.assertNotIn("### 首步卡点", output)
 
+    def test_seven_day_outcomes_keep_first_reply_and_actual_completion_separate(self):
+        start = {"started_on": "2026-12-01"}
+        report = summarize({"as_of": "2026-12-10", "trials": [
+            {**start, "id": "P-1001", "first_action": True, "finished_on": "2026-12-08",
+             "completion_reported_on": "2026-12-10"},
+            {**start, "id": "P-1002", "first_action": True, "finished_on": "2026-12-09",
+             "no_completion_reported_on": "2026-12-08"},
+            {**start, "id": "P-1003", "first_action": False, "no_completion_reported_on": "2026-12-08"},
+            {**start, "id": "P-1004", "first_action": False, "finished_on": "2026-12-08"},
+            {**start, "id": "P-1005", "completion_claimed_on": "2026-12-10"},
+            {**start, "id": "P-1006"},
+            {"id": "P-1007", "started_on": "2026-12-09", "first_action": True, "finished_on": "2026-12-10"},
+        ]})
+        self.assertEqual(report["seven_day_outcomes_by_first_action"], {
+            "ready": {"on_time": 1, "late": 1, "incomplete": 0, "date_pending": 0, "unreported": 0},
+            "not_ready": {"on_time": 1, "late": 0, "incomplete": 1, "date_pending": 0, "unreported": 0},
+            "unobserved": {"on_time": 0, "late": 0, "incomplete": 0, "date_pending": 1, "unreported": 1},
+        })
+        self.assertEqual(report["seven_day_completion"], {"numerator": 2, "denominator": 6, "percent": 33.3})
+        self.assertEqual(report["pending_seven_day_finished"], 1)
+        output = render(report)
+        self.assertIn("| 拿到可做的第一步 | 2 | 1 | 1 | 0 | 0 | 0 |", output)
+        self.assertIn("| 未拿到可做的第一步 | 2 | 1 | 0 | 1 | 0 | 0 |", output)
+        self.assertIn("| 首步情况待核 | 2 | 0 | 0 | 0 | 1 | 1 |", output)
+
     def test_first_action_latency_uses_only_measured_qualified_replies(self):
         common = {"started_on": "2026-12-01", "starter": "xiaodou-start.txt"}
         report = summarize({"as_of": "2026-12-12", "trials": [
