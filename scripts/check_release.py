@@ -24,7 +24,7 @@ def text(path):
 
 
 def check_reader_links(pages):
-    """Check the local Markdown routes and headings used by the public guides."""
+    """Check Markdown routes, headings and this project's issue templates."""
     @cache
     def body(page):
         return re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", text(page), flags=re.M | re.S)
@@ -44,13 +44,21 @@ def check_reader_links(pages):
         return anchors | used_slugs
 
     for page in pages:
-        targets = re.findall(r"\]\(([^)]+)\)|\bsrc=\"([^\"]+)\"", body(page))
-        for link, image in targets:
-            target = urlsplit(link or image)
+        markdown = body(page)
+        targets = [link or image for link, image in re.findall(r"\]\(([^)]+)\)|\bsrc=\"([^\"]+)\"", markdown)]
+        targets.extend(re.findall(r"^\[[^\]\n]+\]:[ \t]+(\S+)", markdown, re.M))
+        for link in targets:
+            target = urlsplit(link)
+            if target.hostname == "github.com" and target.path == "/Fangx-AI/awesome-xiaodou/issues/new":
+                for template in parse_qs(target.query).get("template", []):
+                    template_path = ROOT / ".github/ISSUE_TEMPLATE" / Path(template).name
+                    assert template_path.name == template != "config.yml" and template_path.is_file(), (
+                        f"{page.relative_to(ROOT)} links to missing issue template: {template}"
+                    )
             if target.scheme or target.netloc:
                 continue
             dest = (page.parent / unquote(target.path)).resolve() if target.path else page
-            assert dest.is_file(), f"{page.relative_to(ROOT)} links to missing file: {link or image}"
+            assert dest.is_file(), f"{page.relative_to(ROOT)} links to missing file: {link}"
             if not target.fragment or dest.suffix.lower() != ".md":
                 continue
             assert unquote(target.fragment) in headings(dest), f"{page.relative_to(ROOT)} links to missing heading: {link}"
@@ -125,6 +133,7 @@ def verify(archive, source_commit=None):
 
     check_reader_links([
         ROOT / "README.md", ROOT / "docs/install.md", ROOT / "docs/catalog.md", SHARE_CARDS, ROOT / "docs/weight-first-week.md",
+        ROOT / "CONTRIBUTING.md",
         ROOT / "docs/field-tests/seven-day.md", ROOT / "docs/field-tests/replan-comparison.md",
         WEIGHT_SHORT_PAGE, GENERAL_SHORT_PAGE, LOT_START_PAGE, SCENE_COPY_PAGE, PLAN_INDEX,
         *(PLAN_COPY_DIR / chapter.name for chapter in PLAN_FILES),

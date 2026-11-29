@@ -4,7 +4,11 @@
 
 ## 提交方式
 
-用一句话说你让小豆做了什么、后来怎么样，就能[分享一个玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=submit-playbook.yml)。看到别人分享时可以附上原帖。维护者会再核对细节。
+- **有玩法想分享**　用一句话说你让小豆做了什么、后来怎么样。看到别人分享时可以附上原帖。 [分享一个玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=submit-playbook.yml)
+- **下载、登录或邀请码卡住**　先看[下载和开通](docs/install.md#下载和开通)，还需要帮助时[回报卡住的步骤](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=app-access.yml)。
+- **小豆已经回话，但没按预期接着做**　[反馈小豆回复或操作](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml)，一句话说明你想办什么、实际发生了什么。
+- **想回报一件事做到了哪**　发过开局就能[登记第一步](docs/field-tests/seven-day.md#向项目回报试用)，以后有进展回原帖补一句。
+- **仓库里有过期或错误内容**　附上对应页面和核对依据。 [报告过期或错误](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=correction.yml)
 
 ### 想直接整理成仓库条目
 
