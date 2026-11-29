@@ -6,7 +6,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from build_life_plans import GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
+from build_life_plans import ENGLISH_SHORT_STARTER, GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
 
 REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 STARTERS = ("xiaodou-start.txt", PLAN_PACK.name, *(f"life-plans/{path.stem}.txt" for path in PLAN_FILES))
@@ -83,6 +83,7 @@ def verify(directory, expected_commit=None, repository=REPOSITORY, *, expected_p
     fields = read_candidate(directory)
     starters = set(STARTERS)
     for field, files in (("short_starter", (SHORT_STARTER,)), ("general_short_starter", (GENERAL_SHORT_STARTER.name,)),
+                         ("english_short_starter", (ENGLISH_SHORT_STARTER.name,)),
                          ("scene_starters", SCENE_STARTERS),
                          ("plan_starters", PLAN_STARTERS)):
         if fields.get(field) not in (None, "true"):

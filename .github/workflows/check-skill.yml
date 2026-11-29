@@ -50,7 +50,7 @@ jobs:
           base_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob"
           starter_versions="$RUNNER_TEMP/xiaodou/STARTERS.tsv"
           printf 'file\tcandidate_url\tpublic_url\tpublic_status\n' > "$starter_versions"
-          for source in prompts/xiaodou-start.txt prompts/xiaodou-short-start.txt prompts/xiaodou-general-short-start.txt prompts/xiaodou-life-plans.txt prompts/life-plans/*.txt; do
+          for source in prompts/xiaodou-start.txt prompts/xiaodou-short-start.txt prompts/xiaodou-general-short-start.txt prompts/xiaodou-english-short-start.txt prompts/xiaodou-life-plans.txt prompts/life-plans/*.txt; do
             public_url=''
             public_status=missing
             if git cat-file -e "$public_readme_commit:$source"; then
@@ -69,7 +69,7 @@ jobs:
               fi
             fi
           done
-          cp prompts/xiaodou-start.txt prompts/xiaodou-short-start.txt prompts/xiaodou-general-short-start.txt prompts/xiaodou-pilot-start.txt prompts/xiaodou-life-plans.txt "$RUNNER_TEMP/xiaodou/"
+          cp prompts/xiaodou-start.txt prompts/xiaodou-short-start.txt prompts/xiaodou-general-short-start.txt prompts/xiaodou-english-short-start.txt prompts/xiaodou-pilot-start.txt prompts/xiaodou-life-plans.txt "$RUNNER_TEMP/xiaodou/"
           cp -r prompts/life-plans "$RUNNER_TEMP/xiaodou/"
           cd "$RUNNER_TEMP/xiaodou"
           {
@@ -82,6 +82,7 @@ jobs:
             printf 'starter_versions=STARTERS.tsv\n'
             printf 'short_starter=true\n'
             printf 'general_short_starter=true\n'
+            printf 'english_short_starter=true\n'
             printf 'scene_starters=true\n'
             printf 'plan_starters=true\n'
             printf 'starter_guide=STARTERS.md\n'
@@ -91,7 +92,7 @@ jobs:
             printf 'mode_comparison=%s/%s/blob/%s/docs/field-tests/replan-comparison.md\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
           } > CANDIDATE.txt
           python -B "$GITHUB_WORKSPACE/scripts/build_trial_starter_guide.py" . --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          sha256sum xiaodou-skill.zip xiaodou-app-starters.zip xiaodou-start.txt xiaodou-short-start.txt xiaodou-general-short-start.txt xiaodou-pilot-start.txt xiaodou-life-plans.txt life-plans/*.txt STARTERS.tsv STARTERS.md CANDIDATE.txt > SHA256SUMS
+          sha256sum xiaodou-skill.zip xiaodou-app-starters.zip xiaodou-start.txt xiaodou-short-start.txt xiaodou-general-short-start.txt xiaodou-english-short-start.txt xiaodou-pilot-start.txt xiaodou-life-plans.txt life-plans/*.txt STARTERS.tsv STARTERS.md CANDIDATE.txt > SHA256SUMS
           python -B "$GITHUB_WORKSPACE/scripts/verify_candidate.py" . --commit "$GITHUB_SHA" --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --checkout "$GITHUB_WORKSPACE"
       - name: Upload checked S0 candidate
         id: candidate_artifact
@@ -105,6 +106,7 @@ jobs:
             ${{ runner.temp }}/xiaodou/xiaodou-start.txt
             ${{ runner.temp }}/xiaodou/xiaodou-short-start.txt
             ${{ runner.temp }}/xiaodou/xiaodou-general-short-start.txt
+              ${{ runner.temp }}/xiaodou/xiaodou-english-short-start.txt
             ${{ runner.temp }}/xiaodou/xiaodou-pilot-start.txt
             ${{ runner.temp }}/xiaodou/xiaodou-life-plans.txt
             ${{ runner.temp }}/xiaodou/life-plans/*.txt

@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from build_life_plans import (
+    ENGLISH_SHORT_PAGE, ENGLISH_SHORT_STARTER,
     GENERAL_SHORT_PAGE, GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT,
     SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES, WEIGHT_SHORT_PAGE,
 )
@@ -54,6 +55,13 @@ def make_guide(copies, candidate, public, repository):
             raise ValueError("Candidate general short start does not match its copyable text")
         general = f"{candidate_root}/{GENERAL_SHORT_PAGE.relative_to(ROOT).as_posix()}#{quote('通用短开局')}"
         lines.append(f"[通用短开局 · 填一件想办的事]({general}) · {report_link(repository, general)}")
+    english_copy = copies / ENGLISH_SHORT_STARTER.name
+    if english_copy.is_file():
+        english_text = english_copy.read_text(encoding="utf-8").rstrip("\n")
+        if f"```text\n{english_text}\n```" not in ENGLISH_SHORT_PAGE.read_text(encoding="utf-8"):
+            raise ValueError("Candidate English short page does not match its copyable text")
+        english = f"{candidate_root}/{ENGLISH_SHORT_PAGE.relative_to(ROOT).as_posix()}"
+        lines.append(f"[三分钟练英语]({english}) · {report_link(repository, english)}")
     lines.extend([
         f"[完整版通用开局 · 展开后自填目标]({custom}) · {report_link(repository, custom)}", "",
         "### 五个常用场景", "",
