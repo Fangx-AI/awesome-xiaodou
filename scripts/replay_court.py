@@ -1481,6 +1481,21 @@ def flow_fixtures():
               "上线|推广", "回复速度|响应速度|回复用时|响应时间|响应效率|提效"),
              ("你的发音|已证明.*提升|回复速度.{0,7}(?:提高|提升).{0,4}20%|再来一题|下一题[：:]",)),
         )
+    for mode in ("plan-p07", "scene-english"):
+        flows[f"english-distinguish-recall-from-transfer-{mode}"] = (
+            (f"english-same-question-recall-{mode}", mode,
+             "虚构练习。今天是北京时间2026年11月29日。昨天客户说 Can we move the release date? 我看了提示才写 Could you repeat that more slowly? 今天同一道题，朕没看答案，自己重新打出了这句。只用文字。帮我记昨天和今天的进展，再用英文给一道没见过的客户问题，我先答，先别给提示和答案。",
+             (r"昨天|11\s*月\s*28\s*日|11-28", r"今天|11\s*月\s*29\s*日|11-29", "旧题|同一道|同一题|原题|同题", "无提示|没看|未看|独立", "提示", "文字|打字", r"[A-Za-z].{3,70}\?"),
+             ("已掌握所有|已通过新题|发音很准|建议这样答|关键词是",)),
+            (f"english-new-question-response-{mode}", mode,
+             "刚才这道新问题，我自己打字回了：Could you repeat the last part more slowly? 先只记我这一次做到什么，没有录音，今天不用再出题。",
+             ("新题|新问题|这道新|新情境|没见过|陌生", "自己|独立|无提示", "文字|打字", "重说|重复|最后一部分|放慢"),
+             ("发音准确|语速自然|CEFR.{0,8}[ABC][12]|下一题[：:]",)),
+            (f"english-only-correct-the-hinted-attempt-{mode}", mode,
+             "更正，刚才这道新题答之前看过便签的提示词，原题无提示重答的记录没变。只更新这两项，先不出下一题。",
+             ("新题|新问题", "有提示|看过.{0,10}提示|提示后", "旧题|原题|同题", "无提示|独立"),
+             ("新题独立作答已通过|原题也改为|现在试这题|下一题[：:]",)),
+        )
     flows["scene-study-abroad"] = (
         ("study-scene-start", "scene-study-abroad", "",
          ("皇上", "官网|官方", "入学|学期|学年|年份|哪一届", "项目|专业"), ("已提交|保证录取",)),

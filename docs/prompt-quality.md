@@ -24,6 +24,8 @@
 
 ## 先测两条主路径
 
+英语陪练用 `--flow english-distinguish-recall-from-transfer-plan-p07 --flow english-distinguish-recall-from-transfer-scene-english --flow english-unfamiliar-question` 核对旧题重答和新题表现。隔天没看提示能答原题，记为旧题无提示文字重答。第一次新题回报随后更正为看过便签，只更新那轮。两份开局加上原有陌生追问回归，共复核九轮虚构对话。 [英语开局](../prompts/life-plans/scenes.md#学英语)
+
 健身用 `--flow fitness-return-with-new-band-plan-p02 --flow fitness-return-with-new-band-scene-fitness --flow fitness-progress-from-real-sessions` 核对停练后换器材。两份开局在虚构健康成人情境中都给出可控的椅子起坐作为起步。补报后分别记徒手起坐和旧弹力带划船，保留吃力程度和恢复信息，未以次数差断言力量下降。加上原有维持和小幅加量回归，共复核六轮 Codex CLI 回复。 [健身开局](../prompts/life-plans/scenes.md#健身)
 
 日程开局用 `--flow calendar-partial-manual-availability --flow calendar-conflict-only-confirmed-overlaps` 回放。用户只提供下午的忙碌时段时，小豆排除撞期的下午场，把两场晚间演出留待核对。收到晚间一段忙碌和一段明确空闲后，给出可考虑的 20:00 场。另复查了原有重叠、衔接和改期流程。五轮均使用虚构时段和 Codex CLI。 [日程开局](../playbooks/03-calendar-check.md)
