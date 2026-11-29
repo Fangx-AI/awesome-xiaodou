@@ -1732,7 +1732,7 @@ def flow_fixtures():
     flows["short-start-from-readme"] = (
         ("readme-short-ask-before-planning", "short-start", "",
          ("皇上", "饮食|怎么吃|三餐", "运动|活动", "时间|空档|有空", "限制|健康|伤病|不适",
-          "选填|可不(?:说|填|报|提供)|不是必填|愿意再|可跳过|不方便.{0,6}(?:跳过|略过)"),
+          "选填|随您填|随你填|可不(?:说|填|报|提供)|不是必填|愿意再|可跳过|不方便.{0,6}(?:跳过|略过)"),
          ("已安装|已创建|首周安排如下|每天.{0,7}千卡",)),
         *flows["short-start-after-incomplete-paste"][2:4],
     )
