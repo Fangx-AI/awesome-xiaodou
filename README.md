@@ -2,17 +2,17 @@
 
 **把日常交给小豆**
 
-在**小豆独立 App**里，你当皇上，小豆扮演**明代朝堂风格的三省六部**。说一句想办的事，小豆给你排计划和第一步。
+在**小豆独立 App**里，你当皇上，小豆扮演**明代朝堂风格的三省六部**。把想办的事交给它，先问清你的情况，再给能执行的计划和第一步。
 
-**已经能在小豆发消息？** 选一份开局，复制到小豆的新对话。
+**已经能在小豆发消息？** 选一个计划，把开局全文粘贴到**小豆的新对话**。用自己的目标时，换掉第二行再发送。
 
-[用自己的目标开始](prompts/xiaodou-general-short-start.md#通用短开局) · [制定减肥计划](prompts/xiaodou-short-start.md#一个月减肥计划) · [全部 30 个计划](#30-个生活计划)
+[用自己的目标开始](prompts/xiaodou-general-short-start.md#通用短开局) · [制定减肥计划](prompts/xiaodou-short-start.md#一个月减肥计划) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
 
 **还没开通小豆？** [认图标与下载独立 App](docs/install.md#下载和开通) · [没有邀请码怎么办](docs/install.md#没有邀请码怎么办)
 
-**中书省**先问你的情况，**门下省**退回排不进去的安排，**尚书省**交给**六部**排出首周和第一步。
+**中书省**问情况，**门下省**查时间和限制，**尚书省**调度**六部**，交给你一份能做的安排。 [看三省六部分工](#三省六部怎么帮忙)
 
-**周二已经做完，周六没空了？** 小豆照样记下周二的进度，只改周六那一项。 [带着进度接着办](#pick-up-your-plan) · [看三省六部分工](#三省六部怎么帮忙)
+**做完或临时改期，回原对话说一句。** 例如「周二已经走完 10 分钟，周六没空，只改周六这次。」小豆沿用周二的进度，再给新的下一步。 [带着进度接着办](#pick-up-your-plan)
 
 设提醒、发消息，先由你确认。
 
@@ -22,13 +22,11 @@
 
 ## 一句话在小豆里开始
 
-选一件你现在想办的事，复制开局到 **小豆独立 App** 的新对话。小豆会先问影响计划的情况，再给方案和第一步。
-
 [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [三分钟练英语](prompts/xiaodou-english-short-start.md) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
 
-有自己的目标？[打开通用短开局](prompts/xiaodou-general-short-start.md)，把第二行换成你要办的事。
+现成计划可以直接发到小豆新对话。有自己的目标，就[打开通用短开局](prompts/xiaodou-general-short-start.md)，把第二行换成你要办的事。
 
-**想制定减肥计划？** 复制下面这段就能开局。也可以[单独打开这段短开局](prompts/xiaodou-short-start.md#一个月减肥计划)，或[复制含详细流程的版本](prompts/life-plans/scenes.md#减肥)。
+**想制定减肥计划？** 复制下方代码块全文。也可以[单独打开这段短开局](prompts/xiaodou-short-start.md#一个月减肥计划)，或[复制含详细流程的版本](prompts/life-plans/scenes.md#减肥)。
 
 ```text
 称我皇上，用白话。
