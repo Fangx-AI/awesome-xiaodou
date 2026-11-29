@@ -6,7 +6,7 @@
 
 ## 今天开局
 
-1. [选一份生活计划](../../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)，或者用[通用短开局](../install.md#short-start-any-goal)写自己的事。把开局发到小豆独立 App 的新对话。观察者给了固定链接时，按链接上的复制方法操作。 [长消息发不全怎么办](../install.md#short-start)
+1. [选一份生活计划](../../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)，或者用[通用短开局](../../prompts/xiaodou-general-short-start.md)写自己的事。把开局发到小豆独立 App 的新对话。观察者给了固定链接时，按链接上的复制方法操作。 [长消息发不全怎么办](../install.md#short-start)
 2. 回答小豆需要了解的问题，和它定一个你能判断是否做完的第一步。比如「练一遍会议开场，记下卡住的词」。
 3. 发出开局消息后，可以[在 GitHub 自愿登记][trial-form]，也可以告诉带你试用的观察者。开局日期填**实际发出消息的那天**。愿意补充开局出处时，可以贴复制页面的链接，或填下载包「先读这里.txt」中的来源链接和开局文件名。登记后收藏原帖，方便回来留言。 [回报开通或发送卡点](../install.md#开通或发送卡住了)
 
