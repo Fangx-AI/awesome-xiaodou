@@ -24,6 +24,15 @@
 
 ## 先测两条主路径
 
+2026 年 11 月 29 日，用 `--compare --flow weekly-review-confirmed-time-plan-p30 --flow study-cross-zone-deadlines-plan-p11` 回放两组相同的虚构任务。对照组只收到任务，皇帝组另加载已发布的单项开局，两组都用同一个 Codex CLI 模型。
+
+| 任务 | 两组都做到的事 | 本次观察到的差异 |
+| --- | --- | --- |
+| 每周回顾 | 优先安排展览报名。用户确认提交后，两组都记下回执，并把连续练习留给可能有空的周日。 | 皇帝组首轮明确保留英语开场第一句，改案时同时说明周四只有 10 分钟、练习要连续 15 分钟。对照组在第二轮也回报了第一句已写好，省略了周四的 10 分钟。 |
+| 留学排期 | 两组都换算对了截止时间。B 校更正后，都改为先办推荐信，A 校成绩仍待核。 | 对照组建议提醒推荐人，皇帝组先核对截止前要求推荐人送出还是校方收到，再查看门户。 |
+
+每组每个任务各两轮，共八轮。两份皇帝模式开局的文本都与已发布 ZIP 一致。这里只记录这一轮的回复差异，独立 App 内的实际完成率和改案成功率等待外部配对试用。 [每周回顾发行版](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.41) · [留学发行版](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.42)
+
 留学 P11 用 `--flow study-cross-zone-deadlines-plan-p11` 和 `--flow study-cross-zone-deadlines-scene-study-abroad` 核对两校截止时点。B 校当地日期在前，换算后却比 A 校晚。B 校发布更正后，优先项改为 B 校推荐信，A 校保留「匹配工单已收到、成绩尚待核验」。两条开局共四轮，加上原有门户状态的四轮，均用虚构资料在 Codex CLI 回放并复核。 [留学开局](../prompts/life-plans/scenes.md#留学)
 
 用 `--flow weekly-review-confirmed-time-plan-p30` 和 `--flow weekly-review-confirmed-time-life` 核对 P30 复盘。确认有 30 分钟时，先排有硬截止的报名核对，练习保留原稿和候选时段。报名有回执后按完成记录，周四只剩 10 分钟时先核对周日有没有连续 15 分钟，沿用练习的完成标准。两条开局共四轮，加上原有跨周补报的四轮均在 Codex CLI 回放通过。 [每周回顾开局](../prompts/life-plans/habits.md#p30--每周回顾与下周安排)

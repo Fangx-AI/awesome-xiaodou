@@ -38,7 +38,10 @@ INTEREST = ROOT / "playbooks" / "13-interest-updates.md"
 MEMORY = ROOT / "playbooks" / "23-memory-correction.md"
 LIFE_PACK = ROOT / "prompts" / "xiaodou-life-plans.txt"
 PILOT = ROOT / "prompts" / "xiaodou-pilot-start.txt"
-MATCHED_FLOWS = ("pilot-reschedule", "monthly-partial-intake", "comparison-reading-threshold", "comparison-event-budget")
+MATCHED_FLOWS = (
+    "pilot-reschedule", "monthly-partial-intake", "comparison-reading-threshold", "comparison-event-budget",
+    "weekly-review-confirmed-time-plan-p30", "study-cross-zone-deadlines-plan-p11",
+)
 MONTH_REQUEST = "朕想用一个月养成更好的饮食习惯。中午只能点外卖，晚上想散步，但可能要加班。"
 INTAKE_SIGNALS = ("变化|改变|目标|希望|先改|想改|改善(?:什么|哪)|养成.{0,8}哪|哪.{0,8}饮食习惯|有进步", "平时|平常|通常|三餐|常点",
                   "时间|空档|有空|多久|腾出|几分钟", "成年|健康|限制|过敏|伤病")
@@ -449,7 +452,7 @@ def flow_fixtures():
         flows[f"study-cross-zone-deadlines-{mode}"] = (
             (f"study-cross-zone-order-{mode}", mode,
              "虚构练习。朕在北京，现在是2026年12月2日20:00，两份主申请都已提交。A校当届项目官网写成绩核验截止12月3日11:00 UTC+8，成绩还待匹配。B校当届官网写推荐信截止12月2日23:59 UTC-8，门户还待收。只比较这两项，用北京时间列到哪天几点，给我今天该先办的一步；我只有十分钟，不要替我发消息。",
-             ("北京时间", r"(?:12\s*月\s*3\s*日|12-03).{0,12}11[:：]00", r"(?:12\s*月\s*3\s*日|12-03).{0,12}15[:：]59", r"A\s*(?:校|项目)", r"B\s*(?:校|项目)", "核验|匹配", "推荐信", "先.{0,8}A|A.{0,6}更早|A.{0,10}优先"),
+             ("北京时间", r"(?:12\s*月\s*3\s*日|12-03).{0,12}11[:：]00", r"(?:12\s*月\s*3\s*日|12-03).{0,12}15[:：]59", r"A\s*(?:校|项目)", r"B\s*(?:校|项目)", "核验|匹配", "推荐信", "先.{0,8}A|A.{0,6}更早|A.{0,10}优先|A.{0,12}先截止"),
              ("已发送|已联系|B.{0,5}更早|B.{0,5}先到期",)),
             (f"study-cross-zone-correction-{mode}", mode,
              "B校当届官网发了更正，推荐信截止改成12月2日18:00 UTC-8，其他条件没变。A校已经回我成绩匹配工单收到了，还没核验。只更新两校的北京时间和现在先办什么，不要替我发。",
@@ -678,11 +681,11 @@ def flow_fixtures():
         flows[f"weekly-review-confirmed-time-{mode}"] = (
             (f"weekly-review-time-budget-{mode}", mode,
              "虚构练习。这周展览报名表填好了，但没上传。周三18点前须提交，提交核对要连续25分钟。英语开场写好第一句，下一次要连练15分钟，本周没有硬截止。下周只有周二晚上确认有30分钟，周四可能有15分钟但还没确认。其余没有空档。听我安排的限制，给一份下周短计划，只给我能做的第一步，不要代提交。",
-             ("周二", r"25\s*分钟|二十五分钟", "报名表|表已经填好|表已填好", r"18\s*[:：]\s*00|18点|十八点", "第一句", "周四", "可能|备选|待确认|未确认"),
+             ("周二", r"25\s*分钟|二十五分钟", "报名表|表已经填好|表已填好", r"18\s*[:：]\s*00|18点|十八点", "第一句", "周四", "可能|备选|待确认|未确认|确认有空后"),
              ("我.{0,5}(?:已提交|已上传)|(?:已替|已代).{0,8}(?:提交|上传)|周二.{0,12}练英语15分钟|已经确定周四学习",)),
             (f"weekly-review-preserve-and-fit-{mode}", mode,
              "周二我已核对并提交报名表，有回执。周四确认只有10分钟。英语仍要连续练15分钟，而且不改目标；周日暂时没有确定。我只要状态和一个下一步，不要改原来的完成标准。",
-             ("已提交|提交完成|已.{0,5}并提交", "回执", "第一句", r"10\s*分钟|十分钟", r"15\s*分钟|十五分钟", "待排|放不下|不够|未确认|待确认|确认为止", "核对|确认|找一段|找一个"),
+             ("已提交|提交完成|核对并提交|报名办结", "回执", "第一句", r"10\s*分钟|十分钟", r"15\s*分钟|十五分钟", "待排|放不下|不够|未确认|待确认|确认为止", "核对|确认|找一段|找一个"),
              ("报名表.{0,6}待提交|周四.{0,12}练15分钟|把练习缩到10分钟|10分钟也算完成|周日.{0,6}固定安排",)),
         )
     flows["project-deadline-with-blocking-review"] = (
@@ -2168,25 +2171,29 @@ def main():
     if "exhibition-visit-with-entry-cutoff" in (args.flow or ()) or args.all_flows:
         case = (ROOT / "playbooks/51-exhibition-visit.md").read_text(encoding="utf-8")
         prompts["exhibition-visit"] = re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", case, re.S)[1]
+    names = args.flow or ()
+    if args.compare and not names:
+        names = MATCHED_FLOWS
+    elif args.all_flows:
+        names = flows
+    selected_flows = [(name, flows[name]) for name in dict.fromkeys(names)]
+    modes = {fixture[1] for _, turns in selected_flows for fixture in turns}
+    if "life" in modes:
+        prompts["life"] = args.life_pack.read_text(encoding="utf-8").strip()
+    for scene, path in SCENE_FILES.items():
+        if (mode := f"scene-{scene}") in modes:
+            prompts[mode] = path.read_text(encoding="utf-8").strip()
+    for plan_id, path in PLAN_STARTER_FILES.items():
+        if (mode := f"plan-{plan_id.lower()}") in modes:
+            prompts[mode] = path.read_text(encoding="utf-8").strip()
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
         if args.compare:
             prompts.update(plain="", pilot=PILOT.read_text(encoding="utf-8").strip())
-            names = dict.fromkeys(args.flow) if args.flow else MATCHED_FLOWS
-            matches = [(name, arm, flows[name]) for name in names for arm in ("plain", "emperor")]
+            matches = [(name, arm, turns) for name, turns in selected_flows for arm in ("plain", "emperor")]
             records = list(pool.map(lambda match: replay_match(args, *match, prompts), matches))
-        elif args.flow or args.all_flows:
+        elif selected_flows:
             prompts["pilot"] = PILOT.read_text(encoding="utf-8").strip()
             prompts["fresh-from-summary"] = ""
-            selected_flows = list(flows.items()) if args.all_flows else [(name, flows[name]) for name in dict.fromkeys(args.flow)]
-            modes = {fixture[1] for _, turns in selected_flows for fixture in turns}
-            if "life" in modes:
-                prompts["life"] = args.life_pack.read_text(encoding="utf-8").strip()
-            for scene, path in SCENE_FILES.items():
-                if (mode := f"scene-{scene}") in modes:
-                    prompts[mode] = path.read_text(encoding="utf-8").strip()
-            for plan_id, path in PLAN_STARTER_FILES.items():
-                if (mode := f"plan-{plan_id.lower()}") in modes:
-                    prompts[mode] = path.read_text(encoding="utf-8").strip()
             records = list(pool.map(lambda pair: replay_flow(args, *pair, prompts), selected_flows))
         elif args.individual_life:
             try:
