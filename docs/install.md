@@ -74,7 +74,7 @@ App Store 提示「你所在的国家或地区不可用」时，先核对手机�
 
 ### 开局太长，在同一对话继续
 
-已经发出去一部分时，在原对话发对应的短开局，接着说你的目标。还没发出时也可以在新对话开局。
+已经发出去一部分时，在原对话发对应的短开局。已经说过目标或进度，就从那里继续；目标还没发出，再补一句你要办的事。还没发出任何消息，也可以在新对话开局。
 
 [健身短开局](../prompts/life-plans/scenes.md#健身短开局) · [自律阅读短开局](../prompts/life-plans/scenes.md#自律阅读短开局) · [三分钟练英语](../prompts/xiaodou-english-short-start.md) · [留学短开局](../prompts/life-plans/scenes.md#留学短开局) · [自填目标](#short-start-any-goal)
 
