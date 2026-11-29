@@ -254,6 +254,8 @@
 
 用 `--flow skill-learning-independent-transfer-plan-p10 --flow skill-learning-independent-transfer-life` 检查一份含退款的虚构样表。两个入口均保留跟教程做出的成果，另给陌生案例和验收条件。用户漏算退款时，只指出该笔和受影响的汇总，保留做对的类别。修正后记为提示后完成，独立运用留待新题检验。八轮人工复核通过，补入「净额」和「再核对独立能力」等义表述。使用 Codex CLI，没有打开实际 Excel 文件或小豆 App。 [IES 学习指导](https://ies.ed.gov/ncee/wwc/PracticeGuide/1/Published)
 
+用 `--flow skill-learning-resume-after-tool-outage --flow skill-learning-independent-transfer-plan-p10` 核对七轮。网页打不开时沿用手头样表，用八分钟做纸笔分类，到点保留做到的位置。纸笔对账成功后仍把 Excel 独立操作留作待验。恢复时保留分类规则，使用未做过的等难样表检验 Excel 操作。旧有的教程跟做、提示后修正和独立完成口径也复核通过。最终输出经人工核对，并补入「各类别」等义表述。使用 Codex CLI 虚构对话。 [零基础自学开局](../prompts/life-plans/learning.md#p10--零基础自学一项技能)
+
 用 `--flow douyin-saved-topic-evidence` 核对从个人素材找选题。相同作品编号归为一条，只有编号的作品留待核。发现选题依据来自用户自己的实践笔记时更正出处，保留原试拍方向。没有目标表和写入确认时只交预览。三轮人工复核通过，「按同一编号归为一条」计为合并重复。使用 Codex CLI 和虚构素材。 [AI 新榜实测](https://www.newrank.cn/article/detail/34872)
 
 2026 年 11 月 29 日，用虚构散步安排回放单次改期、范围未明和只改未来两周。旧通用开局和生活计划包均在范围未明时先改了后续周六。新版先保留周六并问从哪一周开始、改几次；确认只改两周后保留本周已走的 15 分钟和这周日的 10 分钟，之后恢复周六。人工复核并更新等义检查后，两种开局各 3 轮通过；原有「可能有空」两种开局共 6 轮也通过。本地使用 Codex CLI，未调用小豆 App 或外部日历。
