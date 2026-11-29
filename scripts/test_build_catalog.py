@@ -179,7 +179,7 @@ class FieldTestCatalogTest(unittest.TestCase):
         observation['trigger']['reminder_app_notice']['event_at'] = '2000-01-01T01:00:06Z'
         build_catalog.check_s0(self.record)
         self.assertEqual(list(build_catalog.reminder_timing(observation)), [
-            '小豆内提醒消息，提前 30 秒（来源显示）',
+            '小豆内提醒消息，提前 30 秒（来源显示），约定后 2 秒核对到',
             '小豆内提醒消息，来源显示为约定后 6 秒，约定后 10 秒核对到',
         ])
         for key, value, error in (
