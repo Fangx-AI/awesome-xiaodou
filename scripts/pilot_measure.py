@@ -180,6 +180,7 @@ def score_comparison_pairs(records):
                 (False, True): "emperor_only", (False, False): "neither"}
     criteria = {
         "first_action": ("first_action",),
+        "finished_first_action": ("finished_first_action",),
         "replan": COMPARISON_REPLAN_FIELDS,
         **{field: (field,) for field in COMPARISON_REPLAN_FIELDS},
     }
@@ -222,7 +223,7 @@ def score_comparison_pairs(records):
     )
     return {
         "enrolled": len(records),
-        "outcomes": {name: scores[name] for name in ("first_action", "replan")},
+        "outcomes": {name: scores[name] for name in ("first_action", "finished_first_action", "replan")},
         "replan_checks": {name: scores[name] for name in COMPARISON_REPLAN_FIELDS},
         "follow_up_questions": follow_ups,
     }
@@ -305,10 +306,10 @@ def comparison_report(records):
     }
 
 
-def check_comparison_scores(result):
-    check_keys(result, (*COMPARISON_FIELDS, "follow_up_questions"), "comparison arm")
-    check_flags({key: result[key] for key in COMPARISON_FIELDS if key in result},
-                COMPARISON_FIELDS, "comparison arm")
+def check_comparison_scores(result, *, include_observations=False):
+    fields = (*COMPARISON_FIELDS, "finished_first_action") if include_observations else COMPARISON_FIELDS
+    check_keys(result, (*fields, "follow_up_questions"), "comparison arm")
+    check_flags({key: result[key] for key in fields if key in result}, fields, "comparison arm")
     if "follow_up_questions" in result:
         count = result["follow_up_questions"]
         if type(count) is not int or count < 0:
@@ -329,7 +330,7 @@ def summarize_comparisons(records):
         check_comparison_app_versions(item)
         scenario_counts[item.get("scenario", "unspecified")] += 1
         for result in (item.get(arm, {}) for arm in COMPARISON_ARMS):
-            check_comparison_scores(result)
+            check_comparison_scores(result, include_observations=True)
         by_order[item["order"]].append(item)
 
     return {

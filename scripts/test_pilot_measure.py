@@ -458,8 +458,11 @@ class PilotMeasurementTests(unittest.TestCase):
         matched = {"regular": "15.9.0", "emperor": "15.9.0"}
         common = {"order": "emperor", "regular": scores, "emperor": scores}
         trials = [
-            {**common, "id": "P-0001", "app_versions": matched, "carryover": "none"},
-            {**common, "id": "P-0002", "app_versions": matched, "carryover": "replan"},
+            {**common, "id": "P-0001", "app_versions": matched, "carryover": "none",
+             "regular": {**scores, "finished_first_action": False},
+             "emperor": {**scores, "finished_first_action": True}},
+            {**common, "id": "P-0002", "app_versions": matched, "carryover": "replan",
+             "emperor": {**scores, "finished_first_action": True}},
             {**common, "id": "P-0003", "app_versions": matched, "carryover": "first_action"},
             {**common, "id": "P-0004", "app_versions": matched},
             {**common, "id": "P-0005", "app_versions": {**matched, "emperor": "16.0.0"}, "carryover": "none"},
@@ -468,11 +471,14 @@ class PilotMeasurementTests(unittest.TestCase):
         compared = report["matched_comparison"]
         primary = compared["same_app_version_screened"]
         self.assertEqual(primary["outcomes"]["first_action"]["pairs"], 2)
+        actual = primary["outcomes"]["finished_first_action"]
+        self.assertEqual((actual["pairs"], actual["emperor_only"], actual["unscored_pairs"]), (1, 1, 1))
         self.assertEqual(primary["outcomes"]["replan"]["pairs"], 1)
         self.assertEqual(compared["by_order"]["emperor"]["same_app_version_screened"], primary)
         self.assertEqual(compared["same_app_version"]["outcomes"]["replan"]["pairs"], 4)
         self.assertEqual(compared["carryover_screened"]["outcomes"]["replan"]["pairs"], 2)
         self.assertIn("同一 App 版本且已筛查对话沿用", render(report))
+        self.assertIn("| 在约定窗口内实际完成第一步 | 1 可评分，1 无法配对 |", render(report))
 
     def test_blind_review_rejects_role_labels_and_unmatched_codes(self):
         for excerpt in ("皇上，请先读一句。", "礼部建议先读一句。", "顾砚安排先读一句。", "回奏：已读一句。",
@@ -485,6 +491,9 @@ class PilotMeasurementTests(unittest.TestCase):
                 restore(key, invalid)
         reviewer[0]["scores"] = {"first_action": "yes"}
         with self.assertRaisesRegex(ValueError, "scores must be true or false"):
+            restore(key, reviewer)
+        reviewer[0]["scores"] = {"finished_first_action": True}
+        with self.assertRaisesRegex(ValueError, "comparison arm"):
             restore(key, reviewer)
 
     def test_blind_review_rejects_participant_labels_in_both_text_fields(self):

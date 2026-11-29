@@ -63,6 +63,7 @@ def comparison_lines(result):
         "| 指标 | 配对样本 | 各组通过情况 | 皇帝模式与普通小豆的差 |",
         "| --- | --- | --- | --- |",
         pair_line("拿到可做的第一步", result["outcomes"]["first_action"]),
+        pair_line("在约定窗口内实际完成第一步", result["outcomes"]["finished_first_action"]),
         pair_line("计划变了仍能继续", result["outcomes"]["replan"]),
         pair_line("保留已完成", result["replan_checks"]["preserved"]),
         pair_line("只改相关事项", result["replan_checks"]["affected_only"]),
