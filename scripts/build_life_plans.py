@@ -191,7 +191,7 @@ def copy_packs():
     return copies
 
 
-def render_share_openers(source, copies):
+def render_share_openers(source):
     block = re.compile(r"^<!-- scene-opener:([a-z-]+) -->\n.*?^<!-- /scene-opener -->$", re.M | re.S)
     if block.findall(source) != list(SCENE_FILES):
         raise ValueError("The share cards need one opener block per scene in display order")
@@ -199,13 +199,12 @@ def render_share_openers(source, copies):
     def opener(match):
         scene = match[1]
         title = SCENE_TITLES[scene]
-        instructions = copies[SCENE_FILES[scene]].rstrip()
+        plain_text = SCENE_FILES[scene].name
         return "\n".join([
             f"<!-- scene-opener:{scene} -->",
-            f"[打开{title}开局去复制](../prompts/life-plans/scenes.md#{title}) · [下载与开通小豆](install.md#下载和开通)", "",
-            "<details>", "<summary>直接在本页展开开局</summary>", "",
-            "复制全文，发到小豆独立 App 的新对话。", "", "```text", instructions, "```", "",
-            "</details>", "<!-- /scene-opener -->",
+            f"[打开{title}开局去复制](../prompts/life-plans/scenes.md#{title}) · "
+            f"[纯文本](../prompts/life-plans/{plain_text}) · [下载与开通小豆](install.md#下载和开通)",
+            "<!-- /scene-opener -->",
         ])
 
     return block.sub(opener, source)
