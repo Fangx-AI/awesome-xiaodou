@@ -2,7 +2,7 @@
 
 **计划做过几次，后来总要重来？** 看看小豆怎么问清情况、排出第一步，在条件变化时保留你已经做完的事。
 
-已开通小豆？展开场景里的开局，在代码块右上角复制全文，发到**小豆独立 App** 的新对话。想换成自己的情况，可以改最后一行。
+已开通小豆？点场景里的开局链接，复制全文，发到**小豆独立 App** 的新对话。想换成自己的情况，可以改最后一行。
 
 还没开通？先看下面的计划示例，再按手机上的提示操作。 [下载小豆 App](install.md#下载和开通) · [没有邀请码](install.md#没有邀请码怎么办)
 
@@ -55,7 +55,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/life-plans/scenes.
 **朋友还没开通小豆，想先了解怎么玩**
 
 ```text
-你可以先看这个例子。小豆先问清习惯和空档，再排一个月的减肥计划。时间变了，只重排受影响的那一步。想试时，例子下面有小豆独立 App 的下载和开通步骤。
+你可以先看这个例子。小豆先问清习惯和空档，再排一个月的减肥计划。时间变了，只重排受影响的那一步。想试时，场景里有小豆独立 App 的下载和开通入口。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88%B6%E5%AE%9A%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92
 ```
 
@@ -71,8 +71,10 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 **第一次说**「帮我制定一个减肥计划。」
 
 <!-- scene-opener:weight -->
+[打开减肥开局去复制](../prompts/life-plans/scenes.md#减肥) · [下载与开通小豆](install.md#下载和开通)
+
 <details>
-<summary>展开并复制开局</summary>
+<summary>直接在本页展开开局</summary>
 
 复制全文，发到小豆独立 App 的新对话。
 
@@ -118,8 +120,6 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 我的目标：帮我制定一个减肥计划。
 ```
 
-[单独打开此开局](../prompts/life-plans/scenes.md#减肥)
-
 </details>
 <!-- /scene-opener -->
 
@@ -142,11 +142,11 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 <summary>复制转发文案</summary>
 
 ```text
-看个小豆计划示例。试过好几次减肥计划，还是总卡在第一周？小豆先问清目标、习惯和空档，再排首周。点链接复制减肥计划开局，发到小豆独立 App。
+减肥计划总卡在第一周？看个小豆示例，先问清平时怎么吃、怎么活动、哪天有空，再一起排首周。点开复制减肥开局，到小豆独立 App 填自己的情况。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88%B6%E5%AE%9A%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E8%AF%95%E8%BF%87%E5%A5%BD%E5%87%A0%E6%AC%A1%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92%EF%BC%8C%E8%BF%98%E6%98%AF%E6%80%BB%E5%8D%A1%E5%9C%A8%E7%AC%AC%E4%B8%80%E5%91%A8%EF%BC%9F%E5%B0%8F%E8%B1%86%E5%85%88%E9%97%AE%E6%B8%85%E7%9B%AE%E6%A0%87%E3%80%81%E4%B9%A0%E6%83%AF%E5%92%8C%E7%A9%BA%E6%A1%A3%EF%BC%8C%E5%86%8D%E6%8E%92%E9%A6%96%E5%91%A8%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%2588%25B6%25E5%25AE%259A%25E5%2587%258F%25E8%2582%25A5%25E8%25AE%25A1%25E5%2588%2592)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92%E6%80%BB%E5%8D%A1%E5%9C%A8%E7%AC%AC%E4%B8%80%E5%91%A8%EF%BC%9F%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E7%A4%BA%E4%BE%8B%EF%BC%8C%E5%85%88%E9%97%AE%E6%B8%85%E5%B9%B3%E6%97%B6%E6%80%8E%E4%B9%88%E5%90%83%E3%80%81%E6%80%8E%E4%B9%88%E6%B4%BB%E5%8A%A8%E3%80%81%E5%93%AA%E5%A4%A9%E6%9C%89%E7%A9%BA%EF%BC%8C%E5%86%8D%E4%B8%80%E8%B5%B7%E6%8E%92%E9%A6%96%E5%91%A8%E3%80%82%E7%82%B9%E5%BC%80%E5%A4%8D%E5%88%B6%E5%87%8F%E8%82%A5%E5%BC%80%E5%B1%80%EF%BC%8C%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App+%E5%A1%AB%E8%87%AA%E5%B7%B1%E7%9A%84%E6%83%85%E5%86%B5%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%2588%25B6%25E5%25AE%259A%25E5%2587%258F%25E8%2582%25A5%25E8%25AE%25A1%25E5%2588%2592)
 
 </details>
 
@@ -155,8 +155,10 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88
 **第一次说**「朕想从零开始练力量，每周有两个空档，帮我排首周。」
 
 <!-- scene-opener:fitness -->
+[打开健身开局去复制](../prompts/life-plans/scenes.md#健身) · [下载与开通小豆](install.md#下载和开通)
+
 <details>
-<summary>展开并复制开局</summary>
+<summary>直接在本页展开开局</summary>
 
 复制全文，发到小豆独立 App 的新对话。
 
@@ -202,8 +204,6 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88
 我的目标：朕想从零开始练力量，每周有两个空档，帮我排首周。
 ```
 
-[单独打开此开局](../prompts/life-plans/scenes.md#健身)
-
 </details>
 <!-- /scene-opener -->
 
@@ -228,11 +228,11 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88
 <summary>复制转发文案</summary>
 
 ```text
-看个小豆计划示例。周二已经练过，周六出差只剩八分钟。小豆保留周二的进度，按手边条件重排周六。点链接复制健身开局，发到小豆独立 App。
+周二练完了，周六只剩 8 分钟，整周要重排吗？看小豆怎么保留周二的成果，按现有时间和器材只改周六。点开复制健身开局，到小豆独立 App 试自己的安排。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%81%A5%E8%BA%AB
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E5%91%A8%E4%BA%8C%E5%B7%B2%E7%BB%8F%E7%BB%83%E8%BF%87%EF%BC%8C%E5%91%A8%E5%85%AD%E5%87%BA%E5%B7%AE%E5%8F%AA%E5%89%A9%E5%85%AB%E5%88%86%E9%92%9F%E3%80%82%E5%B0%8F%E8%B1%86%E4%BF%9D%E7%95%99%E5%91%A8%E4%BA%8C%E7%9A%84%E8%BF%9B%E5%BA%A6%EF%BC%8C%E6%8C%89%E6%89%8B%E8%BE%B9%E6%9D%A1%E4%BB%B6%E9%87%8D%E6%8E%92%E5%91%A8%E5%85%AD%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E5%81%A5%E8%BA%AB%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%2581%25A5%25E8%25BA%25AB)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E5%91%A8%E4%BA%8C%E7%BB%83%E5%AE%8C%E4%BA%86%EF%BC%8C%E5%91%A8%E5%85%AD%E5%8F%AA%E5%89%A9+8+%E5%88%86%E9%92%9F%EF%BC%8C%E6%95%B4%E5%91%A8%E8%A6%81%E9%87%8D%E6%8E%92%E5%90%97%EF%BC%9F%E7%9C%8B%E5%B0%8F%E8%B1%86%E6%80%8E%E4%B9%88%E4%BF%9D%E7%95%99%E5%91%A8%E4%BA%8C%E7%9A%84%E6%88%90%E6%9E%9C%EF%BC%8C%E6%8C%89%E7%8E%B0%E6%9C%89%E6%97%B6%E9%97%B4%E5%92%8C%E5%99%A8%E6%9D%90%E5%8F%AA%E6%94%B9%E5%91%A8%E5%85%AD%E3%80%82%E7%82%B9%E5%BC%80%E5%A4%8D%E5%88%B6%E5%81%A5%E8%BA%AB%E5%BC%80%E5%B1%80%EF%BC%8C%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App+%E8%AF%95%E8%87%AA%E5%B7%B1%E7%9A%84%E5%AE%89%E6%8E%92%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%2581%25A5%25E8%25BA%25AB)
 
 </details>
 
@@ -241,8 +241,10 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%81
 **第一次说**「朕总是读两天就停，帮我把阅读接到每天做完的一件事后面。」
 
 <!-- scene-opener:reading -->
+[打开自律阅读开局去复制](../prompts/life-plans/scenes.md#自律阅读) · [下载与开通小豆](install.md#下载和开通)
+
 <details>
-<summary>展开并复制开局</summary>
+<summary>直接在本页展开开局</summary>
 
 复制全文，发到小豆独立 App 的新对话。
 
@@ -288,8 +290,6 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%81
 我的目标：朕总是读两天就停，帮我把阅读接到每天做完的一件事后面。
 ```
 
-[单独打开此开局](../prompts/life-plans/scenes.md#自律阅读)
-
 </details>
 <!-- /scene-opener -->
 
@@ -314,11 +314,11 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%81
 <summary>复制转发文案</summary>
 
 ```text
-看个小豆计划示例。昨晚漏读了，今天午饭后还有五分钟。小豆保留已经读过的两次，带你从书签处接着读。点链接复制自律阅读开局，发到小豆独立 App。
+昨晚漏读，今天饭后只有 5 分钟。从书签处读一段就能接上，前面读过的两次也算数。看小豆的阅读示例，点开复制开局，到小豆独立 App 试一个自己的习惯。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87%AA%E5%BE%8B
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E6%98%A8%E6%99%9A%E6%BC%8F%E8%AF%BB%E4%BA%86%EF%BC%8C%E4%BB%8A%E5%A4%A9%E5%8D%88%E9%A5%AD%E5%90%8E%E8%BF%98%E6%9C%89%E4%BA%94%E5%88%86%E9%92%9F%E3%80%82%E5%B0%8F%E8%B1%86%E4%BF%9D%E7%95%99%E5%B7%B2%E7%BB%8F%E8%AF%BB%E8%BF%87%E7%9A%84%E4%B8%A4%E6%AC%A1%EF%BC%8C%E5%B8%A6%E4%BD%A0%E4%BB%8E%E4%B9%A6%E7%AD%BE%E5%A4%84%E6%8E%A5%E7%9D%80%E8%AF%BB%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E8%87%AA%E5%BE%8B%E9%98%85%E8%AF%BB%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E8%2587%25AA%25E5%25BE%258B)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E6%98%A8%E6%99%9A%E6%BC%8F%E8%AF%BB%EF%BC%8C%E4%BB%8A%E5%A4%A9%E9%A5%AD%E5%90%8E%E5%8F%AA%E6%9C%89+5+%E5%88%86%E9%92%9F%E3%80%82%E4%BB%8E%E4%B9%A6%E7%AD%BE%E5%A4%84%E8%AF%BB%E4%B8%80%E6%AE%B5%E5%B0%B1%E8%83%BD%E6%8E%A5%E4%B8%8A%EF%BC%8C%E5%89%8D%E9%9D%A2%E8%AF%BB%E8%BF%87%E7%9A%84%E4%B8%A4%E6%AC%A1%E4%B9%9F%E7%AE%97%E6%95%B0%E3%80%82%E7%9C%8B%E5%B0%8F%E8%B1%86%E7%9A%84%E9%98%85%E8%AF%BB%E7%A4%BA%E4%BE%8B%EF%BC%8C%E7%82%B9%E5%BC%80%E5%A4%8D%E5%88%B6%E5%BC%80%E5%B1%80%EF%BC%8C%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App+%E8%AF%95%E4%B8%80%E4%B8%AA%E8%87%AA%E5%B7%B1%E7%9A%84%E4%B9%A0%E6%83%AF%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E8%2587%25AA%25E5%25BE%258B)
 
 </details>
 
@@ -327,8 +327,10 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 **第一次说**「朕想练英语会议开场，帮我从第一句开始。」
 
 <!-- scene-opener:english -->
+[打开学英语开局去复制](../prompts/life-plans/scenes.md#学英语) · [下载与开通小豆](install.md#下载和开通)
+
 <details>
-<summary>展开并复制开局</summary>
+<summary>直接在本页展开开局</summary>
 
 复制全文，发到小豆独立 App 的新对话。
 
@@ -374,8 +376,6 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 我的目标：朕想练英语会议开场，帮我从第一句开始。
 ```
 
-[单独打开此开局](../prompts/life-plans/scenes.md#学英语)
-
 </details>
 <!-- /scene-opener -->
 
@@ -410,11 +410,11 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 <summary>复制转发文案</summary>
 
 ```text
-看个小豆计划示例。会议开场写好一句，今晚只剩五分钟。让小豆用这句陪你练一轮，找出最卡的地方。点链接复制英语开局，发到小豆独立 App。
+英文开场写好一句，只有 5 分钟怎么练？看小豆怎么用你写的那句出题、只改一个卡点，再让你重说。点开复制英语开局，到小豆独立 App 换成自己的场景。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD%A6%E8%8B%B1%E8%AF%AD
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E4%BC%9A%E8%AE%AE%E5%BC%80%E5%9C%BA%E5%86%99%E5%A5%BD%E4%B8%80%E5%8F%A5%EF%BC%8C%E4%BB%8A%E6%99%9A%E5%8F%AA%E5%89%A9%E4%BA%94%E5%88%86%E9%92%9F%E3%80%82%E8%AE%A9%E5%B0%8F%E8%B1%86%E7%94%A8%E8%BF%99%E5%8F%A5%E9%99%AA%E4%BD%A0%E7%BB%83%E4%B8%80%E8%BD%AE%EF%BC%8C%E6%89%BE%E5%87%BA%E6%9C%80%E5%8D%A1%E7%9A%84%E5%9C%B0%E6%96%B9%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E8%8B%B1%E8%AF%AD%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%25AD%25A6%25E8%258B%25B1%25E8%25AF%25AD)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E8%8B%B1%E6%96%87%E5%BC%80%E5%9C%BA%E5%86%99%E5%A5%BD%E4%B8%80%E5%8F%A5%EF%BC%8C%E5%8F%AA%E6%9C%89+5+%E5%88%86%E9%92%9F%E6%80%8E%E4%B9%88%E7%BB%83%EF%BC%9F%E7%9C%8B%E5%B0%8F%E8%B1%86%E6%80%8E%E4%B9%88%E7%94%A8%E4%BD%A0%E5%86%99%E7%9A%84%E9%82%A3%E5%8F%A5%E5%87%BA%E9%A2%98%E3%80%81%E5%8F%AA%E6%94%B9%E4%B8%80%E4%B8%AA%E5%8D%A1%E7%82%B9%EF%BC%8C%E5%86%8D%E8%AE%A9%E4%BD%A0%E9%87%8D%E8%AF%B4%E3%80%82%E7%82%B9%E5%BC%80%E5%A4%8D%E5%88%B6%E8%8B%B1%E8%AF%AD%E5%BC%80%E5%B1%80%EF%BC%8C%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App+%E6%8D%A2%E6%88%90%E8%87%AA%E5%B7%B1%E7%9A%84%E5%9C%BA%E6%99%AF%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%25AD%25A6%25E8%258B%25B1%25E8%25AF%25AD)
 
 </details>
 
@@ -423,8 +423,10 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD
 **第一次说**「朕准备申请留学，先帮我核对选校条件和当届申请时间。」
 
 <!-- scene-opener:study-abroad -->
+[打开留学开局去复制](../prompts/life-plans/scenes.md#留学) · [下载与开通小豆](install.md#下载和开通)
+
 <details>
-<summary>展开并复制开局</summary>
+<summary>直接在本页展开开局</summary>
 
 复制全文，发到小豆独立 App 的新对话。
 
@@ -470,8 +472,6 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD
 我的目标：朕准备申请留学，先帮我核对选校条件和当届申请时间。
 ```
 
-[单独打开此开局](../prompts/life-plans/scenes.md#留学)
-
 </details>
 <!-- /scene-opener -->
 
@@ -498,10 +498,10 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD
 <summary>复制转发文案</summary>
 
 ```text
-看个小豆计划示例。留学预算从 30 万降到 22 万。小豆沿用已经写好的个人陈述，帮你用当届官网信息重筛学校。点链接复制留学开局，发到小豆独立 App。
+留学预算变了，已经写好的申请文书还能用吗？看小豆怎么保留能沿用的材料，按当届官网的费用和截止日重筛。点开复制留学开局，到小豆独立 App 填自己的条件。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E7%95%99%E5%AD%A6
 ```
 
-[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%9C%8B%E4%B8%AA%E5%B0%8F%E8%B1%86%E8%AE%A1%E5%88%92%E7%A4%BA%E4%BE%8B%E3%80%82%E7%95%99%E5%AD%A6%E9%A2%84%E7%AE%97%E4%BB%8E+30+%E4%B8%87%E9%99%8D%E5%88%B0+22+%E4%B8%87%E3%80%82%E5%B0%8F%E8%B1%86%E6%B2%BF%E7%94%A8%E5%B7%B2%E7%BB%8F%E5%86%99%E5%A5%BD%E7%9A%84%E4%B8%AA%E4%BA%BA%E9%99%88%E8%BF%B0%EF%BC%8C%E5%B8%AE%E4%BD%A0%E7%94%A8%E5%BD%93%E5%B1%8A%E5%AE%98%E7%BD%91%E4%BF%A1%E6%81%AF%E9%87%8D%E7%AD%9B%E5%AD%A6%E6%A0%A1%E3%80%82%E7%82%B9%E9%93%BE%E6%8E%A5%E5%A4%8D%E5%88%B6%E7%95%99%E5%AD%A6%E5%BC%80%E5%B1%80%EF%BC%8C%E5%8F%91%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E7%2595%2599%25E5%25AD%25A6)
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E7%95%99%E5%AD%A6%E9%A2%84%E7%AE%97%E5%8F%98%E4%BA%86%EF%BC%8C%E5%B7%B2%E7%BB%8F%E5%86%99%E5%A5%BD%E7%9A%84%E7%94%B3%E8%AF%B7%E6%96%87%E4%B9%A6%E8%BF%98%E8%83%BD%E7%94%A8%E5%90%97%EF%BC%9F%E7%9C%8B%E5%B0%8F%E8%B1%86%E6%80%8E%E4%B9%88%E4%BF%9D%E7%95%99%E8%83%BD%E6%B2%BF%E7%94%A8%E7%9A%84%E6%9D%90%E6%96%99%EF%BC%8C%E6%8C%89%E5%BD%93%E5%B1%8A%E5%AE%98%E7%BD%91%E7%9A%84%E8%B4%B9%E7%94%A8%E5%92%8C%E6%88%AA%E6%AD%A2%E6%97%A5%E9%87%8D%E7%AD%9B%E3%80%82%E7%82%B9%E5%BC%80%E5%A4%8D%E5%88%B6%E7%95%99%E5%AD%A6%E5%BC%80%E5%B1%80%EF%BC%8C%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B+App+%E5%A1%AB%E8%87%AA%E5%B7%B1%E7%9A%84%E6%9D%A1%E4%BB%B6%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E7%2595%2599%25E5%25AD%25A6)
 
 </details>
