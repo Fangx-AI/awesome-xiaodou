@@ -97,6 +97,8 @@ class FieldTestCatalogTest(unittest.TestCase):
             ('task', 'scheduled_at', '2000-01-01T09:01+08:00', 'task must match'),
             ('trigger', 'marker', 'S0-OLD-03', 'channel must match'),
             ('trigger', 'observed_at', '2000-01-01T08:58+08:00', 'precedes the scheduled time'),
+            ('trigger', 'event_at', '2000-01-01T00:59:59Z', 'between the scheduled and observed times'),
+            ('trigger', 'event_at', '2000-01-01T01:00:11Z', 'between the scheduled and observed times'),
             ('trigger', 'observed_at', '2000-01-01T09:00', 'and timezone'),
         ):
             with self.subTest(section=section, key=key, value=value):
@@ -146,6 +148,8 @@ class FieldTestCatalogTest(unittest.TestCase):
                        'evidence_path': evidence.relative_to(root).as_posix()}
                 if checks['reminder_triggered'] == '通过':
                     self.add_reminder_observation(run, f'S0-{name.upper()}')
+                if name == 'execution-only':
+                    run['reminder_observation']['trigger']['reminder_execution']['event_at'] = '2000-01-01T01:00:04Z'
                 runs.append(run)
             (root / 'data/self-tests.json').write_text(
                 json.dumps({'runs': runs}), encoding='utf-8')
@@ -155,8 +159,10 @@ class FieldTestCatalogTest(unittest.TestCase):
             self.assertIn('已登记 **4 次**', page)
             self.assertIn('过期确认未创建未测', page)
             self.assertIn('过期确认未创建通过', page)
-            self.assertIn('小豆内到点消息通过、手机系统通知权限受限', page)
-            self.assertIn('任务执行记录通过、小豆内到点消息未通过、手机系统通知权限受限', page)
+            self.assertIn('小豆内提醒消息通过、手机系统通知权限受限', page)
+            self.assertIn('任务执行记录通过、小豆内提醒消息未通过、手机系统通知权限受限', page)
+            self.assertIn('小豆内提醒消息，来源时刻待核，约定后 10 秒核对到', page)
+            self.assertIn('任务执行记录，来源显示为约定后 4 秒，约定后 10 秒核对到', page)
             self.assertIn('?template=s0-pilot.yml', page)
             self.assertIn('**0/4 轮**', page)
             self.assertEqual(page.count('| 尚未全通过 |'), 4)
