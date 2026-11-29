@@ -124,7 +124,9 @@ App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把�
 
 从项目根目录运行 `python scripts/pilot_measure.py <结构化匿名文件路径>`。报告分冷读、首步、已到期七天队列、改案和回访。已到期者明确回报七天内没完成时，在 `no_completion_reported_on` 填回报日期；收到第七天以后才完成的日期，仍填 `finished_on`。到期没收到任何结果时两个字段均留空。每批使用实际核对的候选版本。缺 `candidate_commit` 时仍能查看人数和比率，启动成功率、七天完成率和改案保真率的验收状态保留待核。每次报数附日期、样本数和未反馈数。首步报告保留全部启动者作分母，另列已观察但没有合格首步、尚无法判断两种情况。达标数值只能作为推进依据之一，还需核验真机原生动作的回执和触发，并检查对照试用中实际观察到的问题。 [阶段目标](../Outcome-Roadmap-2026.md)
 
-复核某次 S0 候选时，用 `python -X utf8 scripts/pilot_measure.py <匿名快照.json> --candidate-artifact <解开的候选包目录> --public-markdown`。有冷读记录时，首页提交须与包内 `public_readme_commit` 对上。有 App 试用或对照记录时，候选提交须与包内 `candidate_commit` 对上。报告会标出公开通用开局是否与候选一致，并只列同一候选版本的真机轮次和核心流程同轮通过数。首次读者门槛、浏览器回归和兼容范围仍需各自的证据。
+复核某次 S0 候选时，用 `python -X utf8 scripts/pilot_measure.py <匿名快照.json> --candidate-artifact <解开的候选包目录> --checkout . --public-markdown`。有冷读记录时，首页提交须与包内 `public_readme_commit` 对上。有 App 试用或对照记录时，候选提交须与包内 `candidate_commit` 对上。`--checkout` 会从含这两个提交的 Git 仓库逐份核对开局原文，并确认固定指南可在对应提交中找到。省略它时，只核对包内校验值与链接格式。
+
+报告也列出实际记录了开局文件、且能在候选包里找到的人数，以及未记文件的人数。统计仍按实际发出开局与首步完成的记录计算。真机轮次只列同一候选。首次读者门槛、浏览器回归和兼容范围仍需各自的证据。
 
 登记 `reminder_triggered: "通过"` 时，先核对该次任务的执行记录或同一条到点消息，并在 `reminder_execution`、`reminder_app_notice` 或 `reminder_system_notice` 至少一项填「通过」。报告按这三项分开统计。例如只有任务执行记录，App 和系统通知都继续按实际观察填写。只有任务创建记录时，到点状态先留在「未测」。通过时同时填 `reminder_observation`，保留本轮独有编号和预览、任务卡的约定时刻。各渠道的首次核对时间记为 `observed_at`，来源显示的执行或通知时刻另填 `event_at`。来源时刻待核时，把后者留空。汇总可分别看来源和核对时间。 [登记示例](../../CONTRIBUTING.md#登记小豆-app-真机结果)
 

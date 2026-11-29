@@ -63,6 +63,8 @@ def verify_checkout(directory, fields, statuses, checkout):
                            "--", "README.md", "prompts/").split(b"\0"))
     if b"README.md" not in public_files:
         raise ValueError("the pinned public commit has no README.md")
+    for path in ("README.md", "docs/field-tests/pilot-s0.md", "docs/field-tests/seven-day.md"):
+        git("cat-file", "-e", f"{candidate}:{path}")
     if "mode_comparison" in fields:
         git("cat-file", "-e", f"{candidate}:{MODE_COMPARISON}")
     for name in (*statuses, "xiaodou-pilot-start.txt"):

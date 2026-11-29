@@ -23,12 +23,14 @@ class PilotMeasurementTests(unittest.TestCase):
         with patch("pilot_measure.verify", return_value=(candidate, {"xiaodou-start.txt": "different"})) as verify:
             with patch("pilot_measure.read_catalog", return_value={"runs": rounds}), patch("pilot_measure.self_tested_ids") as validate:
                 report["candidate_evidence"] = candidate_evidence(observations, report, Path("artifact"))
-        verify.assert_called_once_with(Path("artifact"), expected_commit=candidate, expected_public_readme_commit=public)
+        verify.assert_called_once_with(Path("artifact"), expected_commit=candidate,
+                                       expected_public_readme_commit=public, checkout=None)
         validate.assert_called_once_with(rounds[:2], set())
         evidence = report["candidate_evidence"]
         self.assertEqual(evidence["same_candidate_native_runs"], 2)
         self.assertEqual(evidence["same_candidate_native_core_passes"], 0)
         output = render(report)
+        self.assertIn("已核对包内校验值和固定链接格式", output)
         self.assertIn("公开通用开局和候选通用开局未确认一致", output)
         self.assertIn("其中 0 轮在同一次演练通过核心流程", output)
         self.assertIn("| 任务执行记录 | 1 | 0 | 0 | 1 |", output)
@@ -44,15 +46,25 @@ class PilotMeasurementTests(unittest.TestCase):
     def test_trial_short_start_must_exist_in_the_verified_candidate(self):
         starter, commit = "xiaodou-short-start.txt", "a" * 40
         observations = {"as_of": "2026-12-12", "candidate_commit": commit,
-                        "trials": [{"id": "P-0001", "started_on": "2026-12-01", "starter": starter}]}
+                        "trials": [{"id": "P-0001", "started_on": "2026-12-01", "starter": starter},
+                                   {"id": "P-0002", "started_on": "2026-12-01"}]}
         report = summarize(observations)
         self.assertIn(starter, report["seven_day_by_starter"])
         with patch("pilot_measure.verify", return_value=(commit, {"xiaodou-start.txt": "identical"})):
             with self.assertRaisesRegex(ValueError, "trial starters absent"):
                 candidate_evidence(observations, report, Path("artifact"))
-        with patch("pilot_measure.verify", return_value=(commit, {"xiaodou-start.txt": "identical", starter: "identical"})):
+        with patch("pilot_measure.verify", return_value=(commit, {"xiaodou-start.txt": "identical", starter: "identical"})) as verify:
             with patch("pilot_measure.read_catalog", return_value={"runs": []}):
-                self.assertTrue(candidate_evidence(observations, report, Path("artifact"))["app_trial_version_checked"])
+                evidence = candidate_evidence(observations, report, Path("artifact"), checkout=Path("checkout"))
+        verify.assert_called_once_with(Path("artifact"), expected_commit=commit,
+                                       expected_public_readme_commit=None, checkout=Path("checkout"))
+        self.assertTrue(evidence["app_trial_version_checked"])
+        self.assertTrue(evidence["pinned_git_sources_checked"])
+        self.assertEqual(evidence["trials_with_recorded_starters"], 1)
+        self.assertEqual(evidence["trials_without_recorded_starters"], 1)
+        output = render({**report, "candidate_evidence": evidence})
+        self.assertIn("已对照固定 Git 提交中的开局和链接", output)
+        self.assertIn("开局文件未记录 1 人", output)
 
     def test_public_summary_uses_pairs_and_missing_counts_without_individual_data(self):
         report = summarize({"as_of": "2026-12-12", "candidate_commit": "a" * 40,

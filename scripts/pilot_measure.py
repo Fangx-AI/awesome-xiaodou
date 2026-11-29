@@ -6,6 +6,7 @@ from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
+from subprocess import TimeoutExpired
 
 from build_catalog import REMINDER_TRIGGER_EVIDENCE, S0_CORE_FLOW, read as read_catalog, self_tested_ids
 from build_life_plans import ENGLISH_SHORT_STARTER, GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
@@ -814,15 +815,18 @@ def summarize_cumulative(sources):
     }
 
 
-def candidate_evidence(observations, report, directory):
+def candidate_evidence(observations, report, directory, *, checkout=None):
     candidate = report["candidate_commit"]
     public_readme = report["public_readme_commit"]
     if not candidate and (observations.get("trials") or observations.get("comparisons")):
         raise ValueError("App trial observations need their actual candidate_commit")
     if not public_readme and observations.get("cold_reads"):
         raise ValueError("cold-read observations need the actual public_readme_commit")
-    verified_commit, starters = verify(directory, expected_commit=candidate, expected_public_readme_commit=public_readme)
-    missing_starters = {row["starter"] for row in observations.get("trials", []) if "starter" in row} - starters.keys()
+    verified_commit, starters = verify(directory, expected_commit=candidate,
+                                       expected_public_readme_commit=public_readme, checkout=checkout)
+    trials = observations.get("trials", [])
+    recorded_starters = [row["starter"] for row in trials if "starter" in row]
+    missing_starters = set(recorded_starters) - starters.keys()
     if missing_starters:
         raise ValueError(f"trial starters absent from the candidate manifest: {', '.join(sorted(missing_starters))}")
     runs = [run for run in read_catalog("self-tests.json")["runs"]
@@ -840,6 +844,9 @@ def candidate_evidence(observations, report, directory):
         "candidate_commit": verified_commit,
         "cold_read_version_checked": public_readme is not None,
         "app_trial_version_checked": candidate is not None,
+        "pinned_git_sources_checked": checkout is not None,
+        "trials_with_recorded_starters": len(recorded_starters),
+        "trials_without_recorded_starters": len(trials) - len(recorded_starters),
         "public_starter_matches_candidate": starters["xiaodou-start.txt"] == "identical",
         "same_candidate_native_runs": len(runs),
         "same_candidate_native_core_passes": sum(
@@ -855,11 +862,14 @@ def main():
     parser.add_argument("--cumulative", action="store_true", help="Count unique people across cohort snapshots")
     parser.add_argument("--public-markdown", action="store_true", help="Render aggregate Markdown without private labels")
     parser.add_argument("--candidate-artifact", type=Path, help="Verify one cohort against an extracted S0 candidate artifact")
+    parser.add_argument("--checkout", type=Path, help="Compare candidate starter text and pinned links with this Git checkout")
     args = parser.parse_args()
     if not args.cumulative and len(args.records) != 1:
         parser.error("supply one records file or use --cumulative")
     if args.cumulative and args.candidate_artifact is not None:
         parser.error("--candidate-artifact verifies one cohort, without --cumulative")
+    if args.checkout is not None and args.candidate_artifact is None:
+        parser.error("--checkout requires --candidate-artifact")
     try:
         sources = (json.loads(path.read_text(encoding="utf-8-sig")) for path in args.records)
         if args.cumulative:
@@ -868,8 +878,9 @@ def main():
             observations = next(sources)
             report = summarize(observations)
             if args.candidate_artifact is not None:
-                report["candidate_evidence"] = candidate_evidence(observations, report, args.candidate_artifact)
-    except (OSError, ValueError) as exc:
+                report["candidate_evidence"] = candidate_evidence(observations, report, args.candidate_artifact,
+                                                                  checkout=args.checkout)
+    except (OSError, ValueError, TimeoutExpired) as exc:
         parser.exit(2, f"Invalid pilot data: {exc}\n")
     if args.public_markdown:
         render_report = render_cumulative if args.cumulative else render

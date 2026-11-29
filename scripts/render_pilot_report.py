@@ -111,16 +111,20 @@ def render(report):
         lines.append("")
     if evidence := report.get("candidate_evidence"):
         commit = evidence["candidate_commit"]
-        cold_read = "已核对" if evidence["cold_read_version_checked"] else "未登记"
-        app_trial = "已核对" if evidence["app_trial_version_checked"] else "未登记"
+        cold_read = "与包内声明一致" if evidence["cold_read_version_checked"] else "未登记"
+        app_trial = "与包内声明一致" if evidence["app_trial_version_checked"] else "未登记"
+        provenance = "已对照固定 Git 提交中的开局和链接" if evidence["pinned_git_sources_checked"] else "已核对包内校验值和固定链接格式"
         starter = "一致" if evidence["public_starter_matches_candidate"] else "未确认一致"
         lines.extend([
             "## 版本与真机记录", "",
-            f"候选包校验通过。冷读首页提交{cold_read}，App 试用候选提交{app_trial}。"
+            f"{provenance}。冷读首页提交{cold_read}，App 试用候选提交{app_trial}。"
             f"公开通用开局和候选通用开局{starter}。 [核对的候选提交 {commit[:7]}]({REPOSITORY}/tree/{commit})", "",
-            f"同一候选版本已有 {evidence['same_candidate_native_runs']} 轮真机登记，"
-            f"其中 {evidence['same_candidate_native_core_passes']} 轮在同一次演练通过核心流程。", "",
         ])
+        if evidence["trials_with_recorded_starters"] or evidence["trials_without_recorded_starters"]:
+            lines.extend([f"七天试用中，已记录开局文件且在包内核对到 {evidence['trials_with_recorded_starters']} 人，"
+                          f"开局文件未记录 {evidence['trials_without_recorded_starters']} 人。", ""])
+        lines.extend([f"同一候选版本已有 {evidence['same_candidate_native_runs']} 轮真机登记，"
+                      f"其中 {evidence['same_candidate_native_core_passes']} 轮在同一次演练通过核心流程。", ""])
         if evidence["same_candidate_native_runs"]:
             lines.extend([
                 "| 到点证据 | 确认 | 未通过 | 权限受限 | 未测 |",
