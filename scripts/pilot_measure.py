@@ -16,6 +16,7 @@ READ_SURFACES = {"pinned_repository": "固定版仓库首页", "live_repository"
                  "readme_file": "README 文件页", None: "页面未记录"}
 READ_PATHS = {
     "quick": "首页直接复制短开局",
+    "custom_short": "自填目标的通用短开局",
     "scene": "首页推荐场景",
     "custom": "自填目标",
     "catalog": "全部计划或分类",

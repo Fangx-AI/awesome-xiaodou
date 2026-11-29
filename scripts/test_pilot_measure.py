@@ -937,11 +937,13 @@ class PilotMeasurementTests(unittest.TestCase):
              "found_start": True, "answers": answers, "copy_result": "copied", "starter_matches_goal": True},
             {"id": "P-0005", "first_click": "scene", "found_start": True, "copy_result": "copied"},
             {"id": "P-0006", "assisted": False, "found_start": True, "starter_matches_goal": True},
-            {"id": "P-0007", "assisted": False, "found_start": True, "copy_result": "partial", "copy_method": "plain_text"},
+            {"id": "P-0007", "first_click": "custom_short", "assisted": False, "found_start": True,
+             "copy_result": "partial", "copy_method": "plain_text"},
         ]})
         self.assertEqual(report["cold_read"], {"numerator": 1, "denominator": 1, "percent": 100.0})
         self.assertEqual(report["cold_read_first_clicks"], {
             "首页直接复制短开局": {"found": 1, "not_found": 0, "unobserved": 0},
+            "自填目标的通用短开局": {"found": 1, "not_found": 0, "unobserved": 0},
             "下载或开通说明": {"found": 0, "not_found": 1, "unobserved": 0},
             "案例或三省六部分工": {"found": 0, "not_found": 0, "unobserved": 1},
         })
