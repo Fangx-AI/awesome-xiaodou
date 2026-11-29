@@ -4,7 +4,7 @@
 
 在**小豆独立 App**里，你当皇上，小豆扮演**明代朝堂风格的三省六部**。想减肥、健身或学英语，说一句目标，小豆就帮你做一份排得进日常的计划。
 
-[制定减肥计划](prompts/xiaodou-short-start.md) · [用自己的目标开始](prompts/xiaodou-general-short-start.md) · [全部 30 个计划](#30-个生活计划)
+[制定减肥计划](prompts/xiaodou-short-start.md#一个月减肥计划) · [用自己的目标开始](prompts/xiaodou-general-short-start.md) · [全部 30 个计划](#30-个生活计划)
 
 <img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
 
@@ -22,7 +22,7 @@
 
 还没开通？[下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办)
 
-**想制定减肥计划？** 复制下面这段就能开局。也可以[单独打开这段短开局](prompts/xiaodou-short-start.md)，或[复制含详细流程的版本](prompts/life-plans/scenes.md#减肥)。
+**想制定减肥计划？** 复制下面这段就能开局。也可以[单独打开这段短开局](prompts/xiaodou-short-start.md#一个月减肥计划)，或[复制含详细流程的版本](prompts/life-plans/scenes.md#减肥)。
 
 ```text
 称我皇上，用白话。
