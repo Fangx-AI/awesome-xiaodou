@@ -7,6 +7,8 @@ body:
     attributes:
       value: |
         这份反馈会公开显示你的 GitHub 账号。只填设备、大致日期和问题概况。请省略个人计划细节、账号、手机号、二维码、邀请链接、邀请码和截图。
+
+        如果开局已经发出却没回复，或小豆回了但没有办你的事，请填[回复与操作反馈](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml)。
   - type: dropdown
     id: stage
     attributes:
@@ -18,7 +20,6 @@ body:
         - 打开了，无法登录
         - 已登录，无法开通或仍在等待
         - 已开通，无法发出第一条消息
-        - 开局已发出，小豆没开始办我的事
         - 已找到且能打开，补充这个设备的入口
         - 其他或不确定
     validations:
@@ -53,7 +54,7 @@ body:
     id: message
     attributes:
       label: 页面提示或小豆回复
-      description: 用一句话概括即可。补充可用入口时，写明怎么找到、能否发出消息。发不出开局时可填普通消息能否发送。已收到回复时可填用的是哪份开局。后来解决了，欢迎回原帖说是哪一步恢复了。
+      description: 用一句话概括即可。补充可用入口时，写明怎么找到、能否发出消息。发不出开局时可填普通消息能否发送。后来解决了，欢迎回原帖说是哪一步恢复了。
   - type: dropdown
     id: surface
     attributes:

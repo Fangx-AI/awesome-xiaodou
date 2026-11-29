@@ -152,7 +152,7 @@ def verify(archive, source_commit=None):
     check_reader_links([
         ROOT / "README.md", ROOT / "docs/install.md", ROOT / "docs/catalog.md", SHARE_CARDS, ROOT / "docs/weight-first-week.md",
         ROOT / "CONTRIBUTING.md", ROOT / "docs/failures.md",
-        ROOT / "docs/field-tests/seven-day.md", ROOT / "docs/field-tests/replan-comparison.md",
+        ROOT / "docs/field-tests/README.md", ROOT / "docs/field-tests/seven-day.md", ROOT / "docs/field-tests/replan-comparison.md",
         WEIGHT_SHORT_PAGE, GENERAL_SHORT_PAGE, ENGLISH_SHORT_PAGE, LOT_START_PAGE, SCENE_COPY_PAGE, PLAN_INDEX,
         *(PLAN_COPY_DIR / chapter.name for chapter in PLAN_FILES),
     ])
