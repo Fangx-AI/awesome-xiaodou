@@ -44,7 +44,11 @@ App Store 提示「你所在的国家或地区不可用」时，先核对手机�
 
 ### 没有邀请码怎么办
 
-小豆在 11 月 24 日启动邀请制公测。收到朋友分享的邀请码后，回小豆独立 App 按页面提示开通。App 提供等候登记时，可以先登记。 [豆包官方公测公告](https://sina.cn/news/detail/5368723595591761.html) · [小豆产品介绍](https://www.doubao.com/xiaodou/)
+小豆在 11 月 24 日启动邀请制公测。登录后停在邀请页时，按你现在看到的情况处理。 [豆包官方公测公告](https://sina.cn/news/detail/5368723595591761.html) · [小豆产品介绍](https://www.doubao.com/xiaodou/)
+
+- **手里有邀请码**　回小豆独立 App 的邀请验证页，填码并按页面提示提交。进入对话后，试发一句「你好，小豆」，看到发出的消息和回复，就可以复制开局。 [作者的开通图解](https://xiaodouji.com/start.html)
+- **还没有邀请码**　页面提供等候登记时可以先登记，也可以请已开通的朋友查看小豆设置里的「邀请好友体验小豆」，有可分享的邀请码再私下发给你。 [邀请入口的作者图解](https://xiaodouji.com/my-invite-code.html)
+- **页面提示已用、无效或次数受限**　已用或无效时，向给你邀请码的人核对；次数受限时，按 App 当前提示再试。也可以[回报你看到的问题类型][access-feedback]，省略邀请码本身。 [公开社区排查记录](https://myskills.info/guides/xiaodou-invite-code.html)
 
 豆包在公测公告中说明，受邀用户可获得一定免费额度。开通后可以先用对话制定计划；如果 App 提示某个任务会扣额度或需要购买，按当时显示的额度和确认页判断。 [豆包公测公告](https://sina.cn/news/detail/5368723595591761.html) · [App Store 套餐与购买项](https://apps.apple.com/cn/app/id6815582077)
 

@@ -23,6 +23,17 @@ body:
         - 其他或不确定
     validations:
       required: true
+  - type: dropdown
+    id: invitation-status
+    attributes:
+      label: 邀请页面的情况（选填）
+      description: 已登录并停在开通页时，选你最后看到的情况。
+      options:
+        - 手头没有邀请码
+        - 已加入等候名单
+        - 提示邀请码已用、无效或过期
+        - 提示验证次数受限
+        - 其他开通提示
   - type: input
     id: environment
     attributes:
