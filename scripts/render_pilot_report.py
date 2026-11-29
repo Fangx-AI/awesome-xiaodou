@@ -183,7 +183,12 @@ def render(report):
                              f"{counts['权限受限']} | {counts['未测']} |")
             lines.append("")
             cutoffs = evidence.get("reminder_observation_cutoffs", {})
+            early_events = evidence.get("reminder_early_events", {})
             for channel, label in channels:
+                early = early_events.get(channel)
+                if early and early["observed"]:
+                    lines.append(f"- {label}有 {early['observed']} 轮记录到提前事件，"
+                                 f"其中 {early['later_confirmed']} 轮在同一渠道另核对到约定时刻起的记录。")
                 counts = cutoffs.get(channel)
                 if counts and counts["not_seen_through"]:
                     lines.append(f"- {label}有 {counts['not_seen_through']} 轮在各自记录的截止时刻仍未核对到，"

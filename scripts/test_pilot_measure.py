@@ -18,8 +18,10 @@ class PilotMeasurementTests(unittest.TestCase):
             {**run, "checks": {**complete, "reminder_triggered": "未测"}},
             {**run, "checks": {**complete, "opening": "未测", "reminder_execution": "通过",
                                "reminder_app_notice": "未通过", "reminder_system_notice": "权限受限"},
-             "reminder_observation": {"not_seen_through": {"reminder_execution": {}, "reminder_app_notice": {}}}},
-            {**run, "candidate_commit": "c" * 40, "checks": {**complete, "reminder_system_notice": "通过"}},
+             "reminder_observation": {"not_seen_through": {"reminder_execution": {}, "reminder_app_notice": {}},
+                                      "early": {"reminder_execution": {}, "reminder_app_notice": {}}}},
+            {**run, "candidate_commit": "c" * 40, "checks": {**complete, "reminder_system_notice": "通过"},
+             "reminder_observation": {"early": {"reminder_system_notice": {}}}},
         ]
         with patch("pilot_measure.verify", return_value=(candidate, {"xiaodou-start.txt": "different"})) as verify:
             with patch("pilot_measure.read_catalog", return_value={"runs": rounds}), patch("pilot_measure.self_tested_ids") as validate:
@@ -39,6 +41,9 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertIn("| 手机系统通知 | 0 | 0 | 1 | 1 |", output)
         self.assertIn("任务执行记录有 1 轮在各自记录的截止时刻仍未核对到，其中 1 轮后来核对到同一条", output)
         self.assertIn("小豆内消息有 1 轮在各自记录的截止时刻仍未核对到，其中 0 轮后来核对到同一条", output)
+        self.assertEqual(evidence["reminder_early_events"]["reminder_app_notice"], {"observed": 1, "later_confirmed": 0})
+        self.assertEqual(evidence["reminder_early_events"]["reminder_system_notice"], {"observed": 0, "later_confirmed": 0})
+        self.assertIn("任务执行记录有 1 轮记录到提前事件，其中 1 轮在同一渠道另核对到约定时刻起的记录", output)
 
     def test_candidate_evidence_does_not_assign_missing_versions_from_the_artifact(self):
         for key, expected in (("trials", "candidate_commit"), ("comparisons", "candidate_commit"),

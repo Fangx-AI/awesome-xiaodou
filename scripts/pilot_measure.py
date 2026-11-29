@@ -839,12 +839,17 @@ def candidate_evidence(observations, report, directory, *, checkout=None):
                        for source in REMINDER_TRIGGER_EVIDENCE}
     reminder_cutoffs = {source: {"not_seen_through": 0, "later_seen": 0}
                         for source in REMINDER_TRIGGER_EVIDENCE}
+    early_events = {source: {"observed": 0, "later_confirmed": 0} for source in REMINDER_TRIGGER_EVIDENCE}
     for run in runs:
         for source, counts in evidence_counts.items():
             counts[run["checks"].get(source, "未测")] += 1
-        for source in run.get("reminder_observation", {}).get("not_seen_through", {}):
+        observation = run.get("reminder_observation", {})
+        for source in observation.get("not_seen_through", {}):
             reminder_cutoffs[source]["not_seen_through"] += 1
             reminder_cutoffs[source]["later_seen"] += run["checks"][source] == "通过"
+        for source in observation.get("early", {}):
+            early_events[source]["observed"] += 1
+            early_events[source]["later_confirmed"] += run["checks"][source] == "通过"
     return {
         "candidate_commit": verified_commit,
         "cold_read_version_checked": public_readme is not None,
@@ -859,6 +864,7 @@ def candidate_evidence(observations, report, directory, *, checkout=None):
         ),
         "reminder_evidence": evidence_counts,
         "reminder_observation_cutoffs": reminder_cutoffs,
+        "reminder_early_events": early_events,
     }
 
 
