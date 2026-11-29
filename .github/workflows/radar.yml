@@ -16,6 +16,7 @@ on:
       - scripts/collect_store_status.py
       - scripts/test_store_status.py
 permissions:
+  actions: read
   contents: write
 concurrency:
   group: xiaodou-radar
@@ -39,6 +40,22 @@ jobs:
       - name: Check public storefronts
         if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
         run: python3 -B scripts/collect_store_status.py
+      - name: Report recent scheduled runs
+        if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '24 hours ago' '+%Y-%m-%dT%H:%M:%SZ')
+          {
+            printf '\n## 自动定时扫描记录\n\n'
+            if count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/radar.yml/runs" \
+                 -f branch=main -f event=schedule -f "created=>=$since" \
+                 --jq '.total_count'); then
+              printf '近 24 小时 GitHub 登记了 %s 次定时运行。此处按触发时间计数，包含执行中或未成功的运行。\n' "$count"
+            else
+              printf '本轮未能读取 GitHub 的定时运行记录。\n'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Publish updated radar
         if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
         run: |
