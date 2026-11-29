@@ -276,7 +276,7 @@
 
 ## 玩法目录
 
-[53 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [51 个社区案例与出处](docs/catalog.md)
+[54 条提示词](skills/xiaodou-skill/references/prompts.md) · [9 条常用指令整包](prompts/xiaodou-quick-pack.txt) · [52 个社区案例与出处](docs/catalog.md)
 
 下午才有空看展？先查分馆、停止入场和专项预约，看看这趟现在还赶不赶得上。 [半天看展](playbooks/51-exhibition-visit.md)
 
