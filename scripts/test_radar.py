@@ -42,7 +42,8 @@ class RadarTests(unittest.TestCase):
             {"title": "小豆实测总结", "url": "https://m.sohu.com/a/1105688836_161795"},
         ]
         rows = [{**row, "first_seen": now.isoformat(), "published": now.isoformat(), "publisher": "Sohu"} for row in sources]
-        self.assertEqual(radar.merge_queue(rows, [], reviewed, now), rows[-1:])
+        queue, _ = radar.merge_queue(rows, [], reviewed, now)
+        self.assertEqual(queue, rows[-1:])
 
     def test_prefers_the_direct_link_and_preserves_the_original_detection_time(self):
         now = datetime(2026, 11, 28, 12, 10, tzinfo=radar.CHINA)
@@ -51,9 +52,9 @@ class RadarTests(unittest.TestCase):
                     "published": detected, "first_seen": detected, "publisher": "X", "feed": "Google"}
         new_link = {**previous, "url": "https://x.com/example/status/1234", "first_seen": now.isoformat(), "feed": "Bing"}
         mirror = {**new_link, "title": "实测小豆电话", "url": "https://twitter.com/example/status/1234?s=20"}
-        result = radar.merge_queue([previous], [new_link, mirror], [], now)
+        result, aliases = radar.merge_queue([previous], [new_link, mirror], [], now)
         self.assertEqual(result, [{**new_link, "first_seen": detected}])
-        self.assertEqual(radar.merge_queue(result, [previous], [], now), result)
+        self.assertEqual(radar.merge_queue(result, [previous], [], now, aliases), (result, aliases))
 
     def test_reviewed_aliases_and_mirrors_stay_out_of_the_queue(self):
         now = datetime(2026, 11, 28, 12, 10, tzinfo=radar.CHINA)
@@ -68,7 +69,8 @@ class RadarTests(unittest.TestCase):
             {**common, "title": "小豆深度实测转载", "url": "https://www.huxiu.com/article/4908495.html?utm_medium=rss"},
             {**common, "title": "实测小豆生活服务", "url": "https://m.weibo.cn/detail/5368835221753458"},
         ]
-        self.assertEqual(radar.merge_queue([], sources, reviewed, now), [sources[2]])
+        result, _ = radar.merge_queue([], sources, reviewed, now)
+        self.assertEqual(result, [sources[2]])
         self.assertEqual(radar.article_key("https://m.weibo.cn/detail/5368835221753457"),
                          radar.article_key(reviewed[0]["url"]))
 
@@ -81,13 +83,49 @@ class RadarTests(unittest.TestCase):
                   "first_seen": now.isoformat(), "feed": "Bing"}
         bridge = {**direct, "title": indirect["title"]}
         unrelated = {**direct, "title": "实测小豆安排会议", "url": "https://example.com/meeting"}
-        queue = radar.merge_queue([indirect, direct], [bridge, unrelated], [], now)
+        queue, _ = radar.merge_queue([indirect, direct], [bridge, unrelated], [], now)
         self.assertEqual(len(queue), 2)
         self.assertIn({**direct, "first_seen": earlier}, queue)
         self.assertIn(unrelated, queue)
 
         reviewed = [{"url": direct["url"]}]
-        self.assertEqual(radar.merge_queue([indirect, direct], [bridge, unrelated], reviewed, now), [unrelated])
+        queue, _ = radar.merge_queue([indirect, direct], [bridge, unrelated], reviewed, now)
+        self.assertEqual(queue, [unrelated])
+
+    def test_recognized_alias_survives_when_the_bridge_is_absent(self):
+        now = datetime(2026, 11, 29, 9, 20, tzinfo=radar.CHINA)
+        earlier = (now - timedelta(hours=1)).isoformat()
+        base = {"first_seen": earlier, "published": earlier, "publisher": "测试媒体", "feed": "Google"}
+        indirect = {**base, "title": "实测小豆半天看展", "url": "https://news.google.com/rss/articles/test"}
+        direct = {**base, "title": "小豆用展馆公告安排半日行程", "url": "https://example.com/exhibition",
+                  "first_seen": now.isoformat(), "feed": "Bing"}
+        bridge = {**direct, "title": indirect["title"]}
+        merged, aliases = radar.merge_queue([], [indirect, direct, bridge], [], now)
+        self.assertEqual(len(merged), 1)
+
+        # The bridge appeared only once. A later index now has another wrapper for the old title.
+        next_scan = now + timedelta(minutes=15)
+        later_copy = {**indirect, "url": "https://news.google.com/rss/articles/region-two",
+                      "first_seen": next_scan.isoformat()}
+        unrelated = {**later_copy, "title": "实测小豆安排近郊骑行", "url": "https://example.com/cycling"}
+        result, aliases = radar.merge_queue(merged, [later_copy, unrelated], [], next_scan,
+                                            json.loads(json.dumps(aliases)))
+        self.assertEqual(len(result), 2)
+        exhibition = next(row for row in result if row["url"] == direct["url"])
+        self.assertEqual(exhibition["first_seen"], earlier)
+        self.assertIn(unrelated, result)
+
+        reappearing, _ = radar.merge_queue([], [later_copy], [], next_scan, aliases)
+        self.assertEqual(reappearing, [{**later_copy, "first_seen": earlier}])
+
+        reviewed = [{"url": indirect["url"]}]
+        result, aliases = radar.merge_queue(result, [], reviewed, next_scan, aliases)
+        self.assertEqual(result, [unrelated])
+        # After the reviewer removes the item from the active queue, its other links still match.
+        result, aliases = radar.merge_queue(result, [later_copy], reviewed, next_scan, aliases)
+        self.assertEqual(result, [unrelated])
+        self.assertEqual(radar.merge_queue(result, [], reviewed, next_scan + timedelta(days=8), aliases),
+                         ([], []))
 
     def test_empty_results_distinguish_failed_sources(self):
         now = datetime.now(radar.CHINA)
@@ -131,11 +169,14 @@ class RadarTests(unittest.TestCase):
         with TemporaryDirectory() as folder:
             queue = Path(folder) / "radar.json"
             page = Path(folder) / "radar.md"
+            aliases = Path(folder) / "radar-aliases.json"
             queue.write_text(baseline, encoding="utf-8")
-            with patch.multiple(radar, QUEUE=queue, PAGE=page), redirect_stdout(io.StringIO()):
+            aliases.write_text('[{"saved": true}]', encoding="utf-8")
+            with patch.multiple(radar, QUEUE=queue, PAGE=page, ALIAS_CACHE=aliases), redirect_stdout(io.StringIO()):
                 with patch.object(radar, "collect", side_effect=OSError), self.assertRaises(SystemExit):
                     radar.main()
             self.assertEqual(queue.read_text(encoding="utf-8"), baseline)
+            self.assertEqual(aliases.read_text(encoding="utf-8"), '[{"saved": true}]')
             status = page.read_text(encoding="utf-8")
             self.assertIn("本次读到 0/", status)
             self.assertIn("所有来源均未读到", status)

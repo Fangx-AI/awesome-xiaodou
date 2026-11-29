@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "data/radar.json"
+ALIAS_CACHE = ROOT / "data/radar-aliases.json"
 PAGE = ROOT / "docs/radar.md"
 CHINA = timezone(timedelta(hours=8))
 
@@ -156,7 +157,8 @@ def output_page(rows, now, failures, candidate_counts=None):
         "# 小豆玩法雷达", "",
         "这里收集近 7 天的公开新闻和社区线索。按 15 分钟排程，首页、玩法或来源更新时也会扫描。GitHub 定时运行可能延迟。"
         "线索未变时，页面保留最近的内容快照。每次扫描的实际时间和读取结果见运行摘要。"
-        "下方是检索入口索引的标题和发布时间（北京时间）。已读原文并纳入玩法的报道可在来源登记里查到。", "",
+        "下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
+        "已读原文并纳入玩法的报道可在来源登记里查到。", "",
         "[回到玩法库](../README.md) · [查看最近一次扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml)"
         " · [仅看自动定时扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/radar.yml?query=event%3Aschedule)"
         " · [提交新玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new/choose)", "",
@@ -215,7 +217,15 @@ def write_page(rows, now, failures, candidate_counts=None):
         PAGE.write_text(page, encoding="utf-8")
 
 
-def merge_queue(previous, scanned, existing, now):
+def link_aliases(groups, keys):
+    group = set(keys)
+    for key in keys:
+        group.update(groups.get(key, ()))
+    for key in group:
+        groups[key] = group
+
+
+def merge_queue(previous, scanned, existing, now, known_aliases=()):
     reviewed_urls = {
         article_key(url)
         for source in existing
@@ -225,9 +235,15 @@ def merge_queue(previous, scanned, existing, now):
     reviewed_titles = {normalize_title("豆包推出小豆，大厂争夺个人AI入口")}
     reviewed_titles.update(normalize_title(source["title"]) for source in existing if source.get("title"))
     reviewed = {("url", url) for url in reviewed_urls} | {("title", title) for title in reviewed_titles}
-    aliases, candidates = {}, []
+    cutoff = now - timedelta(days=7)
+    aliases, observations, candidates = {}, [], []
+    for entry in known_aliases:
+        if datetime.fromisoformat(entry["published"]) >= cutoff:
+            keys = tuple(map(tuple, entry["keys"]))
+            link_aliases(aliases, keys)
+            observations.append((keys[0], entry["published"], entry["first_seen"]))
     for row in previous + scanned:
-        if datetime.fromisoformat(row["published"]) < now - timedelta(days=7):
+        if datetime.fromisoformat(row["published"]) < cutoff:
             continue
         title = normalize_title(row["title"])
         url = article_key(row["url"])
@@ -235,10 +251,20 @@ def merge_queue(previous, scanned, existing, now):
         if classify_headline(row["title"], publisher) is None:
             continue
         title_key, url_key = ("title", title), ("url", url)
-        group = {title_key, url_key} | aliases.get(title_key, set()) | aliases.get(url_key, set())
-        for key in group:
-            aliases[key] = group
+        link_aliases(aliases, (title_key, url_key))
+        observations.append((url_key, row["published"], row["first_seen"]))
         candidates.append((url_key, {**row, "publisher": publisher}))
+
+    # Keep proven aliases even after a reviewed article leaves the visible queue.
+    history = {}
+    for key, published, first_seen in observations:
+        group = aliases[key]
+        if len(group) > 2:
+            identifier = min(group)
+            latest, earliest = history.get(identifier, (published, first_seen))
+            history[identifier] = (max(latest, published), min(earliest, first_seen))
+    recent_aliases = [{"keys": sorted(aliases[key]), "published": latest, "first_seen": earliest}
+                      for key, (latest, earliest) in sorted(history.items())]
 
     by_group = {}
     for key, row in candidates:
@@ -252,9 +278,10 @@ def merge_queue(previous, scanned, existing, now):
         else:
             best = row if google_article(current["url"]) and not google_article(row["url"]) else current
             by_group[identifier] = {**best, "first_seen": min(current["first_seen"], row["first_seen"])}
-    queue = list(by_group.values())
+    queue = [{**row, "first_seen": history.get(key, (None, row["first_seen"]))[1]}
+             for key, row in by_group.items()]
     queue.sort(key=lambda row: (row["published"], row["url"]), reverse=True)
-    return queue[:80]
+    return queue[:80], recent_aliases
 
 
 def main():
@@ -286,8 +313,10 @@ def main():
         raise SystemExit("All feed requests failed; preserved the existing queue.")
 
     existing = json.loads((ROOT / "data/sources.json").read_text(encoding="utf-8"))
-    queue = merge_queue(previous, scanned, existing, now)
+    known_aliases = json.loads(ALIAS_CACHE.read_text(encoding="utf-8")) if ALIAS_CACHE.exists() else []
+    queue, recent_aliases = merge_queue(previous, scanned, existing, now, known_aliases)
     QUEUE.write_text(json.dumps(queue, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    ALIAS_CACHE.write_text(json.dumps(recent_aliases, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     write_page(queue, now, failures, candidate_counts)
     print(f"Radar: {len(queue)} leads in the rolling queue.")
 

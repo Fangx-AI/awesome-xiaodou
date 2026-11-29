@@ -42,7 +42,7 @@ jobs:
       - name: Publish updated radar
         if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
         run: |
-          git add data/radar.json docs/radar.md data/app-stores.json docs/app-stores.md
+          git add data/radar.json data/radar-aliases.json docs/radar.md data/app-stores.json docs/app-stores.md
           if git diff --cached --quiet; then
             exit 0
           fi
