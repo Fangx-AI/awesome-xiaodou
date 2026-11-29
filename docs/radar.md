@@ -8,7 +8,7 @@
 
 生成快照时读到 8/8 个检索入口。
 
-快照扫描时间：2026-11-29 17:57（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46249896911)
+快照扫描时间：2026-11-29 17:59（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46250092609)
 
 ### 快照时的自动定时扫描
 
@@ -24,7 +24,7 @@
 - Google 新闻 · 工作流　2 条
 - Google 新闻 · 社区　4 条
 - Google 新闻 · 知乎与视频社区　13 条
-- Google 新闻 · 抖音与公众号　1 条
+- Google 新闻 · 抖音与公众号　0 条
 - Bing 新闻　3 条
 - 华尔街见闻　0 条
 - IT之家　0 条
