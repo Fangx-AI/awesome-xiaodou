@@ -197,7 +197,16 @@ def render(report):
             lines.append(f"| {row['surface']} | {row['viewport']} | {row['scored']} | {row['passed']} |")
         lines.extend(["", "仅列至少知道页面或宽度、且完成未提示评分的观察。", ""])
     if any(copied.values()):
-        lines.extend([f"主动尝试复制开局时，复制到全文 {copied['copied']} 人，复制卡住 {copied['blocked']} 人。", ""])
+        lines.extend([
+            f"主动尝试复制开局时，复制到全文 {copied['copied']} 人，"
+            f"只复制到一部分 {copied.get('partial', 0)} 人，复制卡住 {copied['blocked']} 人。", "",
+        ])
+    methods = report.get("cold_read_copy_methods", {})
+    if methods:
+        lines.extend(["| 已记录的复制方法 | 全文 | 部分 | 卡住 |", "| --- | ---: | ---: | ---: |"])
+        for method, counts in methods.items():
+            lines.append(f"| {method} | {counts['copied']} | {counts['partial']} | {counts['blocked']} |")
+        lines.append("")
     matches = report["cold_read_starter_matches"]
     if matches["matched"] or matches["wrong_goal"]:
         lines.extend([

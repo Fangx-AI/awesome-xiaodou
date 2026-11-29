@@ -24,6 +24,9 @@ READ_PATHS = {
     "other": "其他入口",
     "none": "没有点击链接或折叠区",
 }
+READ_COPY_METHODS = {"code_button": "代码块复制按钮", "plain_text": "纯文本入口",
+                     "manual_selection": "直接选中页面文字", "other": "其他方法"}
+READ_COPY_RESULTS = ("copied", "partial", "blocked")
 CHANGE_SCORES = ("preserved", "affected_only", "actionable")
 APP_VERSION = re.compile(r"[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}")
 COMPARISON_ARMS = ("regular", "emperor")
@@ -381,11 +384,12 @@ def summarize(data):
     read_checks = dict.fromkeys((*READ_ANSWERS, "found_start"), 0)
     read_paths = {}
     read_contexts = {}
-    copy_results = {"copied": 0, "blocked": 0}
+    copy_results = dict.fromkeys(READ_COPY_RESULTS, 0)
+    copy_methods = {}
     starter_matches = {"matched": 0, "wrong_goal": 0, "unobserved": 0}
     for item in reads:
         flags = ("found_start", "assisted", "starter_matches_goal")
-        check_keys(item, ("id", "answers", *flags, "first_click", "copy_result", "entry_surface", "viewport_width"), "cold read")
+        check_keys(item, ("id", "answers", *flags, "first_click", "copy_result", "copy_method", "entry_surface", "viewport_width"), "cold read")
         answers = item.get("answers", {})
         check_flags(answers, READ_ANSWERS, "cold read answers")
         check_flags({key: item[key] for key in flags if key in item}, flags, "cold read")
@@ -395,10 +399,13 @@ def summarize(data):
         if "first_click" in item and (not isinstance(route, str) or route not in READ_PATHS):
             raise ValueError("first_click must name a cold-read route")
         copy_result = item.get("copy_result")
-        if "copy_result" in item and copy_result not in ("copied", "blocked"):
+        if "copy_result" in item and copy_result not in READ_COPY_RESULTS:
             raise ValueError("copy_result must describe an observed copy attempt")
-        if copy_result == "copied" and item.get("found_start") is False:
+        if copy_result in ("copied", "partial") and item.get("found_start") is False:
             raise ValueError("a copied starter conflicts with a missing start entry")
+        copy_method = item.get("copy_method")
+        if "copy_method" in item and (copy_result is None or not isinstance(copy_method, str) or copy_method not in READ_COPY_METHODS):
+            raise ValueError("copy_method must describe how the reader made the recorded attempt")
         surface = item.get("entry_surface")
         if "entry_surface" in item and (not isinstance(surface, str) or surface not in READ_SURFACES):
             raise ValueError("entry_surface must name the repository or README page used")
@@ -416,6 +423,9 @@ def summarize(data):
             counts[status] += 1
         if copy_result is not None:
             copy_results[copy_result] += 1
+            if copy_method is not None:
+                counts = copy_methods.setdefault(copy_method, dict.fromkeys(READ_COPY_RESULTS, 0))
+                counts[copy_result] += 1
         if item.get("found_start") is True:
             match = {True: "matched", False: "wrong_goal", None: "unobserved"}[item.get("starter_matches_goal")]
             starter_matches[match] += 1
@@ -626,6 +636,7 @@ def summarize(data):
         "cold_read_checks": {key: ratio(correct, scored_reads) for key, correct in read_checks.items()},
         "cold_read_first_clicks": {label: read_paths[key] for key, label in READ_PATHS.items() if key in read_paths},
         "cold_read_copy_attempts": copy_results,
+        "cold_read_copy_methods": {label: copy_methods[key] for key, label in READ_COPY_METHODS.items() if key in copy_methods},
         "cold_read_starter_matches": starter_matches,
         "cold_read_contexts": [
             {"surface": surface, "viewport": viewport, **counts}

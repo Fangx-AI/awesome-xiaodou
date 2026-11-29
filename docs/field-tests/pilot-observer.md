@@ -12,7 +12,9 @@
 
 观察完整且评审前未提示时，明确填写 `assisted: false`，再填写四项 `answers` 和 `found_start`。漏记是否提示的观察归入不完整记录，补记前不进入分母。读者明确答错或在约定时间里没找到，记录 `false`。因中途退出或记录遗失而无法判断时留空。观察者在评分前解释过关键位置或答案时填 `assisted: true`，这条用于找问题。报告只用完整、未提示的观察判断是否达到 10/12，另列不完整、提前提示以及各项通过数。
 
-观察到第一次操作后，可以填 `first_click`。直接复制或尝试选中首页短开局用 `quick`，首页完整场景用 `scene`，展开自填目标用 `custom`，全部计划或分类用 `catalog`，下载或开通用 `install`，案例或分工用 `example`，其他路线用 `other`。确认未操作用 `none`，没看到则留空。读者主动尝试复制时，可以用 `copy_result` 记录复制到全文（`copied`）或受阻（`blocked`）。首次入口和复制结果用于定位卡点，评分仍按原有五项观察判断。
+观察到第一次操作后，可以填 `first_click`。直接复制或尝试选中首页短开局用 `quick`，首页完整场景用 `scene`，展开自填目标用 `custom`，全部计划或分类用 `catalog`，下载或开通用 `install`，案例或分工用 `example`，其他路线用 `other`。确认未操作用 `none`，没看到则留空。
+
+读者主动尝试复制时，可以等对方留下首次反馈，再请对方把已经复制的内容粘到本地备忘录，核对有没有拿到完整开局。把未经提示的最后一次尝试记为 `copy_result`，分别用 `copied`（全文）、`partial`（部分）或 `blocked`（没拿到文字）。能辨认方法时再填 `copy_method`，分别用 `code_button`（代码块复制按钮）、`plain_text`（打开纯文本入口后复制）、`manual_selection`（直接选中页面文字）、`other`（其他已知道的方法）。未观察时留空。首次点击和复制用来定位卡点，10/12 验收仍按原有五项观察判断。
 
 从通过的候选构建的「小豆候选包」摘要下载工件，记下运行号和候选提交。冷读优先用「固定版仓库首页」，对应 `CANDIDATE.txt` 的 `public_repository_readme`。同一批读者用同一页，统一体验仓库布局。需要看 Markdown 文件页时，用「固定版 README 文件」，对应 `public_readme`。旧候选只有文件页时可以沿用。记录测的是哪种页面、设备与视口，以及对应的 `public_readme_commit`。若另外测试实时仓库根页，记录打开时的默认分支提交号。只知道分支链接的自报先用来找问题，核对提交号后再并入对应批次。 [候选构建](https://github.com/Fangx-AI/awesome-xiaodou/actions/workflows/check-skill.yml?query=branch%3Acodex%2Fs0-pilot) · [GitHub 文件永久链接](https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files)
 
