@@ -6,13 +6,13 @@
 
 想试用，先从[首页选一个开局](../README.md#一句话在小豆里开始)。想对照版本，可直接查看[最新发布](https://github.com/Fangx-AI/awesome-xiaodou/releases/latest)、[核对过的兼容范围](compatibility.md)或[更新与换回开局](install.md#change-starter-version)。
 
-下表的 GitHub 快照采集于 2026 年 11 月 29 日 15:17（北京时间）。访问与克隆覆盖 11 月 14 日至 27 日（UTC），与同日 14:01 的快照使用同一个窗口，计数相同。
+下表的 GitHub 快照采集于 2026 年 11 月 29 日 17:14（北京时间）。访问和克隆接口返回的日期仍为 11 月 14 日至 27 日（UTC）。和同日 15:17 的快照相比，窗口与流量计数均未变。
 
 | 观测项 | 已有结果 |
 | --- | --- |
 | GitHub | 2 Star、0 Fork。最近 14 天记录 68 次浏览、31 个独立访客，以及 271 次克隆、115 个独立克隆者。 [仓库与实时 Star](https://github.com/Fangx-AI/awesome-xiaodou/stargazers) |
 | 最常打开的页面 | 仓库首页记录 44 次浏览、26 个独立访客。提示词库也出现在热门路径中，GitHub 将两种页面地址分开计数，独立访客数保留各自口径。 [仓库首页](https://github.com/Fangx-AI/awesome-xiaodou#readme) · [提示词库](../skills/xiaodou-skill/references/prompts.md) |
-| 公开发布 | 观测时最新版为 v2.6.64，两份 ZIP 的下载计数接口均返回 0。维护者已下载校验过，表内保留 GitHub 接口读数。后续按版本和附件 ID 比较。 [本次记录的发行版](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.64) |
+| 公开发布 | 观测时最新版为 v2.6.75，两份 ZIP 的下载计数接口均返回 0。维护者已重新下载并校验该版，表内保留当时的接口读数。后续按版本和附件 ID 比较。 [本次记录的发行版](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.75) |
 | 已校验的入口 | GitHub 复制路径已检查 320px、390px 和桌面视口。30 个计划均提供同版本的纯文本开局。 [使用状态](compatibility.md) · [计划目录](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划) |
 | 公开反馈 | 冷读、七天试用、两种模式对照等七个反馈标签均为 0 帖，已关闭的帖子也纳入核对。 [冷读回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Acold-read) · [七天试用回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Aseven-day-trial) · [两种模式对照回报](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Amode-comparison) |
 | 用户证据 | 当前登记为 0 次 App 真机测试，尚无经核对的首次任务完成记录。 [真机登记](field-tests/README.md) |
