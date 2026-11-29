@@ -251,6 +251,8 @@
 
 [卡在第一步，或只做了一部分](docs/install.md#continue-in-chat)
 
+[小豆改期后漏记进度，或操作出了问题](docs/field-tests/README.md#按遇到的问题回报)
+
 **找不到原对话，或计划记在别处**，把下面这条发到小豆新对话，换成你记得的目标和进度。手头有草稿，就把接下来要用的那句也贴上。
 
 ```text
@@ -376,6 +378,8 @@
 **哪件事被小豆帮你办成了？** 欢迎分享你说的那句话和实际结果。觉得有用，点个 Star，下次需要时回来找。
 
 [回报第一步](docs/field-tests/seven-day.md#做完就回报) · [把进展写成分享稿](docs/share-cards.md#share-result) · [把开局转给朋友](docs/share-cards.md#share-starter-text) · [分享项目封面和介绍](docs/share-cards.md#share-project) · [保存场景示例图](docs/share-cards.md) · [分享一个玩法](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=submit-playbook.yml)
+
+[遇到下载、开通、回复或操作问题？](docs/field-tests/README.md#按遇到的问题回报)
 
 [第一次看首页？告诉我们你会从哪开始](docs/field-tests/cold-read.md)。没有开通小豆也可以参加。
 

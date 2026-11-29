@@ -7,11 +7,13 @@ body:
     attributes:
       value: |
         填一段能公开的结果即可。请省略姓名、账号、邀请码、通知和原有日程。
+
+        开局还没发出去，可以填[下载与开通反馈](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=app-access.yml)。
   - type: textarea
     id: example
     attributes:
       label: 你想办什么，小豆实际做了什么
-      description: 一句话就行。写下用的开局、预期和实际结果。改期时可补哪一步已经做完、想改哪一项。已经有试用原帖时，可以贴链接。
+      description: 一句话就行。写下预期和实际结果。开局已发送但没回复，可以写等了多久。改期时可补已做的事、只想改哪一项、第一份回复怎么说。有试用原帖可以贴链接。
       placeholder: 我用自律阅读开局，周二已经读完，周四想改到周六。小豆改了日期，却把周二标成了待办。
     validations:
       required: true
@@ -27,6 +29,7 @@ body:
       options:
         - 可以直接用
         - 修改后可用
+        - 消息发出后没收到回复
         - 没得到想要的结果
         - 连接或权限受限
   - type: input
