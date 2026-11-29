@@ -51,3 +51,4 @@
 50,从自己的抖音素材找一个能拍的选题,创作与内容整理,作者实测：从关联账号的内容记录筛选题素材并整理成表,S28,False,playbooks/50-douyin-saved-topic.md
 51,半天看展，先查对馆和入场时间,生活与出行,作者体验：小豆曾推荐东馆展览；馆方原文可核展馆、展期与参观规则,S41;S42;S43,False,playbooks/51-exhibition-visit.md
 52,今晚记一笔，生成当天消费小结,办公与个人管理,社区楼主自报：到点提醒记账、记完后整理当日消费,S49,False,playbooks/52-expense-check-in.md
+53,雨天去哪儿，把周末卡片变成预算内的安排,生活与出行,作者在安卓模拟器试用：发现卡片进入对话，手作建议只有概算,S52,False,playbooks/53-rainy-weekend.md

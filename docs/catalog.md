@@ -1,14 +1,14 @@
 # 小豆玩法目录
 
-**52 个小豆玩法**
+**53 个小豆玩法**
 
 [回到首页](../README.md) · [最新线索](radar.md) · [下载 CSV](../data/playbooks.csv) · [来源登记](source-ledger.md)
 
 ## 最近收录
 
+- [雨天去哪儿，把周末卡片变成预算内的安排](../playbooks/53-rainy-weekend.md)
 - [今晚记一笔，生成当天消费小结](../playbooks/52-expense-check-in.md)
 - [半天看展，先查对馆和入场时间](../playbooks/51-exhibition-visit.md)
-- [从自己的抖音素材找一个能拍的选题](../playbooks/50-douyin-saved-topic.md)
 
 [购物与消费](#购物与消费) · [办公与个人管理](#办公与个人管理) · [生活与出行](#生活与出行) · [长期跟进与兴趣](#长期跟进与兴趣) · [创作与内容整理](#创作与内容整理)
 
@@ -63,6 +63,7 @@
 | 37 | [拍照识别物品](../playbooks/37-photo-object.md) | 第三方体验 | S7 |
 | 42 | [筛选高铁并准备待支付订单](../playbooks/42-rail-order-preview.md) | 第三方实测：建单并停在待支付 | S25, S39, S40 |
 | 51 | [半天看展，先查对馆和入场时间](../playbooks/51-exhibition-visit.md) | 作者体验：小豆曾推荐东馆展览；馆方原文可核展馆、展期与参观规则 | S41, S42, S43 |
+| 53 | [雨天去哪儿，把周末卡片变成预算内的安排](../playbooks/53-rainy-weekend.md) | 作者在安卓模拟器试用：发现卡片进入对话，手作建议只有概算 | S52 |
 
 ## 长期跟进与兴趣
 
