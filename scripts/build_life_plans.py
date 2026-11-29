@@ -15,6 +15,8 @@ PUBLIC_REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 APP_PACK_NAME = "xiaodou-app-starters.zip"
 WEIGHT_SHORT_STARTER = ROOT / "prompts/xiaodou-short-start.txt"
 WEIGHT_SHORT_PAGE = WEIGHT_SHORT_STARTER.with_suffix(".md")
+LOT_STARTER = ROOT / "prompts/xiaodou-lot-start.txt"
+LOT_START_PAGE = LOT_STARTER.with_suffix(".md")
 GENERAL_SHORT_STARTER = ROOT / "prompts/xiaodou-general-short-start.txt"
 GENERAL_SHORT_PAGE = GENERAL_SHORT_STARTER.with_suffix(".md")
 PLAN_FIELDS = ("触发", "中书立案", "门下核对", "尚书交办", "回奏", "依据")
@@ -145,6 +147,13 @@ def copy_packs():
         "```text", GENERAL_SHORT_STARTER.read_text(encoding="utf-8").rstrip("\n"), "```", "",
         "[下载和开通小豆](../docs/install.md#下载和开通) · [挑一个现成的计划](../README.md#一句话在小豆里开始)", "",
     ])
+    copies[LOT_START_PAGE] = "\n".join([
+        "# 御前问签开局", "",
+        "在**小豆独立 App**开一个新对话，复制全文发出。想聊工作或学业时，可以改第一行。", "",
+        f"[打开纯文本](./{LOT_STARTER.name})", "",
+        "```text", LOT_STARTER.read_text(encoding="utf-8").rstrip("\n"), "```", "",
+        "[看随机抽签与排盘说明](../skills/xiaodou-skill/references/divination.md#御前问签)", "",
+    ])
     copies[PLAN_PACK_PAGE] = "\n".join([
         "# 小豆 · 30 个生活计划整包", "",
         "需要在一次对话里处理不同类别的目标时，可以复制下面整段。把想先办的事写在末尾，一起发到小豆 App 的新对话。", "",
@@ -234,6 +243,7 @@ def app_pack_files(copies, source_commit=None):
         f"第一次用？打开「{APP_SCENE_DIR}」，选一件现在想做的事。",
         " · ".join(SCENE_TITLES.values()), "",
         "想快速开始一个月的减肥计划，可打开「减肥短开局.txt」。",
+        "想聊近况或读一支签，可打开「御前问签开局.txt」。",
         "1. 打开对应的文本文件，把全文复制下来。",
         "2. 打开小豆独立 App，在新对话里粘贴。想换成自己的情况，可在发送前改最后一行「我的目标」。",
         "3. 回答小豆的提问。做完一步或条件有变化时，回到同一条对话告诉它。",
@@ -258,6 +268,7 @@ def app_pack_files(copies, source_commit=None):
     files["通用开局.txt"] = (ROOT / "prompts/xiaodou-start.txt").read_text(encoding="utf-8")
     files["通用短开局.txt"] = GENERAL_SHORT_STARTER.read_text(encoding="utf-8")
     files["减肥短开局.txt"] = WEIGHT_SHORT_STARTER.read_text(encoding="utf-8")
+    files["御前问签开局.txt"] = LOT_STARTER.read_text(encoding="utf-8")
     files["30个生活计划整包.txt"] = copies[PLAN_PACK]
     for chapter in PLAN_FILES:
         source = chapter.read_text(encoding="utf-8")
