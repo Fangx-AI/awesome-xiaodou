@@ -1,18 +1,25 @@
-name: 小豆实际使用反馈
-description: 报告一次小豆试用结果、改期问题，或一次提醒没有按预期触发
-title: "[提示词反馈] "
+name: 小豆回复与操作反馈
+description: 一句话报告答偏、改期漏进度、提醒没响等问题
+title: "[使用反馈] "
+labels: [prompt-feedback]
 body:
   - type: markdown
     attributes:
       value: |
-        这份反馈会公开显示。请只贴脱敏文字，隐去姓名、账号、邀请码、通知和原有日程。涉及提醒、日历或发送时，可以在下方补充你实际看到了什么。
+        填一段能公开的结果即可。请省略姓名、账号、邀请码、通知和原有日程。
+  - type: textarea
+    id: example
+    attributes:
+      label: 你想办什么，小豆实际做了什么
+      description: 一句话就行。写下用的开局、预期和实际结果。改期时可补哪一步已经做完、想改哪一项。已经有试用原帖时，可以贴链接。
+      placeholder: 我用自律阅读开局，周二已经读完，周四想改到周六。小豆改了日期，却把周二标成了待办。
+    validations:
+      required: true
   - type: input
     id: prompt
     attributes:
       label: 试了哪个玩法或开局
       placeholder: 例如 P01 减肥计划、通用开局，或你复制的固定版本链接
-    validations:
-      required: true
   - type: dropdown
     id: outcome
     attributes:
@@ -22,19 +29,6 @@ body:
         - 修改后可用
         - 没得到想要的结果
         - 连接或权限受限
-    validations:
-      required: true
-  - type: textarea
-    id: example
-    attributes:
-      label: 你说了什么，小豆怎么回
-      description: 写下最短的一段脱敏对话。如果改过计划，也请补上哪一步已做完、后来改了什么、最后还能从哪里接着做。
-      placeholder: |
-        我说「……」
-        小豆回「……」
-        我实际做到「……」
-    validations:
-      required: true
   - type: input
     id: environment
     attributes:

@@ -51,7 +51,7 @@
 
 手机上找不到复制按钮？可以长按选中上面的短消息，或打开[减肥短开局纯文本](prompts/xiaodou-short-start.txt)。
 
-做完或改期，回到原对话说结果。 [怎么报进度](docs/install.md#continue-in-chat)
+做完或改期，回到小豆原对话说结果。 [怎么在小豆接着办](docs/install.md#continue-in-chat) · [向项目回报试用](docs/field-tests/seven-day.md#向项目回报试用)
 
 <a name="full-start"></a>
 
