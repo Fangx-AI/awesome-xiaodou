@@ -32,6 +32,7 @@
 
 - [首页冷读](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Acold-read)用来找标题、按钮和使用说明中引起误解的地方。需要并入 12 人验收时，按上面的观察规则核对。
 - [下载与开通](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Aapp-access)用来找发出第一条消息前的卡点，恢复后沿用原记录。
+- [回复与操作](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Aprompt-feedback)优先核对最后一个看得到的状态。消息已发出却没回复时，记录观察时长。改案或外部操作出错时，保留首份回奏、后续修正和用户实际看到的结果。有七天试用原帖时，合到同一试用编号。只有符合对应证据要求的记录才进入正式统计。
 - [七天试用](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Aseven-day-trial)的进展沿原帖追踪。核对实际开局、版本和日期后，按试用编号更新私有记录。一次发帖或一次留言本身没有验收分数。
 - [两种模式对照](https://github.com/Fangx-AI/awesome-xiaodou/issues?q=is%3Aissue+label%3Amode-comparison)用来排查哪种模式在哪一步丢进度或无法继续。要进入正式汇总，先核对是否同一任务、同一 App 版本和两个新对话，确认先后顺序，并取得双方回复的脱敏材料以供盲评。任何缺项先保留待核。
 
