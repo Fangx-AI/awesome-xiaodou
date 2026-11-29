@@ -130,13 +130,13 @@ def trial_changes(item, start, as_of):
         if "changes" in item:
             raise ValueError("use either change or changes for a trial")
         check_flags(item["change"], CHANGE_SCORES, "change")
-        return [(None, item["change"])]
+        return [(None, item["change"], None)]
     events = item.get("changes", [])
     if not isinstance(events, list):
         raise ValueError("changes must be a list of distinct events")
     seen, observations = set(), []
     for event in events:
-        check_keys(event, ("event", "observed_on", "scores"), "change event")
+        check_keys(event, ("event", "observed_on", "scores", "recovery_scores"), "change event")
         number = event.get("event")
         if type(number) is not int or number < 1 or number in seen:
             raise ValueError("change event number must be a positive integer unique within the trial")
@@ -146,7 +146,13 @@ def trial_changes(item, start, as_of):
             raise ValueError("change observed_on is outside the observed interval")
         grades = event.get("scores", {})
         check_flags(grades, CHANGE_SCORES, "change scores")
-        observations.append((observed, grades))
+        recovery = None
+        if "recovery_scores" in event:
+            recovery = event["recovery_scores"]
+            check_flags(recovery, CHANGE_SCORES, "change recovery scores")
+            if score_required_checks(grades, CHANGE_SCORES) is not False:
+                raise ValueError("change recovery scores require an observed initial failure")
+        observations.append((observed, grades, recovery))
     return observations
 
 
@@ -456,6 +462,7 @@ def summarize(data):
     incomplete_progress = dict.fromkeys(INCOMPLETE_PROGRESS, 0)
     unscored_changes = change_participants = 0
     change_checks = {key: {"passed": 0, "failed": 0, "unobserved": 0} for key in CHANGE_SCORES}
+    change_recovery = {"passed": 0, "failed": 0, "unverified": 0}
     channels, starters, shared_scenes = {}, {}, {}
     channel_engagement = {}
     app_versions = {}
@@ -589,11 +596,14 @@ def summarize(data):
 
         observed_changes = trial_changes(item, start, as_of)
         change_participants += bool(observed_changes)
-        for observed_on, change in observed_changes:
+        for observed_on, change, recovery in observed_changes:
             changes += 1
             outcome = score_required_checks(change, CHANGE_SCORES)
             good_changes += outcome is True
             unscored_changes += outcome is None
+            if outcome is False:
+                result = score_required_checks(recovery or {}, CHANGE_SCORES)
+                change_recovery[{True: "passed", False: "failed", None: "unverified"}[result]] += 1
             if switch_day is not None:
                 timing = "order_unknown"
                 if observed_on is not None and observed_on != switch_day:
@@ -693,6 +703,7 @@ def summarize(data):
         "replanning": ratio(good_changes, changes),
         "replanning_participants": change_participants,
         "replanning_unscored": unscored_changes,
+        "replanning_recovery": change_recovery,
         "replanning_checks": change_checks,
         "unprompted_return": ratio(totals["unprompted"], totals["eligible"]),
         "prompted_return": ratio(totals["prompted"], totals["eligible"]),

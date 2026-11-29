@@ -128,7 +128,7 @@ App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把�
 
 确认发生真实计划变动时写入 `change`，暂时拿不到任何评分证据时写 `"change": {}`。某一项明确失败就填 `false`，无法判断的项留空。`replanning` 的分母包括全部已确认的变化，只有三项都通过才进分子。`replanning_unscored` 单列证据不足、尚无法确定成败的变化。`replanning_checks` 逐项显示通过、失败和未观察的次数，便于定位最常出错的环节。
 
-同一人有多次真实改案时，用 `changes` 代替 `change`。例如 `"changes": [{"event":1,"observed_on":"2026-12-03","scores":{"preserved":true}},{"event":2,"observed_on":"2026-12-05"}]`。编号固定在该人的试用记录内，同一天也可能有两次实质变化。补到原回复时更新那一项的 `scores`。把旧的单次记录迁入数组时，仅在私下核对到真实日期后再迁入。报告同时列案例数和涉及人数，少数参与者反复改案时保留这一背景。
+同一人有多次真实改案时，用 `changes` 代替 `change`。例如 `"changes": [{"event":1,"observed_on":"2026-12-03","scores":{"preserved":true}},{"event":2,"observed_on":"2026-12-05"}]`。编号固定在该人的试用记录内，同一天也可能有两次实质变化。`scores` 评第一份实际调整方案，只有澄清问题时继续等方案。补到原回复时更新该项 `scores`。首次方案有误、用户后来补充或纠正时，沿用同一编号并在 `recovery_scores` 留下修正后的三项观察，保留原 `scores`。同一次变化仍只计一次。把旧的单次记录迁入数组时，仅在私下核对到真实日期后再迁入。报告同时列案例数、涉及人数和核实的后续改善。
 
 确认用户在七天窗口结束时处于哪一步后，可与 `no_completion_reported_on` 一起填 `incomplete_progress`。还没定出可做的第一步填 `not_agreed`，约好但没有动手填 `not_started`，实际做了一部分填 `partial`。只知道没做完或后来才做完时可以省略，汇总时记为进展程度待核。补报时以窗口结束那天的进展为准。
 

@@ -925,6 +925,25 @@ class PilotMeasurementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "either change or changes"):
             summarize({**batch, "trials": [{**trial, "change": {}}]})
 
+    def test_replan_recovery_keeps_the_original_event_and_first_reply_score(self):
+        all_passed = {"preserved": True, "affected_only": True, "actionable": True}
+        failed = {"preserved": False}
+        events = [
+            {"event": 1, "observed_on": "2026-12-03", "scores": failed, "recovery_scores": all_passed},
+            {"event": 2, "observed_on": "2026-12-03", "scores": failed, "recovery_scores": {"actionable": False}},
+            {"event": 3, "observed_on": "2026-12-04", "scores": failed},
+            {"event": 4, "observed_on": "2026-12-04", "scores": all_passed},
+        ]
+        trial = {"id": "P-0001", "started_on": "2026-12-01", "changes": events}
+        batch = {"as_of": "2026-12-12", "trials": [trial]}
+        report = summarize(batch)
+        self.assertEqual(report["replanning"], {"numerator": 1, "denominator": 4, "percent": 25.0})
+        self.assertEqual(report["replanning_recovery"], {"passed": 1, "failed": 1, "unverified": 1})
+        self.assertIn("首次改案确认有误的 3 次中，补充后核对通过 1 次", render(report))
+        with self.assertRaisesRegex(ValueError, "observed initial failure"):
+            event = {**events[3], "recovery_scores": all_passed}
+            summarize({**batch, "trials": [{**trial, "changes": [event]}]})
+
     def test_cold_read_paths_and_copy_attempts_do_not_change_the_scored_cohort(self):
         answers = dict.fromkeys(("identity", "where", "how", "confirmation"), True)
         report = summarize({"as_of": "2026-12-12", "cold_reads": [

@@ -269,6 +269,13 @@ def render(report):
                        ("actionable", "给出可执行的下一步")):
         counts = report["replanning_checks"][key]
         lines.append(f"| {label} | {counts['passed']} | {counts['failed']} | {counts['unobserved']} |")
+    recovery = report.get("replanning_recovery", {})
+    if any(recovery.values()):
+        lines.extend([
+            "", f"首次改案确认有误的 {sum(recovery.values())} 次中，补充后核对通过 {recovery['passed']} 次，"
+            f"仍有误 {recovery['failed']} 次，后续待核 {recovery['unverified']} 次。",
+            "同一次变动沿用原编号，改案保真率按首次实际方案评分。",
+        ])
     lines.extend([
         "",
         "## 普通小豆与皇帝模式", "",
