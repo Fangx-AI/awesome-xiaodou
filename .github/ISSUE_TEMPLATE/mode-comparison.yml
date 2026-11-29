@@ -30,9 +30,14 @@ body:
     id: environment
     attributes:
       label: 试用日期、手机系统和小豆版本
-      description: 两轮 App 版本相同填一次，中途更新就分别写普通小豆和皇帝模式的版本。也可以附上皇帝模式开局链接。手边没有的数据写待核。
+      description: 两轮 App 版本相同填一次，中途更新就分别写普通小豆和皇帝模式的版本。手边没有的数据写待核。
     validations:
       required: true
+  - type: input
+    id: scenario-source
+    attributes:
+      label: 演练题目和皇帝模式开局的链接（选填）
+      description: 观察者给了固定版本时，可以贴两条链接。其他情况留空即可。
   - type: textarea
     id: first-actions
     attributes:
@@ -45,7 +50,7 @@ body:
     id: replies
     attributes:
       label: 两组各自保留了什么，改后能做什么
-      description: 提取各组最相关的几句，也可以写清楚哪一组没有跑到改案。请保留不同意见和失败结果。
+      description: 提取两组首次改案最相关的几句，补问后找回的内容另写。也可以写清楚哪一组没有跑到改案。
       placeholder: |
         普通小豆的改案回奏：
         皇帝模式的改案回奏：
