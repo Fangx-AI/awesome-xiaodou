@@ -31,7 +31,8 @@
     "evidence": "媒体报道场景，iCalendar 标准支持事件边界与忙闲口径",
     "sources": [
       "S2",
-      "S38"
+      "S38",
+      "S46"
     ],
     "self_tested": false
   },

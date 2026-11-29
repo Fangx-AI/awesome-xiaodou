@@ -20,7 +20,7 @@
 
 | 编号 | 玩法 | 证据状态 | 来源 |
 | --- | --- | --- | --- |
-| 03 | [日程冲突检查](../playbooks/03-calendar-check.md) | 媒体报道场景，iCalendar 标准支持事件边界与忙闲口径 | S2, S38 |
+| 03 | [日程冲突检查](../playbooks/03-calendar-check.md) | 媒体报道场景，iCalendar 标准支持事件边界与忙闲口径 | S2, S38, S46 |
 | 11 | [聊天截图变成日程](../playbooks/11-screenshot-calendar.md) | 作者体验分享 | S5 |
 | 18 | [在百度网盘找文件](../playbooks/18-netdisk-search.md) | 媒体功能描述 | S6 |
 | 19 | [将行情数据整理为 Excel](../playbooks/19-wind-excel.md) | 媒体体验 | S9 |
