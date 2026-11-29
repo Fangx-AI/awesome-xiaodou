@@ -6,16 +6,24 @@
 
 ### 下载和开通
 
-认准开发者**北京春田知韵科技有限公司**。同一款独立 App 在两个商店的显示名称不同。
+认准开发者**北京春田知韵科技有限公司**。小米商店显示「小豆」，中国区 App Store 显示完整名称。
 
 - **iPhone / iPad**　打开中国区 App Store 的「小豆 - 豆包旗下 AI 个人助理」条目。商店标注 iOS 或 iPadOS 15.0 起，年龄分级 18+。链接打开失败时，在手机的 App Store 搜完整名称或「小豆」，核对开发者。 [App Store 中国区](https://apps.apple.com/cn/app/id6815582077)
-- **Android**　打开手机自带的应用商店搜「小豆」，核对上面的开发者。小米公开条目列出的包名是 `com.larus.doubaom`。网页提示维护时，用小米手机上的应用商店再查一次。其他品牌从自己手机的应用商店查找。 [小米应用商店](https://app.mi.com/details?id=com.larus.doubaom)
+- **Android**　先在手机自带的应用商店搜「小豆」，核对上面的开发者。小米公开条目列出的包名是 `com.larus.doubaom`。 [小米应用商店](https://app.mi.com/details?id=com.larus.doubaom) · [Android 网页查询结果](#android-store-check)
 
 App Store 提示「你所在的国家或地区不可用」时，先核对手机上 Apple 账户的商店地区。2026 年 11 月 29 日按同一个应用 ID 查询公开目录，中国大陆有条目，中国香港、中国台湾和美国未查到该条目。 [中国区目录查询](https://itunes.apple.com/lookup?id=6815582077&country=cn) · [Apple 关于地区可用性的说明](https://support.apple.com/zh-cn/118205)
 
 装好后，打开小豆，按 App 提示登录。页面要求邀请码或还在等候时，见下一节。已经能发消息时，可以直接[在新对话开局](#发一条消息开局)。
 
 官网只看到功能介绍时，回到上面对应的手机应用商店。2026 年 11 月 29 日核对官网的桌面和两种手机浏览器视口，均未看到下载入口。 [小豆官网](https://www.doubao.com/xiaodou/) · [两家商店的版本和网页状态](app-stores.md)
+
+<a name="android-store-check"></a>
+
+#### Android 网页查询结果
+
+2026 年 11 月 29 日按包名查询：小米应用商店网页显示「维护中」；应用宝和 Google Play 的对应详情地址均返回 404。手机商店的实际搜索和安装结果仍待核对。 [小米网页](https://app.mi.com/details?id=com.larus.doubaom) · [应用宝查询地址](https://sj.qq.com/appdetail/com.larus.doubaom) · [Google Play 查询地址](https://play.google.com/store/apps/details?id=com.larus.doubaom)
+
+看到网页维护提示时，可以切回手机自带商店搜索一次。商店里也搜不到，就[回报你用的手机和商店][access-feedback]，并注明提示出现在商店 App 还是网页。已经装好时，可以直接打开小豆，按页面提示登录和开通。
 
 ### 没有邀请码怎么办
 
