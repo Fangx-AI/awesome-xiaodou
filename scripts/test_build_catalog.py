@@ -110,6 +110,34 @@ class FieldTestCatalogTest(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, reason):
                     build_catalog.check_s0(self.record)
 
+    def test_reminder_cutoff_preserves_an_earlier_no_notice_and_later_delivery(self):
+        self.record['checks'].update(reminder_created='通过', reminder_triggered='通过', reminder_app_notice='通过',
+                                     reminder_system_notice='未通过')
+        self.add_reminder_observation(self.record)
+        observation = self.record['reminder_observation']
+        missed = {'marker': 'S0-T03', 'until_at': '2000-01-01T01:00:05Z'}
+        observation['not_seen_through'] = {
+            'reminder_app_notice': missed.copy(),
+            'reminder_system_notice': {**missed, 'until_at': '2000-01-01T01:05Z'},
+        }
+        build_catalog.check_s0(self.record)
+        timing = list(build_catalog.reminder_timing(observation))
+        self.assertIn('小豆内提醒消息，截至约定后 5 秒未核对到', timing)
+        self.assertIn('小豆内提醒消息，来源时刻待核，约定后 10 秒核对到', timing)
+        self.assertIn('手机系统通知，截至约定后 300 秒未核对到', timing)
+        for key, value, error in (
+            ('marker', 'S0-OLD', 'cutoff must match'),
+            ('until_at', '2000-01-01T00:59:59Z', 'precedes the scheduled time'),
+            ('until_at', '2000-01-01T01:00:10Z', 'must precede the eventual observation'),
+        ):
+            with self.subTest(key=key, value=value), self.assertRaisesRegex(AssertionError, error):
+                observation['not_seen_through']['reminder_app_notice'] = {**missed, key: value}
+                build_catalog.check_s0(self.record)
+        observation['not_seen_through'] = {'reminder_system_notice': missed}
+        self.record['checks']['reminder_system_notice'] = '权限受限'
+        with self.assertRaisesRegex(AssertionError, 'observed reminder channel'):
+            build_catalog.check_s0(self.record)
+
     def test_s0_cannot_count_one_reminder_for_two_runs(self):
         self.record['checks'].update(reminder_created='通过', reminder_triggered='通过', reminder_app_notice='通过')
         self.add_reminder_observation(self.record)
@@ -122,7 +150,7 @@ class FieldTestCatalogTest(unittest.TestCase):
                 evidence.write_text('Synthetic duplicate reminder test', encoding='utf-8')
                 records.append({**self.record, 'evidence_path': evidence.relative_to(temp).as_posix()})
             with patch.object(build_catalog, 'ROOT', Path(temp)):
-                with self.assertRaisesRegex(AssertionError, 'distinct confirmed reminder markers'):
+                with self.assertRaisesRegex(AssertionError, 'distinct reminder markers'):
                     build_catalog.self_tested_ids(records, set())
 
     def test_public_page_accepts_legacy_and_expiry_reports(self):
