@@ -47,7 +47,7 @@ def read_candidate(directory):
     return fields
 
 
-def verify(directory, expected_commit=None, repository=REPOSITORY):
+def verify(directory, expected_commit=None, repository=REPOSITORY, *, expected_public_readme_commit=None):
     fields = read_candidate(directory)
     starters = set(STARTERS)
     for field, files in (("scene_starters", SCENE_STARTERS), ("plan_starters", PLAN_STARTERS)):
@@ -67,6 +67,8 @@ def verify(directory, expected_commit=None, repository=REPOSITORY):
     candidate_commit = fields["candidate_commit"]
     if expected_commit is not None and candidate_commit != expected_commit:
         raise ValueError("candidate commit does not match the expected commit")
+    if expected_public_readme_commit is not None and fields["public_readme_commit"] != expected_public_readme_commit:
+        raise ValueError("public README commit does not match the expected commit")
     base = repository.rstrip("/") + "/blob/"
     candidate = base + candidate_commit
     public = base + fields["public_readme_commit"]

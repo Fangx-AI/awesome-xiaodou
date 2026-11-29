@@ -6,8 +6,10 @@ from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
 
+from build_catalog import S0_CORE_FLOW, read as read_catalog, self_tested_ids
 from build_life_plans import PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
 from render_pilot_report import ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, render, render_cumulative
+from verify_candidate import verify
 
 READ_ANSWERS = ("identity", "where", "how", "confirmation")
 READ_PATHS = {
@@ -657,17 +659,52 @@ def summarize_cumulative(sources):
     }
 
 
+def candidate_evidence(observations, report, directory):
+    candidate = report["candidate_commit"]
+    public_readme = report["public_readme_commit"]
+    if not candidate and (observations.get("trials") or observations.get("comparisons")):
+        raise ValueError("App trial observations need their actual candidate_commit")
+    if not public_readme and observations.get("cold_reads"):
+        raise ValueError("cold-read observations need the actual public_readme_commit")
+    verified_commit, starters = verify(directory, expected_commit=candidate, expected_public_readme_commit=public_readme)
+    runs = [run for run in read_catalog("self-tests.json")["runs"]
+            if run["case_id"] == "S0" and run.get("candidate_commit") == verified_commit]
+    try:
+        self_tested_ids(runs, set())
+    except AssertionError as exc:
+        raise ValueError(f"invalid matching S0 record: {exc}") from exc
+    return {
+        "candidate_commit": verified_commit,
+        "cold_read_version_checked": public_readme is not None,
+        "app_trial_version_checked": candidate is not None,
+        "public_starter_matches_candidate": starters["xiaodou-start.txt"] == "identical",
+        "same_candidate_native_runs": len(runs),
+        "same_candidate_native_core_passes": sum(
+            all(run["checks"][check] == "通过" for check in S0_CORE_FLOW) for run in runs
+        ),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("records", type=Path, nargs="+")
     parser.add_argument("--cumulative", action="store_true", help="Count unique people across cohort snapshots")
     parser.add_argument("--public-markdown", action="store_true", help="Render aggregate Markdown without private labels")
+    parser.add_argument("--candidate-artifact", type=Path, help="Verify one cohort against an extracted S0 candidate artifact")
     args = parser.parse_args()
     if not args.cumulative and len(args.records) != 1:
         parser.error("supply one records file or use --cumulative")
+    if args.cumulative and args.candidate_artifact is not None:
+        parser.error("--candidate-artifact verifies one cohort, without --cumulative")
     try:
         sources = (json.loads(path.read_text(encoding="utf-8-sig")) for path in args.records)
-        report = summarize_cumulative(sources) if args.cumulative else summarize(next(sources))
+        if args.cumulative:
+            report = summarize_cumulative(sources)
+        else:
+            observations = next(sources)
+            report = summarize(observations)
+            if args.candidate_artifact is not None:
+                report["candidate_evidence"] = candidate_evidence(observations, report, args.candidate_artifact)
     except (OSError, ValueError) as exc:
         parser.exit(2, f"Invalid pilot data: {exc}\n")
     if args.public_markdown:

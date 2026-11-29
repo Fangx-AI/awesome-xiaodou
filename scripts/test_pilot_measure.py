@@ -1,11 +1,41 @@
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from pilot_blind import anonymize, restore
-from pilot_measure import summarize, summarize_comparisons, summarize_cumulative
+from pilot_measure import S0_CORE_FLOW, candidate_evidence, summarize, summarize_comparisons, summarize_cumulative
 from render_pilot_report import render, render_cumulative
 
 
 class PilotMeasurementTests(unittest.TestCase):
+    def test_candidate_evidence_does_not_combine_native_runs_or_commits(self):
+        candidate, public = "a" * 40, "b" * 40
+        observations = {"as_of": "2026-12-12", "candidate_commit": candidate, "public_readme_commit": public}
+        report = summarize(observations)
+        complete = dict.fromkeys(S0_CORE_FLOW, "通过")
+        run = {"case_id": "S0", "candidate_commit": candidate}
+        rounds = [
+            {**run, "checks": {**complete, "reminder_triggered": "未测"}},
+            {**run, "checks": {**complete, "opening": "未测"}},
+            {**run, "candidate_commit": "c" * 40, "checks": complete},
+        ]
+        with patch("pilot_measure.verify", return_value=(candidate, {"xiaodou-start.txt": "different"})) as verify:
+            with patch("pilot_measure.read_catalog", return_value={"runs": rounds}), patch("pilot_measure.self_tested_ids") as validate:
+                report["candidate_evidence"] = candidate_evidence(observations, report, Path("artifact"))
+        verify.assert_called_once_with(Path("artifact"), expected_commit=candidate, expected_public_readme_commit=public)
+        validate.assert_called_once_with(rounds[:2], set())
+        evidence = report["candidate_evidence"]
+        self.assertEqual(evidence["same_candidate_native_runs"], 2)
+        self.assertEqual(evidence["same_candidate_native_core_passes"], 0)
+        self.assertIn("公开通用开局和候选通用开局未确认一致", render(report))
+        self.assertIn("其中 0 轮在同一次演练通过核心流程", render(report))
+
+    def test_candidate_evidence_does_not_assign_missing_versions_from_the_artifact(self):
+        for key, expected in (("trials", "candidate_commit"), ("comparisons", "candidate_commit"),
+                              ("cold_reads", "public_readme_commit")):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, expected):
+                candidate_evidence({key: [{}]}, {"candidate_commit": None, "public_readme_commit": None}, Path("artifact"))
+
     def test_public_summary_uses_pairs_and_missing_counts_without_individual_data(self):
         report = summarize({"as_of": "2026-12-12", "candidate_commit": "a" * 40,
                             "public_readme_commit": "b" * 40, "cohort": "internal-id",

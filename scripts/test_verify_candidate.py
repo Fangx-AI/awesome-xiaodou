@@ -42,6 +42,9 @@ class CandidateVerificationTests(unittest.TestCase):
         self.assertEqual(statuses, dict.fromkeys(STARTERS, "identical"))
         with self.assertRaisesRegex(ValueError, "does not match the expected commit"):
             verify(self.directory, expected_commit="c" * 40)
+        verify(self.directory, expected_commit=self.candidate_commit, expected_public_readme_commit="b" * 40)
+        with self.assertRaisesRegex(ValueError, "public README commit does not match"):
+            verify(self.directory, expected_commit=self.candidate_commit, expected_public_readme_commit="c" * 40)
 
     def test_metadata_and_clipboard_contents_are_both_checksummed(self):
         (self.directory / "life-plans/health.txt").write_text("altered", encoding="utf-8")

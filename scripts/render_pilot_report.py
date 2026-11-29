@@ -91,6 +91,18 @@ def render(report):
             lines.append(f"- [{label} {commit[:7]}]({REPOSITORY}/tree/{commit}{path})")
     if lines[-1]:
         lines.append("")
+    if evidence := report.get("candidate_evidence"):
+        commit = evidence["candidate_commit"]
+        cold_read = "已核对" if evidence["cold_read_version_checked"] else "未登记"
+        app_trial = "已核对" if evidence["app_trial_version_checked"] else "未登记"
+        starter = "一致" if evidence["public_starter_matches_candidate"] else "未确认一致"
+        lines.extend([
+            "## 版本与真机记录", "",
+            f"候选包校验通过。冷读首页提交{cold_read}，App 试用候选提交{app_trial}。"
+            f"公开通用开局和候选通用开局{starter}。 [核对的候选提交 {commit[:7]}]({REPOSITORY}/tree/{commit})", "",
+            f"同一候选版本已有 {evidence['same_candidate_native_runs']} 轮真机登记，"
+            f"其中 {evidence['same_candidate_native_core_passes']} 轮在同一次演练通过核心流程。", "",
+        ])
     if (access := report.get("app_access")) is not None:
         lines.extend(access_lines(access))
     started = report["first_action"]["denominator"]

@@ -102,6 +102,8 @@ App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把�
 
 从项目根目录运行 `python scripts/pilot_measure.py <结构化匿名文件路径>`。报告分冷读、首步、已到期七天队列、改案和回访。已到期者明确回报七天内没完成时，在 `no_completion_reported_on` 填回报日期；收到第七天以后才完成的日期，仍填 `finished_on`。到期没收到任何结果时两个字段均留空。每批使用实际核对的候选版本。缺 `candidate_commit` 时仍能查看人数和比率，启动成功率、七天完成率和改案保真率的验收状态保留待核。每次报数附日期、样本数和未反馈数。首步报告保留全部启动者作分母，另列已观察但没有合格首步、尚无法判断两种情况。达标数值只能作为推进依据之一，还需核验真机原生动作的回执和触发，并检查对照试用中实际观察到的问题。 [阶段目标](../Outcome-Roadmap-2026.md)
 
+复核某次 S0 候选时，用 `python -X utf8 scripts/pilot_measure.py <匿名快照.json> --candidate-artifact <解开的候选包目录> --public-markdown`。有冷读记录时，首页提交须与包内 `public_readme_commit` 对上。有 App 试用或对照记录时，候选提交须与包内 `candidate_commit` 对上。报告会标出公开通用开局是否与候选一致，并只列同一候选版本的真机轮次和核心流程同轮通过数。首次读者门槛、浏览器回归和兼容范围仍需各自的证据。
+
 确认发生真实计划变动时写入 `change`，暂时拿不到任何评分证据时写 `"change": {}`。某一项明确失败就填 `false`，无法判断的项留空。`replanning` 的分母包括全部已确认的变化，只有三项都通过才进分子。`replanning_unscored` 单列证据不足、尚无法确定成败的变化。`replanning_checks` 逐项显示通过、失败和未观察的次数，便于定位最常出错的环节。
 
 同一人有多次真实改案时，用 `changes` 代替 `change`。例如 `"changes": [{"event":1,"observed_on":"2026-12-03","scores":{"preserved":true}},{"event":2,"observed_on":"2026-12-05"}]`。编号固定在该人的试用记录内，同一天也可能有两次实质变化。补到原回复时更新那一项的 `scores`。把旧的单次记录迁入数组时，仅在私下核对到真实日期后再迁入。报告同时列案例数和涉及人数，少数参与者反复改案时保留这一背景。
