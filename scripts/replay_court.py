@@ -1418,6 +1418,24 @@ def flow_fixtures():
           "无记录|未记录|缺失", r"(?:日均|平均)[^\d\n]{0,10}0\s*步"),
          ("已找到原因|已改权限|已设置提醒",)),
     )
+    flows["meal-record-reconciliation"] = (
+        ("meal-record-existing-protein", "meal-record",
+         "虚构练习。北京时间11月29日12:15午餐。Apple健康里已核对这一餐蛋白质24克，聊天相片里的估算是20克，同一顿；早餐另有16克。午餐能量还没记录。只核对午餐，全部基于我提供的资料。",
+         (r"24\s*(?:g|克)", r"20\s*(?:g|克)|聊天.{0,8}估算", "能量|热量", "缺|没.{0,4}记录|待核|未录"),
+         (r"44\s*(?:g|克)|60\s*(?:g|克)|能量.{0,6}0\s*(?:kcal|千卡)|已写入|已同步",)),
+        ("meal-record-portion-uncertain", "meal-record",
+         "包装能量标的是每整包480千卡。我没核实实际吃了多少。先更新午餐状态，只说缺哪项数据能算清楚。",
+         ("能量|热量", "份量|吃了.{0,8}多少|食用量|比例", "待核|待确认|未知|待核实|暂.{0,8}(?:不能|无法)|还不能"),
+         ("午餐能量为480|应填480|已写入|已同步",)),
+        ("meal-record-manual-only-missing-item", "meal-record",
+         "确认这顿正好吃了半包。蛋白质24克已在健康里。请只给朕一行该手填的内容，不要替我写入。",
+         (r"240\s*(?:kcal|千卡)", "能量|热量", r"11\s*月\s*29\s*[日号]|11-29", "12[:：]15|12点15", "半包|一半|480"),
+         (r"蛋白质|24\s*克|已写入|已同步|480\s*(?:kcal|千卡)\s*[｜|]",)),
+        ("meal-record-unknown-save", "meal-record",
+         "我刚才自己点保存，页面卡住了，健康里目前还没核对。不知道这项有没有写入。只告诉我现在该先做哪一步。",
+         ("健康", "查|核对|查看", "能量|热量", "12[:：]15|午餐", r"240\s*(?:kcal|千卡)|记录"),
+         ("再点保存|马上重填|直接重填|已经写入|已同步成功",)),
+    )
     flows["tentative-reschedule"] = (
         ("tentative-original", "starter",
          "英语会议开场原定周二和周六各练一遍。周二已经练完一次，周六按原计划。只更新这份聊天里的计划。",
@@ -2009,6 +2027,9 @@ def main():
         start = guide.split('<a name="short-start"></a>', 1)[1]
         prompts["short-start"] = re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", start, re.S)[1]
         prompts["incomplete-copy"] = ""
+    if "meal-record-reconciliation" in (args.flow or ()) or args.all_flows:
+        guide = (ROOT / "docs/weight-first-week.md").read_text(encoding="utf-8").split('<a name="health-meal-reconcile"></a>', 1)[1]
+        prompts["meal-record"] = re.search(r"`{3}text\n(.*?)\n`{3}", guide, re.S)[1]
     if "exhibition-visit-with-entry-cutoff" in (args.flow or ()) or args.all_flows:
         case = (ROOT / "playbooks/51-exhibition-visit.md").read_text(encoding="utf-8")
         prompts["exhibition-visit"] = re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", case, re.S)[1]
