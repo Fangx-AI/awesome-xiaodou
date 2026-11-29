@@ -48,9 +48,9 @@ def self_tested_ids(runs, known_ids):
             assert evidence not in pilot_evidence, 'S0 runs require distinct evidence records'
             pilot_evidence.add(evidence)
             check_s0(run)
-            if run['checks']['reminder_triggered'] == '通过':
+            if 'reminder_observation' in run:
                 marker = run['reminder_observation']['preview']['marker']
-                assert marker not in pilot_reminders, 'S0 runs require distinct confirmed reminder markers'
+                assert marker not in pilot_reminders, 'S0 runs require distinct reminder markers'
                 pilot_reminders.add(marker)
         else:
             assert run['outcome'] in {'通过', '部分通过', '未通过', '权限受限'}, 'record an observed outcome'
@@ -94,7 +94,9 @@ def reminder_time(value):
 
 def check_reminder_observation(observation, checks):
     required = {'preview', 'task', 'trigger'}
-    assert isinstance(observation, dict) and required <= observation.keys() <= required | {'notification_context'}, (
+    assert isinstance(observation, dict) and required <= observation.keys() <= required | {
+        'notification_context', 'not_seen_through',
+    }, (
         'reminder observation needs preview, task, and trigger evidence'
     )
     assert checks['reminder_preview'] == '通过' and checks['reminder_created'] == '通过', (
@@ -134,6 +136,18 @@ def check_reminder_observation(observation, checks):
         if 'event_at' in channel:
             event = reminder_time(channel['event_at'])
             assert scheduled <= event <= observed, 'reminder event time must be between the scheduled and observed times'
+    missed = observation.get('not_seen_through', {})
+    assert isinstance(missed, dict) and missed.keys() <= set(REMINDER_TRIGGER_EVIDENCE), 'unknown reminder observation channel'
+    for key, channel in missed.items():
+        assert checks.get(key) in {'通过', '未通过'}, 'record an observed reminder channel before its no-notice cutoff'
+        assert isinstance(channel, dict) and channel.keys() == {'marker', 'until_at'}, (
+            'a no-notice cutoff needs a marker and observation time'
+        )
+        assert channel['marker'] == marker, 'no-notice cutoff must match the task marker'
+        until = reminder_time(channel['until_at'])
+        assert until >= scheduled, 'no-notice cutoff precedes the scheduled time'
+        if key in trigger:
+            assert until < reminder_time(trigger[key]['observed_at']), 'no-notice cutoff must precede the eventual observation'
 
 
 def reminder_timing(observation):
@@ -146,6 +160,9 @@ def reminder_timing(observation):
         )
         yield f'约定时刻：{state}，{permission}'
     for key in REMINDER_TRIGGER_EVIDENCE:
+        if missed := observation.get('not_seen_through', {}).get(key):
+            seconds = int((reminder_time(missed['until_at']) - scheduled).total_seconds())
+            yield f'{S0_CHECKS[key]}，截至约定后 {seconds} 秒未核对到'
         channel = observation['trigger'].get(key)
         if channel is None:
             continue
