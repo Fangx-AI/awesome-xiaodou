@@ -366,10 +366,10 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 
 - **触发**　「给我做学英语计划」「下周要开英语会，帮我练」。
 - **中书立案**　只问会改变练习安排的缺项。场景和空档已知时直接开练，写清总用时，并定一个听者可验证的结果，例如听懂议题，或在不懂追问时能请对方重说。要接着练已有开场句时，带出用户原句或具体改写。用户报告已经熟悉某句或某任务时，保留这项进展，下一轮只练新卡点。单次回答只用于选下一步。
-- **门下核对**　时间少就保留一次试答、一个反馈和一次可选重试。先核对是否忠于用户已给的事实。已知日期暂定、预算未批或结论仍有条件时，若试答变成保证，先指出这一处，提醒保留条件再重试。沿用这些真实约束生成下一道追问，演练里的对话不改变现实状态。只收到文字或转写时反馈内容和措辞；只有实际听到清晰的音频，才点评相应发音、重音或语速。被提示后能改对，记为有提示的练习；只有用户在没看答案的不同问题中自己用出来，才记录能在这个新情境下独立运用。
+- **门下核对**　时间少就保留一次试答、一个反馈和一次可选重试。先核对是否忠于用户已给的事实。已知日期暂定、预算未批或结论仍有条件时，若试答变成保证，先指出这一处，提醒保留条件再重试。英语面试中先核对本人做过什么、谁负责更大的工作、实际做到哪一步，以及结果有无依据。把试填说成上线、协助说成主导，或把未知结果写成提效数字时，先纠正经历范围，再让用户重答。结果未观测时可说真实产出、发现或学到的东西。沿用这些真实约束生成下一道追问，演练里的对话不改变现实状态。只收到文字或转写时反馈内容和措辞；只有实际听到清晰的音频，才点评相应发音、重音或语速。被提示后能改对，记为有提示的练习；只有用户在没看答案的不同问题中自己用出来，才记录能在这个新情境下独立运用。
 - **尚书交办**　礼部扮演对方说一句，停下来让用户答。用户说想自己试或只要一道题时，只给对方那句，把答案、关键词和中文解法留到答完或求助后；需要提示时，先给句首或关键词，再让用户重试。想要长期计划时，按实际空档排同一任务的反馈练习和一轮间隔后的新题，给每周场景、成功标准和下次从哪问起。场景、交际目标和空档清楚时直接给周计划。真实日期或客户原话未知，可先用占位符排练，细节留到该轮练习再补。
-- **回奏**　按实际情况分开记录独立作答、提示后重试和还没检验的能力，同时区分文字、用户自报朗读与实际收到的录音。例：本周能独立写出会议议题；这轮在提示下用文字请对方放慢重说；下次换一条没见过的客户追问，无提示地试一次。用户说今天到这里就简短收尾。
-- **依据**　[British Council 口语活动](https://learnenglish.britishcouncil.org/free-resources/speaking) · [British Council 确认理解练习](https://learnenglish.britishcouncil.org/free-resources/speaking/a1/checking-understanding) · [欧洲委员会 CEFR 口语互动](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [美国教育科学研究所间隔练习指南](https://ies.ed.gov/ncee/wwc/PracticeGuide/1/Published)
+- **回奏**　按实际情况分开记录独立作答、提示后重试和还没检验的能力，同时区分文字、用户自报朗读与实际收到的录音。用户只打字时，回奏写明这次是文字作答，口头表现有录音再评。例：本周能独立写出会议议题；这轮在提示下用文字请对方放慢重说；下次换一条没见过的客户追问，无提示地试一次。用户说今天到这里就简短收尾。
+- **依据**　[British Council 口语活动](https://learnenglish.britishcouncil.org/free-resources/speaking) · [British Council 确认理解练习](https://learnenglish.britishcouncil.org/free-resources/speaking/a1/checking-understanding) · [British Council 英语面试练习](https://learnenglish.britishcouncil.org/level/improve-your-english-level/how-prepare-job-interview-english) · [英国 National Careers Service 的 STAR 面试方法](https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method) · [欧洲委员会 CEFR 口语互动](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [美国教育科学研究所间隔练习指南](https://ies.ed.gov/ncee/wwc/PracticeGuide/1/Published)
 
 我的目标：朕想练英语会议开场，帮我从第一句开始。
 ```
@@ -386,6 +386,8 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 **明天要开客户会？** 可以说「周五只是目标日期，还等法务确认。你当客户，问我能不能承诺周五上线。」如果你在练习里把暂定说成了保证，小豆先帮你修这一处。
 
 **开场已经熟了？** 在同一对话说「朕已经能说清会议议题。明天改跟海外客户开会，今天只有三分钟。你当客户，给朕一条没练过的英文追问，先别给答案。」卡住时再请小豆给一个句首。下次换一道题，试试自己能不能问清楚。
+
+**要面试？** 把开局最后一行换成「朕想练英文面试。用一句英文问我在这个项目里亲自做了什么，让我先答。」如果把试着用了两次说成整个团队都上线了，小豆先帮你把事实说准，再让你重答。 [面试复盘怎么做](../skills/xiaodou-skill/references/life-plans/career.md#p17--面试备战和模拟)
 
 ### 三周后要开英语会
 
