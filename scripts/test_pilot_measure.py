@@ -977,16 +977,19 @@ class PilotMeasurementTests(unittest.TestCase):
             {"id": "P-0002", "first_click": "install", "assisted": False, "found_start": False},
             {"id": "P-0003", "first_click": "example", "assisted": False},
             {"id": "P-0004", "first_click": "custom", "assisted": True,
-             "found_start": True, "answers": answers, "copy_result": "copied", "starter_matches_goal": True},
-            {"id": "P-0005", "first_click": "scene", "found_start": True, "copy_result": "copied"},
-            {"id": "P-0006", "assisted": False, "found_start": True, "starter_matches_goal": True},
-            {"id": "P-0007", "first_click": "custom_short", "assisted": False, "found_start": True,
-             "copy_result": "partial", "copy_method": "plain_text"},
+             "found_start": True, "answers": answers, "copy_result": "copied", "starter_matches_goal": True,
+             "reached_starter": "custom"},
+            {"id": "P-0005", "first_click": "scene", "found_start": True, "copy_result": "copied",
+             "reached_starter": "scene"},
+            {"id": "P-0006", "assisted": False, "found_start": True, "starter_matches_goal": True,
+             "reached_starter": "package"},
+            {"id": "P-0007", "first_click": "resume", "assisted": False, "found_start": True,
+             "copy_result": "partial", "copy_method": "plain_text", "reached_starter": "custom_short"},
         ]})
         self.assertEqual(report["cold_read"], {"numerator": 1, "denominator": 1, "percent": 100.0})
         self.assertEqual(report["cold_read_first_clicks"], {
             "首页直接复制短开局": {"found": 1, "not_found": 0, "unobserved": 0},
-            "自填目标的通用短开局": {"found": 1, "not_found": 0, "unobserved": 0},
+            "带着进度接着办": {"found": 1, "not_found": 0, "unobserved": 0},
             "下载或开通说明": {"found": 0, "not_found": 1, "unobserved": 0},
             "案例或三省六部分工": {"found": 0, "not_found": 0, "unobserved": 1},
         })
@@ -996,10 +999,17 @@ class PilotMeasurementTests(unittest.TestCase):
             "纯文本入口": {"copied": 0, "partial": 1, "blocked": 0},
         })
         self.assertEqual(report["cold_read_starter_matches"], {"matched": 1, "wrong_goal": 1, "unobserved": 1})
+        self.assertCountEqual(report["cold_read_routes_to_starter"], [
+            {"first": "带着进度接着办", "starter": "自填目标的通用短开局", "readers": 1},
+            {"first": "首次操作未记录", "starter": "下载包中的开局", "readers": 1},
+        ])
         self.assertIn("| 首页直接复制短开局 | 1 | 0 | 0 |", render(report))
+        self.assertIn("| 带着进度接着办 | 自填目标的通用短开局 | 1 |", render(report))
         self.assertIn("选了不适用的开局 1 人", render(report))
         self.assertIn("| 纯文本入口 | 0 | 1 | 0 |", render(report))
         for attributes, reason in (({"first_click": "anything-else"}, "first_click"),
+                                   ({"reached_starter": "package", "found_start": False}, "reached_starter"),
+                                   ({"reached_starter": "install", "found_start": True}, "reached_starter"),
                                    ({"copy_result": "unknown"}, "copy_result"),
                                    ({"copy_method": "plain_text"}, "copy_method"),
                                    ({"copy_method": "unknown", "copy_result": "copied"}, "copy_method"),

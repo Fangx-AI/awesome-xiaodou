@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from collections import Counter
 from datetime import date, timedelta
 from pathlib import Path
 from statistics import median
@@ -25,8 +26,15 @@ READ_PATHS = {
     "catalog": "全部计划或分类",
     "install": "下载或开通说明",
     "example": "案例或三省六部分工",
+    "resume": "带着进度接着办",
     "other": "其他入口",
     "none": "没有点击链接或折叠区",
+}
+READ_STARTERS = {
+    **{key: READ_PATHS[key] for key in ("quick", "weight_short", "custom_short", "scene", "custom")},
+    "plan": "单个生活计划开局",
+    "package": "下载包中的开局",
+    "other": "其他开局",
 }
 READ_COPY_METHODS = {"code_button": "代码块复制按钮", "plain_text": "纯文本入口",
                      "manual_selection": "直接选中页面文字", "other": "其他方法"}
@@ -396,13 +404,15 @@ def summarize(data):
     understood = scored_reads = assisted_reads = 0
     read_checks = dict.fromkeys((*READ_ANSWERS, "found_start"), 0)
     read_paths = {}
+    read_transitions = Counter()
     read_contexts = {}
     copy_results = dict.fromkeys(READ_COPY_RESULTS, 0)
     copy_methods = {}
     starter_matches = {"matched": 0, "wrong_goal": 0, "unobserved": 0}
     for item in reads:
         flags = ("found_start", "assisted", "starter_matches_goal")
-        check_keys(item, ("id", "answers", *flags, "first_click", "copy_result", "copy_method", "entry_surface", "viewport_width"), "cold read")
+        check_keys(item, ("id", "answers", *flags, "first_click", "reached_starter", "copy_result", "copy_method",
+                          "entry_surface", "viewport_width"), "cold read")
         answers = item.get("answers", {})
         check_flags(answers, READ_ANSWERS, "cold read answers")
         check_flags({key: item[key] for key in flags if key in item}, flags, "cold read")
@@ -411,6 +421,12 @@ def summarize(data):
         route = item.get("first_click")
         if "first_click" in item and (not isinstance(route, str) or route not in READ_PATHS):
             raise ValueError("first_click must name a cold-read route")
+        starter = item.get("reached_starter")
+        if "reached_starter" in item:
+            if not isinstance(starter, str) or starter not in READ_STARTERS:
+                raise ValueError("reached_starter must name an observed starter type")
+            if item.get("found_start") is not True:
+                raise ValueError("reached_starter requires an observed start entry")
         copy_result = item.get("copy_result")
         if "copy_result" in item and copy_result not in READ_COPY_RESULTS:
             raise ValueError("copy_result must describe an observed copy attempt")
@@ -434,6 +450,9 @@ def summarize(data):
             status = {True: "found", False: "not_found", None: "unobserved"}[item.get("found_start")]
             counts = read_paths.setdefault(route, dict.fromkeys(("found", "not_found", "unobserved"), 0))
             counts[status] += 1
+        if starter is not None:
+            first = READ_PATHS[route] if route is not None else "首次操作未记录"
+            read_transitions[first, READ_STARTERS[starter]] += 1
         if copy_result is not None:
             copy_results[copy_result] += 1
             if copy_method is not None:
@@ -660,6 +679,10 @@ def summarize(data):
         "cold_read_incomplete": len(reads) - scored_reads - assisted_reads,
         "cold_read_checks": {key: ratio(correct, scored_reads) for key, correct in read_checks.items()},
         "cold_read_first_clicks": {label: read_paths[key] for key, label in READ_PATHS.items() if key in read_paths},
+        "cold_read_routes_to_starter": [
+            {"first": first, "starter": starter, "readers": count}
+            for (first, starter), count in sorted(read_transitions.items())
+        ],
         "cold_read_copy_attempts": copy_results,
         "cold_read_copy_methods": {label: copy_methods[key] for key, label in READ_COPY_METHODS.items() if key in copy_methods},
         "cold_read_starter_matches": starter_matches,

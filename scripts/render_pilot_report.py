@@ -206,6 +206,15 @@ def render(report):
         for label, result in report["cold_read_first_clicks"].items():
             lines.append(f"| {label} | {result['found']} | {result['not_found']} | {result['unobserved']} |")
         lines.extend(["", "仅统计观察者未提示时的首次操作。", ""])
+    if routes := report.get("cold_read_routes_to_starter"):
+        lines.extend([
+            "### 首次读者最后找到了哪种开局", "",
+            "| 第一次操作 | 最后找到的开局 | 人数 |",
+            "| --- | --- | ---: |",
+        ])
+        for row in routes:
+            lines.append(f"| {row['first']} | {row['starter']} | {row['readers']} |")
+        lines.extend(["", "仅列未经提示、已核对到具体开局类型的观察。", ""])
     copied = report["cold_read_copy_attempts"]
     if report["cold_read_contexts"]:
         lines.extend([
