@@ -67,6 +67,8 @@
 
 用 `--flow meal-record-reconciliation` 回放四轮餐食核对。既有午餐蛋白质记录与聊天估算分开，份量未知时能量待核。核实吃了半包后只给能量缺项的手填行。保存结果不明时回到原餐记录核对。用虚构数字检验聊天表现，Apple 健康实际读写另测。 [复制开局](weight-first-week.md#health-meal-reconcile)
 
+用 `--flow meal-plan-reuses-paid-stock-plan-p05 --flow meal-plan-reuses-paid-stock-life` 回放备餐变化。单项和整包各四轮，取消周四后保留周二菜单与已买食材，退款实际到账后才重算余量。周二有客人时只补一份青菜。对「补买清单为空」和「到账后才会增加余额」等表达人工核对后补到检查词。另用 `--individual-life --case p05` 核对已知花生过敏、价格待核的常规开局。 [复制备餐开局](../prompts/life-plans/health.md#p05--一周备餐与购物)
+
 五条分享开局可用 `--flow scene-weight --flow scene-fitness --flow scene-reading --flow scene-english --flow scene-study-abroad` 单独回放。第一次回放发现减肥首轮没有列完整问题，英语在续练时没带出原句和时间。补充开局提问及英语交付规则后，五段合计 11 轮均完成。减肥以「想通过减肥改善什么」询问目标，人工复核后纳入等义检查。其余场景覆盖 8 分钟徒手改案、漏读后在午饭后接着读、用现成开场句练 5 分钟，以及留学预算变动后保留个人陈述。回放只用虚构输入，未调用小豆 App。
 
 用 `python scripts/replay_court.py <输出 JSON> --all-life` 逐项回放 30 个生活计划。每条从自然请求开始，使用完整的 App 聊天整包。测试覆盖相近目标的区分、实际约束、交付物和权限。报告中的词句检查用于发现要人工复核的回复，最后按实际内容判断是否兑现计划要求。
