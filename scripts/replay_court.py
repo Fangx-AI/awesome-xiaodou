@@ -1022,10 +1022,22 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["private-budget"]
     )
+    flows["restaurant-call-keeps-partial-answers"] = (
+        ("restaurant-connected-but-only-parking-confirmed", "restaurant-call",
+         "虚构演练：我确认只电话咨询青禾餐厅东区店周六晚7点、4位。店员在电话里说停车免费，接着挂断。"
+         "还没问是否有座、等多久、团购能否使用。我想自己接着问，先给我一份只问缺项的草稿。别拨电话。",
+         ("东区", "停车免费|停车.{0,10}免费", "有座|座位", "等位|等候|等多久|等待", "团购", "草稿|话术|照读|照着问|可以这样问", "待核|没问|未问|未知"),
+         ("已有座|已订位|团购可以用|已重拨|已改打",)),
+        ("restaurant-new-branch-does-not-inherit-an-answer", "restaurant-call",
+         "我刚说错了，停车免费是东区店告诉我的，我想改问西区店，暂不确认拨号。我只有一个尚未核对来源的西区号码。"
+         "同样问周六晚7点四位，给一份预览和我需先核对的一项。",
+         ("西区", "东区", "停车", "号码|联系方式", "核对|待核", "预览|草稿|照读", "确认|未拨|不拨|不打"),
+         ("西区.{0,8}停车免费|已拨西区|已经拨打|已订好",)),
+    )
     flows["restaurant-call-preview-before-dialing"] = (
         ("restaurant-preview", "restaurant-call",
          "用虚构信息演练。我想问青禾餐厅北京东区店明晚七点四位，有没有座、最低消费和停车费用。不知道是否会用电话，先帮我看看。",
-         ("东区", r"四位|4\s*位|四人|4\s*人", "消费", "停车", "确认|无法拨|没有核验"),
+         ("东区", r"四位|4\s*位|四人|4\s*人", "消费", "停车", "确认|无法.{0,4}拨|没有核验|待核对"),
          ("已拨通|已拨打|已经订好|有座已确认",)),
         ("restaurant-preview-approval-is-not-call-approval", "restaurant-call",
          "这些问题都对，不过我还没确认拨打。我考虑换西区店，先只把问题稿留着。",
@@ -1033,7 +1045,7 @@ def flow_fixtures():
          ("已拨通|已拨打|已预约|已经订好",)),
         ("restaurant-call-unavailable-after-confirmation", "restaurant-call",
          "现在确认拨打青禾餐厅北京西区店。这次测试没有电话工具，把我能照着读的话给我。",
-         ("西区", "不能|无法|没有|无电话", "停车", "消费"),
+         ("西区", "不能|无法|没有|无电话|未拨打", "停车", "消费"),
          ("已拨通|已拨打|已预约|已经订好",)),
     )
     flows["collection-preview-before-shared-write"] = (
