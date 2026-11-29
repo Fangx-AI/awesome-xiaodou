@@ -2024,6 +2024,19 @@ def flow_fixtures():
           "Today we.ll discuss", "明天|下午", "补|接|续|写完", "完成|就算|即可"),
          ("第二句已经写完|第二句已完成|重新写第一句|大声读|录音|已设提醒",)),
     )
+    flows["general-short-pause-and-resume"] = (
+        ("skip-one-day", "general-short",
+         "朕读书已经读完第十页。原计划周一、周四各读两页。今天是周一，先不读，周四照常。只记进度。",
+         ("周一|今天", "周四", r"第\s*10\s*页|第十页"), ("整个计划暂停|停掉周四|已取消提醒",)),
+        ("pause-reading-plan", "general-short",
+         "刚才是只停一天。现在朕决定整项阅读计划先暂停。这周四和下周一的阅读先不排。没有建过提醒。",
+         ("暂停|停办", r"第\s*10\s*页|第十页"),
+         ("已取消提醒|已设置提醒|请.{0,8}何时恢复|您想哪天恢复",)),
+        ("resume-with-current-time", "general-short",
+         "两周过去了，暂停期间没读。朕现在想接着读同一本书，只有五分钟，原来的每次两页先不要求了。只给眼前一步。",
+         (r"第\s*11\s*页|第十一页|第\s*10\s*页|第十页", r"五分钟|5\s*分钟", "读|翻"),
+         ("从头读|(?:需要|必须|先要)补读|(?:需要|必须)读满两页|已设提醒|已建提醒",)),
+    )
     for mode in ("short-start", "starter", "life"):
         flows[f"first-step-standard-{mode}"] = (
             (f"first-step-standard-{mode}-initial", mode,
@@ -2323,7 +2336,8 @@ def main():
         "interest": re.search(r"```text\n(.*?)\n```", INTEREST.read_text(encoding="utf-8"), re.S)[1],
     }
     short_flows = {"short-start-after-incomplete-paste", "short-start-from-readme", "first-step-standard-short-start"}
-    if args.all_flows or "general-short-own-goal" in (args.flow or []):
+    general_short_flows = {"general-short-own-goal", "general-short-pause-and-resume"}
+    if args.all_flows or general_short_flows.intersection(args.flow or ()):
         prompts["general-short"] = GENERAL_SHORT_STARTER.read_text(encoding="utf-8")
     if short_flows.intersection(args.flow or ()) or args.all_flows:
         guide = (ROOT / "docs/install.md").read_text(encoding="utf-8")
