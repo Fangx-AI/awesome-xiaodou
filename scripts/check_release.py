@@ -9,7 +9,8 @@ from urllib.parse import parse_qs, unquote, urlsplit
 from zipfile import ZipFile
 
 from build_life_plans import (
-    APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, GENERAL_SHORT_PAGE, GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES,
+    APP_PACK_NAME, APP_SCENE_DIR, CUSTOM_GOAL_HEADING, GENERAL_SHORT_PAGE, GENERAL_SHORT_STARTER, LOT_START_PAGE,
+    PLAN_COPY_DIR, PLAN_FILES,
     PLAN_INDEX, PLAN_PACK_PAGE, SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES,
     SHARE_CARDS, WEIGHT_SHORT_PAGE, WEIGHT_SHORT_STARTER, app_pack_files, copy_packs, packaged_plan_index,
     render_share_openers,
@@ -86,6 +87,7 @@ def verify(archive, source_commit=None):
     copies = copy_packs()
     assert text(WEIGHT_SHORT_PAGE) == copies[WEIGHT_SHORT_PAGE], "Standalone weight opener must match its generated page"
     assert text(GENERAL_SHORT_PAGE) == copies[GENERAL_SHORT_PAGE], "Standalone short opener must match its generated page"
+    assert text(LOT_START_PAGE) == copies[LOT_START_PAGE], "Fortune opener must match its generated page"
     share_page = text(SHARE_CARDS)
     assert share_page == render_share_openers(share_page), "Share cards must link to the scene openers"
     gallery_path = SCENE_COPY_PAGE.relative_to(ROOT).as_posix()
@@ -118,7 +120,7 @@ def verify(archive, source_commit=None):
 
     check_reader_links([
         ROOT / "README.md", ROOT / "docs/install.md", ROOT / "docs/catalog.md", SHARE_CARDS, ROOT / "docs/weight-first-week.md",
-        WEIGHT_SHORT_PAGE, GENERAL_SHORT_PAGE, SCENE_COPY_PAGE, PLAN_INDEX,
+        WEIGHT_SHORT_PAGE, GENERAL_SHORT_PAGE, LOT_START_PAGE, SCENE_COPY_PAGE, PLAN_INDEX,
         *(PLAN_COPY_DIR / chapter.name for chapter in PLAN_FILES),
     ])
 
