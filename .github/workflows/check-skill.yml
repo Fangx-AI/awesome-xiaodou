@@ -85,6 +85,7 @@ jobs:
             printf 'general_short_starter=true\n'
             printf 'english_short_starter=true\n'
             printf 'scene_starters=true\n'
+            printf 'short_scene_starters=true\n'
             printf 'plan_starters=true\n'
             printf 'starter_guide=STARTERS.md\n'
             printf 'app_pack=xiaodou-app-starters.zip\n'

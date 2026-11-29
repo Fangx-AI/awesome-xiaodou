@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.parse import parse_qs, unquote, urlsplit
 
-from build_life_plans import GENERAL_SHORT_STARTER, PLAN_STARTER_FILES, ROOT, SCENE_FILES
+from build_life_plans import GENERAL_SHORT_STARTER, PLAN_STARTER_FILES, ROOT, SCENE_FILES, SCENE_SHORT_FILES, SCENE_TITLES
 from build_trial_starter_guide import copied_blocks, make_guide
 from verify_candidate import REPOSITORY, SHORT_STARTER
 
@@ -60,6 +60,23 @@ class TrialStarterGuideTest(unittest.TestCase):
     def test_scenario_has_to_match_the_plain_text_copy(self):
         (self.copies / "life-plans" / "scene-english.txt").write_text("changed", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "checked text: english"):
+            make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
+
+    def test_short_scenarios_link_each_checked_opener_and_prefill_the_right_source(self):
+        for path in SCENE_SHORT_FILES.values():
+            (self.copies / "life-plans" / path.name).write_bytes(path.read_bytes())
+        with patch("build_trial_starter_guide.subprocess.run",
+                   return_value=subprocess.CompletedProcess([], 128, stdout=b"")):
+            doc = make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
+        for scene in SCENE_SHORT_FILES:
+            title = f"{SCENE_TITLES[scene]}短开局"
+            line = next(line for line in doc.splitlines() if line.startswith(f"- [{title}]("))
+            opener = line.split("](", 1)[1].split(")", 1)[0]
+            form = line.rsplit("[回报试用](", 1)[1].removesuffix(")")
+            self.assertTrue(unquote(opener).endswith(f"/prompts/life-plans/scenes.md#{title}"))
+            self.assertEqual(parse_qs(urlsplit(form).query)["candidate"], [opener])
+        (self.copies / "life-plans" / SCENE_SHORT_FILES["fitness"].name).write_text("changed", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "checked text: fitness"):
             make_guide(self.copies, "a" * 40, "b" * 40, REPOSITORY)
 
     def test_general_short_opener_is_linked_only_when_present_in_the_candidate(self):

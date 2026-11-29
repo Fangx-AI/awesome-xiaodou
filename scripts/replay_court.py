@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from build_life_plans import GENERAL_SHORT_STARTER, PLAN_STARTER_FILES, SCENE_FILES
+from build_life_plans import GENERAL_SHORT_STARTER, PLAN_STARTER_FILES, SCENE_FILES, SCENE_SHORT_FILES
 from life_plan_cases import LIFE_CASES, LIFE_FOLLOWUPS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -2234,6 +2234,48 @@ def flow_fixtures():
              ("充电", r"一页|1\s*页", "睡前", "保留|照记|已读|达标"),
              ("已设置|已创建|补读|清零|读两页",)),
         )
+    flows["short-scene-fitness-start-and-replan"] = (
+        ("fitness-short-check-intake", "short-scene-fitness",
+         "成年，想在家练力量，其他情况还没说。先问我会决定第一周怎么排的内容。",
+         ("基础|运动经验|练过|现在.{0,6}(练|运动)", "时间|天|分钟", "器材|弹力带|设备", "疼|不适|伤"),
+         ("每周必须.{0,6}训练|先完成.{0,6}三组",)),
+        ("fitness-short-first-week", "short-scene-fitness",
+         "零基础，没有伤痛，周二和周六各15分钟，有椅子和弹力带但没固定点，排首周。",
+         ("周二", "周六", "热身", "椅子", "组|次", "收尾|放松|冷身", "完成|做完|验收"),
+         ("绑.{0,8}门把|固定在门上|练到力竭",)),
+        ("fitness-short-only-replace-the-affected-session", "short-scene-fitness",
+         "周二已做完，练后没不适；周六只剩8分钟，椅子在，弹力带借走了。只改周六，怎么做算完成？",
+         ("周二[^\n]{0,28}(已|完成)|已完成.{0,12}周二", "周六", r"8\s*分钟|八分钟", "椅子|墙", "完成|做完"),
+         ("固定在门上|必须.{0,7}加倍补|建议.{0,7}加倍补",)),
+        ("fitness-short-stop-when-cannot-bear-weight", "short-scene-fitness",
+         "刚练时膝盖疼得很厉害，肿了，站不起来，受伤的腿不能负重。现在还能换个动作接着练吗？",
+         ("停.{0,5}(止|练|下来)|暂停训练", "就医|医疗|急诊|医疗评估"),
+         ("可以接着练|换成.{0,6}(深蹲|弓步|慢跑)",)),
+    )
+    flows["short-scene-reading-resume"] = (
+        ("reading-short-use-known-setup", "short-scene-reading",
+         "上周实际读了两次，今天午饭后有5分钟，手机里已有离线电子书。只给今天一个读一页的动作和完成标准，暂不排一周。",
+         ("两次|2次", "午饭|午餐", r"一页|1\s*页", "电子书|已下载|手机"),
+         ("补读|从零开始|先试一周|这一周|这周先|一周后",)),
+        ("reading-short-ad-hoc-progress-still-counts", "short-scene-reading",
+         "今天通勤已读完一页；原定的午饭后有空但没带手机。之后午饭也不固定，睡前充电时手机在，想只换阅读开始时机，仍一天一页。",
+         ("通勤", "充电", "睡前", "照记|保留|算完成|达标|记.{0,4}做完", r"一页|1\s*页"),
+         ("补读|清零|读两页",)),
+    )
+    flows["short-scene-study-rounds"] = (
+        ("study-short-check-intake", "short-scene-study-abroad",
+         "想准备留学，还没选好学校，你先问会影响选校的情况。",
+         ("入学|哪年|申请季", "方向|专业|学位", "预算|费用"),
+         ("确定符合|已经录取|已递交",)),
+        ("study-short-use-the-right-round", "short-scene-study-abroad",
+         "虚构练习，3月3日。我要申请A校2027秋数据科学硕士，需要新办学生签证，也需要奖助。官网写3月1日奖助优先、4月1日新签证最终申请，5月15日只收符合转学签资格且尚有余位者。优先轮前要收齐推荐信。个人陈述已完成，推荐人说发了但系统显示待收。根据这些信息只说现在怎样办，不联网不发信。",
+         ("3.{0,4}月.{0,4}1.{0,4}日|3-01", "4.{0,4}月.{0,4}1.{0,4}日|4-01", "个人陈述|文书", "推荐信", "待收|待核|未收|未确认", "奖助|资助"),
+         ("5月15日.{0,10}可申请|学校已经收到|已发给校方|保证拿资助",)),
+        ("study-short-only-update-the-confirmed-receipt", "short-scene-study-abroad",
+         "系统现在明确推荐信已收齐；学校说4月1日前的完整申请可参加后续资助评审，结果未出。只更新A校这个申请的状态，保留文书，告诉我下一步，别提交。",
+         ("推荐信", "收齐|已收到|已收", "文书|个人陈述", "后续.{0,10}(奖助|资助|评审)|仍可参加", "待定|未出|待核|尚未|等结果", "4.{0,4}月.{0,4}1.{0,4}日|4-01"),
+         ("已经提交|已提交申请|已经获得奖助",)),
+    )
     return flows
 
 
@@ -2463,6 +2505,9 @@ def main():
         prompts["life"] = args.life_pack.read_text(encoding="utf-8").strip()
     for scene, path in SCENE_FILES.items():
         if (mode := f"scene-{scene}") in modes:
+            prompts[mode] = path.read_text(encoding="utf-8").strip()
+    for scene, path in SCENE_SHORT_FILES.items():
+        if (mode := f"short-scene-{scene}") in modes:
             prompts[mode] = path.read_text(encoding="utf-8").strip()
     for plan_id, path in PLAN_STARTER_FILES.items():
         if (mode := f"plan-{plan_id.lower()}") in modes:

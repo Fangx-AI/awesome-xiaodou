@@ -8,7 +8,7 @@ from urllib.parse import quote, urlencode
 from build_life_plans import (
     ENGLISH_SHORT_PAGE, ENGLISH_SHORT_STARTER,
     GENERAL_SHORT_PAGE, GENERAL_SHORT_STARTER, PLAN_COPY_DIR, PLAN_FILES, PLAN_STARTER_FILES, ROOT,
-    SCENE_COPY_PAGE, SCENE_FILES, SCENE_TITLES, WEIGHT_SHORT_PAGE,
+    SCENE_COPY_PAGE, SCENE_FILES, SCENE_SHORT_FILES, SCENE_TITLES, WEIGHT_SHORT_PAGE,
 )
 from verify_candidate import REPOSITORY, SHORT_STARTER, read_candidate
 
@@ -68,14 +68,18 @@ def make_guide(copies, candidate, public, repository):
     ])
     scene_markdown = SCENE_COPY_PAGE.read_text(encoding="utf-8")
     scenes_page = SCENE_COPY_PAGE.relative_to(ROOT).as_posix()
-    for scene, title in SCENE_TITLES.items():
-        filename = SCENE_FILES[scene].name
-        text = (copies / "life-plans" / filename).read_text(encoding="utf-8").rstrip("\n")
-        heading = f"## {title}\n\n[打开纯文本](./{filename})\n\n"
-        if f"{heading}\x60\x60\x60text\n{text}\n\x60\x60\x60" not in scene_markdown:
-            raise ValueError(f"Scenario copy block does not match the checked text: {scene}")
-        starter_url = f"{candidate_root}/{scenes_page}#{quote(title)}"
-        lines.append(f"- [{title}]({starter_url}) · {report_link(repository, starter_url)}")
+    for suffix, scene_files in (("", SCENE_FILES), ("短开局", SCENE_SHORT_FILES)):
+        for scene, source in scene_files.items():
+            copied = copies / "life-plans" / source.name
+            if suffix and not copied.is_file():
+                continue
+            title = f"{SCENE_TITLES[scene]}{suffix}"
+            text = copied.read_text(encoding="utf-8").rstrip("\n")
+            heading = f"## {title}\n\n[打开纯文本](./{source.name})\n\n"
+            if f"{heading}\x60\x60\x60text\n{text}\n\x60\x60\x60" not in scene_markdown:
+                raise ValueError(f"Scenario copy block does not match the checked text: {scene}")
+            starter_url = f"{candidate_root}/{scenes_page}#{quote(title)}"
+            lines.append(f"- [{title}]({starter_url}) · {report_link(repository, starter_url)}")
     lines.append("")
 
     covered = set()

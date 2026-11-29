@@ -9,7 +9,9 @@ from statistics import median
 from subprocess import TimeoutExpired
 
 from build_catalog import REMINDER_TRIGGER_EVIDENCE, S0_CORE_FLOW, read as read_catalog, self_tested_ids
-from build_life_plans import ENGLISH_SHORT_STARTER, GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
+from build_life_plans import (
+    ENGLISH_SHORT_STARTER, GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES, SCENE_SHORT_FILES,
+)
 from render_pilot_report import (
     ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, CHANGE_REASON_LABELS, INVITE_STATUS_LABELS, SHARE_CARD_LABELS,
     render, render_cumulative,
@@ -56,6 +58,7 @@ COMPARISON_SCENARIOS = {
 TRIAL_STARTERS = ("xiaodou-start.txt", SHORT_STARTER, GENERAL_SHORT_STARTER.name, ENGLISH_SHORT_STARTER.name, PLAN_PACK.name,
                   *(f"life-plans/{path.stem}.txt" for path in PLAN_FILES),
                   *(f"life-plans/{path.name}" for path in SCENE_FILES.values()),
+                  *(f"life-plans/{path.name}" for path in SCENE_SHORT_FILES.values()),
                   *(f"life-plans/{path.name}" for path in PLAN_STARTER_FILES.values()))
 FIRST_STEP_BLOCKS = {
     "no_reply": "已发开局，没收到回复",
