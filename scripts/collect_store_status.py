@@ -1,4 +1,4 @@
-"""Capture storefront metadata from the public Apple and Xiaomi listings."""
+"""Capture public Apple directory and Xiaomi storefront results."""
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/app-stores.json"
 PAGE = ROOT / "docs/app-stores.md"
 APPLE_PAGE = "https://apps.apple.com/cn/app/id6815582077"
+APPLE_LOOKUP = "https://itunes.apple.com/lookup?id=6815582077&country="
+APPLE_REGIONS = {"hk": "中国香港", "tw": "中国台湾", "us": "美国"}
 XIAOMI_PAGE = "https://app.mi.com/details?id=com.larus.doubaom"
 VERSION = r"[0-9]{1,4}(?:\.[0-9]{1,4}){1,3}"
 BEIJING = timezone(timedelta(hours=8))
@@ -22,9 +24,14 @@ def version(value):
 
 
 def apple_metadata(payload):
-    result = next((row for row in json.loads(payload)["results"]
-                   if row.get("trackId") == 6815582077), None)
+    data = json.loads(payload)
+    results = data["results"]
+    if not isinstance(results, list) or data["resultCount"] != len(results):
+        raise ValueError("Incomplete App Store lookup")
+    result = next((row for row in results if row.get("trackId") == 6815582077), None)
     if result is None:
+        if not results:
+            return {"listed": False}
         raise ValueError("App Store lookup did not return Xiaodou")
     listing = {"version": version(result["version"]),
                "minimum_ios": version(result["minimumOsVersion"])}
@@ -53,8 +60,9 @@ def xiaomi_metadata(payload):
 
 
 SOURCES = {
-    "apple": ("https://itunes.apple.com/lookup?id=6815582077&country=cn", apple_metadata),
+    "apple": (APPLE_LOOKUP + "cn", apple_metadata),
     "xiaomi": (XIAOMI_PAGE, xiaomi_metadata),
+    **{region: (APPLE_LOOKUP + region, apple_metadata) for region in APPLE_REGIONS},
 }
 
 
@@ -79,7 +87,9 @@ def listing_text(key, row):
     listing = row.get("listing")
     if not listing:
         return "暂无可核对的版本"
-    if key == "apple":
+    if listing.get("listed") is False:
+        return "目录未返回小豆条目"
+    if key == "apple" or key in APPLE_REGIONS:
         return f"{listing['version']} · 最低 iOS {listing['minimum_ios']}"
     state = "网页显示维护中" if listing["download_maintenance"] else "网页下载状态待核"
     return f"{listing['version']} · {state}"
@@ -89,7 +99,7 @@ def render(snapshots):
     lines = [
         "# 小豆公开商店条目", "",
         "[下载和开通](install.md#下载和开通) · [真机使用记录](field-tests/README.md)", "",
-        "随玩法雷达检查两个公开商店。版本日期取自商店，和我们最近读取网页的日期分开。设备能否安装、账号能否开通，以及 Skill 能否执行任务，按实际结果登记。", "",
+        "随玩法雷达检查公开商店。版本日期取自商店，和我们最近读取的日期分开。设备能否安装、账号能否开通，以及 Skill 能否执行任务，按实际结果登记。", "",
         "| 商店 | 商店显示 | 版本日期 | 上次成功读取（北京时间） | 本轮检查 |", "| --- | --- | --- | --- | --- |",
     ]
     links = {"apple": f"[中国区 App Store]({APPLE_PAGE})",
@@ -99,6 +109,20 @@ def render(snapshots):
         check = "已读到" if row["check"] == "success" else "暂未读到"
         version_date = row.get("listing", {}).get("version_date", "暂无")
         lines.append(f"| {link} | {listing_text(key, row)} | {version_date} | {row.get('observed_on', '暂无')} | {check} |")
+
+    lines.extend([
+        "", '<a name="app-store-regions"></a>', "", "## App Store 地区查询", "",
+        "按同一个小豆应用 ID 查询 Apple 目录。目录空结果表示这次查询未返回该条目。接口读取失败时保留上次成功结果及日期。",
+        "", "| Apple 账户的商店地区 | 最近查询结果 | 上次成功查询（北京时间） | 本轮检查 |",
+        "| --- | --- | --- | --- |",
+    ])
+    for region, label in {"cn": "中国大陆", **APPLE_REGIONS}.items():
+        key = "apple" if region == "cn" else region
+        row = snapshots[key]
+        listing = row.get("listing")
+        availability = "查到小豆条目" if listing and listing.get("listed") is not False else listing_text(key, row)
+        check = "已查询" if row["check"] == "success" else "暂未读到"
+        lines.append(f"| [{label}]({APPLE_LOOKUP}{region}) | {availability} | {row.get('observed_on', '暂无')} | {check} |")
     return "\n".join(lines) + "\n"
 
 
@@ -119,7 +143,7 @@ def main():
             except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
                 print(f"{key}: listing unavailable ({type(error).__name__})")
             else:
-                print(f"{key}: {scanned[key]['version']}")
+                print(f"{key}: {listing_text(key, {'listing': scanned[key]})}")
     snapshots = merge(previous, scanned, today)
     write_if_changed(DATA, json.dumps(snapshots, ensure_ascii=False, indent=2) + "\n")
     write_if_changed(PAGE, render(snapshots))

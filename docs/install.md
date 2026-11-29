@@ -20,7 +20,7 @@
 - **Android**　先在手机自带的应用商店搜「小豆」，核对上面的开发者。小米公开条目列出的包名是 `com.larus.doubaom`。 [小米应用商店](https://app.mi.com/details?id=com.larus.doubaom) · [Android 网页查询结果](#android-store-check)
 - **华为 HarmonyOS 5 及以上**　先在华为应用市场搜索「小豆」，查看结果是否显示服务提供方。小豆经卓易通使用来自媒体报道，本项目还没有核对对应机型的下载安装或打开结果。 [鸿蒙设备查找应用](#harmony-store-check)
 
-App Store 提示「你所在的国家或地区不可用」时，先核对手机上 Apple 账户的商店地区。2026 年 11 月 29 日按同一个应用 ID 查询公开目录，中国大陆有条目，中国香港、中国台湾和美国未查到该条目。 [中国区目录查询](https://itunes.apple.com/lookup?id=6815582077&country=cn) · [Apple 关于地区可用性的说明](https://support.apple.com/zh-cn/118205)
+App Store 提示「你所在的国家或地区不可用」时，先核对手机上 Apple 账户的商店地区。可以对照我们最近一次按同一个应用 ID 查询的结果。 [四个 App Store 地区的最新查询](app-stores.md#app-store-regions) · [Apple 关于地区可用性的说明](https://support.apple.com/zh-cn/118205)
 
 装好后，打开小豆，按 App 提示登录。页面要求邀请码或还在等候时，见下一节。已经能发消息时，可以直接[在新对话开局](#发一条消息开局)。
 

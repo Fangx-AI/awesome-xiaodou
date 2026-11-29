@@ -16,5 +16,26 @@
       "download_maintenance": true,
       "version_date": "2026-11-27"
     }
+  },
+  "hk": {
+    "check": "success",
+    "observed_on": "2026-11-29",
+    "listing": {
+      "listed": false
+    }
+  },
+  "tw": {
+    "check": "success",
+    "observed_on": "2026-11-29",
+    "listing": {
+      "listed": false
+    }
+  },
+  "us": {
+    "check": "success",
+    "observed_on": "2026-11-29",
+    "listing": {
+      "listed": false
+    }
   }
 }
