@@ -26,23 +26,23 @@
 请从这件事的实际进展写一段我能自己转发的短稿。
 用第一人称说我用小豆办什么、后来怎么调整、我实际做到了哪一步。
 有改案才写调整。只把已经约好的后续安排写成下一步。
-省略姓名、账号、联系方式、体重、病史和其他私人细节。
+省略姓名、账号、联系方式、体重、病史、单位、私有链接和其他私人细节。
 用白话，只给稿子，不发布、不发给任何人。
 ```
 
 核对文字和实际进展一致，再附一个朋友可以打开的入口。
 
-- 朋友想跟着做同一个计划，可以附上[减肥](#制定减肥计划)、[健身](#健身)、[自律阅读](#自律)、[学英语](#学英语)或[留学](#留学)的场景页。
+- 朋友想做同一件事，可以附上[减肥](#制定减肥计划)、[健身](#健身)、[自律阅读](#自律)、[学英语](#学英语)、[留学](#留学)或[每周回顾](#每周回顾)的场景页。
 - 朋友有自己的目标，可以附上[30 个完整计划](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)。
-- 想让项目维护者看看哪一步做成或卡住，可以[提交一次使用反馈](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml)。参加七天试用并已登记时，回原帖留言即可。
+- 愿意让项目了解第一步做到了哪里，可以[回报实际进展](field-tests/seven-day.md#做完就回报)。已登记的话，回原帖补一句。
 
 ## 转发试用邀请
 
 **朋友已经开通小豆，想拿自己的事试一次**
 
 ```text
-哪件事一直想开始？小豆皇帝模拟器用三省六部帮你定第一步。打开链接，展开「自填目标」，把这件事写在最后一行，整段发到小豆独立 App。做完或卡住了，回我一句实际发生了什么就行。
-https://github.com/Fangx-AI/awesome-xiaodou/blob/main/README.md#full-start
+哪件事想做，却一直没找到合适的第一步？试试小豆皇帝模拟器。打开链接复制「通用短开局」，把括号里的目标换成自己的事，发到小豆独立 App。小豆会先问会影响计划的情况，再和你定一步。做完或卡住了，愿意的话回我一句。
+https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md#short-start-any-goal
 ```
 
 **朋友想试一件小事，先从读一段开始**
@@ -52,11 +52,18 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/README.md#full-start
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/life-plans/scenes.md#%E8%87%AA%E5%BE%8B%E9%98%85%E8%AF%BB
 ```
 
+**朋友想把这周没做完的事接到下周**
+
+```text
+下周只剩半小时，好几件事都想推进？先告诉小豆这周实际完成了什么、下周哪段时间确定有空。让它保留已经做好的部分，再选一件排得进去的事。打开链接复制「每周回顾」开局，发到小豆独立 App。
+https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E6%AF%8F%E5%91%A8%E5%9B%9E%E9%A1%BE
+```
+
 **朋友还没开通小豆，想先了解怎么玩**
 
 ```text
-你可以先看这个例子。小豆先问清习惯和空档，再排一个月的减肥计划。时间变了，只重排受影响的那一步。想试时，场景里有小豆独立 App 的下载和开通入口。
-https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88%B6%E5%AE%9A%E5%87%8F%E8%82%A5%E8%AE%A1%E5%88%92
+还没开通小豆的话，可以先看这个例子。想做一个月的减肥计划，小豆会先问清饮食、活动和空档，再排四周路线。点开能看到它怎么问、怎么定首周、条件变了怎么改。这段示例用浏览器就能看。
+https://github.com/Fangx-AI/awesome-xiaodou#%E6%9C%95%E8%A6%81%E5%87%8F%E8%82%A5
 ```
 
 **朋友愿意帮忙看一眼首页**
@@ -70,7 +77,7 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 
 **下周只剩半小时，先办哪件事？** 展览报名表已填好，英语开场也写好第一句。周二确认有 30 分钟，周三报名截止，周四还不确定有没有空。
 
-[打开每周回顾开局去复制](../prompts/life-plans/habits.md#p30--每周回顾与下周安排) · [保存分享图](../assets/xiaodou-weekly-review-share.png)
+[打开每周回顾开局](../prompts/life-plans/habits.md#p30--每周回顾与下周安排) · [纯文本](../prompts/life-plans/p30.txt) · [下载与开通小豆](install.md#下载和开通) · [保存分享图](../assets/xiaodou-weekly-review-share.png)
 
 <img src="../assets/xiaodou-weekly-review-share.png" width="420" alt="每周回顾情境示例。中书记下填好的报名表和英语开场第一句，门下核对已确认的半小时，尚书安排先用其中 25 分钟核对并自行提交报名表。">
 
