@@ -12,6 +12,10 @@
 
 进一步读回复发现，转岗和项目排期虽通过旧检查，却都把初步计划留到用户再回答之后。已修订并逐项复测。转岗先按在职、每周两小时排岗位对照和案例样稿，再等同行反馈。销售报告已有草稿时，先交从核数据到验收的相对时间表，未知日期标待核。这批回放用的是虚构资料和 Codex CLI。 [回放基线 (d3a0c3b)](https://github.com/Fangx-AI/awesome-xiaodou/tree/d3a0c3b0c55259a74e67429f23b8e3acbfb62a06) · [对应公开开局](https://github.com/Fangx-AI/awesome-xiaodou/tree/5a80bd87bce54dea87a8802387ab001a382998b8/prompts/life-plans)
 
+## 重要沟通如何续办
+
+用虚构的交稿场景在 Codex CLI 各回放四轮，覆盖单项开局和生活计划整包。对方说「可以先看看」时先核对，双方同意后只记本周 A 稿试一次。收到 14:40 确认且顺利交稿的回报后，记录试行结果，下周 B 稿和长期安排仍待商量。两种开局的八轮回放均通过。 [复制开局](../prompts/life-plans/habits.md#p28--重要对话与冲突沟通) · [候选分支回放说明](https://github.com/Fangx-AI/awesome-xiaodou/blob/10ddba1dddf33cb4782052c8679f26a8c9ff1e45/docs/prompt-quality.md#本地候选回放)
+
 ## 先测两条主路径
 
 普通小豆与 Skill 分开新建对话，使用相同的输入、资料、账号权限和 App 版本。记录首次追问次数、任务是否实际完成，以及改变条件后是否保留进展。开局测试可先用[首页指令](../README.md#一句话在小豆里开始)，再用完整版复跑并分别记结果。
