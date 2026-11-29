@@ -2,7 +2,7 @@
 
 **计划做过几次，后来总要重来？** 看看小豆怎么问清情况、排出第一步，在条件变化时保留你已经做完的事。
 
-已开通小豆？点场景里的开局链接，复制全文，发到**小豆独立 App** 的新对话。想换成自己的情况，可以改最后一行。
+已开通小豆？点场景里的开局链接，复制全文，发到**小豆独立 App**的新对话。想办自己的事？[复制通用短开局](../prompts/xiaodou-general-short-start.md#通用短开局)，把第二行换成你的目标。
 
 还没开通？先看下面的计划示例，再按手机上的提示操作。 [下载小豆 App](install.md#下载和开通) · [没有邀请码](install.md#没有邀请码怎么办)
 
@@ -33,8 +33,8 @@
 核对文字和实际进展一致，再附一个朋友可以打开的入口。
 
 - 朋友想做同一件事，可以附上[减肥](#制定减肥计划)、[健身](#健身)、[自律阅读](#自律)、[学英语](#学英语)、[留学](#留学)或[每周回顾](#每周回顾)的场景页。
-- 朋友有自己的目标，可以附上[30 个完整计划](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)。
-- 愿意让项目了解第一步做到了哪里，可以[回报实际进展](field-tests/seven-day.md#做完就回报)。已登记的话，回原帖补一句。
+- 朋友有自己的目标，可以直接发[通用短开局](../prompts/xiaodou-general-short-start.md#通用短开局)。想挑现成的方案，可以看 [30 个生活计划](../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)。
+- 愿意让项目了解第一步做到了哪里，可以[回报实际进展](field-tests/seven-day.md#向项目回报试用)。已登记的话，回原帖补一句。
 
 ## 转发试用邀请
 
@@ -82,12 +82,14 @@ https://github.com/Fangx-AI/awesome-xiaodou#readme
 <img src="../assets/xiaodou-twenty-minutes-share.jpg" width="460" alt="两件事至少需要 35 分钟，眼下只有 20 分钟。中书保留三条已写好的要点，门下核对时间，尚书先排 15 分钟写短稿、5 分钟核对提交要求。">
 
 <details>
-<summary>复制转发时的配文</summary>
+<summary>复制转发文案</summary>
 
 ```text
 35 分钟的事只有 20 分钟，先办哪件？看看小豆怎么用三省六部保留已写好的要点、算清时间，再定今天能做的一步。点开可以拿自己的事试。
 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%8F%AA%E6%9C%89%E4%BA%8C%E5%8D%81%E5%88%86%E9%92%9F
 ```
+
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=35%20%E5%88%86%E9%92%9F%E7%9A%84%E4%BA%8B%E5%8F%AA%E6%9C%89%2020%20%E5%88%86%E9%92%9F%EF%BC%8C%E5%85%88%E5%8A%9E%E5%93%AA%E4%BB%B6%EF%BC%9F%E7%9C%8B%E7%9C%8B%E5%B0%8F%E8%B1%86%E6%80%8E%E4%B9%88%E7%94%A8%E4%B8%89%E7%9C%81%E5%85%AD%E9%83%A8%E4%BF%9D%E7%95%99%E5%B7%B2%E5%86%99%E5%A5%BD%E7%9A%84%E8%A6%81%E7%82%B9%E3%80%81%E7%AE%97%E6%B8%85%E6%97%B6%E9%97%B4%EF%BC%8C%E5%86%8D%E5%AE%9A%E4%BB%8A%E5%A4%A9%E8%83%BD%E5%81%9A%E7%9A%84%E4%B8%80%E6%AD%A5%E3%80%82%E7%82%B9%E5%BC%80%E5%8F%AF%E4%BB%A5%E6%8B%BF%E8%87%AA%E5%B7%B1%E7%9A%84%E4%BA%8B%E8%AF%95%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E5%258F%25AA%25E6%259C%2589%25E4%25BA%258C%25E5%258D%2581%25E5%2588%2586%25E9%2592%259F)
 
 </details>
 
@@ -104,6 +106,18 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%8F
 报名提交并拿到回执后，这件事就记为完成。周四后来只确认有 10 分钟，放不下连续 15 分钟的英语练习。小豆保留已有的第一句，下一步先确认另一个时段是否有完整的 15 分钟。
 
 每周都练英语时，上周没回报先留为待核，本周仍按已确认的时间排。周一补练的是上周那道题，就记在实际做的周一，并注明补的是哪一期，本周原题继续保留。
+
+<details>
+<summary>复制转发文案</summary>
+
+```text
+下周只剩半小时，两件事都想推进？把这周做完的、确定的空档和截止时间交给小豆。三省六部帮你保留进度、排出下周第一步。点开复制每周回顾开局，到小豆独立 App 试一次。
+https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E6%AF%8F%E5%91%A8%E5%9B%9E%E9%A1%BE
+```
+
+[在 X 打开同一份转发草稿](https://twitter.com/intent/tweet?text=%E4%B8%8B%E5%91%A8%E5%8F%AA%E5%89%A9%E5%8D%8A%E5%B0%8F%E6%97%B6%EF%BC%8C%E4%B8%A4%E4%BB%B6%E4%BA%8B%E9%83%BD%E6%83%B3%E6%8E%A8%E8%BF%9B%EF%BC%9F%E6%8A%8A%E8%BF%99%E5%91%A8%E5%81%9A%E5%AE%8C%E7%9A%84%E3%80%81%E7%A1%AE%E5%AE%9A%E7%9A%84%E7%A9%BA%E6%A1%A3%E5%92%8C%E6%88%AA%E6%AD%A2%E6%97%B6%E9%97%B4%E4%BA%A4%E7%BB%99%E5%B0%8F%E8%B1%86%E3%80%82%E4%B8%89%E7%9C%81%E5%85%AD%E9%83%A8%E5%B8%AE%E4%BD%A0%E4%BF%9D%E7%95%99%E8%BF%9B%E5%BA%A6%E3%80%81%E6%8E%92%E5%87%BA%E4%B8%8B%E5%91%A8%E7%AC%AC%E4%B8%80%E6%AD%A5%E3%80%82%E7%82%B9%E5%BC%80%E5%A4%8D%E5%88%B6%E6%AF%8F%E5%91%A8%E5%9B%9E%E9%A1%BE%E5%BC%80%E5%B1%80%EF%BC%8C%E5%88%B0%E5%B0%8F%E8%B1%86%E7%8B%AC%E7%AB%8B%20App%20%E8%AF%95%E4%B8%80%E6%AC%A1%E3%80%82&url=https%3A%2F%2Fgithub.com%2FFangx-AI%2Fawesome-xiaodou%2Fblob%2Fmain%2Fdocs%2Fshare-cards.md%23%25E6%25AF%258F%25E5%2591%25A8%25E5%259B%259E%25E9%25A1%25BE)
+
+</details>
 
 ## 制定减肥计划
 

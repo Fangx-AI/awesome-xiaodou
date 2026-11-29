@@ -110,7 +110,10 @@ def verify(archive, source_commit=None):
         assert anchor in headings, f"Missing share card heading: {anchor}"
         assert parse_qs(urlsplit(intent).query) == {"text": [message], "url": [link]}, f"Share drafts differ: {anchor}"
         share_anchors.add(anchor)
-    assert len(share_drafts) == len(share_anchors) == len(SCENE_TITLES), "Each scene needs a matching share draft"
+    expected_share_anchors = {"制定减肥计划", "健身", "自律", "学英语", "留学", "只有二十分钟", "每周回顾"}
+    assert len(share_drafts) == len(expected_share_anchors) and share_anchors == expected_share_anchors, (
+        "Each share card needs a matching share draft"
+    )
 
     plan_index = text(PLAN_INDEX)
     for chapter in PLAN_FILES:
