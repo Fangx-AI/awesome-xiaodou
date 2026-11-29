@@ -181,7 +181,12 @@ def reminder_timing(observation):
             event = reminder_time(early['event_at']) if 'event_at' in early else None
             seconds = int((scheduled - (event or observed)).total_seconds())
             evidence = '来源显示' if event is not None else '首次核对到'
-            yield f'{S0_CHECKS[key]}，提前 {seconds} 秒（{evidence}）'
+            timing = f'{S0_CHECKS[key]}，提前 {seconds} 秒（{evidence}）'
+            if event is not None:
+                checked = int((observed - scheduled).total_seconds())
+                relative = f'约定前 {-checked} 秒' if checked < 0 else f'约定后 {checked} 秒'
+                timing += f'，{relative}核对到'
+            yield timing
         if missed := observation.get('not_seen_through', {}).get(key):
             seconds = int((reminder_time(missed['until_at']) - scheduled).total_seconds())
             yield f'{S0_CHECKS[key]}，截至约定后 {seconds} 秒未核对到'
