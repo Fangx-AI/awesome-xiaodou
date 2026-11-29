@@ -11,6 +11,7 @@
 | 选日程里的空档 | 读不到完整日历时，按你提供的空闲和忙碌时段先筛一遍，其余时段标为待核。 | [日程核对](../playbooks/03-calendar-check.md#先用手填的忙碌时段) · [v2.6.43](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.43) |
 | 排留学申请 | 多所学校截止日看起来一样时，按各自官方时区换算时间，分开核对每所学校的材料状态。 | [留学开局](../prompts/life-plans/scenes.md#留学) · [v2.6.42](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.42) |
 | 安排下周 | 先用你下周实际有的空档安排优先事项，写清哪些未完成的事顺延、哪些已经做完。 | [每周回顾开局](share-cards.md#每周回顾) · [v2.6.41](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.41) |
+| 旅行遇到临时闭馆 | 保留酒店和车票，核对旧预约退改，再倒排候选场次到车站的时间。退款没到账时照实记录。 | [旅行开局](../prompts/life-plans/household.md#p22--旅行筹备与日程) · [v2.6.47](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.47) |
 | 接着做自己的事 | 用通用短开局告诉小豆目标和实际进度。已经做完的照样保留，做到一半的从停下的地方接。只问眼下怎么办，就给一步和完成标准。 | [通用短开局](install.md#short-start-any-goal) · [v2.6.46](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.46) |
 | 把减肥计划接到下个月 | 分开记上月达成的次数和下月的新目标。先按实际做得到的频率排下一周。 | [月底续办示例](weight-first-week.md#月底怎么把进度接到下个月) · [v2.6.39](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.39) |
 | 等资料时先推进 | 把依赖资料的部分留作待补，先交一份能继续用的草稿，写清下一步怎么接。 | [任务起步开局](../prompts/life-plans/habits.md#p26--拖延任务的起步) · [v2.6.38](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.38) |
