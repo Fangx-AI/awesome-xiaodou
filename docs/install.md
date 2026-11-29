@@ -8,6 +8,12 @@
 
 认准开发者**北京春田知韵科技有限公司**。小米商店显示「小豆」，中国区 App Store 显示完整名称。
 
+| 中国区 App Store | 小米应用商店 |
+| :---: | :---: |
+| <img src="../assets/xiaodou-appstore-icon.jpg" width="72" alt="中国区 App Store 的小豆图标，蓝底上的棕发角色"> | <img src="../assets/xiaodou-xiaomi-store-icon.png" width="72" alt="小米应用商店的小豆图标，带蓝色圆角的棕发角色"> |
+
+两张图均来自 2026 年 11 月 29 日核对的对应商店条目。 [中国区 App Store](https://apps.apple.com/cn/app/id6815582077) · [小米应用商店](https://app.mi.com/details?id=com.larus.doubaom)
+
 - **iPhone / iPad**　打开中国区 App Store 的「小豆 - 豆包旗下 AI 个人助理」条目。商店标注 iOS 或 iPadOS 15.0 起，年龄分级 18+。链接打开失败时，在手机的 App Store 搜完整名称或「小豆」，核对开发者。 [App Store 中国区](https://apps.apple.com/cn/app/id6815582077)
 - **Android**　先在手机自带的应用商店搜「小豆」，核对上面的开发者。小米公开条目列出的包名是 `com.larus.doubaom`。 [小米应用商店](https://app.mi.com/details?id=com.larus.doubaom) · [Android 网页查询结果](#android-store-check)
 - **华为 HarmonyOS 5 及以上**　先在华为应用市场搜索「小豆」，查看结果是否显示服务提供方。小豆经卓易通使用来自媒体报道，本项目还没有核对对应机型的下载安装或打开结果。 [鸿蒙设备查找应用](#harmony-store-check)
