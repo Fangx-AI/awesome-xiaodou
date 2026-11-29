@@ -16,6 +16,10 @@
 
 例如，09:00–10:00 与 09:45–10:15 重叠 15 分钟。第三件事从 10:15 开始，只需单独核对是否来得及换场。一个标为不占用时间的全天生日提醒无需纳入忙闲冲突。 [iCalendar 事件时间定义](https://datatracker.ietf.org/doc/html/rfc5545#section-3.6.1) · [忙闲状态定义](https://datatracker.ietf.org/doc/html/rfc5545#section-3.8.2.7)
 
+## 先用手填的忙碌时段
+
+想找一场周末演出，可以先给小豆演出名和城市，拿到公开场次后再对时间。例如「北京时间周六 14:00–16:00 忙碌，周六晚上的日程还没核对」。这时只用已给的时段排除撞期场次，晚间场次留作待核。后续用户提供更多时段或授权读取指定日期后，再更新受影响的选择。 [参考作者的首日体验](https://www.53ai.com/news/LargeLanguageModel/2026112516498.html)
+
 ## 验证范围
 
 媒体报道的小豆场景包括检查日程冲突。上面的忙闲与衔接规则用于这份开局，真实日历读取、出行信息与改期写入仍待真机核对。 [每日经济新闻报道](https://www.nbd.com.cn/articles/2026-11-24/4656943.html) · [真机反馈入口](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=prompt-feedback.yml)
