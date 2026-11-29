@@ -24,7 +24,7 @@
 
 有自己的目标？[打开通用短开局](prompts/xiaodou-general-short-start.md)，把第二行换成你要办的事。
 
-还没开通？[下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办)
+手机里还没有小豆？[认图标与下载独立 App](docs/install.md#下载和开通) · [已登录，仍需邀请码](docs/install.md#没有邀请码怎么办)
 
 **想制定减肥计划？** 复制下面这段就能开局。也可以[单独打开这段短开局](prompts/xiaodou-short-start.md#一个月减肥计划)，或[复制含详细流程的版本](prompts/life-plans/scenes.md#减肥)。
 
