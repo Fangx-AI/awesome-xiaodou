@@ -8,6 +8,7 @@
 
 - 抖音公开索引出现一条声称小豆帮用户下单的视频。现有材料只核对到标题和发布时间，缺少可读的操作回执。它仍是线索。现有的[购物玩法](../playbooks/15-shopping-card.md#提单超时先查有没有下成)分别核对提单、创建订单和付款。 [视频原链接](https://www.douyin.com/video/7713255251571082596)
 - 复查中国区 App Store 的公开评论，网页可读，公开旧 RSS 地址未返回评论条目。可核对的饮食记录读写反馈已在 S44 登记。 [商店评论](https://apps.apple.com/cn/app/id6815582077?platform=iphone&see-all=reviews) · [来源登记](source-ledger.md)
+- 复查南都、每经、凤凰网和字母榜的一手体验，相关来源已登记为 S13、S24、S29 和 S26。另读到连诚的独立研究白皮书，适合作为个人 Agent 评测设计参考。能力范围仍以具体公开体验和实际观察为准，本轮没有据此新增玩法。 [来源登记](source-ledger.md) · [独立研究白皮书](https://xiaodou.my/whitepaper.pdf)
 
 ## 检索覆盖
 
