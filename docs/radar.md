@@ -6,11 +6,9 @@
 
 社区讨论：[观猹 · 小豆产品页](https://watcha.cn/products/xiao-dou) · [已整理的玩法更新](updates.md) · [来源登记](source-ledger.md)
 
-本次读到 7/8 个检索入口。
+本次读到 8/8 个检索入口。
 
-快照扫描时间：2026-11-29 08:00（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46204257242)
-
-本次未读到：华尔街见闻。
+快照扫描时间：2026-11-29 08:17（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46205619629)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -20,10 +18,10 @@
 - Google 新闻 · 实测　8 条
 - Google 新闻 · 工作流　3 条
 - Google 新闻 · 社区　5 条
-- Google 新闻 · 知乎与视频社区　12 条
+- Google 新闻 · 知乎与视频社区　13 条
 - Google 新闻 · 抖音与公众号　0 条
-- Bing 新闻　3 条
-- 华尔街见闻　未读到
+- Bing 新闻　2 条
+- 华尔街见闻　0 条
 - IT之家　0 条
 
 </details>
