@@ -111,7 +111,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%8F
 
 **第一周做过两次，第二周只剩一天有空？** 中书省记下做过的两次，门下省退回排不下的安排，尚书省让兵部按新的空档排下一次。
 
-[复制一个月减肥短开局](../prompts/xiaodou-short-start.md#一个月减肥计划) · [保存五步流程图](../assets/xiaodou-weight-court-flow.png)
+[复制一个月减肥短开局](../prompts/xiaodou-short-start.md#一个月减肥计划) · [保存五步流程图](../assets/xiaodou-weight-court-flow-v2.png)
 
 <!-- scene-opener:weight -->
 [打开减肥开局去复制](../prompts/life-plans/scenes.md#减肥) · [纯文本](../prompts/life-plans/scene-weight.txt) · [下载与开通小豆](install.md#下载和开通)
@@ -124,9 +124,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%8F
 <details>
 <summary>看流程图</summary>
 
-<img src="../assets/xiaodou-weight-court-flow.png" width="480" alt="减肥计划的朝堂五步。中书问情况和拟方案，门下查条件，尚书交首周，回奏时保留已做的进度。">
-
-先把开局发到小豆，再在同一个对话里说图中的目标。
+<img src="../assets/xiaodou-weight-court-flow-v2.png" width="480" alt="减肥计划五步图，先问清再排四周。图底有仓库搜索方式和小豆独立 App 开局方法。">
 
 </details>
 

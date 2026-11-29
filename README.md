@@ -175,9 +175,9 @@
 <details>
 <summary>看五步流程图</summary>
 
-<img src="assets/xiaodou-weight-court-flow.png" width="440" alt="减肥计划的朝堂五步。中书问情况和拟方案，门下查条件，尚书交首周，回奏时保留已做的进度。">
+<img src="assets/xiaodou-weight-court-flow-v2.png" width="440" alt="减肥计划的五步。中书问情况和拟方案，门下查条件，尚书交四周路线和首周第一步，回奏保留已做的进度。GitHub 搜索 awesome-xiaodou，复制开局发到小豆独立 App。">
 
-[打开原图](assets/xiaodou-weight-court-flow.png)
+[打开原图](assets/xiaodou-weight-court-flow-v2.png)
 
 </details>
 
