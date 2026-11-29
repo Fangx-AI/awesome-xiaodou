@@ -12,6 +12,8 @@ S0 核心流程暂无真机记录。每轮核对开局、门下改案、报进�
 
 已有 **0/30 个**生活计划登记真机结果。 [查看计划目录](../../skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
 
+<a name="report-an-issue"></a>
+
 ## 按遇到的问题回报
 
 - **找不到、打不开、进不了对话或发不出消息**。告诉我们最后走到了哪一步、看到哪个提示。 [回报下载和开通卡点](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=app-access.yml)
