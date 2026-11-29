@@ -4,6 +4,14 @@
 
 [回到首页](../README.md) · [最新线索](radar.md) · [下载 CSV](../data/playbooks.csv) · [来源登记](source-ledger.md)
 
+## 最近收录
+
+- [今晚记一笔，生成当天消费小结](../playbooks/52-expense-check-in.md)
+- [半天看展，先查对馆和入场时间](../playbooks/51-exhibition-visit.md)
+- [从自己的抖音素材找一个能拍的选题](../playbooks/50-douyin-saved-topic.md)
+
+[购物与消费](#购物与消费) · [办公与个人管理](#办公与个人管理) · [生活与出行](#生活与出行) · [长期跟进与兴趣](#长期跟进与兴趣) · [创作与内容整理](#创作与内容整理)
+
 已登记真机试用：0 个目录场景。 [查看结果](field-tests/README.md)
 
 ## 购物与消费

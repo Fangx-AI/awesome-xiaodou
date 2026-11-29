@@ -157,6 +157,13 @@ def build():
     counts = Counter(c['category'] for c in cases)
     lines = ['# 小豆玩法目录', '', f'**{len(cases)} 个小豆玩法**', '',
              '[回到首页](../README.md) · [最新线索](radar.md) · [下载 CSV](../data/playbooks.csv) · [来源登记](source-ledger.md)', '']
+    latest = sorted(cases, key=lambda case: int(case['id']), reverse=True)[:3]
+    if latest:
+        lines += ['## 最近收录', '']
+        lines += [f"- [{case['title']}](../{case['path']})" for case in latest]
+        lines += ['']
+    if counts:
+        lines += [' · '.join(f'[{category}](#{category})' for category in counts), '']
     lines += [f'已登记真机试用：{len(tested & case_ids)} 个目录场景。 [查看结果](field-tests/README.md)', '']
     for category in counts:
         lines += [f'## {category}', '', '| 编号 | 玩法 | 证据状态 | 来源 |', '| --- | --- | --- | --- |']
