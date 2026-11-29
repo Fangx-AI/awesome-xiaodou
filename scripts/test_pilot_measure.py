@@ -955,6 +955,27 @@ class PilotMeasurementTests(unittest.TestCase):
             with self.subTest(attributes=attributes), self.assertRaisesRegex(ValueError, reason):
                 summarize({"as_of": "2026-12-12", "cold_reads": [{"id": "P-0001", **attributes}]})
 
+    def test_cold_read_contexts_preserve_the_same_overall_score(self):
+        answers = dict.fromkeys(("identity", "where", "how", "confirmation"), True)
+        base = {"assisted": False, "found_start": True, "answers": answers}
+        report = summarize({"as_of": "2026-12-12", "cold_reads": [
+            {**base, "id": "P-0001", "entry_surface": "pinned_repository", "viewport_width": 390},
+            {**base, "id": "P-0002", "entry_surface": "readme_file", "viewport_width": 768, "found_start": False},
+            {**base, "id": "P-0003"},
+            {**base, "id": "P-0004", "entry_surface": "live_repository", "viewport_width": 320, "assisted": True},
+        ]})
+        self.assertEqual(report["cold_read"], {"numerator": 2, "denominator": 3, "percent": 66.7})
+        contexts = {row["surface"]: row for row in report["cold_read_contexts"]}
+        self.assertEqual(len(contexts), 2)
+        self.assertEqual(contexts["固定版仓库首页"]["passed"], 1)
+        self.assertEqual(contexts["README 文件页"]["viewport"], "宽屏（768 px 起）")
+        self.assertIn("| 固定版仓库首页 | 窄屏（小于 768 px） | 1 | 1 |", render(report))
+        for attributes, reason in (({"entry_surface": "main"}, "entry_surface"),
+                                   ({"viewport_width": True}, "viewport_width"),
+                                   ({"viewport_width": 0}, "viewport_width")):
+            with self.subTest(attributes=attributes), self.assertRaisesRegex(ValueError, reason):
+                summarize({"as_of": "2026-12-12", "cold_reads": [{"id": "P-0001", **attributes}]})
+
     def test_counts_are_nonnegative_integers(self):
         for invalid in (-1, True, 1.5, None):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):

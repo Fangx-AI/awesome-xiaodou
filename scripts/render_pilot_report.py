@@ -187,6 +187,15 @@ def render(report):
             lines.append(f"| {label} | {result['found']} | {result['not_found']} | {result['unobserved']} |")
         lines.extend(["", "仅统计观察者未提示时的首次操作。", ""])
     copied = report["cold_read_copy_attempts"]
+    if report["cold_read_contexts"]:
+        lines.extend([
+            "### 首次读者使用的页面与宽度", "",
+            "| 页面 | 浏览器宽度 | 已评分 | 通过 |",
+            "| --- | --- | ---: | ---: |",
+        ])
+        for row in report["cold_read_contexts"]:
+            lines.append(f"| {row['surface']} | {row['viewport']} | {row['scored']} | {row['passed']} |")
+        lines.extend(["", "仅列至少知道页面或宽度、且完成未提示评分的观察。", ""])
     if any(copied.values()):
         lines.extend([f"主动尝试复制开局时，复制到全文 {copied['copied']} 人，复制卡住 {copied['blocked']} 人。", ""])
     matches = report["cold_read_starter_matches"]

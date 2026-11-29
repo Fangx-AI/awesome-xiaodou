@@ -12,6 +12,8 @@ from render_pilot_report import ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, rend
 from verify_candidate import SHORT_STARTER, verify
 
 READ_ANSWERS = ("identity", "where", "how", "confirmation")
+READ_SURFACES = {"pinned_repository": "固定版仓库首页", "live_repository": "实时仓库首页",
+                 "readme_file": "README 文件页", None: "页面未记录"}
 READ_PATHS = {
     "quick": "首页直接复制短开局",
     "scene": "首页推荐场景",
@@ -378,11 +380,12 @@ def summarize(data):
     understood = scored_reads = assisted_reads = 0
     read_checks = dict.fromkeys((*READ_ANSWERS, "found_start"), 0)
     read_paths = {}
+    read_contexts = {}
     copy_results = {"copied": 0, "blocked": 0}
     starter_matches = {"matched": 0, "wrong_goal": 0, "unobserved": 0}
     for item in reads:
         flags = ("found_start", "assisted", "starter_matches_goal")
-        check_keys(item, ("id", "answers", *flags, "first_click", "copy_result"), "cold read")
+        check_keys(item, ("id", "answers", *flags, "first_click", "copy_result", "entry_surface", "viewport_width"), "cold read")
         answers = item.get("answers", {})
         check_flags(answers, READ_ANSWERS, "cold read answers")
         check_flags({key: item[key] for key in flags if key in item}, flags, "cold read")
@@ -396,6 +399,12 @@ def summarize(data):
             raise ValueError("copy_result must describe an observed copy attempt")
         if copy_result == "copied" and item.get("found_start") is False:
             raise ValueError("a copied starter conflicts with a missing start entry")
+        surface = item.get("entry_surface")
+        if "entry_surface" in item and (not isinstance(surface, str) or surface not in READ_SURFACES):
+            raise ValueError("entry_surface must name the repository or README page used")
+        width = item.get("viewport_width")
+        if "viewport_width" in item and (type(width) is not int or width <= 0):
+            raise ValueError("viewport_width must be a positive whole number of CSS pixels")
         if item.get("assisted"):
             assisted_reads += 1
             continue
@@ -418,7 +427,12 @@ def summarize(data):
         for key, correct in answers.items():
             read_checks[key] += correct
         read_checks["found_start"] += item["found_start"]
-        understood += item["found_start"] and all(answers.values())
+        passed = item["found_start"] and all(answers.values())
+        understood += passed
+        viewport = "宽度未记录" if width is None else ("窄屏（小于 768 px）" if width < 768 else "宽屏（768 px 起）")
+        counts = read_contexts.setdefault((READ_SURFACES[surface], viewport), {"scored": 0, "passed": 0})
+        counts["scored"] += 1
+        counts["passed"] += passed
 
     ready = first_action_observed = 0
     seven_day_eligible = finished = reported_incomplete = changes = good_changes = 0
@@ -613,6 +627,11 @@ def summarize(data):
         "cold_read_first_clicks": {label: read_paths[key] for key, label in READ_PATHS.items() if key in read_paths},
         "cold_read_copy_attempts": copy_results,
         "cold_read_starter_matches": starter_matches,
+        "cold_read_contexts": [
+            {"surface": surface, "viewport": viewport, **counts}
+            for (surface, viewport), counts in sorted(read_contexts.items())
+            if (surface, viewport) != ("页面未记录", "宽度未记录")
+        ],
         "app_access": summarize_access(data["access_blocks"], starts, as_of) if "access_blocks" in data else None,
         "first_action": ratio(ready, len(trials)),
         "first_action_observed_not_ready": first_action_observed - ready,
