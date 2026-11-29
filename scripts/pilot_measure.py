@@ -8,7 +8,7 @@ from statistics import median
 
 from build_catalog import REMINDER_TRIGGER_EVIDENCE, S0_CORE_FLOW, read as read_catalog, self_tested_ids
 from build_life_plans import GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_STARTER_FILES, SCENE_FILES
-from render_pilot_report import ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, render, render_cumulative
+from render_pilot_report import ACCESS_STAGE_LABELS, ACCESS_SURFACE_LABELS, SHARE_CARD_LABELS, render, render_cumulative
 from verify_candidate import SHORT_STARTER, verify
 
 READ_ANSWERS = ("identity", "where", "how", "confirmation")
@@ -44,7 +44,6 @@ TRIAL_STARTERS = ("xiaodou-start.txt", SHORT_STARTER, GENERAL_SHORT_STARTER.name
                   *(f"life-plans/{path.stem}.txt" for path in PLAN_FILES),
                   *(f"life-plans/{path.name}" for path in SCENE_FILES.values()),
                   *(f"life-plans/{path.name}" for path in PLAN_STARTER_FILES.values()))
-SHARED_SCENES = ("weight", "fitness", "reading", "english", "study-abroad")
 FIRST_STEP_BLOCKS = {
     "no_reply": "已发开局，没收到回复",
     "no_action": "收到回复，没拿到可做的一步",
@@ -486,8 +485,8 @@ def summarize(data):
         if "starter" in item and starter not in TRIAL_STARTERS:
             raise ValueError("trial starter must name a supported file from STARTERS.tsv")
         shared_scene = item.get("shared_scene", "unspecified")
-        if "shared_scene" in item and shared_scene not in SHARED_SCENES:
-            raise ValueError("trial shared_scene must name one of the five public share cards")
+        if "shared_scene" in item and (not isinstance(shared_scene, str) or shared_scene not in SHARE_CARD_LABELS):
+            raise ValueError("trial shared_scene must name a supported public share card")
         platform = item.get("platform", "")
         if "platform" in item and platform not in ("iOS", "iPadOS", "Android"):
             raise ValueError("trial platform must be iOS, iPadOS or Android")

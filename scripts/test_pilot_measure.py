@@ -806,16 +806,22 @@ class PilotMeasurementTests(unittest.TestCase):
             {**common, "id": "P-0001", "shared_scene": "fitness", "finished_on": "2026-12-03"},
             {**common, "id": "P-0002", "shared_scene": "weight"},
             {**common, "id": "P-0003", "finished_on": "2026-12-05"},
+            {**common, "id": "P-0004", "shared_scene": "twenty-minutes", "finished_on": "2026-12-05"},
+            {**common, "id": "P-0005", "shared_scene": "weekly-review"},
         ]
         report = summarize({"as_of": "2026-12-10", "trials": entries})
         self.assertEqual(report["seven_day_by_shared_scene"], {
             "fitness": {"started": 1, "completion": {"numerator": 1, "denominator": 1, "percent": 100.0}},
+            "twenty-minutes": {"started": 1, "completion": {"numerator": 1, "denominator": 1, "percent": 100.0}},
             "unspecified": {"started": 1, "completion": {"numerator": 1, "denominator": 1, "percent": 100.0}},
+            "weekly-review": {"started": 1, "completion": {"numerator": 0, "denominator": 1, "percent": 0.0}},
             "weight": {"started": 1, "completion": {"numerator": 0, "denominator": 1, "percent": 0.0}},
         })
-        self.assertEqual(report["seven_day_by_starter"]["life-plans/health.txt"]["started"], 3)
-        self.assertEqual(report["seven_day_by_channel"]["referral"]["completion"]["numerator"], 2)
-        with self.assertRaisesRegex(ValueError, "one of the five"):
+        self.assertEqual(report["seven_day_by_starter"]["life-plans/health.txt"]["started"], 5)
+        self.assertEqual(report["seven_day_by_channel"]["referral"]["completion"]["numerator"], 3)
+        self.assertIn("| 只有二十分钟 | 1 | 1/1（100%） |", render(report))
+        self.assertIn("| 每周回顾 | 1 | 0/1（0%） |", render(report))
+        with self.assertRaisesRegex(ValueError, "supported public share card"):
             summarize({"as_of": "2026-12-10", "trials": [{**entries[0], "shared_scene": "health"}]})
 
     def test_paired_report_exposes_opposing_results_by_first_mode(self):

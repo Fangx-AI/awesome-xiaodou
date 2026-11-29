@@ -6,6 +6,15 @@ PUBLIC_CHANNEL_LABELS = {
     "referral": "朋友推荐",
     "unspecified": "来源待核",
 }
+SHARE_CARD_LABELS = {
+    "weight": "制定减肥计划",
+    "fitness": "健身",
+    "reading": "自律阅读",
+    "english": "学英语",
+    "study-abroad": "留学",
+    "twenty-minutes": "只有二十分钟",
+    "weekly-review": "每周回顾",
+}
 REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 ACCESS_STAGE_LABELS = {
     "find": "搜不到独立 App",
@@ -257,6 +266,15 @@ def render(report):
             "", "首步以已开局人数为分母。七天完成和第 6–8 天回访分别用已走完整个观察窗口的人数。",
             "自定义渠道保留在总体统计中，公开报告只列预设类别。", "",
         ])
+    shared = report.get("seven_day_by_shared_scene", {})
+    reported_cards = shared.keys() & SHARE_CARD_LABELS.keys()
+    if reported_cards:
+        lines.extend(["### 按用户自报的分享卡查看", "", "| 分享卡 | 已开局 | 七天内完成 |", "| --- | ---: | ---: |"])
+        for card, label in SHARE_CARD_LABELS.items():
+            if card in reported_cards:
+                counts = shared[card]
+                lines.append(f"| {label} | {counts['started']} | {fraction(counts['completion'])} |")
+        lines.extend(["", "分享卡由试用者自行报告。完成比分母限已走完七天观察窗口的用户。", ""])
     lines.extend([
         "## 真实计划变动", "",
         f"共确认 {report['replanning_participants']} 人的 {report['replanning']['denominator']} 次变动。"
