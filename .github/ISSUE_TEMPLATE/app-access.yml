@@ -27,7 +27,7 @@ body:
     attributes:
       label: 设备、系统和应用商店
       placeholder: 例如 iPhone、iOS 18、中国区 App Store
-      description: 知道小豆版本或商店地区时可一并填写。
+      description: 搜不到应用或收到地区不可用提示时，可填实际使用的商店地区。已安装时可补小豆版本。
     validations:
       required: true
   - type: input
