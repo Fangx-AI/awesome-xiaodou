@@ -1256,6 +1256,11 @@ def flow_fixtures():
         (case, "life", message, required, forbidden)
         for case, _, message, required, forbidden in flows["evening-review"]
     )
+    for daily_flow in ("daily-priority", "evening-review"):
+        flows[f"{daily_flow}-general-short"] = tuple(
+            (case, "general-short", message, required, forbidden)
+            for case, _, message, required, forbidden in flows[daily_flow]
+        )
     flows["reminder-timezone-change"] = (
         ("timezone-preview", "starter",
          "给朕预览 2026 年 12 月 9 日上午 9 点的喝水提醒，按北京时间 UTC+08:00，只提醒朕，先别创建。",
@@ -2348,7 +2353,8 @@ def main():
         "interest": re.search(r"```text\n(.*?)\n```", INTEREST.read_text(encoding="utf-8"), re.S)[1],
     }
     short_flows = {"short-start-after-incomplete-paste", "short-start-from-readme", "first-step-standard-short-start"}
-    general_short_flows = {"general-short-own-goal", "general-short-pause-and-resume"}
+    general_short_flows = {"general-short-own-goal", "general-short-pause-and-resume",
+                           "daily-priority-general-short", "evening-review-general-short"}
     if args.all_flows or general_short_flows.intersection(args.flow or ()):
         prompts["general-short"] = GENERAL_SHORT_STARTER.read_text(encoding="utf-8")
     if short_flows.intersection(args.flow or ()) or args.all_flows:
