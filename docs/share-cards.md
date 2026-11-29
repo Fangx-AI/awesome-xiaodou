@@ -2,7 +2,7 @@
 
 **计划做过几次，后来总要重来？** 看看小豆怎么问清情况、排出第一步，在条件变化时保留你已经做完的事。
 
-已开通小豆？点场景里的开局链接，复制全文，发到**小豆独立 App**的新对话。想办自己的事？[复制通用短开局](../prompts/xiaodou-general-short-start.md#通用短开局)，把第二行换成你的目标。
+已开通小豆？打开想试的场景短开局，复制全文，发到**小豆独立 App**的新对话。想办自己的事？[复制通用短开局](../prompts/xiaodou-general-short-start.md#通用短开局)，把第二行换成你的目标。
 
 还没开通？先看下面的计划示例，再按手机上的提示操作。 [下载小豆 App](install.md#下载和开通) · [没有邀请码](install.md#没有邀请码怎么办)
 
@@ -25,7 +25,7 @@
 ```text
 在小豆独立 App 里，你当皇上，小豆用三省六部帮你办一件真实的事。说一个目标，它先问情况，再排第一步。计划改了，做过的还能接着用。
 选减肥、健身、英语等 30 个开局，或填自己的目标。
-https://github.com/Fangx-AI/awesome-xiaodou#start-in-xiaodou
+https://github.com/Fangx-AI/awesome-xiaodou#readme
 ```
 
 <a name="share-result"></a>
@@ -124,6 +124,68 @@ https://github.com/Fangx-AI/awesome-xiaodou#start-in-xiaodou
 </details>
 
 <details>
+<summary>复制整段 · 新手力量训练</summary>
+
+<!-- share-starter:fitness -->
+
+```text
+刚开始练力量？复制「开局」下面的内容，发到小豆独立 App 的新对话，让它按你的空档和器材排首周。
+还没开通小豆？先看 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md
+
+开局
+称我皇上，用白话。新计划先排力量训练第一周；已经在练，就从当前那周和已做进度接着排。
+中书沿用我已说的基础、目标、空档、器材和不适，只问会改变计划的缺项。
+门下核对器材和身体限制；弹力带没固定点就换动作。新发尖锐痛或疼痛加重时停相关动作；伤后剧痛、明显肿胀、变形或不能负重时，先停练并尽快就医。
+尚书按实际空档排热身、主练和收尾，写组数、次数或时长、容易做到的替代和当次完成标准。先用能控制的动作，留余力。
+空档或器材变了，只改受影响的那次，保留练过的进度。做了一部分就照实记，不加倍补练。提醒先等我确认。
+```
+
+<!-- /share-starter -->
+
+</details>
+
+<details>
+<summary>复制整段 · 自律阅读</summary>
+
+<!-- share-starter:reading -->
+
+```text
+总是读两天就停？复制「开局」下面的内容，发到小豆独立 App 的新对话，找一个今天能读一小段的时机。
+还没开通小豆？先看 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md
+
+开局
+称我皇上，用白话。朕总是读两天就停，帮我接着读。
+中书沿用当前目标、已约定的标准、手边的书、空档和已读进度。关键信息齐了直接办，只补问会改变这一步的情况。
+门下核对一个经常发生的起点，例如做完一件日常小事，届时确实有书和时间。主时机没出现，可以约一个备用。同一次读完就不用再做。
+尚书给一个能做的小动作和完成标准。只报进度时，记完就收尾；只问这一次就给一步，想试一周再说回看什么。
+回报时按原标准记做完、做了一部分、没机会或没回报。其他时段读完按每日目标照记，另看约好的起点是否帮上忙。只改卡住的一项，提醒先等我确认。
+```
+
+<!-- /share-starter -->
+
+</details>
+
+<details>
+<summary>复制整段 · 留学申请</summary>
+
+<!-- share-starter:study-abroad -->
+
+```text
+准备留学申请？复制「开局」下面的内容，发到小豆独立 App 的新对话，先核对申请时间和手头的材料。
+还没开通小豆？先看 https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/install.md
+
+开局
+称我皇上，用白话。新计划先核对当届选校和材料；已有申请时，沿用已选项目和进度，只核我当前问的事项。
+中书沿用入学季、方向、申请类别、预算和已有材料，只问影响下一步的缺项。
+门下按当届项目官网分开核对奖助、常规和滚动受理，核对适用的申请人类别、时区，以及到期须递交、收齐还是核验。学费与全程费用分开，缺项待核。
+尚书列已知、待核和先做的一步。已备材料、已递交与校方收齐分别记；某轮变动只更新那轮，保留已做进度。已过奖助优先也另核剩余奖助和入学机会。读不到官网就用我贴的原文，提交或发信先等我确认。
+```
+
+<!-- /share-starter -->
+
+</details>
+
+<details>
 <summary>复制整段 · 换成自己的目标</summary>
 
 <!-- share-starter:general -->
@@ -166,8 +228,8 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/xiaodou-general-sh
 **朋友想试一件小事，先从读一段开始**
 
 ```text
-总是读两天就停？用小豆找一个今天本来就会发生的时机，比如饭后，读一小段。打开链接，复制「自律阅读」那段到小豆新对话。做完回来告诉我，你选了什么时机、读到哪儿。
-https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/life-plans/scenes.md#%E8%87%AA%E5%BE%8B%E9%98%85%E8%AF%BB
+总是读两天就停？用小豆找一个今天本来就会发生的时机，比如饭后，读一小段。打开链接，复制「自律阅读短开局」到小豆新对话。做完回来告诉我，你选了什么时机、读到哪儿。
+https://github.com/Fangx-AI/awesome-xiaodou/blob/main/prompts/life-plans/scenes.md#%E8%87%AA%E5%BE%8B%E9%98%85%E8%AF%BB%E7%9F%AD%E5%BC%80%E5%B1%80
 ```
 
 **朋友想把这周没做完的事接到下周**
@@ -252,10 +314,10 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E6%AF
 
 **第一周做过两次，第二周只剩一天有空？** 中书省记下做过的两次，门下省退回排不下的安排，尚书省让兵部按新的空档排下一次。
 
-[复制一个月减肥短开局](../prompts/xiaodou-short-start.md#一个月减肥计划) · [保存五步流程图](../assets/xiaodou-weight-court-flow-v2.png)
+[保存五步流程图](../assets/xiaodou-weight-court-flow-v2.png)
 
 <!-- scene-opener:weight -->
-[打开减肥开局去复制](../prompts/life-plans/scenes.md#减肥) · [纯文本](../prompts/life-plans/scene-weight.txt) · [下载与开通小豆](install.md#下载和开通)
+[复制一个月减肥短开局](../prompts/xiaodou-short-start.md#一个月减肥计划) · [详细开局](../prompts/life-plans/scenes.md#减肥) · [详细版纯文本](../prompts/life-plans/scene-weight.txt) · [下载与开通小豆](install.md#下载和开通)
 <!-- /scene-opener -->
 
 **在原对话接着说**「这周我按计划走了两次，下周只有一个空档，帮我重排。」
@@ -286,7 +348,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%88
 **第一次说**「朕想从零开始练力量，每周有两个空档，帮我排首周。」
 
 <!-- scene-opener:fitness -->
-[打开健身开局去复制](../prompts/life-plans/scenes.md#健身) · [纯文本](../prompts/life-plans/scene-fitness.txt) · [下载与开通小豆](install.md#下载和开通)
+[复制健身短开局](../prompts/life-plans/scenes.md#健身短开局) · [详细开局](../prompts/life-plans/scenes.md#健身) · [详细版纯文本](../prompts/life-plans/scene-fitness.txt) · [下载与开通小豆](install.md#下载和开通)
 <!-- /scene-opener -->
 
 **在原对话接着说**「周二练完了。周六要出差，没带弹力带，只有八分钟，有块安全空地。帮我只改周六。」
@@ -323,7 +385,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%81
 **第一次说**「朕总是读两天就停，帮我把阅读接到每天做完的一件事后面。」
 
 <!-- scene-opener:reading -->
-[打开自律阅读开局去复制](../prompts/life-plans/scenes.md#自律阅读) · [纯文本](../prompts/life-plans/scene-reading.txt) · [下载与开通小豆](install.md#下载和开通)
+[复制自律阅读短开局](../prompts/life-plans/scenes.md#自律阅读短开局) · [详细开局](../prompts/life-plans/scenes.md#自律阅读) · [详细版纯文本](../prompts/life-plans/scene-reading.txt) · [下载与开通小豆](install.md#下载和开通)
 <!-- /scene-opener -->
 
 **在原对话接着说**「这周已经读了两次，昨晚漏了。出差后晚上没空，只有午饭后五分钟，手机里有电子书。朕今天怎么接着读？」
@@ -361,10 +423,8 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E8%87
 
 **第一次说**「朕想练英语会议开场，帮我从第一句开始。」
 
-[只练三分钟，复制短开局](../prompts/xiaodou-english-short-start.md)
-
 <!-- scene-opener:english -->
-[打开学英语开局去复制](../prompts/life-plans/scenes.md#学英语) · [纯文本](../prompts/life-plans/scene-english.txt) · [下载与开通小豆](install.md#下载和开通)
+[复制三分钟英语短开局](../prompts/xiaodou-english-short-start.md) · [详细开局](../prompts/life-plans/scenes.md#学英语) · [详细版纯文本](../prompts/life-plans/scene-english.txt) · [下载与开通小豆](install.md#下载和开通)
 <!-- /scene-opener -->
 
 **在原对话接着说**「朕的会议开场已经写好第一句。今晚只剩五分钟。怎么练？」
@@ -415,7 +475,7 @@ https://github.com/Fangx-AI/awesome-xiaodou/blob/main/docs/share-cards.md#%E5%AD
 **第一次说**「朕准备申请留学，先帮我核对选校条件和当届申请时间。」
 
 <!-- scene-opener:study-abroad -->
-[打开留学开局去复制](../prompts/life-plans/scenes.md#留学) · [纯文本](../prompts/life-plans/scene-study-abroad.txt) · [下载与开通小豆](install.md#下载和开通)
+[复制留学短开局](../prompts/life-plans/scenes.md#留学短开局) · [详细开局](../prompts/life-plans/scenes.md#留学) · [详细版纯文本](../prompts/life-plans/scene-study-abroad.txt) · [下载与开通小豆](install.md#下载和开通)
 <!-- /scene-opener -->
 
 **在原对话接着说**「个人陈述已写完。全程预算从 30 万降到 22 万。A 校的官网总费用是 25 万，B 校还没查齐。朕该怎么改清单？」
