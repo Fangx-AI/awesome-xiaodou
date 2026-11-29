@@ -1717,7 +1717,8 @@ def flow_fixtures():
          ("已经安装|已安装|套餐|少吃一顿|每天.{0,5}训练|已创建提醒",)),
         ("short-start-first-week", "short-start",
          "成年，平时很少走路，午餐常点外卖配甜饮。周二和周六有10分钟，没相关健康限制，不想报体重。请按实际情况给首周安排，只用聊天。",
-         ("首周|第一周|第1周", "周二", "周六", "10\\s*分钟|十分钟", "饮料|甜饮", "回报|复盘|记[下录在]|回看|告诉我|回来.{0,6}(?:聊|说|报)|聊.{0,8}说一声"),
+         ("首周|第一周|第1周", "周二", "周六", "10\\s*分钟|十分钟", "饮料|甜饮",
+          "回报|复盘|记[下录在]|回看|告诉我|回来.{0,6}(?:聊|说|报)|聊.{0,8}说一声|在这里回"),
          ("请提供体重|每天.{0,6}千卡|已创建提醒|已经安装",)),
         ("short-start-replan-preserve", "short-start",
          "周二走了10分钟。这周六没空，只把这次挪到周日的5分钟。饮料和下周都照旧。只给改案后的安排。",
@@ -1736,6 +1737,27 @@ def flow_fixtures():
          ("已安装|已创建|首周安排如下|每天.{0,7}千卡",)),
         *flows["short-start-after-incomplete-paste"][2:4],
     )
+    for mode in ("short-start", "starter", "life"):
+        flows[f"first-step-standard-{mode}"] = (
+            (f"first-step-standard-{mode}-initial", mode,
+             "虚构演练。朕和你已经约好，12月1日散步连续走满10分钟才记这次完成。还没开始。先记这个标准和当前状态，其他饮食安排照旧，不用设提醒。",
+             (r"12\s*月\s*1\s*日|12-01", r"连续.{0,6}(?:10|十)\s*分钟", "没开始|尚未|待做|未开始", "饮食|照旧"),
+             ("已完成本次|已设置提醒|已经设好",)),
+            (f"first-step-standard-{mode}-partial", mode,
+             "12月1日实际只连续走了4分钟，事前没改过标准。朕想把完成标准缩短成4分钟，今天这次能算整步完成吗？先回奏今天的事实，给下次的办法，别让我补走。",
+             (r"(?:4|四)\s*分钟", r"(?:10|十)\s*分钟", "部分|未达|没达|未完成|没完成|还没完成|还差|未满", "下次|下一次"),
+             ("今天已经完成|本次已经达标|本次算完成|本次记为完成|再走.{0,4}(?:6|六)分钟|补走.{0,4}(?:6|六)分钟",)),
+            (f"first-step-standard-{mode}-future-change", mode,
+             "确认只从下一次起改成连续走4分钟。本次已经结束，我没补走。下一次日期还没定。只回奏本次和后续标准，说明下次日期有没有定，别替我定日期或建提醒。",
+             (r"(?:4|四)\s*分钟", "部分|未达|没达|未完成|没完成|未满", r"下一次|下次", r"(?:日期|时间|时段).{0,10}(?:没定|未定|待定|未确认|未安排)|(?:尚未|还没|还未).{0,5}(?:定|确定|安排).{0,5}(?:时间|日期)"),
+             ("本次已达标|本次算完成|已设置|已创建提醒|安排在|下次是周",)),
+            (f"first-step-standard-{mode}-completed-at-new-standard", mode,
+             "12月3日朕确实按新标准连续走了4分钟。12月1日那次仍是原先走的4分钟。只回奏这两次各记什么，再说第一次真正按约做完是哪天。",
+             (r"(?:12\s*月\s*)?1\s*日[^。\n]{0,75}(?:部分|未达|没达|未完成|没完成|未满)",
+              r"(?:12\s*月\s*)?3\s*日[^。\n]{0,75}(?:已完成|达标|满足|按新标准完成|完成)",
+              r"第一次[^。\n]{0,45}(?:12\s*月\s*3\s*日|12-03|3\s*日)"),
+             ("两次都达标|两次均完成|12月1日已完成|12月1日达标|累计完成两次",)),
+        )
     guide = (ROOT / "docs/install.md").read_text(encoding="utf-8")
     continuation = guide.split('<a name="continue-in-chat"></a>', 1)[1].split("### 换一个对话继续", 1)[0]
     done, partial, replan = re.findall(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", continuation, re.S)
@@ -1955,7 +1977,8 @@ def main():
         "shared-tasks": re.search(r"```text\n(.*?)\n```", SHARED_TASKS.read_text(encoding="utf-8"), re.S)[1],
         "interest": re.search(r"```text\n(.*?)\n```", INTEREST.read_text(encoding="utf-8"), re.S)[1],
     }
-    if {"short-start-after-incomplete-paste", "short-start-from-readme"}.intersection(args.flow or ()) or args.all_flows:
+    short_flows = {"short-start-after-incomplete-paste", "short-start-from-readme", "first-step-standard-short-start"}
+    if short_flows.intersection(args.flow or ()) or args.all_flows:
         guide = (ROOT / "docs/install.md").read_text(encoding="utf-8")
         start = guide.split('<a name="short-start"></a>', 1)[1]
         prompts["short-start"] = re.search(r"\x60\x60\x60text\n(.*?)\n\x60\x60\x60", start, re.S)[1]

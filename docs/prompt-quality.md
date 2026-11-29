@@ -149,6 +149,8 @@
 
 用 `--flow habit-restart` 核对一次只选一个习惯、用确实发生的日常动作确定开始时机。出差时改到午饭后，用电子书保留原目标。复盘核对读了三次、一次明确没读、一次没有记录、一次没有午饭后的机会，并给下一周一项安排。
 
+用 `--flow first-step-standard-short-start --flow first-step-standard-starter --flow first-step-standard-life` 回放调整第一步的完成标准。三种开局各四轮都通过。12 月 1 日连续走了 4 分钟，按原来的 10 分钟标准保留为部分进展。用户商定下次走满 4 分钟后，12 月 3 日实际做完才记为首次完成。另用 `--flow short-start-from-readme` 核对短开局补问、交首周和保留进度改期。首周回复用「在这里回」说明回报方式，经人工核对补入检查词。以上是虚构任务的 Codex CLI 回放。 [试用示例](field-tests/seven-day.md#做了一部分下次想做小一点)
+
 用 `--flow discussion-trial-scope-plan-p28 --flow discussion-trial-scope-life` 回放重要沟通的单项开局和生活计划整包。两个入口各四轮本地回放通过。先交一段开场，再把「可以先看看」记为待确认。双方明确同意后，只记本周 A 稿试一次。收到 14:40 确认且顺利交稿的回报后，回奏实际结果，下周 B 稿及长期安排仍待商量。修改前的回复也经人工核对符合这组场景，修订将范围、负责人和试行结果写成明确规则。 [复制开局](../prompts/life-plans/habits.md#p28--重要对话与冲突沟通)
 
 用 `--flow study-budget-and-evidence` 核对留学筛选。测试材料是虚构的两所学校，分别给出当届全程费用和只有学费的情况。检查预算下调后是否保留成绩单和陈述、剔除已超过预算的项目，并把旧届截止日期保留为核查线索。
