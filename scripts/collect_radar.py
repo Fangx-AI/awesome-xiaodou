@@ -189,11 +189,11 @@ def markdown_text(value):
     return re.sub(r'([\\`*_\[\]~!|@])', r'\\\1', escape(value))
 
 
-def output_page(rows, now, failures, candidate_counts=None):
+def output_page(rows, now, failures, candidate_counts=None, schedule_report=""):
     lines = [
         "# 小豆玩法雷达", "",
         "这里收集近 7 天的公开新闻和社区线索。GitHub 每 15 分钟排程，可能延迟或跳过。首页、玩法或来源更新也会触发扫描。"
-        "线索和入口结果未变时，页面保留最近的快照。打开扫描运行记录中的最新一轮，可查看实际检查时间、触发方式，以及过去 24 小时的定时运行和成功次数。"
+        "线索和扫描结果未变时，页面保留最近的快照。扫描运行记录列出每一轮实际触发的时间和结果。"
         "下方是检索入口索引的标题和发布时间（北京时间）。已识别为同一篇文章的标题与链接会在七天内继续用于去重。"
         "抖音和 B 站公开链接带有明确视频编号时，按视频编号去重，B 站不同分 P 分别保留。"
         "LINUX DO 同一主题的不同语言链接合并，独立楼层链接保留。"
@@ -211,6 +211,8 @@ def output_page(rows, now, failures, candidate_counts=None):
     if re.fullmatch(r"[0-9]+", run_id):
         scan += f" · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/{run_id})"
     lines.extend([scan, ""])
+    if schedule_report:
+        lines.extend(["### 快照时的自动定时扫描", "", schedule_report.strip(), ""])
     if failures:
         labels = "、".join(markdown_text(name) for name in failures)
         lines.extend([f"生成快照时未读到：{labels}。", ""])
@@ -254,8 +256,8 @@ def output_page(rows, now, failures, candidate_counts=None):
     return "\n".join(lines) + "\n"
 
 
-def write_page(rows, now, failures, candidate_counts=None):
-    page = output_page(rows, now, failures, candidate_counts)
+def write_page(rows, now, failures, candidate_counts=None, schedule_report=""):
+    page = output_page(rows, now, failures, candidate_counts, schedule_report)
     previous_page = PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
     stamp = r"^快照扫描时间：(\d{4}-\d{2}-\d{2})[^\n]*"
     if re.sub(stamp, r"\1", page, flags=re.M) != re.sub(stamp, r"\1", previous_page, flags=re.M):
@@ -371,7 +373,9 @@ def main():
             log.write(f"## 数据源扫描\n\n实际检查时间 {now:%Y-%m-%d %H:%M}（北京时间）。"
                       f"触发方式为{trigger}。读到 {len(FEEDS) - len(failures)}/{len(FEEDS)} 个入口。\n\n"
                       f"{result}\n\n" + "\n".join(summary) + "\n")
-    write_page(queue, now, failures, candidate_counts)
+    schedule_report = os.environ.get("RADAR_SCHEDULE_REPORT")
+    schedule = Path(schedule_report).read_text(encoding="utf-8") if schedule_report else ""
+    write_page(queue, now, failures, candidate_counts, schedule)
     if all_failed:
         raise SystemExit("All feed requests failed; preserved the existing queue.")
     print(result)

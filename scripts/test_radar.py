@@ -271,14 +271,18 @@ class RadarTests(unittest.TestCase):
             (root / "data").mkdir()
             (root / "data/sources.json").write_text("[]", encoding="utf-8")
             summary = root / "summary.md"
+            schedule = root / "schedule.md"
+            schedule.write_text("近 24 小时 GitHub 登记了 3 次定时运行，其中 2 次成功。\n", encoding="utf-8")
             with patch.multiple(radar, ROOT=root, QUEUE=root / "queue.json", PAGE=root / "radar.md",
                                 ALIAS_CACHE=root / "aliases.json", FEEDS={"测试索引": "unused"}), \
                     patch.object(radar, "collect", return_value=[row, row]), \
-                    patch.dict(radar.os.environ, {"GITHUB_STEP_SUMMARY": str(summary), "GITHUB_EVENT_NAME": "push"}), \
+                    patch.dict(radar.os.environ, {"GITHUB_STEP_SUMMARY": str(summary), "GITHUB_EVENT_NAME": "push",
+                                                 "RADAR_SCHEDULE_REPORT": str(schedule)}), \
                     redirect_stdout(io.StringIO()):
                 radar.main()
                 radar.main()
             report = summary.read_text(encoding="utf-8")
+            self.assertIn("3 次定时运行，其中 2 次成功", (root / "radar.md").read_text(encoding="utf-8"))
             self.assertIn("触发方式为仓库更新", report)
             self.assertIn("读到 1/1 个入口", report)
             self.assertIn("检索候选 2 条", report)

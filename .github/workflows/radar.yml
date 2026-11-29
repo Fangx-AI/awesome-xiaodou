@@ -34,20 +34,14 @@ jobs:
         run: |
           python3 -B scripts/test_radar.py
           python3 -B scripts/test_store_status.py
-      - name: Collect public feed leads
-        id: scan
-        run: python3 scripts/collect_radar.py
-      - name: Check public storefronts
-        if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
-        run: python3 -B scripts/collect_store_status.py
       - name: Report recent scheduled runs
-        if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           since=$(date -u -d '24 hours ago' '+%Y-%m-%dT%H:%M:%SZ')
+          report="$RUNNER_TEMP/xiaodou-radar-schedule.md"
           {
-            printf '\n## 自动定时扫描记录\n\n'
             if runs=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/radar.yml/runs" \
                  -f branch=main -f event=schedule -f "created=>=$since" -F per_page=100 --paginate --slurp); then
               jq -r '
@@ -64,7 +58,18 @@ jobs:
             else
               printf '本轮未能读取 GitHub 的定时运行记录。\n'
             fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          } > "$report"
+          printf 'RADAR_SCHEDULE_REPORT=%s\n' "$report" >> "$GITHUB_ENV"
+          {
+            printf '\n## 自动定时扫描记录\n\n'
+            cat "$report"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Collect public feed leads
+        id: scan
+        run: python3 scripts/collect_radar.py
+      - name: Check public storefronts
+        if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
+        run: python3 -B scripts/collect_store_status.py
       - name: Publish updated radar
         if: ${{ !cancelled() && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
         run: |
