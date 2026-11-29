@@ -17,9 +17,9 @@ S0_CHECKS = {
     'expired_preview': '过期确认未创建',
     'reminder_preview': '确认前预览',
     'reminder_created': '确认后创建',
-    'reminder_triggered': '到点触发',
+    'reminder_triggered': '实际触发',
     'reminder_execution': '任务执行记录',
-    'reminder_app_notice': '小豆内到点消息',
+    'reminder_app_notice': '小豆内提醒消息',
     'reminder_system_notice': '手机系统通知',
 }
 REMINDER_TRIGGER_EVIDENCE = ('reminder_execution', 'reminder_app_notice', 'reminder_system_notice')
@@ -112,11 +112,30 @@ def check_reminder_observation(observation, checks):
     passed_channels = {key for key in REMINDER_TRIGGER_EVIDENCE if checks.get(key) == '通过'}
     assert isinstance(trigger, dict) and trigger.keys() == passed_channels, 'record each passing reminder channel once'
     for channel in trigger.values():
-        assert isinstance(channel, dict) and channel.keys() == {'marker', 'observed_at'}, (
-            'reminder channel needs a marker and actual observation time'
+        required = {'marker', 'observed_at'}
+        assert isinstance(channel, dict) and required <= channel.keys() <= required | {'event_at'}, (
+            'reminder channel needs a marker and observation time, with an optional event time'
         )
         assert channel['marker'] == marker, 'reminder channel must match the confirmed task marker'
-        assert reminder_time(channel['observed_at']) >= scheduled, 'reminder observation precedes the scheduled time'
+        observed = reminder_time(channel['observed_at'])
+        assert observed >= scheduled, 'reminder observation precedes the scheduled time'
+        if 'event_at' in channel:
+            event = reminder_time(channel['event_at'])
+            assert scheduled <= event <= observed, 'reminder event time must be between the scheduled and observed times'
+
+
+def reminder_timing(observation):
+    scheduled = reminder_time(observation['preview']['scheduled_at'])
+    for key in REMINDER_TRIGGER_EVIDENCE:
+        channel = observation['trigger'].get(key)
+        if channel is None:
+            continue
+        checked_seconds = int((reminder_time(channel['observed_at']) - scheduled).total_seconds())
+        event_text = '来源时刻待核'
+        if 'event_at' in channel:
+            event_seconds = int((reminder_time(channel['event_at']) - scheduled).total_seconds())
+            event_text = f'来源显示为约定后 {event_seconds} 秒'
+        yield f'{S0_CHECKS[key]}，{event_text}，约定后 {checked_seconds} 秒核对到'
 
 def build():
     cases = read('playbooks.json')
@@ -208,6 +227,12 @@ def build():
             core = '同轮通过' if core_passed else '尚未全通过'
             lines.append(f"| {run['date']} | {environment} | {candidate} | {core} | {conversation} | {reminder} | [查看记录]({evidence}) |")
         lines.append('')
+        for run in pilot:
+            if 'reminder_observation' in run:
+                timing = list(reminder_timing(run['reminder_observation']))
+                if timing:
+                    evidence = Path(run['evidence_path']).relative_to('docs/field-tests').as_posix()
+                    lines.extend([f"[查看脱敏时间记录]({evidence}) · {' · '.join(timing)}", ''])
     if other:
         if pilot:
             lines += ['## 玩法试用', '']

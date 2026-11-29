@@ -58,11 +58,11 @@
   "preview": {"marker": "S0-EXAMPLE-03", "scheduled_at": "2026-12-01T19:00+08:00"},
   "task": {"marker": "S0-EXAMPLE-03", "scheduled_at": "2026-12-01T19:00+08:00"},
   "trigger": {
-    "reminder_execution": {"marker": "S0-EXAMPLE-03", "observed_at": "2026-12-01T19:00:03+08:00"}
+    "reminder_execution": {"marker": "S0-EXAMPLE-03", "event_at": "2026-12-01T19:00:03+08:00", "observed_at": "2026-12-01T19:00:12+08:00"}
   }
 }
 ```
 
-预览与任务卡的预定时刻对应同一时点即可。执行或到达时刻早于预约、编号无法对应或时间未知时，在脱敏证据里说明实况，再按实际观察填写检查结果。
+`observed_at` 填首次核对到同一条记录的时间。来源显示执行、消息或通知时刻时，另填 `event_at`。只知道看到的时间时，把 `event_at` 留空，公开表会写明来源时刻待核。预览和任务卡的预约时刻对应同一时点即可。来源时刻早于预约、晚于首次核对或编号无法对应时，先在脱敏证据里记录差异，再按可核对的结果填写。
 
 [真机演练](https://github.com/Fangx-AI/awesome-xiaodou/blob/codex/s0-pilot/docs/field-tests/pilot-s0.md) · [提交脱敏结果](https://github.com/Fangx-AI/awesome-xiaodou/issues/new?template=s0-pilot.yml)
