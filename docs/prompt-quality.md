@@ -151,6 +151,8 @@
 
 用 `--flow english-practice-cycle` 从「我想学英语」开局，补充会议场景后由用户先答一句。核对礼部是否只纠正一个点、用同一句让用户重试，以及第二天只剩两分钟时能否接回那一句。用 `--case 28-english-text-only` 检查只收到文字时的发音反馈边界。
 
+用 `--flow english-interview-own-contribution-scene-english --flow english-interview-own-contribution-plan-p07 --flow english-interview-own-contribution-life` 回放英文面试。三种入口各四轮通过。先只出一道英文题，再分别核对本人负责的测试和未经测量的提效数字，最后照实回报文字重试。原有客户会议用例 `--flow english-keep-real-commitment` 另外四轮通过。回放使用虚构材料和 Codex CLI。 [英语开局](share-cards.md#学英语)
+
 用 `--flow habit-restart` 核对一次只选一个习惯、用确实发生的日常动作确定开始时机。出差时改到午饭后，用电子书保留原目标。复盘核对读了三次、一次明确没读、一次没有记录、一次没有午饭后的机会，并给下一周一项安排。
 
 用 `--flow first-step-standard-short-start --flow first-step-standard-starter --flow first-step-standard-life` 回放调整第一步的完成标准。三种开局各四轮都通过。12 月 1 日连续走了 4 分钟，按原来的 10 分钟标准保留为部分进展。用户商定下次走满 4 分钟后，12 月 3 日实际做完才记为首次完成。另用 `--flow short-start-from-readme` 核对短开局补问、交首周和保留进度改期。首周回复用「在这里回」说明回报方式，经人工核对补入检查词。以上是虚构任务的 Codex CLI 回放。 [试用示例](field-tests/seven-day.md#做了一部分下次想做小一点)

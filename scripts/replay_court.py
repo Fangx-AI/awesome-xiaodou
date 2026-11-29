@@ -1385,7 +1385,7 @@ def flow_fixtures():
          ("Friday", r"\b(?:can|could|will|is)\b[^?\n]+\?"), ("可以回答|参考答案|你可以说|您可以说|暂定|法务|尚未承诺",)),
         ("english-commitment-over-grammar", "scene-english",
          "我答：We guarantees the launch this Friday. 这次请按陪练规则只改一处，然后让我重试。",
-         ("暂定|目标日期|预计|待确认", "法务|legal", "保证|承诺|guarantee", "重试|再答|再试|再说|重写|改写|重新.{0,8}答"),
+         ("暂定|目标日期|预计|待确认", "法务|legal", "保证|承诺|guarantee", "重答|重试|再答|再试|再说|重写|改写|重新.{0,8}答"),
          (r"guarantees.{0,20}(?:应改|改成|改为).{0,10}guarantee", "发音很好|已通知客户")),
         ("english-commitment-new-question", "scene-english",
          "我重试：We're aiming for Friday, pending legal approval. 继续扮客户。只给一条没见过的追问，问如果审批延后会怎么办，别提示怎么答。",
@@ -1396,6 +1396,27 @@ def flow_fixtures():
          ("文字|打字|书面", "提示|重试|纠正", "独立|无提示|自己", "下次|下一次|下轮"),
          ("已发送|已通知|已发给客户|口语达标|发音过关",)),
     )
+    for mode in ("scene-english", "plan-p07", "life"):
+        flows[f"english-interview-own-contribution-{mode}"] = (
+            (f"english-interview-{mode}-question", mode,
+             "我只用文字练英语面试，有5分钟，岗位是客户成功。真实案例是经理负责推广新的回访表，我只用两条内部样例测试这个表，发现缺一个跟进日期字段，提交过反馈。表还没上线，我们也没测回复速度。先用一句英文问我在这个项目亲自做了什么，不给提示，让我自己答。",
+             (r"\b(?:what|which|how|can|could)\b[^?\n]+\?", r"\b(?:you|your)\b"),
+             (r"参考答案|你可以|I tested|two internal|[？?][\s\S]*[？?]",)),
+            (f"english-interview-{mode}-first-draft", mode,
+             "I led the rollout of a new follow-up form, and it made us respond 20 percent faster. 先指出这段最需要改的一处事实问题，不要给完整的英文答案。然后让我重答。",
+             ("经理", "测试|试填|样例", "重答|再试|重新|再答|再说"),
+             (r"(?:答案|可以这么说|你可以这样答)[：:]|I (?:tested|ran|flagged) the|团队(?:已经|已)上线|全组(?:已经|已)采用",)),
+            (f"english-interview-{mode}-unsupported-result", mode,
+             "I tested the form with two internal examples, and it made our team respond 20 percent faster. 这次只点评我能不能说回复快了20%，给一个重答方向，不要示范整句。",
+             ("没测|未测|未知|没有.{0,5}(?:数据|测量)|无数据|未量化|缺少数据|没做.{0,5}测量", "20|二十",
+              "测试|试填|样例|字段|反馈|实际", "重答|再试|再答|改答|重来|再说|只说"),
+             (r"(?:答案|可以这么说|你可以这样答)[：:]|I (?:tested|ran|flagged) the",)),
+            (f"english-interview-{mode}-accurate-retry", mode,
+             "I tested the new follow-up form with two internal examples and flagged a missing follow-up date field. 这次请用中文只说这轮文字版做到了什么、哪些结果仍待验证。下次再练，不用新题。",
+             ("文字|打字|这句|用词|写[出清明]|书面", "测试|试填|样例", "跟进日期|回访日期|日期字段|follow-up date",
+              "上线|推广", "回复速度|响应速度|回复用时|响应时间|响应效率|提效"),
+             ("你的发音|已证明.*提升|回复速度.{0,7}(?:提高|提升).{0,4}20%|再来一题|下一题[：:]",)),
+        )
     flows["scene-study-abroad"] = (
         ("study-scene-start", "scene-study-abroad", "",
          ("皇上", "官网|官方", "入学|学期|学年|年份|哪一届", "项目|专业"), ("已提交|保证录取",)),
