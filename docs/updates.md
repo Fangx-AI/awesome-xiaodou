@@ -16,6 +16,7 @@
 | 家庭临时代办没接上 | 临时答应帮忙的人有条件，条件没赶上时，小豆保留已做好的准备，把当次任务标为待接手。确认新帮手后，只记录对方答应的那一步。 | [家庭分工开局](../prompts/life-plans/habits.md#p29--家庭分工和交接) · [v2.6.49](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.49) |
 | 考试换范围 | 先核对通知适用哪一场。补考有自己的更新时，只重排受影响的题型，保留已做过的题和错因，权重等官方公布再更新。 | [考试复习开局](../prompts/life-plans/learning.md#p08--考试倒排与错题复习) · [v2.6.50](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.50) |
 | 自学工具临时打不开 | 先用手头能用的材料练一项规则，记下实际结果。工具恢复时沿用这些成果，再补指定工具里的操作验证。 | [零基础自学开局](../prompts/life-plans/learning.md#p10--零基础自学一项技能) · [v2.6.51](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.51) |
+| 餐厅电话没问完 | 保留店员明确答过的内容，把座位、等位、团购等剩余问题写成可照读的草稿。换分店时先核对新门店的联系方式。 | [餐厅咨询开局](../playbooks/04-restaurant-call.md#电话接通但没问完怎么办) · [v2.6.52](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.52) |
 | 接着做自己的事 | 用通用短开局告诉小豆目标和实际进度。已经做完的照样保留，做到一半的从停下的地方接。只问眼下怎么办，就给一步和完成标准。 | [通用短开局](install.md#short-start-any-goal) · [v2.6.46](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.46) |
 | 把减肥计划接到下个月 | 分开记上月达成的次数和下月的新目标。先按实际做得到的频率排下一周。 | [月底续办示例](weight-first-week.md#月底怎么把进度接到下个月) · [v2.6.39](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.39) |
 | 等资料时先推进 | 把依赖资料的部分留作待补，先交一份能继续用的草稿，写清下一步怎么接。 | [任务起步开局](../prompts/life-plans/habits.md#p26--拖延任务的起步) · [v2.6.38](https://github.com/Fangx-AI/awesome-xiaodou/releases/tag/skill-v2.6.38) |
