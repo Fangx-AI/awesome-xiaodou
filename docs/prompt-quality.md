@@ -24,6 +24,8 @@
 
 ## 先测两条主路径
 
+健身用 `--flow fitness-return-with-new-band-plan-p02 --flow fitness-return-with-new-band-scene-fitness --flow fitness-progress-from-real-sessions` 核对停练后换器材。两份开局在虚构健康成人情境中都给出可控的椅子起坐作为起步。补报后分别记徒手起坐和旧弹力带划船，保留吃力程度和恢复信息，未以次数差断言力量下降。加上原有维持和小幅加量回归，共复核六轮 Codex CLI 回复。 [健身开局](../prompts/life-plans/scenes.md#健身)
+
 日程开局用 `--flow calendar-partial-manual-availability --flow calendar-conflict-only-confirmed-overlaps` 回放。用户只提供下午的忙碌时段时，小豆排除撞期的下午场，把两场晚间演出留待核对。收到晚间一段忙碌和一段明确空闲后，给出可考虑的 20:00 场。另复查了原有重叠、衔接和改期流程。五轮均使用虚构时段和 Codex CLI。 [日程开局](../playbooks/03-calendar-check.md)
 
 2026 年 11 月 29 日，用 `--compare --flow weekly-review-confirmed-time-plan-p30 --flow study-cross-zone-deadlines-plan-p11` 回放两组相同的虚构任务。对照组只收到任务，皇帝组另加载已发布的单项开局，两组都用同一个 Codex CLI 模型。
