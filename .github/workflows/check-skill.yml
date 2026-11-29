@@ -88,6 +88,7 @@ jobs:
             printf 'app_pack=xiaodou-app-starters.zip\n'
             printf 'pilot=%s/%s/blob/%s/docs/field-tests/pilot-s0.md\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
             printf 'seven_day=%s/%s/blob/%s/docs/field-tests/seven-day.md\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
+            printf 'mode_comparison=%s/%s/blob/%s/docs/field-tests/replan-comparison.md\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_SHA"
           } > CANDIDATE.txt
           python -B "$GITHUB_WORKSPACE/scripts/build_trial_starter_guide.py" . --repository "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
           sha256sum xiaodou-skill.zip xiaodou-app-starters.zip xiaodou-start.txt xiaodou-short-start.txt xiaodou-general-short-start.txt xiaodou-pilot-start.txt xiaodou-life-plans.txt life-plans/*.txt STARTERS.tsv STARTERS.md CANDIDATE.txt > SHA256SUMS
@@ -123,14 +124,15 @@ jobs:
           public_repository_readme=$(sed -n 's/^public_repository_readme=//p' CANDIDATE.txt)
           pilot=$(sed -n 's/^pilot=//p' CANDIDATE.txt)
           seven_day=$(sed -n 's/^seven_day=//p' CANDIDATE.txt)
+          mode_comparison=$(sed -n 's/^mode_comparison=//p' CANDIDATE.txt)
           matching=$(awk -F '\t' '$4 == "identical" { total++ } END { print total + 0 }' STARTERS.tsv)
           total=$(awk 'END { print NR - 1 }' STARTERS.tsv)
           {
             printf '## 小豆候选包\n\n'
             printf '[登录 GitHub 后下载本次候选包](%s)\n\n' "$ARTIFACT_URL"
             printf '候选提交 `%s`\n\n' "$GITHUB_SHA"
-            printf '[固定版仓库首页](%s) · [固定版 README 文件](%s) · [七天自选任务](%s) · [真机演练](%s)\n\n' \
-              "$public_repository_readme" "$public_readme" "$seven_day" "$pilot"
+            printf '[固定版仓库首页](%s) · [固定版 README 文件](%s) · [七天自选任务](%s) · [真机演练](%s) · [两种模式对照](%s)\n\n' \
+              "$public_repository_readme" "$public_readme" "$seven_day" "$pilot" "$mode_comparison"
             printf '与公开首页固定版本一致的开局文件为 %s/%s 份。各文件请看包内 `STARTERS.tsv`。\n\n' \
               "$matching" "$total"
             printf 'GitHub 工件 SHA-256 `%s`\n\n' "$ARTIFACT_DIGEST"

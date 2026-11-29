@@ -75,6 +75,19 @@ class CandidateVerificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "candidate starter link does not match"):
             verify(self.directory)
 
+    def test_comparison_guide_is_pinned_to_the_candidate_when_advertised(self):
+        metadata = self.directory / "CANDIDATE.txt"
+        original = metadata.read_text(encoding="utf-8")
+        path = "docs/field-tests/replan-comparison.md"
+        metadata.write_text(original + f"mode_comparison={REPOSITORY}/blob/{self.candidate_commit}/{path}\n", encoding="utf-8")
+        self.write_hashes(EXPECTED)
+        verify(self.directory)
+
+        metadata.write_text(original + f"mode_comparison={REPOSITORY}/blob/main/{path}\n", encoding="utf-8")
+        self.write_hashes(EXPECTED)
+        with self.assertRaisesRegex(ValueError, "mode_comparison"):
+            verify(self.directory)
+
     def test_advertised_app_pack_must_match_its_checksum(self):
         name = "xiaodou-app-starters.zip"
         with (self.directory / "CANDIDATE.txt").open("a", encoding="utf-8") as file:

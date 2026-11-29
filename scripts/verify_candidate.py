@@ -11,6 +11,7 @@ from build_life_plans import GENERAL_SHORT_STARTER, PLAN_FILES, PLAN_PACK, PLAN_
 REPOSITORY = "https://github.com/Fangx-AI/awesome-xiaodou"
 STARTERS = ("xiaodou-start.txt", PLAN_PACK.name, *(f"life-plans/{path.stem}.txt" for path in PLAN_FILES))
 SHORT_STARTER = "xiaodou-short-start.txt"
+MODE_COMPARISON = "docs/field-tests/replan-comparison.md"
 EXPECTED = {"xiaodou-skill.zip", "xiaodou-pilot-start.txt", "CANDIDATE.txt", "STARTERS.tsv", *STARTERS}
 SCENE_STARTERS = tuple(f"life-plans/{path.name}" for path in SCENE_FILES.values())
 PLAN_STARTERS = tuple(f"life-plans/{path.name}" for path in PLAN_STARTER_FILES.values())
@@ -62,6 +63,8 @@ def verify_checkout(directory, fields, statuses, checkout):
                            "--", "README.md", "prompts/").split(b"\0"))
     if b"README.md" not in public_files:
         raise ValueError("the pinned public commit has no README.md")
+    if "mode_comparison" in fields:
+        git("cat-file", "-e", f"{candidate}:{MODE_COMPARISON}")
     for name in (*statuses, "xiaodou-pilot-start.txt"):
         path = f"prompts/{name}"
         content = (directory / name).read_bytes()
@@ -112,6 +115,8 @@ def verify(directory, expected_commit=None, repository=REPOSITORY, *, expected_p
     public_home = f"{repository.rstrip('/')}/tree/{fields['public_readme_commit']}#readme"
     if "public_repository_readme" in fields and fields["public_repository_readme"] != public_home:
         raise ValueError("public_repository_readme must point to the pinned public README commit")
+    if "mode_comparison" in fields and fields["mode_comparison"] != f"{candidate}/{MODE_COMPARISON}":
+        raise ValueError("mode_comparison must point to the pinned candidate commit")
 
     statuses = {}
     with (directory / "STARTERS.tsv").open(encoding="utf-8", newline="") as file:

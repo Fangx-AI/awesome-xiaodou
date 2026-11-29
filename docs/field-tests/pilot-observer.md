@@ -176,7 +176,7 @@ python -X utf8 scripts/pilot_measure.py --cumulative --public-markdown <首批�
 
 先看报告的「同一 App 版本且已筛查对话沿用」。该表仅汇总版本一致、且已核对没有沿用前一轮内容的指标。若在改案才发现沿用，保留此前的首步与追问评分。其他表便于查看单项限制对结果的影响。
 
-除固定的英语演练外，可以按参与者熟悉的场景选择阅读或读书会。首轮开局前确定任务，两组都用同一份。发布汇总时写清用了哪些任务和各自的人数。 [两种改案的固定消息](replan-comparison.md)
+除固定的英语演练外，可以按参与者熟悉的场景选择阅读或读书会。正式试用用构建摘要的「两种模式对照」或候选包 `CANDIDATE.txt` 里的 `mode_comparison`，和皇帝模式开局固定在同一个提交。旧候选包可用候选提交下的同路径。首轮开局前确定任务，两组都用同一份。发布汇总时写清用了哪些任务和各自的人数。 [两种改案的固定消息](replan-comparison.md)
 
 固定案例可以在私有材料中添加 `scenario`。英语填 `pilot-reschedule`，减肥补问填 `monthly-partial-intake`，阅读填 `comparison-reading-threshold`，读书会填 `comparison-event-budget`。恢复评分后，公开汇总只列各场景的参与人数。
 
