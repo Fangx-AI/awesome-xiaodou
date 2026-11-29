@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-11-29 22:26（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46272805801)
+快照扫描时间：2026-11-30 00:26（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46283988408)
 
 ### 快照时的自动定时扫描
 
@@ -20,9 +20,9 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　8 条
+- Google 新闻 · 实测　9 条
 - Google 新闻 · 工作流　2 条
-- Google 新闻 · 社区　3 条
+- Google 新闻 · 社区　4 条
 - Google 新闻 · 知乎与视频社区　15 条
 - Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　3 条
@@ -32,7 +32,7 @@
 
 </details>
 
-最新入列：2026-11-29 19:38（北京时间）
+最新入列：2026-11-30 00:26（北京时间）
 
 ## 上手体验线索
 
@@ -44,6 +44,7 @@
 - 2026-11-24 17:34 · [豆包小豆公测上手惊喜 一键搭建测算工作台](<https://news.google.com/rss/articles/CBMib0FVX3lxTE9UWmhTbzNFWlI5VFZtUjdSUjhHREpmaUVfTFhFSDhxMUxLRTJUam5kWWxWX1Rhbzk1OHhNa3I1SFdyd3pOV19oSWp6bFNCSEdwQnoweG1mUkpTc2Vkal9qWTdQVkZtVzhRTEUyLXlKTQ>) · 微博 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E5%85%AC%E6%B5%8B%E4%B8%8A%E6%89%8B%E6%83%8A%E5%96%9C+%E4%B8%80%E9%94%AE%E6%90%AD%E5%BB%BA%E6%B5%8B%E7%AE%97%E5%B7%A5%E4%BD%9C%E5%8F%B0+%E5%BE%AE%E5%8D%9A>)
 - 2026-11-24 16:35 · [豆包小豆公测体验：随相处变贴心 萌生养老陪伴念头](<https://news.google.com/rss/articles/CBMibEFVX3lxTE9PVVhtNWNHTTJHWENaTExKeTZLU3lfV3hPNTBPcWswbmYtNmktZWszbzhDc20wSVczY0lKeEIxZFdWZDdvNE9ITDVPQVFCLUFKQ2JhbnFpOTdTbVo1N0ladl9kTDlKakdLTTAyWQ>) · 微博 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E5%85%AC%E6%B5%8B%E4%BD%93%E9%AA%8C%EF%BC%9A%E9%9A%8F%E7%9B%B8%E5%A4%84%E5%8F%98%E8%B4%B4%E5%BF%83+%E8%90%8C%E7%94%9F%E5%85%BB%E8%80%81%E9%99%AA%E4%BC%B4%E5%BF%B5%E5%A4%B4+%E5%BE%AE%E5%8D%9A>)
 - 2026-11-24 12:49 · [试用了下豆包的个人 agent 产品，小豆 当前能力还是很有限的，想让他自动帮我总结抖音私信内容和转发的视频还做不到](<https://news.google.com/rss/articles/CBMiZkFVX3lxTE8tZGpPaHJFR0E1VWtDeGltRlhqaFZCelNFcmFJVlZUaXBtZGg5LWh2eHVxb3JtRDlyZk5hczlRamFsR3pZaUlFc3FXSDZpazIzMENhNm1YbVMwcXVHWGJLMTlXM3NEZw>) · X · [搜标题找原文](<https://cn.bing.com/search?q=%E8%AF%95%E7%94%A8%E4%BA%86%E4%B8%8B%E8%B1%86%E5%8C%85%E7%9A%84%E4%B8%AA%E4%BA%BA+agent+%E4%BA%A7%E5%93%81%EF%BC%8C%E5%B0%8F%E8%B1%86+%E5%BD%93%E5%89%8D%E8%83%BD%E5%8A%9B%E8%BF%98%E6%98%AF%E5%BE%88%E6%9C%89%E9%99%90%E7%9A%84%EF%BC%8C%E6%83%B3%E8%AE%A9%E4%BB%96%E8%87%AA%E5%8A%A8%E5%B8%AE%E6%88%91%E6%80%BB%E7%BB%93%E6%8A%96%E9%9F%B3%E7%A7%81%E4%BF%A1%E5%86%85%E5%AE%B9%E5%92%8C%E8%BD%AC%E5%8F%91%E7%9A%84%E8%A7%86%E9%A2%91%E8%BF%98%E5%81%9A%E4%B8%8D%E5%88%B0+X>)
+- 2026-11-24 12:06 · [活动｜新品实测挑战 豆包小豆！](<https://news.google.com/rss/articles/CBMiRkFVX3lxTE42dUZKZktlNWU4MEdkS1JZRlZZenZqYjRxY2hfM2hNc1hLTGNzYXN0VFctbEExUFNzMXVWV2ZWLWV6ME5qQ2c>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E6%B4%BB%E5%8A%A8%EF%BD%9C%E6%96%B0%E5%93%81%E5%AE%9E%E6%B5%8B%E6%8C%91%E6%88%98+%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%EF%BC%81+%E8%A7%82%E7%8C%B9>)
 
 ## GitHub 开源项目线索
 
