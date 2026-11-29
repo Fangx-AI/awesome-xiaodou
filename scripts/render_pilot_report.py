@@ -245,6 +245,13 @@ def render(report):
     ])
     if claimed > date_pending:
         lines.extend([f"共收到 {claimed} 条完成日期待核的回报。日期核实后再更新完成数。", ""])
+    revised = report.get("revised_step_completions", {})
+    if any(revised.values()):
+        lines.extend([
+            f"已核对先约定新标准、再完成的首步中，七天内完成且已到期 {revised['on_time']} 人，"
+            f"到期后完成 {revised['late']} 人，尚未到期但已完成 {revised['window_open']} 人。"
+            "这些人已计入对应的整体结果。", "",
+        ])
     version_changes = report.get("opening_version_changes", {})
     if version_changes.get("observed"):
         lines.extend([

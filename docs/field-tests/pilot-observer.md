@@ -72,6 +72,8 @@ python -B scripts/capture_github_metrics.py --feedback-queue --reviewed-feedback
 
 第一步改过时，核对原定行动、变动原因、新的完成标准、同意时间和实际完成日期。替代行动仍服务于同一目标，并且用户是在执行前同意了可核对的完成标准，才可以按替代行动填 `finished_on`。事后才定下的新标准留给下一次，已做的部分按当时标准保留。换目标时分别记录旧任务进展和新任务开局。七天队列沿用首次启动日期，每人最多计一次。判断不了先约定还是先执行时，保留进展并将 `finished_on` 留空，直到核对到实际结果。
 
+已核实按新标准完成时，可以随 `finished_on` 填 `"revised_step_completion": {"agreed_on": "2026-12-04"}`。约定与完成在同一天时，还需要在这个对象里填 `"same_day_order_verified": true`，依据对话或观察确认先约定、后执行。这个字段只标明已有完成结果采用新标准。公开汇总只报人数，原始对话和当日时刻留在私有观察记录里。
+
 App 试用从工件里的 `seven_day` 开始，记录 `candidate_commit`。把构建摘要「手机可复制的固定开局」或工件 `STARTERS.md` 里的对应链接发给参与者。它直接打开固定提交下的代码块。用 P 编号核对 `STARTERS.tsv`，例如 P23 对应 `life-plans/p23.txt`，填入 `starter`。通用、整包、分类和五份场景开局也可在 `STARTERS.tsv` 取得固定文本链接。固定功能演练使用 `pilot`。
 
 使用首页减肥短开局记 `xiaodou-short-start.txt`，使用通用短开局记 `xiaodou-general-short-start.txt`，展开自填目标的完整版记 `xiaodou-start.txt`。实际使用的版本以固定链接及文本为准。用候选工件核对时，已登记的开局须在该候选的 `STARTERS.tsv` 中。旧候选缺少实际使用的开局时，另记实际版本，沿用原来的个人编号。重复回报原有首步或改案仍更新原观察记录。

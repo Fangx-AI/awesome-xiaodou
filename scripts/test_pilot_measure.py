@@ -736,6 +736,44 @@ class PilotMeasurementTests(unittest.TestCase):
                 {**with_completion, "completion_reported_on": "2026-12-07"},
             ]})
 
+    def test_revised_step_completion_is_part_of_the_existing_finish_count(self):
+        snapshot = {"as_of": "2026-12-10", "cohort": "fixture", "candidate_commit": "a" * 40, "trials": [
+            {"id": "P-0001", "started_on": "2026-12-01", "finished_on": "2026-12-08",
+             "completion_reported_on": "2026-12-09", "revised_step_completion": {"agreed_on": "2026-12-07"}},
+            {"id": "P-0002", "started_on": "2026-12-01", "finished_on": "2026-12-09",
+             "revised_step_completion": {"agreed_on": "2026-12-09", "same_day_order_verified": True}},
+            {"id": "P-0003", "started_on": "2026-12-09", "finished_on": "2026-12-10",
+             "revised_step_completion": {"agreed_on": "2026-12-09"}},
+            {"id": "P-0004", "started_on": "2026-12-01", "finished_on": "2026-12-02"},
+        ]}
+        report = summarize(snapshot)
+        self.assertEqual(report["revised_step_completions"], {"on_time": 1, "late": 1, "window_open": 1})
+        self.assertEqual(report["seven_day_completion"], {"numerator": 2, "denominator": 3, "percent": 66.7})
+        self.assertEqual(report["seven_day_late_reports"], 1)
+        self.assertEqual(summarize_cumulative([snapshot])["unique_completed"], 4)
+        output = render(report)
+        self.assertIn("先约定新标准、再完成的首步中，七天内完成且已到期 1 人", output)
+        self.assertNotIn("2026-12-07", output)
+
+    def test_revised_step_completion_rejects_uncertain_or_impossible_order(self):
+        trial = {"id": "P-0001", "started_on": "2026-12-01", "finished_on": "2026-12-08"}
+        cases = (
+            {"revised_step_completion": {"agreed_on": "2026-12-08"}},
+            {"revised_step_completion": {"agreed_on": "2026-12-08", "same_day_order_verified": False}},
+            {"revised_step_completion": {"agreed_on": "2026-12-08", "same_day_order_verified": 1}},
+            {"revised_step_completion": {"agreed_on": "2026-12-09"}},
+            {"revised_step_completion": {"agreed_on": "2026-11-30"}},
+            {"revised_step_completion": {"agreed_on": "2026-12-07", "same_day_order_verified": True}},
+        )
+        for fields in cases:
+            with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, "revised_step_completion"):
+                summarize({"as_of": "2026-12-09", "trials": [{**trial, **fields}]})
+        del trial["finished_on"]
+        with self.assertRaisesRegex(ValueError, "revised_step_completion"):
+            summarize({"as_of": "2026-12-09", "trials": [
+                {**trial, "revised_step_completion": {"agreed_on": "2026-12-07"}},
+            ]})
+
     def test_claimed_completions_wait_for_a_verified_date_without_disappearing(self):
         claimed = {"id": "P-0001", "started_on": "2026-12-01", "completion_claimed_on": "2026-12-09"}
         missed_window = {**claimed, "id": "P-0002", "no_completion_reported_on": "2026-12-08"}

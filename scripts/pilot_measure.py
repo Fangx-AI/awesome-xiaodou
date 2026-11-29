@@ -493,6 +493,7 @@ def summarize(data):
     seven_day_eligible = finished = reported_incomplete = changes = good_changes = 0
     seven_day_late_reports = pending_seven_day_finished = 0
     completion_claims_pending = seven_day_completion_date_pending = 0
+    revised_step_completions = dict.fromkeys(("on_time", "late", "window_open"), 0)
     outcomes_by_first_action = {
         status: dict.fromkeys(SEVEN_DAY_OUTCOMES, 0)
         for status in ("ready", "not_ready", "unobserved")
@@ -515,7 +516,8 @@ def summarize(data):
     for item in trials:
         check_keys(item, ("id", "channel", "starter", "shared_scene", "platform", "app_version",
                           "started_on", "first_action", "first_action_observation", "finished_on",
-                          "completion_reported_on", "completion_claimed_on", "no_completion_reported_on", "incomplete_progress",
+                          "completion_reported_on", "completion_claimed_on", "revised_step_completion",
+                          "no_completion_reported_on", "incomplete_progress",
                           "first_step_block", "cross_cohort_id_pending", "opening_version_change",
                           "change", "changes", "return"), "trial")
         channel = item.get("channel", "unspecified")
@@ -561,6 +563,19 @@ def summarize(data):
             end = read_day(item["finished_on"], "finished_on")
             if not start <= end <= as_of:
                 raise ValueError("finished_on is outside the observed interval")
+        if "revised_step_completion" in item:
+            revision = item["revised_step_completion"]
+            check_keys(revision, ("agreed_on", "same_day_order_verified"), "revised_step_completion")
+            agreement_day = read_day(revision.get("agreed_on"), "revised_step_completion.agreed_on")
+            if end is None or not start <= agreement_day <= end:
+                raise ValueError("revised_step_completion requires a finish date and an agreement between start and finish")
+            if agreement_day == end:
+                if revision.get("same_day_order_verified") is not True:
+                    raise ValueError("revised_step_completion requires verified agreement before action on the same day")
+            elif "same_day_order_verified" in revision:
+                raise ValueError("revised_step_completion.same_day_order_verified is only used on the same date")
+            phase = "window_open" if not matured else "on_time" if end <= due else "late"
+            revised_step_completions[phase] += 1
         switch_day = None
         if "opening_version_change" in item:
             switch_day, outcome = opening_version_change(item, start, due, end, as_of)
@@ -725,6 +740,7 @@ def summarize(data):
         },
         "seven_day_outcomes_by_first_action": outcomes_by_first_action,
         "seven_day_late_reports": seven_day_late_reports,
+        "revised_step_completions": revised_step_completions,
         "completion_claims_pending": completion_claims_pending,
         "seven_day_completion_date_pending": seven_day_completion_date_pending,
         "seven_day_reported_incomplete": reported_incomplete,
