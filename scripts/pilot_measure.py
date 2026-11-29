@@ -837,9 +837,14 @@ def candidate_evidence(observations, report, directory, *, checkout=None):
         raise ValueError(f"invalid matching S0 record: {exc}") from exc
     evidence_counts = {source: dict.fromkeys(("通过", "未通过", "权限受限", "未测"), 0)
                        for source in REMINDER_TRIGGER_EVIDENCE}
+    reminder_cutoffs = {source: {"not_seen_through": 0, "later_seen": 0}
+                        for source in REMINDER_TRIGGER_EVIDENCE}
     for run in runs:
         for source, counts in evidence_counts.items():
             counts[run["checks"].get(source, "未测")] += 1
+        for source in run.get("reminder_observation", {}).get("not_seen_through", {}):
+            reminder_cutoffs[source]["not_seen_through"] += 1
+            reminder_cutoffs[source]["later_seen"] += run["checks"][source] == "通过"
     return {
         "candidate_commit": verified_commit,
         "cold_read_version_checked": public_readme is not None,
@@ -853,6 +858,7 @@ def candidate_evidence(observations, report, directory, *, checkout=None):
             all(run["checks"][check] == "通过" for check in S0_CORE_FLOW) for run in runs
         ),
         "reminder_evidence": evidence_counts,
+        "reminder_observation_cutoffs": reminder_cutoffs,
     }
 
 

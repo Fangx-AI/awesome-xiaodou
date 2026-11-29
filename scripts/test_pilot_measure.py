@@ -17,7 +17,8 @@ class PilotMeasurementTests(unittest.TestCase):
         rounds = [
             {**run, "checks": {**complete, "reminder_triggered": "未测"}},
             {**run, "checks": {**complete, "opening": "未测", "reminder_execution": "通过",
-                               "reminder_app_notice": "未通过", "reminder_system_notice": "权限受限"}},
+                               "reminder_app_notice": "未通过", "reminder_system_notice": "权限受限"},
+             "reminder_observation": {"not_seen_through": {"reminder_execution": {}, "reminder_app_notice": {}}}},
             {**run, "candidate_commit": "c" * 40, "checks": {**complete, "reminder_system_notice": "通过"}},
         ]
         with patch("pilot_measure.verify", return_value=(candidate, {"xiaodou-start.txt": "different"})) as verify:
@@ -36,6 +37,8 @@ class PilotMeasurementTests(unittest.TestCase):
         self.assertIn("| 任务执行记录 | 1 | 0 | 0 | 1 |", output)
         self.assertIn("| 小豆内消息 | 0 | 1 | 0 | 1 |", output)
         self.assertIn("| 手机系统通知 | 0 | 0 | 1 | 1 |", output)
+        self.assertIn("任务执行记录有 1 轮在各自记录的截止时刻仍未核对到，其中 1 轮后来核对到同一条", output)
+        self.assertIn("小豆内消息有 1 轮在各自记录的截止时刻仍未核对到，其中 0 轮后来核对到同一条", output)
 
     def test_candidate_evidence_does_not_assign_missing_versions_from_the_artifact(self):
         for key, expected in (("trials", "candidate_commit"), ("comparisons", "candidate_commit"),
