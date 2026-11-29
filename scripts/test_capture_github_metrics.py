@@ -53,10 +53,33 @@ class GithubMetricsTests(unittest.TestCase):
         }
         with TemporaryDirectory() as folder:
             path = Path(folder) / "metrics.json"
-            metrics.save(path, old)
+            path.write_text(json.dumps({"repository": metrics.REPOSITORY, "snapshots": {"2026-11-27": old}}), encoding="utf-8")
             metrics.save(path, new)
             snapshots = json.loads(path.read_text(encoding="utf-8"))["snapshots"]
-            self.assertEqual(snapshots, {"2026-11-27": old, "2026-11-28": new})
+            self.assertEqual(snapshots, {"2026-11-27": old, new["observed_at_utc"]: new})
+
+    def test_same_day_release_observations_remain_comparable(self):
+        app, _ = metrics.DOWNLOAD_ASSETS
+        old = {"observed_at_utc": "2026-11-29T03:00:00+00:00", "stars": 2,
+               "traffic": {"views": {"count": 68, "uniques": 31}},
+               "published_releases": {"v1": {"published_at_utc": "2026-11-29T02:55:00Z", "assets": {
+                   app: {"id": 1, "download_count": 0},
+               }}}}
+        latest = {**old, "observed_at_utc": "2026-11-29T08:00:00+00:00",
+                  "published_releases": {"v1": {"published_at_utc": "2026-11-29T02:55:00Z", "assets": {
+                      app: {"id": 1, "download_count": 2},
+                  }}}}
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "metrics.json"
+            metrics.save(path, latest)
+            metrics.save(path, old)
+            metrics.save(path, latest)
+            history = metrics.read_history(path)
+        self.assertEqual(len(history["snapshots"]), 2)
+        summary = metrics.summarize(history)
+        self.assertEqual(summary["previous_observed_at_utc"], old["observed_at_utc"])
+        self.assertEqual(summary["zip_downloads"][0]["download_change"], 2)
+        self.assertIsNone(metrics.summarize(history, date(2026, 11, 28))["previous_observed_at_utc"])
 
     def test_summary_compares_only_matching_asset_ids(self):
         app, skill = metrics.DOWNLOAD_ASSETS

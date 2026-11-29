@@ -69,8 +69,8 @@ def read_history(path):
 def save(path, observation):
     history = read_history(path) if path.exists() else {"repository": REPOSITORY, "snapshots": {}}
 
-    day = observation["observed_at_utc"][:10]
-    history["snapshots"][day] = observation
+    observed_at = observation["observed_at_utc"]
+    history["snapshots"][observed_at] = observation
     path.parent.mkdir(parents=True, exist_ok=True)
     out = NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False)
     partial = Path(out.name)
@@ -81,19 +81,22 @@ def save(path, observation):
         partial.replace(path)
     finally:
         partial.unlink(missing_ok=True)
-    return day
+    return observed_at
 
 
 def summarize(history, compare_from=None):
-    dates = sorted(history["snapshots"])
-    if not dates:
+    by_time = {datetime.fromisoformat(row["observed_at_utc"]): row for row in history["snapshots"].values()}
+    times = sorted(by_time)
+    if not times:
         raise ValueError("No GitHub observations have been saved")
-    latest = history["snapshots"][dates[-1]]
-    baseline_days = dates[:-1]
+    latest = by_time[times[-1]]
+    baseline_times = times[:-1]
     if compare_from is not None:
-        cutoff = compare_from.isoformat()
-        baseline_days = [day for day in baseline_days if day <= cutoff]
-    prior = history["snapshots"][baseline_days[-1]] if baseline_days else None
+        baseline_times = [
+            observed_at for observed_at in baseline_times
+            if observed_at.astimezone(timezone.utc).date() <= compare_from
+        ]
+    prior = by_time[baseline_times[-1]] if baseline_times else None
     traffic = latest["traffic"]
     view = traffic["views"]
     clone = traffic.get("clones")
@@ -152,13 +155,13 @@ def main():
             print(json.dumps(summarize(read_history(args.history), args.compare_from), ensure_ascii=False, indent=2))
             return
         observation = capture()
-        day = save(args.history, observation)
+        observed_at = save(args.history, observation)
     except subprocess.CalledProcessError as exc:
         parser.exit(2, f"GitHub API request failed for {exc.cmd[-1]} (exit {exc.returncode}). History unchanged.\n")
     except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as exc:
         parser.exit(2, f"Metrics could not be saved ({type(exc).__name__}).\n")
 
-    print(f"{day} UTC | {observation['stars']} stars | "
+    print(f"{observed_at} | {observation['stars']} stars | "
           f"{observation['traffic']['views']['uniques']} unique repository visitors in the traffic window")
 
 
