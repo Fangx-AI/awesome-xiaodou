@@ -2,19 +2,25 @@
 
 **把日常交给小豆**
 
-减肥计划总卡在第一周？在**小豆独立 App**，你是皇上，小豆扮演明代**三省六部**，帮你把计划排进日常。
+减肥计划总卡在第一周？在**小豆独立 App**里，你说「朕想减肥」，小豆就用**明代朝堂风格的三省六部**帮你把计划排进日常。
 
-**中书省问情况，门下省退回行不通的方案，尚书省派六部交付。** 条件变了就带着进度改案。设提醒、发消息由你确认。 [看改案示例](#朕要减肥) · [看三省六部分工](#三省六部怎么帮忙)
+**中书省**先问你的情况，**门下省**退回排不进去的安排，**尚书省**交给**六部**排出首周和第一步。
+
+**周二已经做完，周六没空了？** 小豆照样记下周二的进度，只改周六那一项。 [看完整改案示例](#朕要减肥) · [看三省六部分工](#三省六部怎么帮忙)
 
 ## 一句话在小豆里开始
 
-选一件想办的事，点代码块右上角复制全文，到**小豆独立 App** 的新对话一次发出。
+已开通**小豆独立 App**？先选一个目标，复制对应的完整开局，粘贴到小豆的新对话发出。想用自己的情况，改最后一行「我的目标」。
 
-**选目标**　[减肥](prompts/life-plans/scenes.md#减肥) · [健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [查看全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
+**[从减肥计划开始](prompts/life-plans/scenes.md#减肥)**
 
-发出后，情况没说清，小豆先问会影响安排的问题。情况够了，就给你一份计划和今天可以开始的一步。
+[健身](prompts/life-plans/scenes.md#健身) · [自律阅读](prompts/life-plans/scenes.md#自律阅读) · [学英语](prompts/life-plans/scenes.md#学英语) · [留学](prompts/life-plans/scenes.md#留学) · [全部 30 个计划](skills/xiaodou-skill/references/life-plans/README.md#选一个你想做的计划)
 
-**还没开通小豆？** [下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办) · [发送卡住了](docs/install.md#开通或发送卡住了)
+点开后，按代码块右上角的复制按钮。手机上找不到按钮时，点该场景的「打开纯文本」。 [复制遇到问题](docs/install.md#开通或发送卡住了)
+
+设提醒、发消息这类操作，先看预览，由你确认。
+
+**还没开通小豆？** [下载独立 App](docs/install.md#下载和开通) · [没有邀请码](docs/install.md#没有邀请码怎么办)
 
 <details>
 <summary><strong>自填目标 · 展开并复制开局</strong></summary>
@@ -102,8 +108,6 @@
 [打开纯文本复制](prompts/xiaodou-start.txt) · [完整版皇帝模式](prompts/emperor-simulator.md) · [使用方法](docs/install.md)
 
 </details>
-
-<img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
 
 ## 朕要减肥
 
@@ -209,6 +213,8 @@
 已有签的话，把签号和诗句一起贴给小豆。碰到号和诗句对不上时，礼部先指出哪里不一致，等你选定再继续。 [关帝百签](https://zh.wikisource.org/zh-hant/關聖帝君靈籤) · [随机抽签和排盘说明](skills/xiaodou-skill/references/divination.md)
 
 ## 三省六部怎么帮忙
+
+<img src="assets/xiaodou-imperial-court.jpg" width="620" alt="明代朝堂风格插画，殿前案上陈放奏折、卷轴和朱印">
 
 一句话能办的，小豆直接办。目标跨几天、撞了时间或牵涉预算时，三省先走一轮，尚书省再按需要找对应的部。想看方案怎么定的，就说「展开朝议」。
 
