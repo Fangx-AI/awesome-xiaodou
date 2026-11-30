@@ -8,12 +8,12 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-11-30 09:16（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46333883772)
+快照扫描时间：2026-11-30 10:08（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46338996026)
 
 ### 快照时的自动定时扫描
 
-近 24 小时 GitHub 登记了 4 次定时运行，其中 3 次成功。配置排程为每 15 分钟一次。
-最近一次定时运行在 2026-11-30 09:16（北京时间），状态为尚未完成（in_progress）。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46333883772)
+近 24 小时 GitHub 登记了 4 次定时运行，其中 4 次成功。配置排程为每 15 分钟一次。
+最近一次定时运行在 2026-11-30 09:16（北京时间），状态为成功。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46333883772)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -21,18 +21,18 @@
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
 - Google 新闻 · 实测　9 条
-- Google 新闻 · 工作流　3 条
-- Google 新闻 · 社区　4 条
+- Google 新闻 · 工作流　4 条
+- Google 新闻 · 社区　5 条
 - Google 新闻 · 知乎与视频社区　16 条
 - Google 新闻 · 抖音与公众号　1 条
-- Bing 新闻　3 条
+- Bing 新闻　4 条
 - GitHub · 仓库搜索　2 条
 - 华尔街见闻　0 条
 - IT之家　0 条
 
 </details>
 
-最新入列：2026-11-30 09:16（北京时间）
+最新入列：2026-11-30 10:08（北京时间）
 
 ## 上手体验线索
 
@@ -53,6 +53,7 @@
 
 ## 其他公开线索
 
+- 2026-11-29 17:02 · [豆包App以「小豆」为核心抓手 深度激活4.19亿月活用户价值](<https://news.google.com/rss/articles/CBMiU0FVX3lxTFBhbjFtbVNtWTRpOEJ2bVdMOHhGd1NwdXc0UFp5WXZDd3VhM0IzcHJpdnBnQXlRQnJQdXNSSVY0dDhNZDFRTkl6a2UwT1hBdXhOZDBz>) · 36Kr · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85App%E4%BB%A5%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E4%B8%BA%E6%A0%B8%E5%BF%83%E6%8A%93%E6%89%8B+%E6%B7%B1%E5%BA%A6%E6%BF%80%E6%B4%BB4.19%E4%BA%BF%E6%9C%88%E6%B4%BB%E7%94%A8%E6%88%B7%E4%BB%B7%E5%80%BC+36Kr>)
 - 2026-11-29 17:02 · [豆包App要用「小豆」深度激活4.19亿月活用户](<https://news.google.com/rss/articles/CBMiTkFVX3lxTE9fRGlUOHZTeDVHUlQweER1QVJUUm1JRFZlbUtZejdrbHQwaVJKR2pGM3hfS1RVNjdrU0lVZ1JRQXUzTy1vTDJ0Qm5pajFYQQ>) · 36Kr · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85App%E8%A6%81%E7%94%A8%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E6%B7%B1%E5%BA%A6%E6%BF%80%E6%B4%BB4.19%E4%BA%BF%E6%9C%88%E6%B4%BB%E7%94%A8%E6%88%B7+36Kr>)
 - 2026-11-27 18:35 · [小豆单飞出道，为啥不和“豆包姐姐”挤在一个App？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBZzFrQ1lWcnZ2dVpwR2tsc2xNMFlOX0l3bDVURzJRaEdZVTB2OHhRWWFpcXlGZ3ZzeTF3cE1IMkx5S3pQTGZ0UkRFUjBoa2ZwRm8wMDhHVHFrLWt2>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E5%8D%95%E9%A3%9E%E5%87%BA%E9%81%93%EF%BC%8C%E4%B8%BA%E5%95%A5%E4%B8%8D%E5%92%8C%E2%80%9C%E8%B1%86%E5%8C%85%E5%A7%90%E5%A7%90%E2%80%9D%E6%8C%A4%E5%9C%A8%E4%B8%80%E4%B8%AAApp%EF%BC%9F+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-27 17:26 · [继Meta「Muse」后，字节「小豆」也来了！个人智能体竞赛再升温！](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE93NTFTaE90ZWN5NENabUJDSnNIUHNjNHVram80LUNILXR1T2pxd2dRSk42TU90U2RGSmpWTmgwQ2Y5SVd1NnVvZlVZRk5COHp3X1FnZmVYb2ZiTm9D>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%BB%A7Meta%E3%80%8CMuse%E3%80%8D%E5%90%8E%EF%BC%8C%E5%AD%97%E8%8A%82%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E4%B9%9F%E6%9D%A5%E4%BA%86%EF%BC%81%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E7%AB%9E%E8%B5%9B%E5%86%8D%E5%8D%87%E6%B8%A9%EF%BC%81+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
