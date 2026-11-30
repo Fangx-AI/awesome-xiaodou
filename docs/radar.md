@@ -8,11 +8,11 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-01 02:13（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46481845624)
+快照扫描时间：2026-12-01 03:13（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46492785416)
 
 ### 快照时的自动定时扫描
 
-近 24 小时 GitHub 登记了 3 次定时运行，其中 3 次成功。配置排程为每 15 分钟一次。
+近 24 小时 GitHub 登记了 2 次定时运行，其中 2 次成功。配置排程为每 15 分钟一次。
 最近一次定时运行在 2026-11-30 17:58（北京时间），状态为成功。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46395621059)
 
 <details>
@@ -20,12 +20,12 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　8 条
-- Google 新闻 · 工作流　3 条
+- Google 新闻 · 实测　9 条
+- Google 新闻 · 工作流　5 条
 - Google 新闻 · 社区　8 条
-- Google 新闻 · 知乎与视频社区　17 条
+- Google 新闻 · 知乎与视频社区　18 条
 - Google 新闻 · 抖音与公众号　1 条
-- Bing 新闻　5 条
+- Bing 新闻　4 条
 - GitHub · 仓库搜索　2 条
 - 华尔街见闻　0 条
 - IT之家　0 条
