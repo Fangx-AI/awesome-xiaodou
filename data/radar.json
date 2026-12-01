@@ -32,6 +32,14 @@
     "publisher": "GitHub · 仓库搜索"
   },
   {
+    "title": "小豆 - 用文字或语音交代日常事务，让个人助理主动提醒并持续跟进",
+    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBZcXl0QXE1OUxlS0I2UjhlanJWZjJ2bVV0RkVvS2NTVi1DQ0dIOHprZmNhTjBPSGZ5MG5DazdGYk9mbkJObjRVb1ZWRQ",
+    "published": "2026-11-28T02:45+08:00",
+    "first_seen": "2026-12-01T13:20+08:00",
+    "feed": "Google 新闻 · 社区",
+    "publisher": "观猹"
+  },
+  {
     "title": "小豆单飞出道，为啥不和“豆包姐姐”挤在一个App？",
     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBZzFrQ1lWcnZ2dVpwR2tsc2xNMFlOX0l3bDVURzJRaEdZVTB2OHhRWWFpcXlGZ3ZzeTF3cE1IMkx5S3pQTGZ0UkRFUjBoa2ZwRm8wMDhHVHFrLWt2",
     "published": "2026-11-27T18:35+08:00",
@@ -118,6 +126,14 @@
     "first_seen": "2026-11-30T02:26+08:00",
     "feed": "Google 新闻 · 知乎与视频社区",
     "publisher": "Bilibili"
+  },
+  {
+    "title": "小豆App来了，下一个会是AI native的豆包手机吗？",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5DeXNCNmY0Y3ZJWUFteVh5LVItZmIzbVhrS0o3NXcwYUQwTzM5aERBR0pCdklZNHo5VXlSZFNJVDFNMDhTbWpQOU0zc3lXbXZ1Z0F6alRtMlFtenFf",
+    "published": "2026-11-25T16:20+08:00",
+    "first_seen": "2026-12-01T13:20+08:00",
+    "feed": "Google 新闻 · 知乎与视频社区",
+    "publisher": "知乎专栏"
   },
   {
     "title": "😮卧槽，所以国产版 Personal Agent「小豆」到底值不值得冲？ 新的一手评测来了。这个说小豆自带云端 Linux 电脑 + 继承豆包长期记忆，还挺打动我的。帮大家梳理下这篇我觉得最炸的 4 个实测玩法： 1️⃣ 真能替你打电话订座 支持境内餐厅、酒店、咖啡店等生活商家",
@@ -246,21 +262,5 @@
     "first_seen": "2026-11-25T10:31+08:00",
     "feed": "Google 新闻 · 社区",
     "publisher": "微博"
-  },
-  {
-    "title": "试用了下豆包的个人 agent 产品，小豆 当前能力还是很有限的，想让他自动帮我总结抖音私信内容和转发的视频还做不到",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8tZGpPaHJFR0E1VWtDeGltRlhqaFZCelNFcmFJVlZUaXBtZGg5LWh2eHVxb3JtRDlyZk5hczlRamFsR3pZaUlFc3FXSDZpazIzMENhNm1YbVMwcXVHWGJLMTlXM3NEZw",
-    "published": "2026-11-24T12:49+08:00",
-    "first_seen": "2026-11-28T15:19+08:00",
-    "feed": "Google 新闻 · 知乎与视频社区",
-    "publisher": "X"
-  },
-  {
-    "title": "小豆 - 用文字或语音交代日常事务，让个人助理主动提醒并持续跟进",
-    "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBZcXl0QXE1OUxlS0I2UjhlanJWZjJ2bVV0RkVvS2NTVi1DQ0dIOHprZmNhTjBPSGZ5MG5DazdGYk9mbkJObjRVb1ZWRQ",
-    "published": "2026-11-24T12:45+08:00",
-    "first_seen": "2026-11-25T10:30+08:00",
-    "feed": "Google 新闻 · 社区",
-    "publisher": "观猹"
   }
 ]
