@@ -8,12 +8,12 @@
 
 生成快照时读到 8/9 个检索入口。
 
-快照扫描时间：2026-12-01 15:44（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46600857429)
+快照扫描时间：2026-12-01 19:58（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46641499279)
 
 ### 快照时的自动定时扫描
 
-近 24 小时 GitHub 登记了 2 次定时运行，其中 2 次成功。配置排程为每 15 分钟一次。
-最近一次定时运行在 2026-12-01 07:19（北京时间），状态为成功。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46535633780)
+近 24 小时 GitHub 登记了 2 次定时运行，其中 1 次成功。配置排程为每 15 分钟一次。
+最近一次定时运行在 2026-12-01 19:58（北京时间），状态为尚未完成（in_progress）。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46641499279)
 
 生成快照时未读到：Bing 新闻。
 
@@ -23,12 +23,12 @@
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
 - Google 新闻 · 实测　8 条
-- Google 新闻 · 工作流　3 条
+- Google 新闻 · 工作流　4 条
 - Google 新闻 · 社区　6 条
-- Google 新闻 · 知乎与视频社区　16 条
+- Google 新闻 · 知乎与视频社区　21 条
 - Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　未读到
-- GitHub · 仓库搜索　2 条
+- GitHub · 仓库搜索　1 条
 - 华尔街见闻　0 条
 - IT之家　0 条
 
@@ -47,8 +47,6 @@
 - 2026-11-25 03:55 · [实测豆包「小豆」：让它给海底捞打电话订座，聊得比我还溜](<https://x.com/finalbsd/status/2125438163762192857>) · X
 - 2026-11-25 02:00 · [豆包小豆入门教程：从 0 到 1 保姆级手册](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFA2R1l6bVBlSUpvSFItN2ExR1R2MXNBQVFXRXNjSEk2MlZqLWd3ZFRLOUtCcldiaHRVWUliMlFkZl9PSVA4R2ZxS0FINmozTEd6SzhaenI4VlBqOU9v>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B%EF%BC%9A%E4%BB%8E+0+%E5%88%B0+1+%E4%BF%9D%E5%A7%86%E7%BA%A7%E6%89%8B%E5%86%8C+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-24 22:22 · [一手实测小豆个人 AI 助理，字节豆包出品](<https://news.google.com/rss/articles/CBMiRkFVX3lxTE81eHJ4WFJCYjlRenBPdUMtbGR1R05ON0hhalFzLS1Oc3NBTk9tNVJIc3pHNzJsRUdadF9xc1lDdFJwekt6Rmc>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E4%B8%80%E6%89%8B%E5%AE%9E%E6%B5%8B%E5%B0%8F%E8%B1%86%E4%B8%AA%E4%BA%BA+AI+%E5%8A%A9%E7%90%86%EF%BC%8C%E5%AD%97%E8%8A%82%E8%B1%86%E5%8C%85%E5%87%BA%E5%93%81+%E8%A7%82%E7%8C%B9>)
-- 2026-11-24 17:34 · [豆包小豆公测上手惊喜 一键搭建测算工作台](<https://news.google.com/rss/articles/CBMib0FVX3lxTE9UWmhTbzNFWlI5VFZtUjdSUjhHREpmaUVfTFhFSDhxMUxLRTJUam5kWWxWX1Rhbzk1OHhNa3I1SFdyd3pOV19oSWp6bFNCSEdwQnoweG1mUkpTc2Vkal9qWTdQVkZtVzhRTEUyLXlKTQ>) · 微博 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E5%85%AC%E6%B5%8B%E4%B8%8A%E6%89%8B%E6%83%8A%E5%96%9C+%E4%B8%80%E9%94%AE%E6%90%AD%E5%BB%BA%E6%B5%8B%E7%AE%97%E5%B7%A5%E4%BD%9C%E5%8F%B0+%E5%BE%AE%E5%8D%9A>)
-- 2026-11-24 16:35 · [豆包小豆公测体验：随相处变贴心 萌生养老陪伴念头](<https://news.google.com/rss/articles/CBMibEFVX3lxTE9PVVhtNWNHTTJHWENaTExKeTZLU3lfV3hPNTBPcWswbmYtNmktZWszbzhDc20wSVczY0lKeEIxZFdWZDdvNE9ITDVPQVFCLUFKQ2JhbnFpOTdTbVo1N0ladl9kTDlKakdLTTAyWQ>) · 微博 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E5%85%AC%E6%B5%8B%E4%BD%93%E9%AA%8C%EF%BC%9A%E9%9A%8F%E7%9B%B8%E5%A4%84%E5%8F%98%E8%B4%B4%E5%BF%83+%E8%90%8C%E7%94%9F%E5%85%BB%E8%80%81%E9%99%AA%E4%BC%B4%E5%BF%B5%E5%A4%B4+%E5%BE%AE%E5%8D%9A>)
 
 ## GitHub 开源项目线索
 
@@ -70,9 +68,8 @@
 - 2026-11-25 15:06 · [😮卧槽，所以国产版 Personal Agent「小豆」到底值不值得冲？ 新的一手评测来了。这个说小豆自带云端 Linux 电脑 + 继承豆包长期记忆，还挺打动我的。帮大家梳理下这篇我觉得最炸的 4 个实测玩法： 1️⃣ 真能替你打电话订座 支持境内餐厅、酒店、咖啡店等生活商家](<https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TRTdtazN6QlpMa0p3bzNkQ01QbDhlRnZYUHpCUzcteXZ2S1V1bWQ5SG9lMkpWSDJZdE5xOWRndXhWUVV2dk1YNTVibGdYS3U0QkdWeG80bmgzY1g2cHk2Nlpn>) · X · [搜标题找原文](<https://cn.bing.com/search?q=%F0%9F%98%AE%E5%8D%A7%E6%A7%BD%EF%BC%8C%E6%89%80%E4%BB%A5%E5%9B%BD%E4%BA%A7%E7%89%88+Personal+Agent%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E5%88%B0%E5%BA%95%E5%80%BC%E4%B8%8D%E5%80%BC%E5%BE%97%E5%86%B2%EF%BC%9F+%E6%96%B0%E7%9A%84%E4%B8%80%E6%89%8B%E8%AF%84%E6%B5%8B%E6%9D%A5%E4%BA%86%E3%80%82%E8%BF%99%E4%B8%AA%E8%AF%B4%E5%B0%8F%E8%B1%86%E8%87%AA%E5%B8%A6%E4%BA%91%E7%AB%AF+Linux+%E7%94%B5%E8%84%91+%2B+%E7%BB%A7%E6%89%BF%E8%B1%86%E5%8C%85%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%8C%E8%BF%98%E6%8C%BA%E6%89%93%E5%8A%A8%E6%88%91%E7%9A%84%E3%80%82%E5%B8%AE%E5%A4%A7%E5%AE%B6%E6%A2%B3%E7%90%86%E4%B8%8B%E8%BF%99+X>)
 - 2026-11-25 14:56 · [生态先于模型，小豆揭开字节Personal Agent路线](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBwQUdpUkNMSmh0akR3UDlJSHV1cWc3N3luYVYzQjZMSG5VMnFFLXRhR1pPaU1idVVEOWp2NWx0QU9Mb1BjX3FTYUtZdW1ZcktVZlh4V1NtNGpQeXRQ>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%94%9F%E6%80%81%E5%85%88%E4%BA%8E%E6%A8%A1%E5%9E%8B%EF%BC%8C%E5%B0%8F%E8%B1%86%E6%8F%AD%E5%BC%80%E5%AD%97%E8%8A%82Personal+Agent%E8%B7%AF%E7%BA%BF+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-25 14:42 · [小豆个人助理初体验，说几点感受](<https://news.google.com/rss/articles/CBMiRkFVX3lxTE14VVVHd2FFTmdBeTE1TGlWTUw0dkRLcVhOMkpHcDdCdjBtTmFzYmxfbW5YWjdTb3NzVU1FNEN6Vjh3X3RiNEE>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E5%88%9D%E4%BD%93%E9%AA%8C%EF%BC%8C%E8%AF%B4%E5%87%A0%E7%82%B9%E6%84%9F%E5%8F%97+%E8%A7%82%E7%8C%B9>)
+- 2026-11-25 09:36 · [TCL空调率先适配豆包旗下“小豆”AI助理，已深度布局三大主流AI平台](<https://news.google.com/rss/articles/CBMibkFVX3lxTE5aRnRmc1JLdmdZSGZXcWtwZlFVb0FkUnlxNHR5LUx0Z3NPWFNieEIwQ2phWXR1eW5xam43a0RfdExxa3VLejM3NndpZWE2aDNsWW9GaWF0Ni0tRlEwYjdFVS1OX3hGVVBRMnZDRFJR>) · 中华网 · [搜标题找原文](<https://cn.bing.com/search?q=TCL%E7%A9%BA%E8%B0%83%E7%8E%87%E5%85%88%E9%80%82%E9%85%8D%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9DAI%E5%8A%A9%E7%90%86%EF%BC%8C%E5%B7%B2%E6%B7%B1%E5%BA%A6%E5%B8%83%E5%B1%80%E4%B8%89%E5%A4%A7%E4%B8%BB%E6%B5%81AI%E5%B9%B3%E5%8F%B0+%E4%B8%AD%E5%8D%8E%E7%BD%91>)
 - 2026-11-25 08:53 · [试完了一下豆包小豆，可能小豆的最大对手是自己。 逐条分析： 初始化就让链接各类 app 与数据我认为不是很好的策略，因为用户没用过是不会轻易点链接的，而且渐进式推进更合理。 国内确实没办法做到大一统的 agen，毕竟生态割裂，但是字节基本上已经能够打通](<https://news.google.com/rss/articles/CBMiXkFVX3lxTE1Lal9lNEE3SkRLd2VPb2lORENSYVRMZkstSVVyYjZTMjh2U1FGNWV3bE1FLUJiOUpZelNleFdiaTdmZnJrWWwyVTRLa0pveEgwTFJVTmxWMm9aUXZ2cFE>) · X · [搜标题找原文](<https://cn.bing.com/search?q=%E8%AF%95%E5%AE%8C%E4%BA%86%E4%B8%80%E4%B8%8B%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%EF%BC%8C%E5%8F%AF%E8%83%BD%E5%B0%8F%E8%B1%86%E7%9A%84%E6%9C%80%E5%A4%A7%E5%AF%B9%E6%89%8B%E6%98%AF%E8%87%AA%E5%B7%B1%E3%80%82+%E9%80%90%E6%9D%A1%E5%88%86%E6%9E%90%EF%BC%9A+%E5%88%9D%E5%A7%8B%E5%8C%96%E5%B0%B1%E8%AE%A9%E9%93%BE%E6%8E%A5%E5%90%84%E7%B1%BB+app+%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%88%91%E8%AE%A4%E4%B8%BA%E4%B8%8D%E6%98%AF%E5%BE%88%E5%A5%BD%E7%9A%84%E7%AD%96%E7%95%A5%EF%BC%8C%E5%9B%A0%E4%B8%BA%E7%94%A8%E6%88%B7%E6%B2%A1%E7%94%A8%E8%BF%87%E6%98%AF%E4%B8%8D%E4%BC%9A%E8%BD%BB%E6%98%93%E7%82%B9%E9%93%BE%E6%8E%A5%E7%9A%84%EF%BC%8C%E8%80%8C%E4%B8%94%E6%B8%90%E8%BF%9B%E5%BC%8F%E6%8E%A8%E8%BF%9B%E6%9B%B4%E5%90%88%E7%90%86%E3%80%82+%E5%9B%BD%E5%86%85%E7%A1%AE+X>)
 - 2026-11-25 00:08 · [早报｜黄仁勋复职后首开全员大会致歉/豆包推出AI个人助理「小豆」/华为鸿蒙终端突破1亿台](<https://www.ifanr.com/1691400>) · Bing 新闻
 - 2026-11-24 20:34 · [豆包旗下 AI 个人助理“小豆”入门指南（附我个人邀请码和申请链接）](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hcWRpZ3I1MHNJZldneVdkVXEzdkFkX1hsWU45WV8tcGtSWFNXZUtrQS13Y0xnNGEzSmVhQmZaX3BRSmd0YlN0UEhFbTVYd1B4ZlZWQ0QtczluME9w>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B+AI+%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9D%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97%EF%BC%88%E9%99%84%E6%88%91%E4%B8%AA%E4%BA%BA%E9%82%80%E8%AF%B7%E7%A0%81%E5%92%8C%E7%94%B3%E8%AF%B7%E9%93%BE%E6%8E%A5%EF%BC%89+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
-- 2026-11-24 17:42 · [用户期待豆包小豆的日程管理能力 助力打理繁杂时间](<https://news.google.com/rss/articles/CBMib0FVX3lxTFA2bVJ4c2NiOUY2Uk9YYzFyZ3Fwb3p1dTJVR0xoZkRMT2NKSkVaZXVvajhTQ3ZWQ2JtdDFTZ3JQelgxRTRSbHVoTXk3VkpOQkZJS2l0NVFzdi04OEtvNTBFbnVqLUFaUkdNZjU5UDQxcw>) · 微博 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%94%A8%E6%88%B7%E6%9C%9F%E5%BE%85%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E7%9A%84%E6%97%A5%E7%A8%8B%E7%AE%A1%E7%90%86%E8%83%BD%E5%8A%9B+%E5%8A%A9%E5%8A%9B%E6%89%93%E7%90%86%E7%B9%81%E6%9D%82%E6%97%B6%E9%97%B4+%E5%BE%AE%E5%8D%9A>)
-- 2026-11-24 17:23 · [TCL空调率先适配豆包旗下“小豆”AI助理，已深度布局三大主流AI平台](<https://news.google.com/rss/articles/CBMijAFBVV95cUxQWFBONW5wVGN4Si1WQWQ5S3FRNEhMbldiWjllLUZ1YVhSRUdKUHF6SGp4NmpyRFpyZkx3bjZjOXRPVWZJa1J3YXlLYl9GLTlFY0ZzZlZhYmJ6b2Z4Ni03TUptQVREaUJjb19fYnJrQ3FCR1BPdmtxRTVNODhDTW92RFJNandjdllfSWlXUw>) · Sohu · [搜标题找原文](<https://cn.bing.com/search?q=TCL%E7%A9%BA%E8%B0%83%E7%8E%87%E5%85%88%E9%80%82%E9%85%8D%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9DAI%E5%8A%A9%E7%90%86%EF%BC%8C%E5%B7%B2%E6%B7%B1%E5%BA%A6%E5%B8%83%E5%B1%80%E4%B8%89%E5%A4%A7%E4%B8%BB%E6%B5%81AI%E5%B9%B3%E5%8F%B0+Sohu>)
 
