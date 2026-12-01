@@ -1,7 +1,7 @@
 {
   "apple": {
     "check": "success",
-    "observed_on": "2026-12-01",
+    "observed_on": "2026-12-02",
     "listing": {
       "version": "15.9.0",
       "minimum_ios": "15.0",
@@ -10,7 +10,7 @@
   },
   "xiaomi": {
     "check": "success",
-    "observed_on": "2026-12-01",
+    "observed_on": "2026-12-02",
     "listing": {
       "version": "16.0.0",
       "download_maintenance": true,
@@ -19,21 +19,21 @@
   },
   "hk": {
     "check": "success",
-    "observed_on": "2026-12-01",
+    "observed_on": "2026-12-02",
     "listing": {
       "listed": false
     }
   },
   "tw": {
     "check": "success",
-    "observed_on": "2026-12-01",
+    "observed_on": "2026-12-02",
     "listing": {
       "listed": false
     }
   },
   "us": {
     "check": "success",
-    "observed_on": "2026-12-01",
+    "observed_on": "2026-12-02",
     "listing": {
       "listed": false
     }
