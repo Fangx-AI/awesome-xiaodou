@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-01 13:20（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46582181628)
+快照扫描时间：2026-12-01 14:20（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46589658802)
 
 ### 快照时的自动定时扫描
 
@@ -21,9 +21,9 @@
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
 - Google 新闻 · 实测　7 条
-- Google 新闻 · 工作流　3 条
-- Google 新闻 · 社区　7 条
-- Google 新闻 · 知乎与视频社区　17 条
+- Google 新闻 · 工作流　4 条
+- Google 新闻 · 社区　6 条
+- Google 新闻 · 知乎与视频社区　20 条
 - Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　4 条
 - GitHub · 仓库搜索　2 条
@@ -73,6 +73,4 @@
 - 2026-11-24 20:34 · [豆包旗下 AI 个人助理“小豆”入门指南（附我个人邀请码和申请链接）](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE1hcWRpZ3I1MHNJZldneVdkVXEzdkFkX1hsWU45WV8tcGtSWFNXZUtrQS13Y0xnNGEzSmVhQmZaX3BRSmd0YlN0UEhFbTVYd1B4ZlZWQ0QtczluME9w>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B+AI+%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9D%E5%85%A5%E9%97%A8%E6%8C%87%E5%8D%97%EF%BC%88%E9%99%84%E6%88%91%E4%B8%AA%E4%BA%BA%E9%82%80%E8%AF%B7%E7%A0%81%E5%92%8C%E7%94%B3%E8%AF%B7%E9%93%BE%E6%8E%A5%EF%BC%89+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-24 17:42 · [用户期待豆包小豆的日程管理能力 助力打理繁杂时间](<https://news.google.com/rss/articles/CBMib0FVX3lxTFA2bVJ4c2NiOUY2Uk9YYzFyZ3Fwb3p1dTJVR0xoZkRMT2NKSkVaZXVvajhTQ3ZWQ2JtdDFTZ3JQelgxRTRSbHVoTXk3VkpOQkZJS2l0NVFzdi04OEtvNTBFbnVqLUFaUkdNZjU5UDQxcw>) · 微博 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%94%A8%E6%88%B7%E6%9C%9F%E5%BE%85%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E7%9A%84%E6%97%A5%E7%A8%8B%E7%AE%A1%E7%90%86%E8%83%BD%E5%8A%9B+%E5%8A%A9%E5%8A%9B%E6%89%93%E7%90%86%E7%B9%81%E6%9D%82%E6%97%B6%E9%97%B4+%E5%BE%AE%E5%8D%9A>)
 - 2026-11-24 17:23 · [TCL空调率先适配豆包旗下“小豆”AI助理，已深度布局三大主流AI平台](<https://news.google.com/rss/articles/CBMijAFBVV95cUxQWFBONW5wVGN4Si1WQWQ5S3FRNEhMbldiWjllLUZ1YVhSRUdKUHF6SGp4NmpyRFpyZkx3bjZjOXRPVWZJa1J3YXlLYl9GLTlFY0ZzZlZhYmJ6b2Z4Ni03TUptQVREaUJjb19fYnJrQ3FCR1BPdmtxRTVNODhDTW92RFJNandjdllfSWlXUw>) · Sohu · [搜标题找原文](<https://cn.bing.com/search?q=TCL%E7%A9%BA%E8%B0%83%E7%8E%87%E5%85%88%E9%80%82%E9%85%8D%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9DAI%E5%8A%A9%E7%90%86%EF%BC%8C%E5%B7%B2%E6%B7%B1%E5%BA%A6%E5%B8%83%E5%B1%80%E4%B8%89%E5%A4%A7%E4%B8%BB%E6%B5%81AI%E5%B9%B3%E5%8F%B0+Sohu>)
-- 2026-11-24 14:05 · [字节旗下 AI 个人助手, 小豆登场\! 详细评测来了 (附邀请码攻略)](<https://news.google.com/rss/articles/CBMiRkFVX3lxTE1CQm1lVE5NM1plLTg5VUxSaHhHUmV2cmQtd3ZPaV9nWGl0eHJTbUptSWpQdU40UGREZEJUdTFHTzNKMWU4Rnc>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%AD%97%E8%8A%82%E6%97%97%E4%B8%8B+AI+%E4%B8%AA%E4%BA%BA%E5%8A%A9%E6%89%8B%2C+%E5%B0%8F%E8%B1%86%E7%99%BB%E5%9C%BA%21+%E8%AF%A6%E7%BB%86%E8%AF%84%E6%B5%8B%E6%9D%A5%E4%BA%86+%28%E9%99%84%E9%82%80%E8%AF%B7%E7%A0%81%E6%94%BB%E7%95%A5%29+%E8%A7%82%E7%8C%B9>)
-- 2026-11-24 13:46 · [豆包旗下AI个人助理产品小豆需邀请码 可下载了解](<https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRVzltRlYxaUpWbHNTWllQMGpyaUsyMHhJMDZqWllSRUFtX0tqT0ZMd09aSnROVkZNRktiSWFoay0yYVNDQ1ZodjRmOWxMMXpkS1BaTHJ3>) · 微博 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8BAI%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E4%BA%A7%E5%93%81%E5%B0%8F%E8%B1%86%E9%9C%80%E9%82%80%E8%AF%B7%E7%A0%81+%E5%8F%AF%E4%B8%8B%E8%BD%BD%E4%BA%86%E8%A7%A3+%E5%BE%AE%E5%8D%9A>)
 
