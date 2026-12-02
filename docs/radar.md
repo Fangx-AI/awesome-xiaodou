@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-02 12:40（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46811527757)
+快照扫描时间：2026-12-02 13:40（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46818799377)
 
 ### 快照时的自动定时扫描
 
@@ -20,10 +20,10 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　5 条
+- Google 新闻 · 实测　6 条
 - Google 新闻 · 工作流　5 条
 - Google 新闻 · 社区　5 条
-- Google 新闻 · 知乎与视频社区　12 条
+- Google 新闻 · 知乎与视频社区　16 条
 - Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　4 条
 - GitHub · 仓库搜索　2 条
@@ -32,7 +32,7 @@
 
 </details>
 
-最新入列：2026-12-02 09:34（北京时间）
+最新入列：2026-12-02 13:40（北京时间）
 
 ## 上手体验线索
 
@@ -40,11 +40,12 @@
 - 2026-11-27 07:32 · [豆包刚发布的「小豆」，我替你先用了：0 基础从安装到上手，一篇讲清](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE9TYTNIX3FGVXZ2OHZnRTA1RFp6VWVjTVpXYllncncxaGc3eWdjSFRGMHh2al9sQk43S1Z3SDVPb2hEbVY1RDJfSVgzcnE4b3lWUnowM0poZV9ORTY3>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%88%9A%E5%8F%91%E5%B8%83%E7%9A%84%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%EF%BC%8C%E6%88%91%E6%9B%BF%E4%BD%A0%E5%85%88%E7%94%A8%E4%BA%86%EF%BC%9A0+%E5%9F%BA%E7%A1%80%E4%BB%8E%E5%AE%89%E8%A3%85%E5%88%B0%E4%B8%8A%E6%89%8B%EF%BC%8C%E4%B8%80%E7%AF%87%E8%AE%B2%E6%B8%85+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-26 18:01 · [体验小豆App：支持主动AI，豆包迎来进化？](<https://news.google.com/rss/articles/CBMiYEFVX3lxTE4yVHRFZVBJdlNYNnFTNDlqV2NCQzJ1RmFDaWY3M1V2TG1PemthUC1VT1h0RTVGTHZ5dHVVX2FFQ2U1czhqM182aUVzdzZDMVBQUEN5eTRZUURzX2VKSGU1VA>) · Jiemian.com · [搜标题找原文](<https://cn.bing.com/search?q=%E4%BD%93%E9%AA%8C%E5%B0%8F%E8%B1%86App%EF%BC%9A%E6%94%AF%E6%8C%81%E4%B8%BB%E5%8A%A8AI%EF%BC%8C%E8%B1%86%E5%8C%85%E8%BF%8E%E6%9D%A5%E8%BF%9B%E5%8C%96%EF%BC%9F+Jiemian.com>)
 - 2026-11-26 01:10 · [小豆上手体验：AI 个人助理能帮我们做什么？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBjbDlTMzV5ZmRzUXNsR09mVE9mYVRORWV6eTl1N2laTXYzVnpOWlg1c3Iya1RhcEx6ZnVZdTZXa0VSaldiaU93ZGZfdTNPcEhJY0dFNksxS3dCVEg3>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E4%B8%8A%E6%89%8B%E4%BD%93%E9%AA%8C%EF%BC%9AAI+%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E8%83%BD%E5%B8%AE%E6%88%91%E4%BB%AC%E5%81%9A%E4%BB%80%E4%B9%88%EF%BC%9F+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
+- 2026-11-25 23:06 · [豆包新助理「小豆」深度实测\_哔哩哔哩](<https://news.google.com/rss/articles/CBMiVEFVX3lxTE1PakxaNXY3YmNQRG91VmE1ZXZibi1XZmlNNzhBbnFGYkpFdHZFNUFFLWJEU05kb2FGaGd2YlgteENxbE50ZTdldk5TdGh0S0U2MGJnTA>) · Bilibili · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E6%96%B0%E5%8A%A9%E7%90%86%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E6%B7%B1%E5%BA%A6%E5%AE%9E%E6%B5%8B_%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9+Bilibili>)
 - 2026-11-25 19:29 · [豆包旗下个人agent「小豆」公测，我内测上手实录｜国内AI下一波要来了？\_哔哩哔哩](<https://news.google.com/rss/articles/CBMiVEFVX3lxTE02NmhrQ0cwQ0FNS3NQQ3FQVkVacWlpQndVWERueWx6X1huU1NUUWVXX2Z4M21yZDdXNHNmUUVrRThjWlFVOUNFR2hLcEI4WnhFQkNpTA>) · Bilibili · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B%E4%B8%AA%E4%BA%BAagent%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E5%85%AC%E6%B5%8B%EF%BC%8C%E6%88%91%E5%86%85%E6%B5%8B%E4%B8%8A%E6%89%8B%E5%AE%9E%E5%BD%95%EF%BD%9C%E5%9B%BD%E5%86%85AI%E4%B8%8B%E4%B8%80%E6%B3%A2%E8%A6%81%E6%9D%A5%E4%BA%86%EF%BC%9F_%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9+Bilibili>)
 
 ## GitHub 开源项目线索
 
-- 2026-12-02 11:42 · [keaimiao1988/xiaodou-keaimiao-nodeloc-wiki](<https://github.com/keaimiao1988/xiaodou-keaimiao-nodeloc-wiki>) · GitHub · 仓库搜索
+- 2026-12-02 12:53 · [keaimiao1988/xiaodou-keaimiao-nodeloc-wiki](<https://github.com/keaimiao1988/xiaodou-keaimiao-nodeloc-wiki>) · GitHub · 仓库搜索
 - 2026-11-28 12:28 · [JasonShenn/DouBao-XiaoDou-Tesla](<https://github.com/JasonShenn/DouBao-XiaoDou-Tesla>) · GitHub · 仓库搜索
 
 ## 其他公开线索
