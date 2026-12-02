@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-02 14:40（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46826507298)
+快照扫描时间：2026-12-02 15:40（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46834617511)
 
 ### 快照时的自动定时扫描
 
@@ -20,10 +20,10 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　6 条
+- Google 新闻 · 实测　5 条
 - Google 新闻 · 工作流　5 条
-- Google 新闻 · 社区　5 条
-- Google 新闻 · 知乎与视频社区　12 条
+- Google 新闻 · 社区　4 条
+- Google 新闻 · 知乎与视频社区　10 条
 - Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　4 条
 - GitHub · 仓库搜索　2 条
@@ -61,7 +61,4 @@
 - 2026-11-26 10:45 · [豆包的小豆找出了 5 处缺图，可项目早就做完了](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE9rOHg5TUlUSnQ2NVc0TDhJODA3R0Z6Z1IwV1BmWlFCem9YdTAtQkZPS3pMcXRtOVFyOUFxQk1LZGl0c2dtUG54QTVPcnpDY3M2WThNOTRsSk94cG5r>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E7%9A%84%E5%B0%8F%E8%B1%86%E6%89%BE%E5%87%BA%E4%BA%86+5+%E5%A4%84%E7%BC%BA%E5%9B%BE%EF%BC%8C%E5%8F%AF%E9%A1%B9%E7%9B%AE%E6%97%A9%E5%B0%B1%E5%81%9A%E5%AE%8C%E4%BA%86+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-25 21:41 · [现身！官宣！GPT-6 Astra医疗版现身定价页，SWE-2.1提速10倍，豆包小豆开测，微信10万小程序参战 \| AI日报11.25](<https://news.google.com/rss/articles/CBMiXkFVX3lxTFA5UDc4UFJhaDBPV21jc25mMFlZQW5jaGtuVjFncXNEQ3JTSFV5aTJvSmtPSWJwOFN3NzBRUVVONXRHNzZqLXJDQ0tPWDNHV1MyQ0RYZXJEMTdrNkU3V3c>) · Bilibili · [搜标题找原文](<https://cn.bing.com/search?q=%E7%8E%B0%E8%BA%AB%EF%BC%81%E5%AE%98%E5%AE%A3%EF%BC%81GPT-6+Astra%E5%8C%BB%E7%96%97%E7%89%88%E7%8E%B0%E8%BA%AB%E5%AE%9A%E4%BB%B7%E9%A1%B5%EF%BC%8CSWE-2.1%E6%8F%90%E9%80%9F10%E5%80%8D%EF%BC%8C%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E5%BC%80%E6%B5%8B%EF%BC%8C%E5%BE%AE%E4%BF%A110%E4%B8%87%E5%B0%8F%E7%A8%8B%E5%BA%8F%E5%8F%82%E6%88%98+%7C+AI%E6%97%A5%E6%8A%A511.25+Bilibili>)
 - 2026-11-25 16:20 · [小豆App来了，下一个会是AI native的豆包手机吗？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE5DeXNCNmY0Y3ZJWUFteVh5LVItZmIzbVhrS0o3NXcwYUQwTzM5aERBR0pCdklZNHo5VXlSZFNJVDFNMDhTbWpQOU0zc3lXbXZ1Z0F6alRtMlFtenFf>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86App%E6%9D%A5%E4%BA%86%EF%BC%8C%E4%B8%8B%E4%B8%80%E4%B8%AA%E4%BC%9A%E6%98%AFAI+native%E7%9A%84%E8%B1%86%E5%8C%85%E6%89%8B%E6%9C%BA%E5%90%97%EF%BC%9F+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
-- 2026-11-25 15:06 · [😮卧槽，所以国产版 Personal Agent「小豆」到底值不值得冲？ 新的一手评测来了。这个说小豆自带云端 Linux 电脑 + 继承豆包长期记忆，还挺打动我的。帮大家梳理下这篇我觉得最炸的 4 个实测玩法： 1️⃣ 真能替你打电话订座 支持境内餐厅、酒店、咖啡店等生活商家](<https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TRTdtazN6QlpMa0p3bzNkQ01QbDhlRnZYUHpCUzcteXZ2S1V1bWQ5SG9lMkpWSDJZdE5xOWRndXhWUVV2dk1YNTVibGdYS3U0QkdWeG80bmgzY1g2cHk2Nlpn>) · X · [搜标题找原文](<https://cn.bing.com/search?q=%F0%9F%98%AE%E5%8D%A7%E6%A7%BD%EF%BC%8C%E6%89%80%E4%BB%A5%E5%9B%BD%E4%BA%A7%E7%89%88+Personal+Agent%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E5%88%B0%E5%BA%95%E5%80%BC%E4%B8%8D%E5%80%BC%E5%BE%97%E5%86%B2%EF%BC%9F+%E6%96%B0%E7%9A%84%E4%B8%80%E6%89%8B%E8%AF%84%E6%B5%8B%E6%9D%A5%E4%BA%86%E3%80%82%E8%BF%99%E4%B8%AA%E8%AF%B4%E5%B0%8F%E8%B1%86%E8%87%AA%E5%B8%A6%E4%BA%91%E7%AB%AF+Linux+%E7%94%B5%E8%84%91+%2B+%E7%BB%A7%E6%89%BF%E8%B1%86%E5%8C%85%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%8C%E8%BF%98%E6%8C%BA%E6%89%93%E5%8A%A8%E6%88%91%E7%9A%84%E3%80%82%E5%B8%AE%E5%A4%A7%E5%AE%B6%E6%A2%B3%E7%90%86%E4%B8%8B%E8%BF%99+X>)
-- 2026-11-25 14:56 · [生态先于模型，小豆揭开字节Personal Agent路线](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBwQUdpUkNMSmh0akR3UDlJSHV1cWc3N3luYVYzQjZMSG5VMnFFLXRhR1pPaU1idVVEOWp2NWx0QU9Mb1BjX3FTYUtZdW1ZcktVZlh4V1NtNGpQeXRQ>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%94%9F%E6%80%81%E5%85%88%E4%BA%8E%E6%A8%A1%E5%9E%8B%EF%BC%8C%E5%B0%8F%E8%B1%86%E6%8F%AD%E5%BC%80%E5%AD%97%E8%8A%82Personal+Agent%E8%B7%AF%E7%BA%BF+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
-- 2026-11-25 14:42 · [小豆个人助理初体验，说几点感受](<https://news.google.com/rss/articles/CBMiRkFVX3lxTE14VVVHd2FFTmdBeTE1TGlWTUw0dkRLcVhOMkpHcDdCdjBtTmFzYmxfbW5YWjdTb3NzVU1FNEN6Vjh3X3RiNEE>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E5%88%9D%E4%BD%93%E9%AA%8C%EF%BC%8C%E8%AF%B4%E5%87%A0%E7%82%B9%E6%84%9F%E5%8F%97+%E8%A7%82%E7%8C%B9>)
 
