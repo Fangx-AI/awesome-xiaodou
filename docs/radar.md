@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-02 16:40（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46843516166)
+快照扫描时间：2026-12-02 17:37（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46852770046)
 
 ### 快照时的自动定时扫描
 
@@ -20,10 +20,10 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　4 条
-- Google 新闻 · 工作流　5 条
+- Google 新闻 · 实测　5 条
+- Google 新闻 · 工作流　6 条
 - Google 新闻 · 社区　4 条
-- Google 新闻 · 知乎与视频社区　11 条
+- Google 新闻 · 知乎与视频社区　9 条
 - Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　3 条
 - GitHub · 仓库搜索　2 条
@@ -32,10 +32,11 @@
 
 </details>
 
-最新入列：2026-12-02 16:40（北京时间）
+最新入列：2026-12-02 17:37（北京时间）
 
 ## 上手体验线索
 
+- 2026-12-02 16:18 · [实测豆包小豆：背靠抖音和飞书，能替用户办多少事？](<https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOENDWkRZeW1FZndSQUszMmhGT0g3ZUVTU3Fac2E0VHl4a3luVHZJTDgzdXdlM3B6LWFaUUkxM3llWlZ6aWFlYVlhNGhnX0FUTjVnTkZ2cElkLXE1UFFqQmZEcktQMzM4TlA3Z3JvUHVCTHhpRVlGcTdmOXpPS0F2T2NlSHpqV0ND>) · Sohu · [搜标题找原文](<https://cn.bing.com/search?q=%E5%AE%9E%E6%B5%8B%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%EF%BC%9A%E8%83%8C%E9%9D%A0%E6%8A%96%E9%9F%B3%E5%92%8C%E9%A3%9E%E4%B9%A6%EF%BC%8C%E8%83%BD%E6%9B%BF%E7%94%A8%E6%88%B7%E5%8A%9E%E5%A4%9A%E5%B0%91%E4%BA%8B%EF%BC%9F+Sohu>)
 - 2026-11-29 20:33 · [ZPedia｜实测「小豆」：不再抢占屏幕时长，字节要用 Personal Agent 重构注意力入口](<https://news.google.com/rss/articles/CBMiVkFVX3lxTFBybUlyUWRaZzQ2RmEtVGc1ektCbTA1RXlIT3dUNHh6dE5ONUREVFFST2J0dWhIcjFzSDY0bXE5OFVLVFdIazluWnZMbEVwZWZfZWJWak1B>) · 腾讯新闻 · [搜标题找原文](<https://cn.bing.com/search?q=ZPedia%EF%BD%9C%E5%AE%9E%E6%B5%8B%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%EF%BC%9A%E4%B8%8D%E5%86%8D%E6%8A%A2%E5%8D%A0%E5%B1%8F%E5%B9%95%E6%97%B6%E9%95%BF%EF%BC%8C%E5%AD%97%E8%8A%82%E8%A6%81%E7%94%A8+Personal+Agent+%E9%87%8D%E6%9E%84%E6%B3%A8%E6%84%8F%E5%8A%9B%E5%85%A5%E5%8F%A3+%E8%85%BE%E8%AE%AF%E6%96%B0%E9%97%BB>)
 - 2026-11-27 15:50 · [豆包小豆实测｜四款国产个人 Agent 大 PK，谁真能替我办事？\_哔哩哔哩](<https://news.google.com/rss/articles/CBMiVkFVX3lxTE83Z1NMVFpOYUNxTjYybU4xUEd1RDlPblNIaGlhQTFTMm13WDhSd2NuQ0hSQWFYeTVScE4wNnFLajA0TWFkNUxhZnJPV3hkZ2dFamwycVd3>) · Bilibili · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E5%AE%9E%E6%B5%8B%EF%BD%9C%E5%9B%9B%E6%AC%BE%E5%9B%BD%E4%BA%A7%E4%B8%AA%E4%BA%BA+Agent+%E5%A4%A7+PK%EF%BC%8C%E8%B0%81%E7%9C%9F%E8%83%BD%E6%9B%BF%E6%88%91%E5%8A%9E%E4%BA%8B%EF%BC%9F_%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9+Bilibili>)
 - 2026-11-27 07:32 · [豆包刚发布的「小豆」，我替你先用了：0 基础从安装到上手，一篇讲清](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE9TYTNIX3FGVXZ2OHZnRTA1RFp6VWVjTVpXYllncncxaGc3eWdjSFRGMHh2al9sQk43S1Z3SDVPb2hEbVY1RDJfSVgzcnE4b3lWUnowM0poZV9ORTY3>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%88%9A%E5%8F%91%E5%B8%83%E7%9A%84%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%EF%BC%8C%E6%88%91%E6%9B%BF%E4%BD%A0%E5%85%88%E7%94%A8%E4%BA%86%EF%BC%9A0+%E5%9F%BA%E7%A1%80%E4%BB%8E%E5%AE%89%E8%A3%85%E5%88%B0%E4%B8%8A%E6%89%8B%EF%BC%8C%E4%B8%80%E7%AF%87%E8%AE%B2%E6%B8%85+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
