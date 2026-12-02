@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-02 08:33（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46779923411)
+快照扫描时间：2026-12-02 09:34（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46788258846)
 
 ### 快照时的自动定时扫描
 
@@ -23,16 +23,16 @@
 - Google 新闻 · 实测　5 条
 - Google 新闻 · 工作流　5 条
 - Google 新闻 · 社区　5 条
-- Google 新闻 · 知乎与视频社区　14 条
+- Google 新闻 · 知乎与视频社区　16 条
 - Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　4 条
-- GitHub · 仓库搜索　1 条
+- GitHub · 仓库搜索　2 条
 - 华尔街见闻　0 条
 - IT之家　0 条
 
 </details>
 
-最新入列：2026-12-01 13:20（北京时间）
+最新入列：2026-12-02 09:34（北京时间）
 
 ## 上手体验线索
 
@@ -46,6 +46,7 @@
 
 ## GitHub 开源项目线索
 
+- 2026-12-02 09:27 · [keaimiao1988/xiaodou-keaimiao-nodeloc-wiki](<https://github.com/keaimiao1988/xiaodou-keaimiao-nodeloc-wiki>) · GitHub · 仓库搜索
 - 2026-11-28 12:28 · [JasonShenn/DouBao-XiaoDou-Tesla](<https://github.com/JasonShenn/DouBao-XiaoDou-Tesla>) · GitHub · 仓库搜索
 
 ## 其他公开线索
@@ -65,5 +66,4 @@
 - 2026-11-25 14:56 · [生态先于模型，小豆揭开字节Personal Agent路线](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBwQUdpUkNMSmh0akR3UDlJSHV1cWc3N3luYVYzQjZMSG5VMnFFLXRhR1pPaU1idVVEOWp2NWx0QU9Mb1BjX3FTYUtZdW1ZcktVZlh4V1NtNGpQeXRQ>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%94%9F%E6%80%81%E5%85%88%E4%BA%8E%E6%A8%A1%E5%9E%8B%EF%BC%8C%E5%B0%8F%E8%B1%86%E6%8F%AD%E5%BC%80%E5%AD%97%E8%8A%82Personal+Agent%E8%B7%AF%E7%BA%BF+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-25 14:42 · [小豆个人助理初体验，说几点感受](<https://news.google.com/rss/articles/CBMiRkFVX3lxTE14VVVHd2FFTmdBeTE1TGlWTUw0dkRLcVhOMkpHcDdCdjBtTmFzYmxfbW5YWjdTb3NzVU1FNEN6Vjh3X3RiNEE>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E5%88%9D%E4%BD%93%E9%AA%8C%EF%BC%8C%E8%AF%B4%E5%87%A0%E7%82%B9%E6%84%9F%E5%8F%97+%E8%A7%82%E7%8C%B9>)
 - 2026-11-25 09:36 · [TCL空调率先适配豆包旗下“小豆”AI助理，已深度布局三大主流AI平台](<https://news.google.com/rss/articles/CBMibkFVX3lxTE5aRnRmc1JLdmdZSGZXcWtwZlFVb0FkUnlxNHR5LUx0Z3NPWFNieEIwQ2phWXR1eW5xam43a0RfdExxa3VLejM3NndpZWE2aDNsWW9GaWF0Ni0tRlEwYjdFVS1OX3hGVVBRMnZDRFJR>) · 中华网 · [搜标题找原文](<https://cn.bing.com/search?q=TCL%E7%A9%BA%E8%B0%83%E7%8E%87%E5%85%88%E9%80%82%E9%85%8D%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9DAI%E5%8A%A9%E7%90%86%EF%BC%8C%E5%B7%B2%E6%B7%B1%E5%BA%A6%E5%B8%83%E5%B1%80%E4%B8%89%E5%A4%A7%E4%B8%BB%E6%B5%81AI%E5%B9%B3%E5%8F%B0+%E4%B8%AD%E5%8D%8E%E7%BD%91>)
-- 2026-11-25 08:53 · [试完了一下豆包小豆，可能小豆的最大对手是自己。 逐条分析： 初始化就让链接各类 app 与数据我认为不是很好的策略，因为用户没用过是不会轻易点链接的，而且渐进式推进更合理。 国内确实没办法做到大一统的 agen，毕竟生态割裂，但是字节基本上已经能够打通](<https://news.google.com/rss/articles/CBMiXkFVX3lxTE1Lal9lNEE3SkRLd2VPb2lORENSYVRMZkstSVVyYjZTMjh2U1FGNWV3bE1FLUJiOUpZelNleFdiaTdmZnJrWWwyVTRLa0pveEgwTFJVTmxWMm9aUXZ2cFE>) · X · [搜标题找原文](<https://cn.bing.com/search?q=%E8%AF%95%E5%AE%8C%E4%BA%86%E4%B8%80%E4%B8%8B%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%EF%BC%8C%E5%8F%AF%E8%83%BD%E5%B0%8F%E8%B1%86%E7%9A%84%E6%9C%80%E5%A4%A7%E5%AF%B9%E6%89%8B%E6%98%AF%E8%87%AA%E5%B7%B1%E3%80%82+%E9%80%90%E6%9D%A1%E5%88%86%E6%9E%90%EF%BC%9A+%E5%88%9D%E5%A7%8B%E5%8C%96%E5%B0%B1%E8%AE%A9%E9%93%BE%E6%8E%A5%E5%90%84%E7%B1%BB+app+%E4%B8%8E%E6%95%B0%E6%8D%AE%E6%88%91%E8%AE%A4%E4%B8%BA%E4%B8%8D%E6%98%AF%E5%BE%88%E5%A5%BD%E7%9A%84%E7%AD%96%E7%95%A5%EF%BC%8C%E5%9B%A0%E4%B8%BA%E7%94%A8%E6%88%B7%E6%B2%A1%E7%94%A8%E8%BF%87%E6%98%AF%E4%B8%8D%E4%BC%9A%E8%BD%BB%E6%98%93%E7%82%B9%E9%93%BE%E6%8E%A5%E7%9A%84%EF%BC%8C%E8%80%8C%E4%B8%94%E6%B8%90%E8%BF%9B%E5%BC%8F%E6%8E%A8%E8%BF%9B%E6%9B%B4%E5%90%88%E7%90%86%E3%80%82+%E5%9B%BD%E5%86%85%E7%A1%AE+X>)
 

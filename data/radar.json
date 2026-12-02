@@ -1,5 +1,13 @@
 [
   {
+    "title": "keaimiao1988/xiaodou-keaimiao-nodeloc-wiki",
+    "url": "https://github.com/keaimiao1988/xiaodou-keaimiao-nodeloc-wiki",
+    "published": "2026-12-02T09:27+08:00",
+    "first_seen": "2026-12-02T09:34+08:00",
+    "feed": "GitHub · 仓库搜索",
+    "publisher": "GitHub · 仓库搜索"
+  },
+  {
     "title": "ZPedia｜实测「小豆」：不再抢占屏幕时长，字节要用 Personal Agent 重构注意力入口",
     "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBybUlyUWRaZzQ2RmEtVGc1ektCbTA1RXlIT3dUNHh6dE5ONUREVFFST2J0dWhIcjFzSDY0bXE5OFVLVFdIazluWnZMbEVwZWZfZWJWak1B",
     "published": "2026-11-29T20:33+08:00",
@@ -182,13 +190,5 @@
     "first_seen": "2026-11-25T10:29+08:00",
     "feed": "Google 新闻 · 实测",
     "publisher": "中华网"
-  },
-  {
-    "title": "试完了一下豆包小豆，可能小豆的最大对手是自己。 逐条分析： 初始化就让链接各类 app 与数据我认为不是很好的策略，因为用户没用过是不会轻易点链接的，而且渐进式推进更合理。 国内确实没办法做到大一统的 agen，毕竟生态割裂，但是字节基本上已经能够打通",
-    "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1Lal9lNEE3SkRLd2VPb2lORENSYVRMZkstSVVyYjZTMjh2U1FGNWV3bE1FLUJiOUpZelNleFdiaTdmZnJrWWwyVTRLa0pveEgwTFJVTmxWMm9aUXZ2cFE",
-    "published": "2026-11-25T08:53+08:00",
-    "first_seen": "2026-11-28T15:19+08:00",
-    "feed": "Google 新闻 · 知乎与视频社区",
-    "publisher": "X"
   }
 ]
