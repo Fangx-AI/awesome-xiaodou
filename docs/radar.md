@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-02 23:45（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46918389366)
+快照扫描时间：2026-12-03 00:45（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46928338070)
 
 ### 快照时的自动定时扫描
 
@@ -20,8 +20,8 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　5 条
-- Google 新闻 · 工作流　5 条
+- Google 新闻 · 实测　6 条
+- Google 新闻 · 工作流　6 条
 - Google 新闻 · 社区　4 条
 - Google 新闻 · 知乎与视频社区　6 条
 - Google 新闻 · 抖音与公众号　1 条
@@ -32,7 +32,7 @@
 
 </details>
 
-最新入列：2026-12-02 17:37（北京时间）
+最新入列：2026-12-03 00:45（北京时间）
 
 ## 上手体验线索
 
@@ -50,6 +50,7 @@
 
 ## 其他公开线索
 
+- 2026-11-30 15:31 · [个人智能体第一场硬仗打响：带着「记忆」办事，字节“小豆”撕开新战局](<https://news.google.com/rss/articles/CBMiY0FVX3lxTE10S2FLeklnNVZ5a2syRmNzNHc2aFkwZ1FZSlRQb3Jia0pHT0FUZG0yVmVydHpVQUc5Nl9zRmd4dTVRQ0E1bEQ4WTdBWUVnRHFrMVZIdFgxQ2lFa1VSRFM4NjR2aw>) · 潮起网 · [搜标题找原文](<https://cn.bing.com/search?q=%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E7%AC%AC%E4%B8%80%E5%9C%BA%E7%A1%AC%E4%BB%97%E6%89%93%E5%93%8D%EF%BC%9A%E5%B8%A6%E7%9D%80%E3%80%8C%E8%AE%B0%E5%BF%86%E3%80%8D%E5%8A%9E%E4%BA%8B%EF%BC%8C%E5%AD%97%E8%8A%82%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9D%E6%92%95%E5%BC%80%E6%96%B0%E6%88%98%E5%B1%80+%E6%BD%AE%E8%B5%B7%E7%BD%91>)
 - 2026-11-29 17:02 · [豆包App以「小豆」为核心抓手 深度激活4.19亿月活用户价值](<https://news.google.com/rss/articles/CBMiU0FVX3lxTFBhbjFtbVNtWTRpOEJ2bVdMOHhGd1NwdXc0UFp5WXZDd3VhM0IzcHJpdnBnQXlRQnJQdXNSSVY0dDhNZDFRTkl6a2UwT1hBdXhOZDBz>) · 36Kr · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85App%E4%BB%A5%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E4%B8%BA%E6%A0%B8%E5%BF%83%E6%8A%93%E6%89%8B+%E6%B7%B1%E5%BA%A6%E6%BF%80%E6%B4%BB4.19%E4%BA%BF%E6%9C%88%E6%B4%BB%E7%94%A8%E6%88%B7%E4%BB%B7%E5%80%BC+36Kr>)
 - 2026-11-29 17:02 · [豆包App要用「小豆」深度激活4.19亿月活用户](<https://news.google.com/rss/articles/CBMiTkFVX3lxTE9fRGlUOHZTeDVHUlQweER1QVJUUm1JRFZlbUtZejdrbHQwaVJKR2pGM3hfS1RVNjdrU0lVZ1JRQXUzTy1vTDJ0Qm5pajFYQQ>) · 36Kr · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85App%E8%A6%81%E7%94%A8%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E6%B7%B1%E5%BA%A6%E6%BF%80%E6%B4%BB4.19%E4%BA%BF%E6%9C%88%E6%B4%BB%E7%94%A8%E6%88%B7+36Kr>)
 - 2026-11-28 02:45 · [小豆 - 用文字或语音交代日常事务，让个人助理主动提醒并持续跟进](<https://news.google.com/rss/articles/CBMiS0FVX3lxTFBZcXl0QXE1OUxlS0I2UjhlanJWZjJ2bVV0RkVvS2NTVi1DQ0dIOHprZmNhTjBPSGZ5MG5DazdGYk9mbkJObjRVb1ZWRQ>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86+-+%E7%94%A8%E6%96%87%E5%AD%97%E6%88%96%E8%AF%AD%E9%9F%B3%E4%BA%A4%E4%BB%A3%E6%97%A5%E5%B8%B8%E4%BA%8B%E5%8A%A1%EF%BC%8C%E8%AE%A9%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E4%B8%BB%E5%8A%A8%E6%8F%90%E9%86%92%E5%B9%B6%E6%8C%81%E7%BB%AD%E8%B7%9F%E8%BF%9B+%E8%A7%82%E7%8C%B9>)
