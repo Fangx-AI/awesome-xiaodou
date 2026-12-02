@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-02 09:34（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46788258846)
+快照扫描时间：2026-12-02 10:41（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/46796964375)
 
 ### 快照时的自动定时扫描
 
@@ -20,10 +20,10 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　5 条
+- Google 新闻 · 实测　6 条
 - Google 新闻 · 工作流　5 条
 - Google 新闻 · 社区　5 条
-- Google 新闻 · 知乎与视频社区　16 条
+- Google 新闻 · 知乎与视频社区　13 条
 - Google 新闻 · 抖音与公众号　1 条
 - Bing 新闻　4 条
 - GitHub · 仓库搜索　2 条
@@ -46,7 +46,7 @@
 
 ## GitHub 开源项目线索
 
-- 2026-12-02 09:27 · [keaimiao1988/xiaodou-keaimiao-nodeloc-wiki](<https://github.com/keaimiao1988/xiaodou-keaimiao-nodeloc-wiki>) · GitHub · 仓库搜索
+- 2026-12-02 10:15 · [keaimiao1988/xiaodou-keaimiao-nodeloc-wiki](<https://github.com/keaimiao1988/xiaodou-keaimiao-nodeloc-wiki>) · GitHub · 仓库搜索
 - 2026-11-28 12:28 · [JasonShenn/DouBao-XiaoDou-Tesla](<https://github.com/JasonShenn/DouBao-XiaoDou-Tesla>) · GitHub · 仓库搜索
 
 ## 其他公开线索
@@ -65,5 +65,4 @@
 - 2026-11-25 15:06 · [😮卧槽，所以国产版 Personal Agent「小豆」到底值不值得冲？ 新的一手评测来了。这个说小豆自带云端 Linux 电脑 + 继承豆包长期记忆，还挺打动我的。帮大家梳理下这篇我觉得最炸的 4 个实测玩法： 1️⃣ 真能替你打电话订座 支持境内餐厅、酒店、咖啡店等生活商家](<https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TRTdtazN6QlpMa0p3bzNkQ01QbDhlRnZYUHpCUzcteXZ2S1V1bWQ5SG9lMkpWSDJZdE5xOWRndXhWUVV2dk1YNTVibGdYS3U0QkdWeG80bmgzY1g2cHk2Nlpn>) · X · [搜标题找原文](<https://cn.bing.com/search?q=%F0%9F%98%AE%E5%8D%A7%E6%A7%BD%EF%BC%8C%E6%89%80%E4%BB%A5%E5%9B%BD%E4%BA%A7%E7%89%88+Personal+Agent%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E5%88%B0%E5%BA%95%E5%80%BC%E4%B8%8D%E5%80%BC%E5%BE%97%E5%86%B2%EF%BC%9F+%E6%96%B0%E7%9A%84%E4%B8%80%E6%89%8B%E8%AF%84%E6%B5%8B%E6%9D%A5%E4%BA%86%E3%80%82%E8%BF%99%E4%B8%AA%E8%AF%B4%E5%B0%8F%E8%B1%86%E8%87%AA%E5%B8%A6%E4%BA%91%E7%AB%AF+Linux+%E7%94%B5%E8%84%91+%2B+%E7%BB%A7%E6%89%BF%E8%B1%86%E5%8C%85%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%EF%BC%8C%E8%BF%98%E6%8C%BA%E6%89%93%E5%8A%A8%E6%88%91%E7%9A%84%E3%80%82%E5%B8%AE%E5%A4%A7%E5%AE%B6%E6%A2%B3%E7%90%86%E4%B8%8B%E8%BF%99+X>)
 - 2026-11-25 14:56 · [生态先于模型，小豆揭开字节Personal Agent路线](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBwQUdpUkNMSmh0akR3UDlJSHV1cWc3N3luYVYzQjZMSG5VMnFFLXRhR1pPaU1idVVEOWp2NWx0QU9Mb1BjX3FTYUtZdW1ZcktVZlh4V1NtNGpQeXRQ>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%94%9F%E6%80%81%E5%85%88%E4%BA%8E%E6%A8%A1%E5%9E%8B%EF%BC%8C%E5%B0%8F%E8%B1%86%E6%8F%AD%E5%BC%80%E5%AD%97%E8%8A%82Personal+Agent%E8%B7%AF%E7%BA%BF+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-25 14:42 · [小豆个人助理初体验，说几点感受](<https://news.google.com/rss/articles/CBMiRkFVX3lxTE14VVVHd2FFTmdBeTE1TGlWTUw0dkRLcVhOMkpHcDdCdjBtTmFzYmxfbW5YWjdTb3NzVU1FNEN6Vjh3X3RiNEE>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E5%88%9D%E4%BD%93%E9%AA%8C%EF%BC%8C%E8%AF%B4%E5%87%A0%E7%82%B9%E6%84%9F%E5%8F%97+%E8%A7%82%E7%8C%B9>)
-- 2026-11-25 09:36 · [TCL空调率先适配豆包旗下“小豆”AI助理，已深度布局三大主流AI平台](<https://news.google.com/rss/articles/CBMibkFVX3lxTE5aRnRmc1JLdmdZSGZXcWtwZlFVb0FkUnlxNHR5LUx0Z3NPWFNieEIwQ2phWXR1eW5xam43a0RfdExxa3VLejM3NndpZWE2aDNsWW9GaWF0Ni0tRlEwYjdFVS1OX3hGVVBRMnZDRFJR>) · 中华网 · [搜标题找原文](<https://cn.bing.com/search?q=TCL%E7%A9%BA%E8%B0%83%E7%8E%87%E5%85%88%E9%80%82%E9%85%8D%E8%B1%86%E5%8C%85%E6%97%97%E4%B8%8B%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9DAI%E5%8A%A9%E7%90%86%EF%BC%8C%E5%B7%B2%E6%B7%B1%E5%BA%A6%E5%B8%83%E5%B1%80%E4%B8%89%E5%A4%A7%E4%B8%BB%E6%B5%81AI%E5%B9%B3%E5%8F%B0+%E4%B8%AD%E5%8D%8E%E7%BD%91>)
 
