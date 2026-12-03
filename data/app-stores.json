@@ -9,7 +9,7 @@
     }
   },
   "xiaomi": {
-    "check": "unavailable",
+    "check": "success",
     "observed_on": "2026-12-03",
     "listing": {
       "version": "16.0.0",
