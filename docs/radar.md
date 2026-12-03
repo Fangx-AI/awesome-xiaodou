@@ -8,7 +8,7 @@
 
 生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-04 01:45（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47165898236)
+快照扫描时间：2026-12-04 02:45（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47177271088)
 
 ### 快照时的自动定时扫描
 
@@ -20,12 +20,12 @@
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　4 条
+- Google 新闻 · 实测　3 条
 - Google 新闻 · 工作流　4 条
-- Google 新闻 · 社区　2 条
+- Google 新闻 · 社区　1 条
 - Google 新闻 · 知乎与视频社区　5 条
 - Google 新闻 · 抖音与公众号　0 条
-- Bing 新闻　2 条
+- Bing 新闻　1 条
 - GitHub · 仓库搜索　2 条
 - 华尔街见闻　0 条
 - IT之家　0 条
@@ -57,5 +57,4 @@
 - 2026-11-27 18:35 · [小豆单飞出道，为啥不和“豆包姐姐”挤在一个App？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBZzFrQ1lWcnZ2dVpwR2tsc2xNMFlOX0l3bDVURzJRaEdZVTB2OHhRWWFpcXlGZ3ZzeTF3cE1IMkx5S3pQTGZ0UkRFUjBoa2ZwRm8wMDhHVHFrLWt2>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E5%8D%95%E9%A3%9E%E5%87%BA%E9%81%93%EF%BC%8C%E4%B8%BA%E5%95%A5%E4%B8%8D%E5%92%8C%E2%80%9C%E8%B1%86%E5%8C%85%E5%A7%90%E5%A7%90%E2%80%9D%E6%8C%A4%E5%9C%A8%E4%B8%80%E4%B8%AAApp%EF%BC%9F+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-27 17:26 · [继Meta「Muse」后，字节「小豆」也来了！个人智能体竞赛再升温！](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE93NTFTaE90ZWN5NENabUJDSnNIUHNjNHVram80LUNILXR1T2pxd2dRSk42TU90U2RGSmpWTmgwQ2Y5SVd1NnVvZlVZRk5COHp3X1FnZmVYb2ZiTm9D>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%BB%A7Meta%E3%80%8CMuse%E3%80%8D%E5%90%8E%EF%BC%8C%E5%AD%97%E8%8A%82%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E4%B9%9F%E6%9D%A5%E4%BA%86%EF%BC%81%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E7%AB%9E%E8%B5%9B%E5%86%8D%E5%8D%87%E6%B8%A9%EF%BC%81+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-27 15:52 · [全网一码难求，豆包小豆究竟咋回事](<https://finance.sina.com.cn/wm/2026-11-27/doc-inkaefwk5586754.shtml>) · Bing 新闻
-- 2026-11-27 02:02 · [被 150 家 App 联手封杀后，豆包带着小豆反手掀了桌子](<https://news.google.com/rss/articles/CBMiRkFVX3lxTE5ndjZsY0MzYmdZV0J0am0xU3JBa3NTQ2ptTEMxdlZTNk1LXzBSc1ktVlZSMEJ6RFd5ek5yQ1hTUkZFQ2daQ1E>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%A2%AB+150+%E5%AE%B6+App+%E8%81%94%E6%89%8B%E5%B0%81%E6%9D%80%E5%90%8E%EF%BC%8C%E8%B1%86%E5%8C%85%E5%B8%A6%E7%9D%80%E5%B0%8F%E8%B1%86%E5%8F%8D%E6%89%8B%E6%8E%80%E4%BA%86%E6%A1%8C%E5%AD%90+%E8%A7%82%E7%8C%B9>)
 
