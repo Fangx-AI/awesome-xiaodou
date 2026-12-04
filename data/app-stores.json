@@ -12,9 +12,9 @@
     "check": "success",
     "observed_on": "2026-12-04",
     "listing": {
-      "version": "16.0.0",
+      "version": "16.1.0",
       "download_maintenance": true,
-      "version_date": "2026-11-27"
+      "version_date": "2026-12-04"
     }
   },
   "hk": {
