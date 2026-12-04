@@ -6,28 +6,26 @@
 
 社区讨论：[观猹 · 小豆产品页](https://watcha.cn/products/xiao-dou) · [已整理的玩法更新](updates.md) · [来源登记](source-ledger.md)
 
-生成快照时读到 8/9 个检索入口。
+生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-04 15:39（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47290906240)
+快照扫描时间：2026-12-04 16:17（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47296228576)
 
 ### 快照时的自动定时扫描
 
-近 24 小时 GitHub 登记了 1 次定时运行，其中 1 次成功。配置排程为每 15 分钟一次。
-最近一次定时运行在 2026-12-03 20:57（北京时间），状态为成功。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47110748714)
-
-生成快照时未读到：Google 新闻 · 工作流。
+近 24 小时 GitHub 登记了 2 次定时运行，其中 1 次成功。配置排程为每 15 分钟一次。
+最近一次定时运行在 2026-12-04 16:17（北京时间），状态为尚未完成（in_progress）。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47296228576)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
 
 候选数为去重前的数量。读到 0 条表示本轮没有匹配，不代表平台上没有内容。
 
-- Google 新闻 · 实测　2 条
-- Google 新闻 · 工作流　未读到
+- Google 新闻 · 实测　3 条
+- Google 新闻 · 工作流　3 条
 - Google 新闻 · 社区　0 条
-- Google 新闻 · 知乎与视频社区　4 条
+- Google 新闻 · 知乎与视频社区　3 条
 - Google 新闻 · 抖音与公众号　0 条
-- Bing 新闻　2 条
+- Bing 新闻　0 条
 - GitHub · 仓库搜索　2 条
 - 华尔街见闻　0 条
 - IT之家　0 条
@@ -41,7 +39,6 @@
 - 2026-12-03 10:24 · [实测豆包小豆：背靠抖音和飞书，能替用户办多少事？ https://t.co/IdGjniY0Qj](<https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9qZWRsQ0pnWkhtaFZjZWdYdnMzOVN5ak51bEYwdlhqanRYcmZtTG9LanNmNGRxUmN0VmVCQWdONDhOZ0NpR3Z3TkhseTBSRU5HLTNHUGxVQmtrX3dXOXNka0FWZ1N1V2s>) · X · [搜标题找原文](<https://cn.bing.com/search?q=%E5%AE%9E%E6%B5%8B%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%EF%BC%9A%E8%83%8C%E9%9D%A0%E6%8A%96%E9%9F%B3%E5%92%8C%E9%A3%9E%E4%B9%A6%EF%BC%8C%E8%83%BD%E6%9B%BF%E7%94%A8%E6%88%B7%E5%8A%9E%E5%A4%9A%E5%B0%91%E4%BA%8B%EF%BC%9F+https%3A%2F%2Ft.co%2FIdGjniY0Qj+X>)
 - 2026-12-02 16:18 · [实测豆包小豆：背靠抖音和飞书，能替用户办多少事？](<https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOENDWkRZeW1FZndSQUszMmhGT0g3ZUVTU3Fac2E0VHl4a3luVHZJTDgzdXdlM3B6LWFaUUkxM3llWlZ6aWFlYVlhNGhnX0FUTjVnTkZ2cElkLXE1UFFqQmZEcktQMzM4TlA3Z3JvUHVCTHhpRVlGcTdmOXpPS0F2T2NlSHpqV0ND>) · Sohu · [搜标题找原文](<https://cn.bing.com/search?q=%E5%AE%9E%E6%B5%8B%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%EF%BC%9A%E8%83%8C%E9%9D%A0%E6%8A%96%E9%9F%B3%E5%92%8C%E9%A3%9E%E4%B9%A6%EF%BC%8C%E8%83%BD%E6%9B%BF%E7%94%A8%E6%88%B7%E5%8A%9E%E5%A4%9A%E5%B0%91%E4%BA%8B%EF%BC%9F+Sohu>)
 - 2026-11-29 20:33 · [ZPedia｜实测「小豆」：不再抢占屏幕时长，字节要用 Personal Agent 重构注意力入口](<https://news.google.com/rss/articles/CBMiVkFVX3lxTFBybUlyUWRaZzQ2RmEtVGc1ektCbTA1RXlIT3dUNHh6dE5ONUREVFFST2J0dWhIcjFzSDY0bXE5OFVLVFdIazluWnZMbEVwZWZfZWJWak1B>) · 腾讯新闻 · [搜标题找原文](<https://cn.bing.com/search?q=ZPedia%EF%BD%9C%E5%AE%9E%E6%B5%8B%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%EF%BC%9A%E4%B8%8D%E5%86%8D%E6%8A%A2%E5%8D%A0%E5%B1%8F%E5%B9%95%E6%97%B6%E9%95%BF%EF%BC%8C%E5%AD%97%E8%8A%82%E8%A6%81%E7%94%A8+Personal+Agent+%E9%87%8D%E6%9E%84%E6%B3%A8%E6%84%8F%E5%8A%9B%E5%85%A5%E5%8F%A3+%E8%85%BE%E8%AE%AF%E6%96%B0%E9%97%BB>)
-- 2026-11-27 15:50 · [豆包小豆实测｜四款国产个人 Agent 大 PK，谁真能替我办事？\_哔哩哔哩](<https://news.google.com/rss/articles/CBMiVkFVX3lxTE83Z1NMVFpOYUNxTjYybU4xUEd1RDlPblNIaGlhQTFTMm13WDhSd2NuQ0hSQWFYeTVScE4wNnFLajA0TWFkNUxhZnJPV3hkZ2dFamwycVd3>) · Bilibili · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E5%AE%9E%E6%B5%8B%EF%BD%9C%E5%9B%9B%E6%AC%BE%E5%9B%BD%E4%BA%A7%E4%B8%AA%E4%BA%BA+Agent+%E5%A4%A7+PK%EF%BC%8C%E8%B0%81%E7%9C%9F%E8%83%BD%E6%9B%BF%E6%88%91%E5%8A%9E%E4%BA%8B%EF%BC%9F_%E5%93%94%E5%93%A9%E5%93%94%E5%93%A9+Bilibili>)
 
 ## GitHub 开源项目线索
 
@@ -57,5 +54,4 @@
 - 2026-11-28 02:45 · [小豆 - 用文字或语音交代日常事务，让个人助理主动提醒并持续跟进](<https://news.google.com/rss/articles/CBMiS0FVX3lxTFBZcXl0QXE1OUxlS0I2UjhlanJWZjJ2bVV0RkVvS2NTVi1DQ0dIOHprZmNhTjBPSGZ5MG5DazdGYk9mbkJObjRVb1ZWRQ>) · 观猹 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86+-+%E7%94%A8%E6%96%87%E5%AD%97%E6%88%96%E8%AF%AD%E9%9F%B3%E4%BA%A4%E4%BB%A3%E6%97%A5%E5%B8%B8%E4%BA%8B%E5%8A%A1%EF%BC%8C%E8%AE%A9%E4%B8%AA%E4%BA%BA%E5%8A%A9%E7%90%86%E4%B8%BB%E5%8A%A8%E6%8F%90%E9%86%92%E5%B9%B6%E6%8C%81%E7%BB%AD%E8%B7%9F%E8%BF%9B+%E8%A7%82%E7%8C%B9>)
 - 2026-11-27 18:35 · [小豆单飞出道，为啥不和“豆包姐姐”挤在一个App？](<https://news.google.com/rss/articles/CBMiXEFVX3lxTFBBZzFrQ1lWcnZ2dVpwR2tsc2xNMFlOX0l3bDVURzJRaEdZVTB2OHhRWWFpcXlGZ3ZzeTF3cE1IMkx5S3pQTGZ0UkRFUjBoa2ZwRm8wMDhHVHFrLWt2>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E5%B0%8F%E8%B1%86%E5%8D%95%E9%A3%9E%E5%87%BA%E9%81%93%EF%BC%8C%E4%B8%BA%E5%95%A5%E4%B8%8D%E5%92%8C%E2%80%9C%E8%B1%86%E5%8C%85%E5%A7%90%E5%A7%90%E2%80%9D%E6%8C%A4%E5%9C%A8%E4%B8%80%E4%B8%AAApp%EF%BC%9F+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
 - 2026-11-27 17:26 · [继Meta「Muse」后，字节「小豆」也来了！个人智能体竞赛再升温！](<https://news.google.com/rss/articles/CBMiXEFVX3lxTE93NTFTaE90ZWN5NENabUJDSnNIUHNjNHVram80LUNILXR1T2pxd2dRSk42TU90U2RGSmpWTmgwQ2Y5SVd1NnVvZlVZRk5COHp3X1FnZmVYb2ZiTm9D>) · 知乎专栏 · [搜标题找原文](<https://cn.bing.com/search?q=%E7%BB%A7Meta%E3%80%8CMuse%E3%80%8D%E5%90%8E%EF%BC%8C%E5%AD%97%E8%8A%82%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E4%B9%9F%E6%9D%A5%E4%BA%86%EF%BC%81%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E7%AB%9E%E8%B5%9B%E5%86%8D%E5%8D%87%E6%B8%A9%EF%BC%81+%E7%9F%A5%E4%B9%8E%E4%B8%93%E6%A0%8F>)
-- 2026-11-27 15:52 · [全网一码难求，豆包小豆究竟咋回事](<https://finance.sina.com.cn/wm/2026-11-27/doc-inkaefwk5586754.shtml>) · Bing 新闻
 
