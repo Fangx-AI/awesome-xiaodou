@@ -6,14 +6,16 @@
 
 社区讨论：[观猹 · 小豆产品页](https://watcha.cn/products/xiao-dou) · [已整理的玩法更新](updates.md) · [来源登记](source-ledger.md)
 
-生成快照时读到 9/9 个检索入口。
+生成快照时读到 8/9 个检索入口。
 
-快照扫描时间：2026-12-05 07:58（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47450863908)
+快照扫描时间：2026-12-05 15:31（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47494495361)
 
 ### 快照时的自动定时扫描
 
-近 24 小时 GitHub 登记了 3 次定时运行，其中 2 次成功。配置排程为每 15 分钟一次。
-最近一次定时运行在 2026-12-05 07:58（北京时间），状态为尚未完成（in_progress）。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47450863908)
+近 24 小时 GitHub 登记了 4 次定时运行，其中 3 次成功。配置排程为每 15 分钟一次。
+最近一次定时运行在 2026-12-05 15:31（北京时间），状态为尚未完成（in_progress）。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47494495361)
+
+生成快照时未读到：Google 新闻 · 抖音与公众号。
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -24,9 +26,9 @@
 - Google 新闻 · 工作流　2 条
 - Google 新闻 · 社区　2 条
 - Google 新闻 · 知乎与视频社区　1 条
-- Google 新闻 · 抖音与公众号　0 条
+- Google 新闻 · 抖音与公众号　未读到
 - Bing 新闻　1 条
-- GitHub · 仓库搜索　2 条
+- GitHub · 仓库搜索　1 条
 - 华尔街见闻　0 条
 - IT之家　0 条
 
@@ -42,8 +44,7 @@
 
 ## GitHub 开源项目线索
 
-- 2026-12-04 11:38 · [keaimiao1988/xiaodou-keaimiao-nodeloc-wiki](<https://github.com/keaimiao1988/xiaodou-keaimiao-nodeloc-wiki>) · GitHub · 仓库搜索
-- 2026-11-28 12:28 · [JasonShenn/DouBao-XiaoDou-Tesla](<https://github.com/JasonShenn/DouBao-XiaoDou-Tesla>) · GitHub · 仓库搜索
+- 2026-12-05 11:36 · [keaimiao1988/xiaodou-keaimiao-nodeloc-wiki](<https://github.com/keaimiao1988/xiaodou-keaimiao-nodeloc-wiki>) · GitHub · 仓库搜索
 
 ## 其他公开线索
 
@@ -52,5 +53,4 @@
 - 2026-11-30 15:31 · [个人智能体第一场硬仗打响：带着「记忆」办事，字节“小豆”撕开新战局](<https://news.google.com/rss/articles/CBMiY0FVX3lxTE10S2FLeklnNVZ5a2syRmNzNHc2aFkwZ1FZSlRQb3Jia0pHT0FUZG0yVmVydHpVQUc5Nl9zRmd4dTVRQ0E1bEQ4WTdBWUVnRHFrMVZIdFgxQ2lFa1VSRFM4NjR2aw>) · 潮起网 · [搜标题找原文](<https://cn.bing.com/search?q=%E4%B8%AA%E4%BA%BA%E6%99%BA%E8%83%BD%E4%BD%93%E7%AC%AC%E4%B8%80%E5%9C%BA%E7%A1%AC%E4%BB%97%E6%89%93%E5%93%8D%EF%BC%9A%E5%B8%A6%E7%9D%80%E3%80%8C%E8%AE%B0%E5%BF%86%E3%80%8D%E5%8A%9E%E4%BA%8B%EF%BC%8C%E5%AD%97%E8%8A%82%E2%80%9C%E5%B0%8F%E8%B1%86%E2%80%9D%E6%92%95%E5%BC%80%E6%96%B0%E6%88%98%E5%B1%80+%E6%BD%AE%E8%B5%B7%E7%BD%91>)
 - 2026-11-30 00:00 · [豆包App要用「小豆」深度激活4.19亿月活用户](<https://www.36kr.com/p/4091459767794054>) · Bing 新闻
 - 2026-11-29 17:02 · [豆包App以「小豆」为核心抓手 深度激活4.19亿月活用户价值](<https://news.google.com/rss/articles/CBMiU0FVX3lxTFBhbjFtbVNtWTRpOEJ2bVdMOHhGd1NwdXc0UFp5WXZDd3VhM0IzcHJpdnBnQXlRQnJQdXNSSVY0dDhNZDFRTkl6a2UwT1hBdXhOZDBz>) · 36Kr · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85App%E4%BB%A5%E3%80%8C%E5%B0%8F%E8%B1%86%E3%80%8D%E4%B8%BA%E6%A0%B8%E5%BF%83%E6%8A%93%E6%89%8B+%E6%B7%B1%E5%BA%A6%E6%BF%80%E6%B4%BB4.19%E4%BA%BF%E6%9C%88%E6%B4%BB%E7%94%A8%E6%88%B7%E4%BB%B7%E5%80%BC+36Kr>)
-- 2026-11-28 08:48 · [豆包小豆还热乎，元宝“小元”又来了](<https://news.google.com/rss/articles/CBMiTEFVX3lxTFBzMk9NVW8xWExWQlNueDhqc01US3NIRnhLbk9fR09fR3d2VllUT0w4aWFxbUxZclVMQmpXc3Q5OHNEbTFxT0pBSWMtSUs>) · 凤凰网科技 · [搜标题找原文](<https://cn.bing.com/search?q=%E8%B1%86%E5%8C%85%E5%B0%8F%E8%B1%86%E8%BF%98%E7%83%AD%E4%B9%8E%EF%BC%8C%E5%85%83%E5%AE%9D%E2%80%9C%E5%B0%8F%E5%85%83%E2%80%9D%E5%8F%88%E6%9D%A5%E4%BA%86+%E5%87%A4%E5%87%B0%E7%BD%91%E7%A7%91%E6%8A%80>)
 
