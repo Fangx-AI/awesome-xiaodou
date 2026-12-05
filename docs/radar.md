@@ -6,16 +6,14 @@
 
 社区讨论：[观猹 · 小豆产品页](https://watcha.cn/products/xiao-dou) · [已整理的玩法更新](updates.md) · [来源登记](source-ledger.md)
 
-生成快照时读到 8/9 个检索入口。
+生成快照时读到 9/9 个检索入口。
 
-快照扫描时间：2026-12-05 15:31（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47494495361)
+快照扫描时间：2026-12-05 19:13（北京时间） · [生成此快照的扫描](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47513378014)
 
 ### 快照时的自动定时扫描
 
-近 24 小时 GitHub 登记了 4 次定时运行，其中 3 次成功。配置排程为每 15 分钟一次。
-最近一次定时运行在 2026-12-05 15:31（北京时间），状态为尚未完成（in_progress）。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47494495361)
-
-生成快照时未读到：Google 新闻 · 抖音与公众号。
+近 24 小时 GitHub 登记了 3 次定时运行，其中 3 次成功。配置排程为每 15 分钟一次。
+最近一次定时运行在 2026-12-05 15:31（北京时间），状态为成功。[打开这次运行](https://github.com/Fangx-AI/awesome-xiaodou/actions/runs/47494495361)
 
 <details>
 <summary>查看各入口本轮命中的候选数</summary>
@@ -26,7 +24,7 @@
 - Google 新闻 · 工作流　2 条
 - Google 新闻 · 社区　2 条
 - Google 新闻 · 知乎与视频社区　1 条
-- Google 新闻 · 抖音与公众号　未读到
+- Google 新闻 · 抖音与公众号　0 条
 - Bing 新闻　1 条
 - GitHub · 仓库搜索　1 条
 - 华尔街见闻　0 条
